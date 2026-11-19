@@ -14,7 +14,7 @@ tags: SF32LB52X, AMOLED, LoRa, BLE 5.3, IMU, AIoT
 
 ## Overview
 
-T-Display SF32 is a development board based on SiFli's **SF32LB52X** ultra-low-power AIoT MCU. Built for smart wearables, smart home, industrial sensing, and IoT applications, the main board integrates a 2.16" AMOLED display, SX1262 LoRa, BHI260AP 9-axis IMU, BME280 temperature/humidity sensor, 24-bit audio, and USB PD fast charging; the L76K multi-constellation GNSS is located on the keyboard expansion module. The dual-core Arm Cortex-M33 big.LITTLE architecture (HCPU @ 192 MHz + LCPU @ 24 MHz) with an integrated ePicasso 2.5D graphics engine enables rich UI with very low power consumption.
+T-Display SF32 is a development board based on SiFli's **SF32LB52X** ultra-low-power AIoT MCU. Built for smart wearables, smart home, industrial sensing, and IoT applications, the main board integrates a 2.16" AMOLED display, SX1262 LoRa, BHI260AP 6-axis IMU, BME280 temperature/humidity sensor, 24-bit audio, and battery charging circuitry; the L76K multi-constellation GNSS is located on the keyboard expansion module. The dual-core Arm Cortex-M33 big.LITTLE architecture (HCPU @ 192 MHz + LCPU @ 24 MHz) with an integrated ePicasso 2.5D graphics engine enables rich UI with very low power consumption.
 
 <a href="/en/products/t-display-series/t-display-sf32/expansion-version.html">Expansion Version Notes</a>
 
@@ -54,12 +54,12 @@ After the build completes, run `uart_download.bat` and enter the device COM port
 - Dual-mode Bluetooth 5.3 (BLE 5.3 + Classic BT) with BLE Audio, RX sensitivity −100 dBm
 - SX1262 LoRa module (433 / 868 / 915 MHz, low power)
 - Keyboard expansion module with L76K multi-constellation GNSS (GPS, GLONASS, BeiDou, QZSS)
-- BHI260AP 9-axis IMU (accelerometer + gyroscope + magnetometer)
+- BHI260AP 6-axis IMU (accelerometer + gyroscope)
 - BME280 temperature & humidity sensor
 - 24-bit audio ADC/DAC with Bluetooth audio streaming, 3.5 mm jack
 - AW86224 vibration motor, VSMY14940 IR transmitter
 - Keyboard expansion module with TCA8418 + AW21009 8×8 matrix keyboard interface
-- SGM41562B USB PD fast-charging battery management
+- SGM41562B battery charging management
 - MicroSD slot (SDHC/SDXC)
 - 16 MB Flash + 8 MB PSRAM
 - 45 GPIO, I2C ×4, SPI ×2, UART, JTAG/SWD, Type-C USB
@@ -80,10 +80,10 @@ After the build completes, run `uart_download.bat` and enter the device COM port
 | Bluetooth | BLE 5.3 + Classic BT, BLE Audio |
 | LoRa | SX1262, 433 / 868 / 915 MHz |
 | GNSS | Keyboard expansion module: L76K (GPS / GLONASS / BeiDou / QZSS) |
-| IMU | BHI260AP, 9-axis |
+| IMU | BHI260AP, 6-axis |
 | Temp / Humidity | BME280 |
 | Audio | 24-bit ADC/DAC, 3.5 mm jack |
-| Charging | SGM41562B, USB PD fast charging |
+| Charging | SGM41562B battery charging management |
 | Storage | MicroSD (SDHC/SDXC) |
 | USB | Type-C |
 | GPIO | 45 pins |

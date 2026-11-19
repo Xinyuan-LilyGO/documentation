@@ -28,7 +28,7 @@ T-Display SF32 的 GNSS 功能位于键盘拓展模块上，不是 T-Display SF3
 | SF32LB52X 主控 | T-Display SF32 主板 |
 | 2.16 英寸 AMOLED 屏幕 | T-Display SF32 主板 |
 | SX1262 LoRa | T-Display SF32 主板 |
-| BHI260AP 九轴 IMU | T-Display SF32 主板 |
+| BHI260AP 六轴 IMU | T-Display SF32 主板 |
 | BME280 温湿度传感器 | T-Display SF32 主板 |
 | L76K GNSS | 键盘拓展模块 |
 | TCA8418 键盘控制器 | 键盘拓展模块 |

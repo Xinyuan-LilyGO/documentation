@@ -28,7 +28,7 @@ The keyboard expansion module adds physical keyboard and positioning-related fun
 | SF32LB52X main controller | T-Display SF32 main board |
 | 2.16-inch AMOLED display | T-Display SF32 main board |
 | SX1262 LoRa | T-Display SF32 main board |
-| BHI260AP 9-axis IMU | T-Display SF32 main board |
+| BHI260AP 6-axis IMU | T-Display SF32 main board |
 | BME280 temperature/humidity sensor | T-Display SF32 main board |
 | L76K GNSS | Keyboard expansion module |
 | TCA8418 keyboard controller | Keyboard expansion module |
