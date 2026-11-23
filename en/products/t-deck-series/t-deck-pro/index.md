@@ -13,7 +13,7 @@ tags: ESP32-S3, 4G, LoRa, E-Paper, GPS
 
 ## Overview
 
-LILYGO T-Deck Pro is a highly integrated multi-functional development platform based on **ESP32-S3**, supporting **4G LTE** (A7682E, optional) and **LoRa SX1262** long-range wireless transmission. It features a **3.1-inch e-paper display** (320 × 240) with touch (CST328), a **TCA8418 mechanical keyboard**, **BHI260AP AI IMU** gyroscope, **MIA-M10Q GPS**, **LTR_553ALS** ambient light sensor, and **BQ25896/BQ27220** battery management. Version 1 is equipped with the PCM512A audio module; Version 2 replaces it with the A7682E 4G module.
+LILYGO T-Deck Pro is a highly integrated multi-functional development platform based on **ESP32-S3**, supporting **4G LTE** (A7682E, optional) and **LoRa SX1262** long-range wireless transmission. It features a **3.1-inch e-paper display** (320 × 240) with touch (CST328), a **TCA8418 backlit mechanical keyboard**, **BHI260AP AI IMU** gyroscope, **MIA-M10Q GPS**, **LTR_553ALS** ambient light sensor, and **BQ25896/BQ27220** battery management. Version 1 is equipped with the PCM512A audio module; Version 2 replaces it with the A7682E 4G module.
 
 Suitable for IoT, outdoor devices, smart terminals, environmental monitoring, and portable industrial control applications.
 
@@ -90,7 +90,7 @@ Suitable for IoT, outdoor devices, smart terminals, environmental monitoring, an
 - SX1262 LoRa (433–920 MHz)
 - A7682E 4G LTE Cat 1 module (optional, V2)
 - 3.1-inch GDEQ031T10 e-paper display (320 × 240) with CST328 touch
-- TCA8418 mechanical keyboard controller
+- TCA8418 mechanical keyboard controller with backlight (GPIO42)
 - BHI260AP AI IMU (self-learning 6-axis)
 - MIA-M10Q GNSS module
 - LTR_553ALS ambient light + proximity sensor
@@ -112,7 +112,7 @@ Suitable for IoT, outdoor devices, smart terminals, environmental monitoring, an
 | GPS | MIA-M10Q GNSS |
 | Display | 3.1-inch GDEQ031T10 E-Paper, 320 × 240 |
 | Touch | CST328 (I2C, addr 0x1A) |
-| Keyboard | TCA8418 (I2C, addr 0x34) |
+| Keyboard | Backlit mechanical keyboard, TCA8418 (I2C, addr 0x34), backlight GPIO42 |
 | IMU | BHI260AP AI IMU (I2C, addr 0x28) |
 | Light Sensor | LTR_553ALS (I2C, addr 0x23) |
 | Battery Management | BQ25896 (0x6B) + BQ27220 (0x55) |

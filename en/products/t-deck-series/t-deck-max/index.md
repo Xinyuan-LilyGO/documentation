@@ -16,7 +16,7 @@ tags: ESP32-S3, 4G, LoRa, E-Paper, GPS, IMU, Keyboard
 
 ## Overview
 
-LILYGO T-Deck MAX is a highly integrated multi-functional development platform based on **ESP32-S3**, built on the T-Deck Pro foundation with several key upgrades. It integrates **A7682E 4G LTE** and **ES8311 audio** on a single board (previously separate versions), adds an **XL9555 IO expander** for antenna switching and audio routing, and introduces a **DRV2605 haptic motor driver** for vibration feedback. It features a **3.1-inch e-paper display** (GDEQ031T10, 320 × 240) with touch (CST3530), **SX1262 LoRa**, **MIA-M10Q GPS**, **BHI260AP AI IMU**, **TCA8418 mechanical keyboard**, and **SY6970 + BQ27220** battery management.
+LILYGO T-Deck MAX is a highly integrated multi-functional development platform based on **ESP32-S3**, built on the T-Deck Pro foundation with several key upgrades. It integrates **A7682E 4G LTE** and **ES8311 audio** on a single board (previously separate versions), adds an **XL9555 IO expander** for antenna switching and audio routing, and introduces a **DRV2605 haptic motor driver** for vibration feedback. It features a **3.1-inch e-paper display** (GDEQ031T10, 320 × 240) with touch (CST3530), **SX1262 LoRa**, **MIA-M10Q GPS**, **BHI260AP AI IMU**, **TCA8418 backlit mechanical keyboard**, and **SY6970 + BQ27220** battery management.
 
 Suitable for IoT terminals, outdoor devices, smart communication equipment, and portable industrial control applications.
 
@@ -119,7 +119,7 @@ Download the [WireScan](https://github.com/Xinyuan-LilyGO/T-Deck-MAX/raw/master/
 - A7682E 4G LTE Cat 1 (downlink 10 Mbps / uplink 5 Mbps)
 - ES8311 audio codec — shared speaker with A7682E, switched via XL9555 IO12
 - 3.1-inch GDEQ031T10 e-paper display (320 × 240) with CST3530 touch
-- TCA8418 mechanical keyboard controller
+- TCA8418 mechanical keyboard controller with backlight (GPIO42)
 - BHI260AP AI IMU (6-axis self-learning)
 - MIA-M10Q GNSS module
 - XL9555 IO expander — controls antenna selection, audio routing, power amplifier
@@ -140,7 +140,7 @@ Download the [WireScan](https://github.com/Xinyuan-LilyGO/T-Deck-MAX/raw/master/
 | GPS | MIA-M10Q |
 | Display | GDEQ031T10 E-Paper, 320 × 240 |
 | Touch | CST3530 (I2C 0x1A) |
-| Keyboard | TCA8418 (I2C 0x34) |
+| Keyboard | Backlit mechanical keyboard, TCA8418 (I2C 0x34), backlight GPIO42 |
 | IMU | BHI260AP (I2C 0x28) |
 | Audio | ES8311 (I2C 0x18) |
 | IO Expander | XL9555 (I2C 0x20) |

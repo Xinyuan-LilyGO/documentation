@@ -14,7 +14,7 @@ tags: SF32LB52X, AMOLED, LoRa, BLE 5.3, IMU, AIoT
 
 ## 概述
 
-T-Display SF32 是一款基于 SiFli **SF32LB52X** 超低功耗 AIoT MCU 的开发板，面向智能可穿戴、智能家居、工业传感和 IoT 应用。主板集成 2.16 英寸 AMOLED 显示屏、SX1262 LoRa、BHI260AP 六轴 IMU、BME280 温湿度传感器、24 位音频和电池充电管理电路；L76K 多星座 GNSS 位于键盘拓展模块上。双核 Arm Cortex-M33 big.LITTLE 架构（HCPU @ 192 MHz + LCPU @ 24 MHz）内置 ePicasso 2.5D 图形引擎，在极低功耗下实现丰富 UI 渲染。
+T-Display SF32 是一款基于 SiFli **SF32LB52X** 超低功耗 AIoT MCU 的开发板，面向智能可穿戴、智能家居、工业传感和 IoT 应用。主板集成 2.16 英寸 AMOLED 显示屏、SX1262 LoRa、BHI260AP 六轴 IMU、24 位音频和电池充电管理电路；L76K 多星座 GNSS 与 BME280 温湿度传感器位于可选键盘拓展模块上。双核 Arm Cortex-M33 big.LITTLE 架构（HCPU @ 192 MHz + LCPU @ 24 MHz）内置 ePicasso 2.5D 图形引擎，在极低功耗下实现丰富 UI 渲染。
 
 <a href="/zh/products/t-display-series/t-display-sf32/expansion-version.html">拓展版本说明</a>
 
@@ -52,12 +52,12 @@ build_t-display-sf32_hcpu\uart_download.bat
 - ePicasso 2.5D 高性能图形引擎
 - 2.16 英寸 AMOLED 显示屏（CO5300）+ CST9220 电容触摸
 - 双模蓝牙 5.3（BLE 5.3 + 经典蓝牙），支持 BLE Audio，接收灵敏度 −100 dBm
-- SX1262 LoRa 模块（433 / 868 / 915 MHz，低功耗）
+- SX1262 LoRa 模块（868 / 915 MHz，低功耗）
 - 键盘拓展模块提供 L76K 多星座 GNSS（GPS、GLONASS、北斗、QZSS）
 - BHI260AP 六轴 IMU（加速度计 + 陀螺仪）
-- BME280 温湿度传感器
-- 24 位音频 ADC/DAC，支持蓝牙音频流，3.5 mm 耳机接口
-- AW86224 振动马达，VSMY14940 红外发射器
+- 键盘拓展模块提供 BME280 温湿度气压传感器
+- 24 位音频 ADC/DAC，支持蓝牙音频流；板载 NS4150B 功放（PA），支持扬声器输出及 3.5 mm 耳机接口
+- 键盘拓展模块提供 AW86224 振动马达驱动与 VSMY14940 红外发射器
 - 键盘拓展模块提供 TCA8418 + AW21009 8×8 矩阵键盘接口
 - SGM41562B 电池充电管理
 - MicroSD 卡槽（SDHC/SDXC）
@@ -78,11 +78,11 @@ build_t-display-sf32_hcpu\uart_download.bat
 | 显示屏 | 2.16 英寸 AMOLED（CO5300） |
 | 触摸 | CST9220 电容触摸 |
 | 蓝牙 | BLE 5.3 + 经典蓝牙，BLE Audio |
-| LoRa | SX1262，433 / 868 / 915 MHz |
+| LoRa | SX1262，868 / 915 MHz |
 | GNSS | 键盘拓展模块：L76K（GPS / GLONASS / 北斗 / QZSS） |
 | IMU | BHI260AP，六轴 |
-| 温湿度 | BME280 |
-| 音频 | 24 位 ADC/DAC，3.5 mm 耳机接口 |
+| 温湿度气压 | 键盘拓展模块：BME280 |
+| 音频 | 24 位 ADC/DAC，板载 NS4150B 功放（PA），扬声器输出，3.5 mm 耳机接口 |
 | 充电 | SGM41562B 电池充电管理 |
 | 存储 | MicroSD（SDHC/SDXC） |
 | USB | Type-C |

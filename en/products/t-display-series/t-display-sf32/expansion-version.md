@@ -12,7 +12,7 @@ The GNSS function of T-Display SF32 is located on the keyboard expansion module.
 
 ## Keyboard Expansion Module
 
-The keyboard expansion module adds physical keyboard and positioning-related functions to T-Display SF32. It is suitable for handheld input, location logging, IoT nodes, outdoor communication, and portable data collection.
+The keyboard expansion module adds a physical keyboard, positioning, and environmental sensing to T-Display SF32. It is suitable for handheld input, location logging, IoT nodes, outdoor communication, and portable data collection.
 
 ## Key Features
 
@@ -20,6 +20,8 @@ The keyboard expansion module adds physical keyboard and positioning-related fun
 - 8×8 matrix keyboard interface
 - TCA8418 keyboard controller
 - AW21009 keyboard backlight LED driver
+- BME280 temperature, humidity, and pressure sensor
+- AW86224 haptic motor driver and VSMY14940 IR transmitter
 
 ## Function Location
 
@@ -29,7 +31,9 @@ The keyboard expansion module adds physical keyboard and positioning-related fun
 | 2.16-inch AMOLED display | T-Display SF32 main board |
 | SX1262 LoRa | T-Display SF32 main board |
 | BHI260AP 6-axis IMU | T-Display SF32 main board |
-| BME280 temperature/humidity sensor | T-Display SF32 main board |
+| BME280 temperature/humidity/pressure sensor | Keyboard expansion module |
+| AW86224 haptic motor driver | Keyboard expansion module |
+| VSMY14940 IR transmitter | Keyboard expansion module |
 | L76K GNSS | Keyboard expansion module |
 | TCA8418 keyboard controller | Keyboard expansion module |
 | AW21009 keyboard backlight driver | Keyboard expansion module |
