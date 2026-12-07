@@ -20,6 +20,8 @@ LILYGO T-Embed CC1101 是一款基于 ESP32-S3 双核 LX7 处理器的高集成�
 
 ## 快速开始
 
+> 固件下载、出厂固件文件名、Flash Download Tools 参数以及 LILYGO Spark 烧录方法，请参阅[固件下载与烧录](./quick-start#固件下载与烧录)。
+
 ### 使用指南
 
 在YouTube上有相关视频教程，请点击下面的链接观看：
@@ -229,7 +231,7 @@ LILYGO T-Embed CC1101 是一款基于 ESP32-S3 双核 LX7 处理器的高集成�
   A. 可以参考 [LilyGo-Document](https://github.com/Xinyuan-LilyGO/LilyGo-Document) 文档说明来搭建。
 
 * **Q. 设备出现故障时，如何排查故障原因？**  
-  A. 首先检查电源是否正常，电池是否充足；检查设备是否被电脑识别；检查固件是否正确烧录。可参考[下载说明](https://github.com/Xinyuan-LilyGO/T-Embed-CC1101/blob/master/docs/flash_download_tool.md)恢复出厂固件。
+  A. 首先检查电源是否正常，电池是否充足；检查设备是否被电脑识别；检查固件是否正确烧录。可参考[固件下载与烧录](./quick-start#固件下载与烧录)恢复出厂固件，也可以直接在 LILYGO Spark 的固件中心搜索 `T-Embed CC1101` 下载出厂固件。
 
 * **Q. 不能检测到SD卡？**  
   A. 建议使用不超过 32GB 的 SanDisk 卡（FAT32 格式）。
