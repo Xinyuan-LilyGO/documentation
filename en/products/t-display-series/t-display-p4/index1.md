@@ -34,6 +34,8 @@ T-Display P4 has two USB-C ports, but they are not interchangeable:
 
 Before switching LoRa from the internal antenna to an external antenna in software, connect an antenna suitable for the selected band. Use **MMCX 1** for 400–520 MHz or 830–945 MHz; the LR2021 version additionally uses **MMCX 2** for 2.4 GHz LoRa. Do not transmit without the appropriate antenna connected, otherwise the LoRa radio may be damaged.
 
+The antenna connectors are located beside the LoRa RF module, near the `RF Switch` area along the top edge of the main board. Use the image below to identify the connectors; do not mistake the camera or any other small connector for an antenna connector.
+
 <img src="/products/t-display-series/t-display-p4/index/image/t-display-p4-antenna-ports.png" alt="T-Display P4 antenna connectors" width=70%>
 
 <img src="/products/t-display-series/t-display-p4/index/image/t-display-p4-antenna-settings.png" alt="T-Display P4 antenna setting" width=70%>

@@ -41,6 +41,8 @@ T-Display-P4 底部有两个 USB-C 端口，但功能不同：
 
 在软件中将 LoRa 从内置天线切换到外置天线前，必须先连接适用于所选频段的天线。**MMCX 1** 用于 400–520 MHz 或 830–945 MHz；LR2021 版本新增 **MMCX 2**，用于 2.4 GHz LoRa。不要在未连接对应天线的情况下发射，否则可能损坏 LoRa 射频模块。
 
+天线接口位于主板顶边的 LoRa 射频模块旁，靠近 `RF Switch` 区域。请参考下方实物图找到位置后再连接天线，不要将天线接到摄像头或其他同尺寸接口。
+
 <img src="/products/t-display-series/t-display-p4/index/image/t-display-p4-antenna-ports.png" alt="T-Display P4 天线接口" width=70%>
 
 <img src="/products/t-display-series/t-display-p4/index/image/t-display-p4-antenna-settings.png" alt="T-Display P4 天线设置" width=70%>

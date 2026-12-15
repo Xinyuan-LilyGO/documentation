@@ -13,7 +13,8 @@ tags: ESP32-P4, MIPI, AMOLED, LoRa, GPS, ESP32-C6
 
 ## Overview
 
-T-Display P4 is a multi-functional development board based on **ESP32-P4** (16 MB Flash) for complex graphics, multimedia, and IoT applications. Features a **4.05-inch MIPI TFT** (540 × 1168) or **4.1-inch AMOLED** (568 × 1232) with capacitive touch, **ESP32-C6** auxiliary processor (Wi-Fi 6 + Bluetooth 5.3, SDIO), **SX1262 LoRa** (HPD16A module), **L76K GPS**, **ES8311 + NS4150B** audio, **AW86224** linear vibration motor, **ICM20948** IMU, **BQ27220** battery monitor, **OV2710** MIPI camera. Supports keyboard expansion board (T-Display-P4-Keyboard) with CC1101, NRF24L01, and NFC (ST25R3916).
+T-Display P4 is a multi-functional development board based on **ESP32-P4** (16 MB Flash) for complex graphics, multimedia, and IoT applications. Features a **4.05-inch MIPI TFT** (540 × 1168) or **4.1-inch AMOLED** (568 × 1232) with capacitive touch, **ESP32-C6** auxiliary processor (Wi-Fi 6 + Bluetooth 5.3, SDIO), an optional **SX1262 or LR2021 LoRa module**, **L76K GPS**, **ES8311 + NS4150B** audio, **AW86224** linear vibration motor, **ICM20948** IMU, **BQ27220** battery monitor, **OV2710** MIPI camera. Supports keyboard expansion board (T-Display-P4-Keyboard) with CC1101, NRF24L01, and NFC (ST25R3916).
+
 
 ## Hardware Notes
 
@@ -32,7 +33,21 @@ T-Display P4 has two USB-C ports, but they are not interchangeable:
 
 ### LoRa External Antenna Warning
 
-Before switching LoRa from the internal antenna to the external antenna in software, connect the included dipole antenna to the **MMCX 1** connector first. Do not enable external antenna mode without an antenna connected, otherwise the SX1262 LoRa chip may be damaged.
+Before switching the LoRa antenna in software, confirm the RF selection and antenna connector:
+
+The antenna connectors are located beside the LoRa RF module, near the `RF Switch` area along the top edge of the main board. Use the image below to identify the connectors; do not mistake the camera or any other small connector for an antenna connector.
+
+| Software option | Antenna | Description |
+| :--: | :-- | :-- |
+| `RF1` | Internal antenna | Uses the onboard PCB antenna. No MMCX antenna is required. |
+| `RF2` | External antenna | Uses an antenna connected to an MMCX connector. Connect the antenna for the selected band before switching. |
+
+| Connector | Band | Usage |
+| :--: | :-- | :-- |
+| `MMCX 1` | 400–520 MHz or 830–945 MHz | Sub-GHz LoRa antenna for the selected band. |
+| `MMCX 2` | 2.4 GHz | Used only by the LR2021 dual-band version. The SX1262 version does not use this connector. |
+
+Select `RF2` in the RF settings to use the external antenna, and select `RF1` to return to the internal antenna. Before switching to `RF2` or transmitting, connect the antenna to the corresponding MMCX connector. Do not enable `RF2` and transmit without an antenna connected, otherwise the LoRa RF module may be damaged.
 
 <img src="/products/t-display-series/t-display-p4/index/image/t-display-p4-antenna-ports.png" alt="T-Display P4 antenna connectors" width=70%>
 
@@ -120,6 +135,10 @@ Configure board as **ESP32P4 Dev Module** with appropriate settings when Arduino
 
 ## Pin Diagram
 
+::: info LoRa module variants
+T-Display P4 is available with an optional SX1262 or LR2021 LoRa module, and with either a TFT or AMOLED display. The LR2021 and SX1262 versions share the same product documentation and LoRa pin assignments. The LR2021 version adds **MMCX 2** for 2.4 GHz LoRa; **MMCX 1** is used for the 400–520 MHz and 830–945 MHz bands.
+:::
+
 #### AMOLED Version
 <img src="/products/t-display-series/t-display-p4/index/image/t-display-p4-amoled.jpg" alt="T-Display P4 AMOLED pin diagram" width=100%>
 
@@ -157,7 +176,7 @@ Configure board as **ESP32P4 Dev Module** with appropriate settings when Arduino
   <img src="/products/t-display-series/t-display-p4/index/image/t-display-p4-qwiic-connector.png" alt="T-Display P4 QWIIC connector check position" width=100%>
 
 * **Q. What should I watch out for when using the external LoRa antenna?**
-  A. Before switching LoRa to external antenna mode, connect the included dipole antenna to **MMCX 1**. Do not enable external antenna mode with no antenna connected, otherwise the SX1262 LoRa chip may be damaged.
+  A. In the firmware, `RF1` selects the internal antenna and `RF2` selects the external antenna. Before switching to `RF2`, connect the antenna to the corresponding connector: **MMCX 1** for 400–520 MHz or 830–945 MHz, and **MMCX 2** for 2.4 GHz on the LR2021 dual-band version. Do not enable `RF2` and transmit without an antenna connected, otherwise the LoRa RF module may be damaged.
 
 * **Q. Can both USB-C ports flash firmware?**
   A. No. The right-side `P4.U` port is for data transfer and firmware flashing. The left-side USB-C port is for charging / power only. Disable RTS / hardware flow control when using a serial terminal on `P4.U`.

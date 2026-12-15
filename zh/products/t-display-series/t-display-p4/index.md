@@ -39,11 +39,25 @@ T-Display-P4 底部有两个 USB-C 端口，但功能不同：
 
 ### LoRa 外置天线切换警告
 
-在软件中将 LoRa 从内置天线切换到外置天线前，必须先连接适用于所选频段的天线。**MMCX 1** 用于 400–520 MHz 或 830–945 MHz；LR2021 版本新增 **MMCX 2**，用于 2.4 GHz LoRa。不要在未连接对应天线的情况下发射，否则可能损坏 LoRa 射频模块。
+在软件中切换 LoRa 天线前，请先确认射频接口和天线类型：
+
+天线接口位于主板顶边的 LoRa 射频模块旁，靠近 `RF Switch` 区域。请参考下方实物图找到位置后再连接天线，不要将天线接到摄像头或其他同尺寸接口。
+
+| 软件选项 | 天线选择 | 说明 |
+| :--: | :-- | :-- |
+| `RF1` | 内置天线 | 使用板载内置天线，切换后无需连接 MMCX 天线。 |
+| `RF2` | 外置天线 | 使用 MMCX 接口连接的外置天线；切换前必须先接好对应频段天线。 |
+
+| 天线接口 | 支持频段 | 适用说明 |
+| :--: | :-- | :-- |
+| `MMCX 1` | 400–520 MHz 或 830–945 MHz | 用于对应频段的 Sub-GHz LoRa 天线。 |
+| `MMCX 2` | 2.4 GHz | 仅 LR2021 双频版本使用；SX1262 版本无需使用此接口。 |
+
+切换到外置天线时，请在固件的 RF 设置中选择 `RF2`；切回内置天线时选择 `RF1`。切换到外置天线或发射前，必须先将天线连接到对应的 MMCX 接口。未接天线时不要切换到外置天线并进行发射，否则可能损坏 LoRa 射频模块。
 
 <img src="/products/t-display-series/t-display-p4/index/image/t-display-p4-antenna-ports.png" alt="T-Display P4 天线接口" width=70%>
 
-<img src="/products/t-display-series/t-display-p4/index/image/t-display-p4-antenna-settings.png" alt="T-Display P4 天线设置" width=70%>
+<img src="/products/t-display-series/t-display-p4/index/image/t-display-p4-antenna-settings.png" alt="T-Display P4 天线切换设置" width=70%>
 
 ### 键盘扩展板安装注意事项
 
@@ -205,7 +219,7 @@ T-Display-P4 可选 SX1262 或新增的 LR2021 LoRa 模块，并同时提供 TFT
   <img src="/products/t-display-series/t-display-p4/index/image/t-display-p4-qwiic-connector.png" alt="T-Display P4 QWIIC 连接器检查位置" width=100%>
 
 * **Q. 使用外置 LoRa 天线时需要注意什么？**  
-  A. 将 LoRa 设置切换到外置天线前，必须先把附带的偶极天线连接到 **MMCX 1**。未接外置天线时不要启用外置天线模式，否则可能损坏 SX1262 LoRa 芯片。
+  A. 固件中的 `RF1` 表示内置天线，`RF2` 表示外置天线。切换到外置天线前，必须先把天线接到对应接口：`MMCX 1` 用于 400–520 MHz 或 830–945 MHz，`MMCX 2` 用于 LR2021 双频版本的 2.4 GHz。未接天线时不要启用 `RF2` 并发射，否则可能损坏 LoRa 射频模块。
 
 * **Q. 两个 USB-C 端口都能烧录固件吗？**  
   A. 不能。右侧 `P4.U` 端口用于数据传输和固件烧录；左侧 USB-C 仅用于充电 / 供电。使用串口终端程序连接 `P4.U` 时，请关闭 RTS / 硬件流控。
