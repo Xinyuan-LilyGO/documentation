@@ -26,12 +26,30 @@ T-Display-CM0 is a handheld Linux development terminal built around a **Raspberr
 
 The operating system is based on **Raspberry Pi OS** and includes a **custom desktop environment**. The factory firmware software is maintained in the [LILYGO-UI organization](https://github.com/LILYGO-UI). Detailed usage and development documentation will be published and updated on the [LILYGO UI documentation site](https://lilygo-ui.github.io/zh/) (Chinese). Kernel drivers and Device Tree Overlays are maintained in [lilygo-linux-dtoverlays — T-DisplayCM0](https://github.com/Xinyuan-LilyGO/lilygo-linux-dtoverlays/tree/master/boards/T-DisplayCM0). Keyboard, battery, GNSS, and LTE-M functions depend on the installed expansion modules.
 
+The detachable keyboard module is documented separately in [T-Display Keyboard Expansion](../t-display-keyboard-expansion/), including its CM0 connector mapping, keyboard controller, battery-management devices, and host-specific notes.
+
 ## Quick Start
+
+### Antenna Installation
+
+Hold the device with the screen facing you, as shown below.
+
+- Wi-Fi and Bluetooth use a factory-installed FPC antenna inside the case. No setup is required.
+- Connect the LoRa antenna to the **MMCX port on the left**.
+- The **MMCX port on top** is reserved. Leave it unconnected.
+
+<img src="/products/t-display-series/t-display-cm0/index/image/t-display-cm0-antenna-assembly.png" alt="T-Display-CM0 antenna placement showing the LoRa port on the left and the reserved port on top" width="100%">
 
 ### Power On
 
-1. Connect a 5 V power supply through either Type-C port.
-2. Press the **POWER** button for about **1 second** to start the device.
+1. Connect a 5 V power supply to either USB-C port.
+2. Press and hold the **POWER** button for about **1 second** to turn on the device.
+
+### Power Indicator
+
+The red power LED should light up when you press the **POWER** button and turn off when the device shuts down. If the screen stays blank, first check whether the red LED is on and make sure the USB-C power cable is securely connected.
+
+<img src="/products/t-display-series/t-display-cm0/index/image/t-display-cm0-power-indicator.png" alt="T-Display-CM0 USB-C power inputs (1 and 2) and internal red power LED (3)" width="100%">
 
 For firmware flashing, application usage, and development instructions, see the [LILYGO UI documentation site](https://lilygo-ui.github.io/zh/) (Chinese).
 
@@ -63,8 +81,7 @@ For firmware flashing, application usage, and development instructions, see the 
 | Platform | Raspberry Pi Compute Module 0 (CM0) |
 | Processor | 1 GHz quad-core 64-bit Arm Cortex-A53 |
 | Memory | 512 MB LPDDR2 |
-| Wireless | 2.4 GHz band, 802.11 b/g/n Wireless LAN |
-| Bluetooth | Bluetooth 4.2 standard with Bluetooth Low Energy (BLE) support |
+| Storage | A 16 GB TF (microSD) card comes preinstalled as standard. CM0 Lite has no onboard eMMC. |
 | Operating system | Based on Raspberry Pi OS with a custom desktop environment; factory firmware software maintained by LILYGO-UI |
 | Display | 4.1-inch AMOLED, 568 × 1232, RM69A10, MIPI DSI |
 | Touch | Goodix GT9895, I2C, address `0x5D` |
@@ -77,9 +94,10 @@ For firmware flashing, application usage, and development instructions, see the 
 | Battery gauge | BQ27220 on the keyboard expansion module, I2C address `0x55` |
 | I/O expander | XL9555, I2C address `0x26` |
 | Keyboard expansion | TCA8418 controller on the keyboard expansion module, 7 × 10 matrix, I2C address `0x34` |
-| Storage | TF / microSD card; CM0 Lite has no onboard eMMC |
 | Video output | HDMI, 1080p at 30 FPS |
 | Wired network | Ethernet |
+| Wireless | 2.4 GHz band, 802.11 b/g/n Wireless LAN |
+| Bluetooth | Bluetooth 4.2 standard with Bluetooth Low Energy (BLE) support |
 | USB | Type-A; two Type-C ports support 5 V input |
 | Expansion connectors | 3 × 8 keyboard contacts, QWIIC 4-pin, Grove 4-pin, rear header |
 | Enclosure dimensions | 110 × 58 × 30 mm (L × W × H), as shown in the supplied dimension drawing |
@@ -87,8 +105,6 @@ For firmware flashing, application usage, and development instructions, see the 
 <!-- Add confirmed product weight and package dimensions. -->
 
 The BQ25896 charger, BQ27220 battery gauge, and TCA8418 keyboard controller are provided through the keyboard expansion module; they are not populated on the CM0 carrier board.
-
-The supplied pin diagram and V0.3 schematic identify the audio codec as **ES8390**. The [Linux board support documentation](https://github.com/Xinyuan-LilyGO/lilygo-linux-dtoverlays/tree/master/boards/T-DisplayCM0) uses the `es8389` driver name for ES8389 / ES8390 audio support. Match drivers and Overlays to your hardware revision; Expansion-module functions depend on the installed modules.
 
 ## Pin Diagram
 
@@ -233,7 +249,4 @@ Every T-Display-CM0 includes LR2021 LoRa as standard. GNSS, LTE-M, keyboard, and
 
 | Version | Date | Notes |
 | :------: | :------: | :------: |
-| V0.3 main board schematic | 2026-08-15 | Date in the supplied PDF filename |
-| V0.3 SUB and FPC schematics | 2026-08-18 | Date in the supplied PDF filenames |
-
-<!-- Add confirmed product and firmware release history when published. -->
+| V0.3 hardware version | 2026-11-03 | Initial commercial release |

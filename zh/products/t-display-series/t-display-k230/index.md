@@ -121,9 +121,13 @@ sync
 
 <img src="/products/t-display-series/t-display-k230/index/image/t-display-k230-keyboard-extension.jpg" alt="T-Display K230 键盘扩展板" width=100%>
 
+键盘、电池、对接触点和可选 nRF9151 的完整资料请参阅 [T-Display 键盘拓展](../t-display-keyboard-expansion/)。
+
 ## 尺寸图
 
 ## 原理图
+
+* [T-Display K230 V1.0 原理图](/products/t-display-series/t-display-k230/index/hardware/T-Display-K230_V1.0_Schematic.pdf)
 
 ## 数据手册
 
@@ -133,7 +137,7 @@ sync
 
 * [K230 SDK GitHub 仓库](https://github.com/kendryte/k230_sdk)
 * [K230 CanMV GitHub 仓库](https://github.com/kendryte/k230_canmv/)
-* [嘉楠开发者社区](https://developer.canaan-creative.com/resource)
+* [嘉楠开发者社区](https://www.kendryte.com/answer/?lang=zh)
 
 ### K230 SDK 目录结构
 

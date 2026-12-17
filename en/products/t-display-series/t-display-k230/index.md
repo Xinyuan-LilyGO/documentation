@@ -114,9 +114,13 @@ Pre-built board images, when published, are listed in the [T-Display-K230 Releas
 
 <img src="/products/t-display-series/t-display-k230/index/image/t-display-k230-keyboard-extension.jpg" alt="T-Display K230 keyboard extension board" width=100%>
 
+For the complete keyboard, battery, docking-pin, and optional nRF9151 information, see [T-Display Keyboard Expansion](../t-display-keyboard-expansion/).
+
 ## Dimension Diagram
 
 ## Schematic
+
+* [T-Display K230 V1.0 Schematic](/products/t-display-series/t-display-k230/index/hardware/T-Display-K230_V1.0_Schematic.pdf)
 
 ## Datasheet
 

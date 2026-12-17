@@ -26,12 +26,30 @@ T-Display-CM0 是一款基于 **Raspberry Pi Compute Module 0 (CM0)** 的手持 
 
 操作系统基于 **Raspberry Pi OS**，配备**定制桌面环境**。出厂固件的相关软件统一维护在 [LILYGO-UI](https://github.com/LILYGO-UI)。详细的使用文档和开发文档将陆续更新至 [LILYGO UI 文档站](https://lilygo-ui.github.io/zh/)。内核驱动和设备树叠加层（Device Tree Overlay）维护在 [lilygo-linux-dtoverlays 的 T-DisplayCM0 目录](https://github.com/Xinyuan-LilyGO/lilygo-linux-dtoverlays/tree/master/boards/T-DisplayCM0)。键盘、电池、GNSS 和 LTE-M 功能取决于实际安装的拓展模块。
 
+可拆卸键盘模块的独立说明见 [T-Display 键盘拓展](../t-display-keyboard-expansion/)，其中整理了 CM0 接口定义、键盘控制器、电池管理器件和主板相关注意事项。
+
 ## 快速开始
+
+### 天线安装
+
+请手持设备并使屏幕朝向自己，按照下图连接天线：
+
+- Wi-Fi 和蓝牙使用机身内部预装的 FPC 天线，无需额外操作。
+- LoRa 天线连接到左侧的 **MMCX** 接口。
+- 顶部的 **MMCX** 接口为预留接口，请保持空置，不要连接天线。
+
+<img src="/products/t-display-series/t-display-cm0/index/image/t-display-cm0-antenna-assembly.png" alt="T-Display-CM0 天线安装示意图" width="100%">
 
 ### 开机
 
 1. 通过任意一个 Type-C 接口接入 5 V 电源。
 2. 按住 **POWER** 按键约 **1 秒**，启动设备。
+
+### 电源指示灯
+
+按下电源键后，红色电源指示灯应亮起；设备关机后指示灯熄灭。若开机后屏幕没有反应，请先查看红色电源指示灯是否亮起，并确认 Type-C 电源连接正常。
+
+<img src="/products/t-display-series/t-display-cm0/index/image/t-display-cm0-power-indicator.png" alt="T-Display-CM0 红色电源指示灯位置和状态" width="100%">
 
 固件烧录、应用使用和开发说明请参阅 [LILYGO UI 文档站](https://lilygo-ui.github.io/zh/)。
 
@@ -63,6 +81,7 @@ T-Display-CM0 是一款基于 **Raspberry Pi Compute Module 0 (CM0)** 的手持 
 | 平台 | Raspberry Pi Compute Module 0 (CM0) |
 | CPU | 1 GHz 四核 64 位 Arm Cortex-A53 |
 | 内存 | 512 MB LPDDR2 |
+| 存储 | 标配 16 GB TF（microSD）卡，出厂时已装入设备。CM0 Lite 无板载 eMMC。 |
 | 操作系统 | 基于 Raspberry Pi OS，配备定制桌面环境；出厂固件相关软件由 LILYGO-UI 维护 |
 | 显示屏 | 4.1 英寸 AMOLED，568 × 1232，RM69A10，MIPI DSI |
 | 触摸 | Goodix GT9895，I2C，地址 `0x5D` |
@@ -75,7 +94,6 @@ T-Display-CM0 是一款基于 **Raspberry Pi Compute Module 0 (CM0)** 的手持 
 | 电池电量计 | 键盘拓展模块上的 BQ27220，I2C 地址 `0x55` |
 | I/O 扩展器 | XL9555，I2C 地址 `0x26` |
 | 键盘拓展 | 键盘拓展模块上的 TCA8418 控制器，7 × 10 矩阵，I2C 地址 `0x34` |
-| 存储 | TF / microSD 卡；CM0 Lite 无板载 eMMC |
 | 视频输出 | HDMI，1080p 30 FPS |
 | 有线网络 | 以太网 |
 | 无线 | 2.4 GHz 频段，802.11 b/g/n 无线局域网（Wireless LAN） |
@@ -87,8 +105,6 @@ T-Display-CM0 是一款基于 **Raspberry Pi Compute Module 0 (CM0)** 的手持 
 <!-- 补充已确认的重量和外包装尺寸。 -->
 
 BQ25896 充电芯片、BQ27220 电池电量计和 TCA8418 键盘控制器由键盘拓展模块提供，CM0 载板上未搭载这些器件。
-
-所提供的引脚图和 V0.3 原理图将音频编解码器标注为 **ES8390**。[Linux 板级支持文档](https://github.com/Xinyuan-LilyGO/lilygo-linux-dtoverlays/tree/master/boards/T-DisplayCM0)使用 `es8389` 驱动名称支持 ES8389 / ES8390 音频。请根据硬件版本选择对应驱动和设备树叠加层；拓展模块功能取决于实际安装的模块。
 
 ## 引脚图
 
@@ -233,7 +249,4 @@ CM0 载板上未搭载 BQ25896、BQ27220 或 TCA8418；连接键盘拓展模块�
 
 | 版本 | 日期 | 说明 |
 | :------: | :------: | :------: |
-| V0.3 主板原理图 | 2026-08-15 | 日期以所提供的 PDF 文件名为准 |
-| V0.3 SUB 和 FPC 原理图 | 2026-08-18 | 日期以所提供的 PDF 文件名为准 |
-
-<!-- 产品和固件版本记录公布后，补充已确认的发布历史。 -->
+| V0.3 硬件版本 | 2026-11-03 | 首次正式发售 |
