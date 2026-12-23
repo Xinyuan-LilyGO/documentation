@@ -224,6 +224,34 @@ T-LoraPager 是一款 LILYGO 推出的手持式 AIOT 可编程开发设备，集
 | LightSleep | BootButton | ~2.26mA |
 | Power OFF | PowerButton | 26uA |
 
+### 硬件功耗实测（社区项目）
+
+以下数据由 [LoRa APRS 固件](https://github.com/radiohound/lora-aprs-pager)项目使用功耗分析仪在一台 T-LoRa Pager（SX1262，433 MHz）上测得。测试条件与上表不同。
+
+**处理器唤醒状态（整机电流）**
+
+| 状态 | 80 MHz | 40 MHz |
+| :--- | :----: | :----: |
+| 处理器运行，GPS 休眠（备份模式） | 40.8mA | 31.3mA |
+| 处理器运行，GPS 开启 | 51.9mA | 42.4mA |
+| 以 20 dBm 发射 LoRa 数据包 | ~150mA | ~137mA |
+
+**各部件对电流的影响**
+
+| 部件 | 差值 |
+| :--- | :--: |
+| NFC 芯片上电 | 20.2mA |
+| GPS 开启（相对于 GPS 备份模式） | ~10-11mA |
+| LoRa 模块接收（相对于模块休眠） | 6.1mA |
+| 陀螺仪开启，每秒 25 次读数（含处理器读取开销） | 1.47mA |
+| SD 卡上电空闲（片选拉高 / 悬空） | 0.38 / 0.77mA |
+| 振动电机驱动芯片（DRV2605）保持使能 | 0.47mA |
+| 运动传感器上电但未加载固件（相对于运行固件时） | 多耗 0.27-0.28mA |
+| 扬声器功放控制引脚；键盘电源与键盘背光（键盘未连接） | 均在 0.11mA 以内 |
+| 音频编解码器（ES8311）进入休眠 | 无变化 |
+
+各项差值均通过每次只改变一项条件测得，多数测试是在处理器处于浅睡眠状态下进行的。发射电流取决于功率设置和天线。[完整测量数据、方法与局限](https://github.com/radiohound/lora-aprs-pager/blob/main/docs/low-power.md)（英文）
+
 ## 版本历史
 
 | Version | Update date | Update description |

@@ -306,3 +306,31 @@ The development board is feature-rich, integrating QWERT keyboard, AI-enabled IM
 | DeepSleep  | Timer        | 530uA   |
 | LightSleep | BootButton   | ~2.26mA |
 | Power OFF  | PowerButton  | 26uA    |
+
+### Hardware Power Measurements (community project)
+
+One T-LoRa Pager (SX1262, 433 MHz), measured with a power analyser by the [LoRa APRS firmware](https://github.com/radiohound/lora-aprs-pager) project. The conditions differ from the table above.
+
+**Processor awake (whole device)**
+
+| State | 80 MHz | 40 MHz |
+| :---- | :----: | :----: |
+| Awake, GPS asleep (backup mode) | 40.8mA | 31.3mA |
+| Awake, GPS on | 51.9mA | 42.4mA |
+| Transmitting a LoRa packet at 20 dBm | ~150mA | ~137mA |
+
+**Effect of individual parts**
+
+| Part | Difference |
+| :--- | :--------: |
+| NFC chip powered | 20.2mA |
+| GPS on, compared with GPS backup mode | ~10-11mA |
+| LoRa radio receiving, compared with radio asleep | 6.1mA |
+| Gyroscope on, 25 readings per second (includes the processor reading it) | 1.47mA |
+| SD card powered and idle (chip select high / floating) | 0.38 / 0.77mA |
+| Haptic driver left enabled | 0.47mA |
+| Motion sensor powered without its firmware loaded, compared with running it | 0.27-0.28mA more |
+| Speaker amplifier control; keyboard supply and backlight (keyboard disconnected) | within 0.11mA |
+| Audio codec put to sleep | no change |
+
+Differences were measured by changing one thing at a time, mostly with the processor in light sleep. Transmit current depends on the power setting and antenna. [Full measurements, method and limits](https://github.com/radiohound/lora-aprs-pager/blob/main/docs/low-power.md)
