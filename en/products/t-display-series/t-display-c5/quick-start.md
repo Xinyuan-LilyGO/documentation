@@ -71,7 +71,7 @@ Requires ESP-IDF **≥ v5.3**. Clone the repository and open with VS Code + ESP-
 
 ---
 
-## Examples
+## Example Applications
 
 | Example | Description |
 | :-----: | :---------- |

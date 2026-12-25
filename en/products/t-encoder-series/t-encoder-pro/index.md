@@ -5,6 +5,7 @@ tags: ESP32-S3, Encoder, AMOLED, Rotary, HMI
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-encoder-plus" />
+<SkuBadge sku="K249" />
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-encoder-series/t-encoder-pro/index/image/t-encoder-pro-1.jpg', alt: 'T-Encoder Pro front view' },
   { src: '/products/t-encoder-series/t-encoder-pro/index/image/t-encoder-pro-2.jpg', alt: 'T-Encoder Pro physical image' },
@@ -17,7 +18,10 @@ T-Encoder Pro is a smart control knob development board based on **ESP32-S3-R8**
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -66,7 +70,10 @@ T-Encoder Pro is a smart control knob development board based on **ESP32-S3-R8**
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [MicroPython](https://micropython.org/)
 
-## Video
+
+## Related Videos
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Key Features
 
@@ -74,7 +81,7 @@ T-Encoder Pro is a smart control knob development board based on **ESP32-S3-R8**
 - 2.04-inch SH8601A AMOLED (390 × 390, QSPI), CHSC5816 capacitive touch
 - Rotary encoder (rotation + press), buzzer, vibration motor, 2 × QWIIC, 43.5 × 43.5 × 27.5 mm
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -94,39 +101,66 @@ T-Encoder Pro is a smart control knob development board based on **ESP32-S3-R8**
 | Mounting Holes | 3 × M2 |
 | Dimensions | 43.5 × 43.5 × 27.5 mm |
 
-## Pin Diagram
+## Pinout
 
 <img src="/products/t-encoder-series/t-encoder-pro/index/image/t-encoder-pro-pin-en.jpg" alt="T-Encoder Pro pin diagram" width=100%>
+<img src="/products/t-encoder-series/t-encoder-pro/index/image/t-encoder-pro-info-en.jpg" alt="T-Encoder Pro information diagram" width=100%>
 
 ### Pin Mapping
 
-| Name | GPIO |
-| :--: | :--: |
-| Display SDIO0 | IO11 |
-| Display SDIO1 | IO13 |
-| Display SDIO2 | IO7 |
-| Display SDIO3 | IO14 |
-| Display SCLK | IO12 |
-| Display RST | IO4 |
-| Display VCI EN | IO3 |
-| Display CS | IO10 |
-| Touch RST | IO8 |
-| Touch INT | IO9 |
-| Touch SDA | IO5 |
-| Touch SCL | IO6 |
-| Encoder A | IO1 |
-| Encoder B | IO2 |
-| Encoder Key | IO0 |
-| Buzzer | IO17 |
+#### Display
 
-## Dimension Diagram
+| SH8601A  | SDIO0  | SDIO1  | SDIO2 | SDIO3  | SCLK   | RST   | VCI EN | CS     |
+| :------: | :----: | :----: | :---: | :----: | :----: | :---: | :----: | :----: |
+| ESP32-S3 | GPIO11 | GPIO13 | GPIO7 | GPIO14 | GPIO12 | GPIO4 | GPIO3  | GPIO10 |
+
+#### Touch Panel
+
+| CHSC5816 | RST   | INT   | SDA   | SCL   |
+| :------: | :---: | :---: | :---: | :---: |
+| ESP32-S3 | GPIO8 | GPIO9 | GPIO5 | GPIO6 |
+
+#### Rotary Encoder
+
+| Encoder  | A     | B     | Button |
+| :------: | :---: | :---: | :----: |
+| ESP32-S3 | GPIO1 | GPIO2 | GPIO0  |
+
+#### Buzzer
+
+| Buzzer   | DATA   |
+| :------: | :----: |
+| ESP32-S3 | GPIO17 |
+
+#### QWIIC (I2C)
+
+| QWIIC    | SDA    | SCL    |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO16 | GPIO15 |
+
+#### QWIIC (UART)
+
+| QWIIC    | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+The I2C connector supplies 3.3 V and the UART connector supplies 5 V.
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
 
 ## Schematic
 
-* [T-Encoder-Pro V1.0 Schematic](https://github.com/Xinyuan-LilyGO/T-Encoder-Pro/blob/arduino-esp32-libs_V3.0.7/project/%5BSCH%5D%5BT-Encoder-Pro_V1.0%5D.pdf)
-* [T-Encoder-Pro V1.0 TFT FPC Schematic](https://github.com/Xinyuan-LilyGO/T-Encoder-Pro/blob/arduino-esp32-libs_V3.0.7/project/%5BSCH%5D%5BT-Encoder-Pro_V1.0%5D%5BTFT_FPC%5D.pdf)
+* [T-Encoder-Pro V1.0 Schematic](/products/t-encoder-series/t-encoder-pro/index/hardware/T-Encoder-Pro_V1.0.pdf)
+* [T-Encoder-Pro V1.0 TFT FPC Schematic](/products/t-encoder-series/t-encoder-pro/index/hardware/T-Encoder-Pro_V1.0_TFT_FPC.pdf)
 
-## Datasheet
+## Datasheets
 
 * [ESP32-S3 Datasheet](/datasheet/esp32-s3_datasheet_en.pdf)
 * [CHSC5816 Datasheet](/datasheet/DS_CHSC5816_V1.1.5.pdf)
@@ -152,7 +186,7 @@ T-Encoder Pro is a smart control knob development board based on **ESP32-S3-R8**
 * **Q. How to connect external sensors?**
   A. Connect via the two onboard QWIIC 4-pin interfaces for plug-and-play expansion of compatible modules.
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |

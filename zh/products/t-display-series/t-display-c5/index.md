@@ -5,6 +5,7 @@ tags: ESP32-C5, Display, Touch, Wi-Fi 6, BLE, LVGL
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-display-c5" />
+<SkuBadge sku="H815" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-display-series/t-display-c5/index/image/t-display-c5-1.jpg', alt: 'T-Display C5 正面' },
@@ -19,9 +20,16 @@ T-Display C5 是一款基于 **ESP32-C5**（RISC-V 32位 @ 240 MHz）的紧凑�
 
 ## 快速开始
 
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
 ### 硬件组装
 
 <!-- 焊接排针、连接电池等。 -->
+
+### 示例应用
+
+<!-- 待核对：请补充该产品的权威示例链接，或标记为不适用。 -->
 
 ### PlatformIO
 
@@ -39,13 +47,17 @@ T-Display C5 是一款基于 **ESP32-C5**（RISC-V 32位 @ 240 MHz）的紧凑�
 4. 选择 **ESP32C5 Dev Module** 作为开发板
 5. 点击**上传**
 
+### 开发平台
+
+<!-- 待核对：请补充支持的开发平台，或标记为不适用。 -->
+
 ### ESP-IDF
 
 需要 ESP-IDF >= v5.3。克隆仓库后使用 VS Code + ESP-IDF 插件打开。
 
 ## 相关视频
 
-<!-- 产品宣传视频和使用教程视频。 -->
+- [T-Display C5 开发板演示](https://www.youtube.com/watch?v=Dgyz2YyweCA)
 
 ## 主要特性
 
@@ -76,41 +88,51 @@ T-Display C5 是一款基于 **ESP32-C5**（RISC-V 32位 @ 240 MHz）的紧凑�
 | 尺寸 | 62 × 26 × 10 mm |
 
 ## 引脚图
-
 <img src="/products/t-display-series/t-display-c5/index/image/t-display-c5-pinout.jpg" alt="T-Display C5 引脚图" width=100%>
 
-### 显示屏（ST7789）
+
+
+
+### 引脚映射
+
+
+#### 显示屏（ST7789）
+
 
 | ST7789 | CS     | SCK    | MOSI   | DC     | RST    | BL     |
 | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
-|        | GPIO26 | GPIO7  | GPIO9  | GPIO8  | GPIO23 | GPIO25 |
+| ESP32-C5 | GPIO26 | GPIO7  | GPIO9  | GPIO8  | GPIO23 | GPIO25 |
 
-### 触摸（CST816S）
+#### 触摸（CST816S）
 
 | CST816S | SDA    | SCL    | INT    | RST    |
 | :-----: | :----: | :----: | :----: | :----: |
-|         | GPIO2  | GPIO3  | GPIO27 | GPIO24 |
+| ESP32-C5 | GPIO2  | GPIO3  | GPIO27 | GPIO24 |
 
-### 电源管理（AXP2602）
+#### 电源管理（AXP2602）
 
 | AXP2602 | SDA    | SCL    | INT    |
 | :-----: | :----: | :----: | :----: |
-|         | GPIO2  | GPIO3  | GPIO10 |
+| ESP32-C5 | GPIO2  | GPIO3  | GPIO10 |
 
-### 按键
+#### 按键
 
-| 功能     | GPIO   |
-| :------: | :----: |
-| 用户按键 | GPIO0  |
-| Boot     | GPIO28 |
 
+| 按键 | 用户按键 | Boot |
+| :------: | :----: | :----: |
+| ESP32-C5 | GPIO0 | GPIO28 |
 ## 尺寸图
 
 <!-- PCB 和外壳尺寸图。 -->
 
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
+
 ## 原理图
 
-* [T-Display C5 原理图](https://github.com/Xinyuan-LilyGO/T-Display-C5/blob/master/hardware/T-Display%20C5_20260519.pdf)
+* [T-Display C5 原理图](/products/t-display-series/t-display-c5/index/hardware/T-Display-C5_20260519.pdf)
 
 ## 数据手册
 
@@ -128,8 +150,6 @@ T-Display C5 是一款基于 **ESP32-C5**（RISC-V 32位 @ 240 MHz）的紧凑�
 * [LVGL v9.2.0](https://github.com/lvgl/lvgl)
 
 ## 常见问题
-
-<!-- 产品勘误和常见问题解答。 -->
 
 ## 版本迭代
 

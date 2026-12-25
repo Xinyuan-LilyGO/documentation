@@ -5,6 +5,7 @@ tags: LoRa, GPS, ESP32-S3, IoT, Sensor
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-beam-supreme" />
+<SkuBadge sku="H664" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-beam-series/t-beam-supreme/index/image/t-beam-supreme-1.jpg', alt: 'T-Beam Supreme 正面图' },
@@ -20,7 +21,10 @@ T-BEAM-SUPREME V3.0 是一款高性能多功能的物联网开发板，基于 ES
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :------ | :----------------: | :-----: | :---------- |
@@ -74,9 +78,12 @@ T-BEAM-SUPREME V3.0 是一款高性能多功能的物联网开发板，基于 ES
 3. [VS Code](https://code.visualstudio.com/)
 4. [Micropython](https://micropython.org/)
 
-## 视频
 
-## 主要特点
+## 相关视频
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 主要特性
 
 - ESP32-S3FN8：8 MB Flash，8 MB PSRAM，Wi-Fi + 蓝牙 5.0
 - SX1262 LoRa（433/868/915/923MHz，可选 LR1121 双频段）
@@ -133,49 +140,100 @@ T-BEAM-SUPREME V3.0 是一款高性能多功能的物联网开发板，基于 ES
 ## 引脚图
 
 <img src="/products/t-beam-series/t-beam-supreme/index/image/t-beam-supreme-pin-en.jpg" alt="T-Beam Supreme 引脚图" width=100%>
-
 <img src="/products/t-beam-series/t-beam-supreme/index/image/t-beam-s3-core.jpg" alt="T-Beam S3 核心板" width=100%>
-
 <img src="/products/t-beam-series/t-beam-supreme/index/image/t-beam-supreme-3.jpg" alt="T-Beam Supreme 扩展板" width=100%>
 
 ### 引脚映射
 
-| 名称 | GPIO | 可用 |
-| :-- | :--: | :--: |
-| Uart1 TX | 43（外部 QWIIC 接口） | ✅ |
-| Uart1 RX | 44（外部 QWIIC 接口） | ✅ |
-| SDA | 17 | ❌ |
-| SCL | 18 | ❌ |
-| RTC INT | 14 | ❌ |
-| IMU INT | 33 | ❌ |
-| IMU CS | 34 | ❌ |
-| SPI MOSI | 35 | ❌ |
-| SPI MISO | 37 | ❌ |
-| SPI SCK | 36 | ❌ |
-| SD CS | 47 | ❌ |
-| GNSS TX | 8 | ❌ |
-| GNSS RX | 9 | ❌ |
-| GNSS PPS | 6 | ❌ |
-| GNSS Wake | 7 | ❌ |
-| LoRa SCK | 12 | ❌ |
-| LoRa MISO | 13 | ❌ |
-| LoRa MOSI | 11 | ❌ |
-| LoRa RST | 5 | ❌ |
-| LoRa DIO1 | 1 | ❌ |
-| LoRa BUSY | 4 | ❌ |
-| LoRa CS | 10 | ❌ |
-| BOOT 按键 | 0 | ❌ |
-| PMU IRQ | 40 | ❌ |
-| PMU SDA | 42 | ❌ |
-| PMU SCL | 41 | ❌ |
+#### QWIIC (UART1)
 
-> 注意：LoRa 有独立 SPI 总线；其他外设共享主 SPI 总线。T-BeamSupreme 有三种磁力计版本（QMC6310N, QMC6310U, QMC6309），设备地址各不同。GPS 热启动备用电源由 18650 电池提供。
+| QWIIC    | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+#### OLED 屏幕
+
+| SH1106   | SDA    | SCL    |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO17 | GPIO18 |
+
+#### 环境传感器
+
+| BME280   | SDA    | SCL    |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO17 | GPIO18 |
+
+#### 磁力计
+
+| QMC6310  | SDA    | SCL    |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO17 | GPIO18 |
+
+屏幕、BME280 和磁力计共用 I2C 总线。QMC6310N、QMC6310U 和 QMC6309 的设备地址不同。
+
+#### RTC
+
+| RTC      | INT    |
+| :------: | :----: |
+| ESP32-S3 | GPIO14 |
+
+上图将 RTC 的 SDA 和 SCL 标为 GPIO17 和 GPIO18。产品参数的地址表将 RTC 列在 I2C Bus 1，与 AXP2101 同总线。请按实际版本核对。
+
+#### 惯性传感器
+
+| QMI8658  | INT    | CS     | MOSI   | MISO   | SCK    |
+| :------: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO33 | GPIO34 | GPIO35 | GPIO37 | GPIO36 |
+
+#### TF 卡
+
+| microSD  | MOSI   | MISO   | SCK    | CS     |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO35 | GPIO37 | GPIO36 | GPIO47 |
+
+#### GNSS
+
+| MAX-M10S / L76K | ESP TX | ESP RX | PPS   | WAKE  |
+| :-------------: | :----: | :----: | :---: | :---: |
+| ESP32-S3        | GPIO8  | GPIO9  | GPIO6 | GPIO7 |
+
+18650 电池为 GNSS 热启动提供备用电源。
+
+#### LoRa
+
+| SX1262   | SCK    | MISO   | MOSI   | RST   | DIO1  | BUSY  | CS     |
+| :------: | :----: | :----: | :----: | :---: | :---: | :---: | :----: |
+| ESP32-S3 | GPIO12 | GPIO13 | GPIO11 | GPIO5 | GPIO1 | GPIO4 | GPIO10 |
+
+SX1262 使用独立的 SPI 总线，QMI8658 和 TF 卡共用主 SPI 总线。
+
+#### 按键
+
+| Button   | BOOT  |
+| :------: | :---: |
+| ESP32-S3 | GPIO0 |
+
+#### 电源管理
+
+| AXP2101  | IRQ    | SDA    | SCL    |
+| :------: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO40 | GPIO42 | GPIO41 |
 
 ## 尺寸图
 
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+- 1 × T-Beam-Supreme-V3.0 + T-Beam-Core V3.0（L76K 版本），868 MHz SX1262
+- 1 × LoRa 868 天线，11 cm
+
+
+![包装清单图片 1](/products/t-beam-series/t-beam-supreme/index/image/package-contents-1.jpg)
+
 ## 原理图
 
-* [T-Beam Supreme 原理图](https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/schematic/T-Beam-S3-Supreme/T-Beam-S3-Supreme-V3.1.pdf)
+* [T-Beam Supreme 原理图](/products/t-beam-series/t-beam-supreme/index/hardware/T-Beam-S3-Supreme-V3.1.pdf)
 
 ## 数据手册
 
@@ -201,19 +259,19 @@ T-BEAM-SUPREME V3.0 是一款高性能多功能的物联网开发板，基于 ES
 
 ## 常见问题
 
-* **Q. 如何选择 GPS 模块版本？**  
+* **Q. 如何选择 GPS 模块版本？**<br>
   A. MAX-M10S 精度更高功耗更低，L76K 成本更有优势。根据定位精度和预算需求选择。
 
-* **Q. LoRa 通信距离不理想怎么办？**  
+* **Q. LoRa 通信距离不理想怎么办？**<br>
   A. 检查天线连接，确保在开阔环境使用，调整 LoRa 参数（扩频因子、带宽等）。
 
-* **Q. 电池供电时间短？**  
+* **Q. 电池供电时间短？**<br>
   A. 启用深度睡眠模式，关闭不必要的传感器和外设，选择低功耗运行模式。
 
-* **Q. 设备无法烧录程序？**  
+* **Q. 设备无法烧录程序？**<br>
   A. 确保 USB CDC On Boot 已启用，按住 BOOT 按键再点击 RESET 进入下载模式。
 
-## 版本历史
+## 版本迭代
 
 | Version | Update date | Update description |
 | :-----: | :---------: | :---------------- |

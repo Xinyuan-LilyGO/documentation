@@ -4,9 +4,10 @@ show_source: false
 tags: ESP32-S3, USB Dongle, TFT, Wi-Fi, Bluetooth, PSRAM, APA102, TF Card, PDM, IR
 ---
 
-# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-dongle-s3" />
+# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-dongle-s3-plus" />
+<SkuBadge sku="K274-SSR" />
 
-<ImageGallery :columns="1" :images="[
+<ImageGallery :columns="3" :images="[
   { src: '/products/t-dongle-series/t-dongle-s3-plus/index/image/t-dongle-s3-plus-1.png', alt: 'T-Dongle-S3-Plus product image' },
 ]" />
 
@@ -16,9 +17,16 @@ T-Dongle-S3-Plus is the enhanced version in the T-Dongle-S3 series. It uses an E
 
 ## Quick Start
 
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
 | [T-Dongle-S3](https://github.com/Xinyuan-LilyGO/T-Dongle-S3) | ✓ | | Plus, display, TF card, LED, PDM, IR, QWIIC examples |
+
+### Example Applications
+
+<!-- Pending verification: add authoritative examples or mark this platform not applicable. -->
 
 ### PlatformIO
 
@@ -47,6 +55,15 @@ git clone https://github.com/Xinyuan-LilyGO/T-Dongle-S3.git
 | USB Mode | **Hardware CDC and JTAG** |
 
 > **Note:** T-Dongle-S3-Plus has 8MB OPI PSRAM. Set PSRAM to **OPI PSRAM** in Arduino IDE.
+
+### Development Platforms
+
+<!-- Pending verification: list supported development platforms or mark them not applicable. -->
+
+
+## Related Videos
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Key Features
 
@@ -81,44 +98,96 @@ git clone https://github.com/Xinyuan-LilyGO/T-Dongle-S3.git
 | USB | USB Type-A plug |
 | QWIIC | Serial port function by default; add external pull-up resistors for I2C |
 
-## Pin Diagram
+## Pinout
 
-| Name | GPIO |
-| --- | --- |
-| RGB DIN | GPIO40 |
-| RGB CLK | GPIO39 |
-| SDMMC D0 | GPIO14 |
-| SDMMC D1 | GPIO17 |
-| SDMMC D2 | GPIO21 |
-| SDMMC D3 | GPIO18 |
-| SDMMC CLK | GPIO12 |
-| SDMMC CMD | GPIO16 |
-| Button | GPIO0 |
-| QWIIC TX | GPIO43 |
-| QWIIC RX | GPIO44 |
-| PDM CLK | GPIO9 |
-| PDM DATA | GPIO8 |
-| IR | GPIO7 |
-| I2C SDA (Encrypted Version Only) | GPIO11 |
-| I2C SCL (Encrypted Version Only) | GPIO10 |
+<!-- Pending verification: add the authoritative pin diagram. -->
 
+### Pin Mapping
+
+#### RGB LED
+
+| APA102   | DIN    | CLK    |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO40 | GPIO39 |
+
+#### TF Card (SDMMC)
+
+| SDMMC    | D0     | D1     | D2     | D3     | CLK    | CMD    |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO14 | GPIO17 | GPIO21 | GPIO18 | GPIO12 | GPIO16 |
+
+#### Button
+
+| Button   | BOOT  |
+| :------: | :---: |
+| ESP32-S3 | GPIO0 |
+
+#### QWIIC (UART)
+
+| QWIIC    | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+#### Microphone
+
+| PDM      | CLK   | DATA  |
+| :------: | :---: | :---: |
+| ESP32-S3 | GPIO9 | GPIO8 |
+
+#### Infrared
+
+| IR       | IR    |
+| :------: | :---: |
+| ESP32-S3 | GPIO7 |
+
+#### Secure Element (Encrypted Version Only)
+
+| ATECC508A | SDA    | SCL    |
+| :-------: | :----: | :----: |
+| ESP32-S3  | GPIO11 | GPIO10 |
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+
+![Packaging contents image 1](/products/t-dongle-series/t-dongle-s3-plus/index/image/package-contents-1.jpg)
+
+![Packaging contents image 2](/products/t-dongle-series/t-dongle-s3-plus/index/image/package-contents-2.jpg)
+
+![Packaging contents image 3](/products/t-dongle-series/t-dongle-s3-plus/index/image/package-contents-3.jpg)
+
+![Packaging contents image 4](/products/t-dongle-series/t-dongle-s3-plus/index/image/package-contents-4.jpg)
+
+
+## Schematic
+
+- [T-Dongle-S3-Plus Schematic](/products/t-dongle-series/t-dongle-s3-plus/index/hardware/T-Dongle-S3-Plus.pdf)
+
+## Datasheets
+
+- [ST7735 Display Datasheet](/datasheet/ST7735_Datasheet.pdf)
+- [APA102 Datasheet](/datasheet/APA102-2020-256-6A.pdf)
+
+## Software Development
+
+- [T-Dongle-S3 GitHub Repository](https://github.com/Xinyuan-LilyGO/T-Dongle-S3)
+## FAQ
+
+## Changelog
+
+<!-- Pending verification. Add authoritative product information here. -->
+| Version | Release Date | Update Description |
+| :-----: | :----------: | :----------------: |
+| — | — | Pending verification against authoritative product information. |
 ## QWIIC Connector
 
 The QWIIC connector is configured for serial port function by default. To use it for I2C, add pull-up resistors to the external sensor.
 
+
+
 ## Encryption Chip Note
 
 The encrypted version may include an ATECC508A. To prevent the chip from being locked, the factory only performs I2C probing to confirm that the encryption chip responds normally. It does not configure or read/write the ATECC508A. Once configured, the chip is locked by its inherent configuration, so make sure you understand the process before changing it.
-
-## Schematic
-
-- [T-Dongle-S3-Plus Schematic](https://github.com/Xinyuan-LilyGO/T-Dongle-S3/blob/main/schematic/T-Dongle-S3-Plus.pdf)
-
-## Datasheet
-
-- [ST7735 Display Datasheet](https://github.com/Xinyuan-LilyGO/T-Dongle-S3/blob/main/datasheet/ST773_datasheet.pdf)
-- [APA102 Datasheet](https://github.com/Xinyuan-LilyGO/T-Dongle-S3/blob/main/datasheet/APA102%202020%20256%206A.pdf)
-
-## Software Libraries
-
-- [T-Dongle-S3 GitHub Repository](https://github.com/Xinyuan-LilyGO/T-Dongle-S3)

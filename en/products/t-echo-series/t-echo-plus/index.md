@@ -5,6 +5,40 @@ tags: NRF52840, LoRa, SX1262, E-Ink, Meshtastic, GPS, BLE, BHI260AP
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/en-us/products/t-echo-plus" />
+<SkuBadge sku="K275-A-01" />
+<SkuBadge sku="K275-A" />
+<SkuBadge sku="K275-A-02" />
+<SkuBadge sku="K275-A-03" />
+<SkuBadge sku="K275-01" />
+<SkuBadge sku="K275" />
+<SkuBadge sku="K275-02" />
+<SkuBadge sku="K275-03" />
+<SkuBadge sku="K275-C-01" />
+<SkuBadge sku="K275-C" />
+<SkuBadge sku="K275-C-02" />
+<SkuBadge sku="K275-C-03" />
+<SkuBadge sku="K275-B-01" />
+<SkuBadge sku="K275-B" />
+<SkuBadge sku="K275-B-02" />
+<SkuBadge sku="K275-B-03" />
+<SkuBadge sku="K269-A-01" />
+<SkuBadge sku="K269-A" />
+<SkuBadge sku="K269-A-02" />
+<SkuBadge sku="K269-A-03" />
+<SkuBadge sku="K269-01" />
+<SkuBadge sku="K269" />
+<SkuBadge sku="K269-02" />
+<SkuBadge sku="K269-03" />
+<SkuBadge sku="K269-C-01" />
+<SkuBadge sku="K269-C" />
+<SkuBadge sku="K269-C-02" />
+<SkuBadge sku="K269-C-03" />
+<SkuBadge sku="K269-B-01" />
+<SkuBadge sku="K269-B" />
+<SkuBadge sku="K269-B-02" />
+<SkuBadge sku="K269-B-03" />
+<SkuBadge sku="DEK269" />
+<SkuBadge sku="USK269-A" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-echo-series/t-echo-plus/index/image/t-echo-plus-1.jpg', alt: 'T-Echo-Plus front view' },
@@ -19,11 +53,18 @@ LILYGO T-Echo-Plus is an upgraded version of the T-Echo, designed with Meshtasti
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
 | [LilyGo-T-Echo](https://github.com/Xinyuan-LilyGO/LilyGo-T-Echo) | ✓ | | LoRa, e-ink, GPS, Meshtastic examples |
+
+### PlatformIO
+
+<!-- Pending verification: add the PlatformIO configuration or mark this platform not applicable. -->
 
 ### Arduino
 
@@ -33,9 +74,17 @@ LILYGO T-Echo-Plus is an upgraded version of the T-Echo, designed with Meshtasti
 4. In **Tools → Board**, select **Adafruit Feather nRF52840 Express** or the T-Echo specific board
 5. Upload
 
+### Development Platforms
+
+<!-- Pending verification: list supported development platforms or mark them not applicable. -->
+
 ### Meshtastic
 
 Flash Meshtastic firmware directly from [flasher.meshtastic.org](https://flasher.meshtastic.org/) or use the Meshtastic Android/iOS app.
+
+## Related Videos
+
+- [Introducing the new T-Echo Plus version](https://www.youtube.com/watch?v=dnpQUUoGmmU)
 
 ## Key Features
 
@@ -67,24 +116,88 @@ Flash Meshtastic firmware directly from [flasher.meshtastic.org](https://flasher
 
 ![T-Echo-Plus Specifications](/products/t-echo-series/t-echo-plus/index/image/t-echo-plus-info.jpg)
 
-## Pin Diagram
+## Pinout
 
-![T-Echo-Plus Pinout](/products/t-echo-series/t-echo-plus/index/image/t-echo-plus-pinout.jpg)
+<img src="/products/t-echo-series/t-echo-plus/index/image/t-echo-plus-pinout.jpg" alt="T-Echo-Plus Pinout" width=100%>
+
+### Pin Mapping
+
+#### LoRa
+
+| SX1262   | MISO  | MOSI  | SCLK  | CS    | RST   | DIO1  | BUSY  | DIO3  |
+| :------: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| nRF52840 | P0.23 | P0.22 | P0.19 | P0.24 | P0.25 | P0.20 | P0.17 | P0.21 |
+
+#### GNSS
+
+| L76K     | TX    | RX    | Wake  | Reset | PPS   |
+| :------: | :---: | :---: | :---: | :---: | :---: |
+| nRF52840 | P1.08 | P1.09 | P1.02 | P1.05 | P1.04 |
+
+#### E-Paper Display
+
+| E-Paper  | MISO  | MOSI  | SCLK  | CS    | DC    | RST   | BUSY  | BL    |
+| :------: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| nRF52840 | P1.06 | P0.29 | P0.31 | P0.30 | P0.28 | P0.02 | P0.03 | P1.11 |
+
+#### Buzzer
+
+| Buzzer   | BUZZER |
+| :------: | :----: |
+| nRF52840 | P0.06  |
+
+#### Vibration Motor
+
+| Motor    | EN    |
+| :------: | :---: |
+| nRF52840 | P0.08 |
+
+The motor driver uses I2C. Only the enable pin is labeled for the motor in the diagram.
+
+#### IMU
+
+| BHI260AP | SDA   | SCL   |
+| :------: | :---: | :---: |
+| nRF52840 | P0.26 | P0.27 |
+
+#### RTC
+
+| RTC      | RTC   |
+| :------: | :---: |
+| nRF52840 | P0.16 |
+
+#### Battery Measurement
+
+| Battery  | ADC   |
+| :------: | :---: |
+| nRF52840 | P0.04 |
+
+#### Power
+
+| Power    | EN    |
+| :------: | :---: |
+| nRF52840 | P0.12 |
 
 ## Dimensions
 
 <!-- PCB and enclosure dimension diagrams. -->
 
+## Package Contents
+
+
+![Packaging contents image 1](/products/t-echo-series/t-echo-plus/index/image/package-contents-1.jpg)
+
+
 ## Schematic
 
 <!-- Link to public schematic PDF or image. -->
 
-## Datasheet
+## Datasheets
 
 * [nRF52840 Datasheet](/datasheet/nRF52840_PS_v1.11.pdf)
 * [SX1262 Datasheet](/datasheet/DS_SX1261_SX1262.pdf)
 
-## Software Libraries
+## Software Development
 
 * [LilyGo-T-Echo GitHub Repository](https://github.com/Xinyuan-LilyGO/LilyGo-T-Echo)
 * [Meshtastic Firmware](https://github.com/meshtastic/firmware)

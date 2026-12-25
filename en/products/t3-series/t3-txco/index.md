@@ -4,7 +4,8 @@ show_source: false
 tags: ESP32-Pico-D4, LoRa, TCXO, OLED, IoT
 ---
 
-# {{ $frontmatter.title }}
+# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t3-tcxo?variant=44851616972981" />
+<SkuBadge sku="Q442" />
 <ImageGallery :columns="3" :images="[
   { src: '/products/t3-series/t3-txco/index/image/t3-txco-1.jpg', alt: 'T3-TCXO front view' },
   { src: '/products/t3-series/t3-txco/index/image/t3-txco-2.jpg', alt: 'T3-TCXO physical image' },
@@ -17,7 +18,10 @@ LILYGO T3-TCXO is a wireless communication development board based on the **ESP3
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -72,7 +76,10 @@ LILYGO T3-TCXO is a wireless communication development board based on the **ESP3
 3. [PlatformIO](https://platformio.org/)
 4. [Visual Studio Code](https://code.visualstudio.com/)
 
-## Video
+
+## Related Videos
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Key Features
 
@@ -83,7 +90,7 @@ LILYGO T3-TCXO is a wireless communication development board based on the **ESP3
 - USB-C / 3.7 V Li-Po battery / solar input
 - 2 × QWIIC, 2.54mm 2×13 GPIO expansion
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -103,38 +110,58 @@ LILYGO T3-TCXO is a wireless communication development board based on the **ESP3
 | Mounting Holes | 2 × M2 |
 | Dimensions | 66 × 27 × 13 mm |
 
-## Pin Diagram
+## Pinout
 
 <img src="/products/t3-series/t3-txco/index/image/t3-txco-3.jpg" alt="T3-TCXO pin diagram" width=100%>
 
 ### Pin Mapping
 
-| Signal | GPIO | Available |
-| :----- | :--: | :-------: |
-| OLED SDA | 21 | ❌ |
-| OLED SCL | 22 | ❌ |
-| SD CS | 13 | ❌ |
-| SD MOSI | 15 | ❌ |
-| SD MISO | 2 | ❌ |
-| SD SCK | 14 | ❌ |
-| LoRa SCK | 5 | ❌ |
-| LoRa MISO | 19 | ❌ |
-| LoRa MOSI | 27 | ❌ |
-| LoRa RESET | 23 | ❌ |
-| LoRa DIO0 | 26 | ❌ |
-| LoRa DIO1 | 32 | ❌ |
-| LoRa CS | 7 | ❌ |
-| LoRa TCXO EN | 12 | ❌ |
-| Battery ADC | 35 | ❌ |
-| Onboard LED | 25 | ❌ |
+#### OLED Display
 
-## Dimension Diagram
+| SSD1306       | SDA    | SCL    | RST   |
+| :-----------: | :----: | :----: | :---: |
+| ESP32-PICO-D4 | GPIO21 | GPIO22 | GPIO4 |
+
+#### TF Card
+
+| TF            | CS     | MOSI   | MISO  | SCK    |
+| :-----------: | :----: | :----: | :---: | :----: |
+| ESP32-PICO-D4 | GPIO13 | GPIO15 | GPIO2 | GPIO14 |
+
+#### LoRa
+
+| SX1276        | SCK   | MISO   | MOSI   | RST    | DIO0   | DIO1   | CS     | TCXO EN    |
+| :-----------: | :---: | :----: | :----: | :----: | :----: | :----: | :----: | :--------: |
+| ESP32-PICO-D4 | GPIO5 | GPIO19 | GPIO27 | GPIO23 | GPIO26 | GPIO32 | GPIO18 | **GPIO12** |
+
+**Drive GPIO12 high** to enable the TCXO before initializing the LoRa radio.
+
+#### Battery Measurement
+
+| Battery       | ADC    |
+| :-----------: | :----: |
+| ESP32-PICO-D4 | GPIO35 |
+
+#### Onboard LED
+
+| LED           | LED    |
+| :-----------: | :----: |
+| ESP32-PICO-D4 | GPIO25 |
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
 
 ## Schematic
 
-* [T3-TCXO V3.0 Schematic](https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/schematic/T3_V3.0.pdf)
+* [T3-TCXO V3.0 Schematic](/products/t3-series/t3-txco/index/hardware/T3_V3.0.pdf)
 
-## Datasheet
+## Datasheets
 
 * [ESP32-Pico-D4 Datasheet](/datasheet/esp32-pico-d4_datasheet_en.pdf)
 * [SX1276 Datasheet](/datasheet/SX1276-7-8-9_Datasheet.pdf)
@@ -155,7 +182,7 @@ LILYGO T3-TCXO is a wireless communication development board based on the **ESP3
 
 * **Q. How to adjust the external antenna resistor?**
   A. Refer to the image below for resistor direction adjustment:
-  <img src="/products/t3-series/t3-txco/index/image/t3-txco-4.jpg" alt="Antenna resistor adjustment" width=60%>
+  <img src="/products/t3-series/t3-txco/index/image/t3-txco-4.jpg" alt="Antenna resistor adjustment" width=100%>
 
 * **Q. What advantages does TCXO have over a standard crystal?**
   A. TCXO maintains higher frequency stability when temperature changes (±0.5 ppm over −40 °C to +85 °C), suitable for precision communication in variable-temperature environments.
@@ -169,13 +196,16 @@ LILYGO T3-TCXO is a wireless communication development board based on the **ESP3
 * **Q. Upload fails?**
   A. Hold **BOOT**, press and release **RST**, then click Upload.
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |
 | T3-TCXO V3.0 | — | Initial version |
 
 ---
+
+
+
 
 ## Related Tests
 

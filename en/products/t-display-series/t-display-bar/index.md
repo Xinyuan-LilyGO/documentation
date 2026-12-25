@@ -5,6 +5,7 @@ tags: ESP32-S3, LCD, IMU, BHI260AP, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-display-bar" />
+<SkuBadge sku="H764" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-display-series/t-display-bar/index/image/t-display-bar-1.jpg', alt: 'T-Display Bar front view' },
@@ -18,7 +19,10 @@ LILYGO T-Display Bar is a highly integrated embedded smart display module based 
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -66,7 +70,10 @@ LILYGO T-Display Bar is a highly integrated embedded smart display module based 
 2. [PlatformIO](https://platformio.org/)
 3. [MicroPython](https://micropython.org/)
 
-## Video
+
+## Related Videos
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Key Features
 
@@ -77,7 +84,7 @@ LILYGO T-Display Bar is a highly integrated embedded smart display module based 
 - 2.54 mm 13-pin header, JST battery connector
 - 69 × 23 × 15 mm
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -93,30 +100,88 @@ LILYGO T-Display Bar is a highly integrated embedded smart display module based 
 | Storage | TF card slot |
 | USB | 1 × Type-C (USB + OTG) |
 | Expansion | 2 × QWIIC + 2.54 mm 13-pin header + JST battery |
-| Buttons | RST + BOOT + IO38 + Sleep |
+| Buttons | RST + BOOT + GPIO38 + Sleep |
 | Dimensions | 69 × 23 × 15 mm |
 
-## Pin Diagram
+## Pinout
 
 <img src="/products/t-display-series/t-display-bar/index/image/t-display-bar-pin.jpg" alt="T-Display Bar pin diagram" width=100%>
 
 ### Pin Mapping
 
-| TFT (SPI) | IO6 (MOSI), IO7 (SCLK), IO8 (CS), IO5 (DC), IO40 (RST), IO15 (BL) |
-| :--: | :-- |
-| Touch (CST816) | IO2/IO3 (SDA/SCL), IO21 (IRQ), IO1 (RST) |
-| BHI260AP | IO2/IO3 (SDA/SCL), IO18 (IRQ), IO17 (RST), IO16 (EN) |
-| SD (SPI) | IO12 (MOSI), IO13 (MISO), IO14 (SCK), IO11 (CS) |
-| Buzzer | IO9 |
-| Buttons | IO38 (Button1), IO0 (Button2/BOOT) |
+#### Display
 
-## Dimension Diagram
+| ST7789   | MOSI  | SCLK  | CS    | DC    | RST    | BL     |
+| :------: | :---: | :---: | :---: | :---: | :----: | :----: |
+| ESP32-S3 | GPIO6 | GPIO7 | GPIO8 | GPIO5 | GPIO40 | GPIO15 |
+
+#### Touch
+
+| CST816   | IRQ    | RST   |
+| :------: | :----: | :---: |
+| ESP32-S3 | GPIO21 | GPIO1 |
+
+#### IMU
+
+| BHI260AP | SDA   | SCL   | EN     | RST    | IRQ    |
+| :------: | :---: | :---: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO2 | GPIO3 | GPIO16 | GPIO17 | GPIO18 |
+
+The pin diagram shows GPIO2 for SDA and GPIO3 for SCL on the BHI260AP. The V1.1 schematic reverses these assignments, with SDA on GPIO3 and SCL on GPIO2. Check your board revision before configuring I2C.
+
+#### TF Card
+
+| TF       | MOSI   | MISO   | SCK    | CS     |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO12 | GPIO13 | GPIO14 | GPIO11 |
+
+#### Buzzer
+
+| Buzzer   | BUZZER_PIN |
+| :------: | :--------: |
+| ESP32-S3 | GPIO9      |
+
+#### Battery Gauge
+
+| BQ27220  | GPOUT  |
+| :------: | :----: |
+| ESP32-S3 | GPIO10 |
+
+#### Buttons
+
+| Button   | Button 1 | Button 2 (BOOT) |
+| :------: | :------: | :-------------: |
+| ESP32-S3 | GPIO38   | GPIO0           |
+
+#### USB
+
+| USB      | D-     | D+     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO19 | GPIO20 |
+
+#### QWIIC (UART)
+
+| QWIIC    | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+- 1 × T-Display Bar
+- 1 × pin header
+
+
+![Packaging contents image 1](/products/t-display-series/t-display-bar/index/image/package-contents-1.jpg)
 
 ## Schematic
 
-* [T-Display-Bar V1.1 Schematic](https://github.com/Xinyuan-LilyGO/T-Display-Bar/blob/master/hardware/H764%20T-Display%20Bar_V1.1.pdf)
+* [T-Display-Bar V1.1 Schematic](/products/t-display-series/t-display-bar/index/hardware/H764-T-Display-Bar_V1.1.pdf)
 
-## Datasheet
+## Datasheets
 
 * [ESP32-S3 Datasheet](/datasheet/esp32-s3_datasheet_en.pdf)
 
@@ -141,7 +206,7 @@ LILYGO T-Display Bar is a highly integrated embedded smart display module based 
 * **Q. Why is there no serial data output from the Uart interface?**
   A. The project defaults to USB CDC as Uart0. Set **USB CDC On Boot** to **Disabled** in Arduino Tools, or change `-DARDUINO_USB_CDC_ON_BOOT=true` to `false` in `platformio.ini`.
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |

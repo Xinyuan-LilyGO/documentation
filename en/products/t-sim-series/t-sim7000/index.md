@@ -5,6 +5,7 @@ tags: ESP32, SIM7000G, NB-IoT, LTE-M, GPRS, GPS, IoT, Cellular
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-sim7000g" />
+<SkuBadge sku="Q141" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-sim-series/t-sim7000/index/image/t-sim7000-1.jpg', alt: 'T-SIM7000G front view' },
@@ -17,7 +18,10 @@ LILYGO T-SIM7000G integrates the **ESP32** microcontroller with the **SIMCom SIM
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -53,9 +57,10 @@ LILYGO T-SIM7000G integrates the **ESP32** microcontroller with the **SIMCom SIM
 1. [Arduino IDE](https://www.arduino.cc/en/software)
 2. [PlatformIO](https://platformio.org/)
 
+
 ## Related Videos
 
-<!-- Product promo videos and tutorial videos. -->
+- [How to test network registration on T-SIM7000G](https://www.youtube.com/watch?v=XlEUWIxdaNU)
 
 ## Key Features
 
@@ -83,40 +88,66 @@ LILYGO T-SIM7000G integrates the **ESP32** microcontroller with the **SIMCom SIM
 | Battery | 3.7 V Li-Po connector with charging |
 | Antenna | LTE IPEX + GPS IPEX |
 
-## Pin Diagram
+## Pinout
 
-![T-SIM7000G Pinout](/products/t-sim-series/t-sim7000/index/image/t-sim7000-pinout.jpg)
+<img src="/products/t-sim-series/t-sim7000/index/image/t-sim7000-pinout.jpg" alt="T-SIM7000G-S3 Standard pinout (ESP32-S3)" width=100%>
 
-### SIM7000G UART
+### Pin Mapping
 
-| Signal | GPIO |
-| :----: | :--: |
-| UART TX (to SIM7000G) | 27 |
-| UART RX (from SIM7000G) | 26 |
-| PWR KEY | 4 |
-| RESET | — (controlled via AT) |
+The image shows the **T-SIM7000G-S3 Standard**. The tables apply to the **ESP32-WROVER-B** version described on this page. The two versions use different pins.
 
-### I2C
+#### Cellular Modem
 
-| Signal | GPIO |
-| :----: | :--: |
-| SDA | 21 |
-| SCL | 22 |
+| SIM7000G | TX     | RX     | PWRKEY | DTR    |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32    | GPIO27 | GPIO26 | GPIO4  | GPIO25 |
+
+TX and RX are shown from the ESP32 side. Use an AT command to reset the module. There is no dedicated host GPIO for RESET.
+
+#### I2C
+
+| I2C   | SDA    | SCL    |
+| :---: | :----: | :----: |
+| ESP32 | GPIO21 | GPIO22 |
+
+#### TF Card
+
+| TF    | SCK    | MISO  | MOSI   | CS     |
+| :---: | :----: | :---: | :----: | :----: |
+| ESP32 | GPIO14 | GPIO2 | GPIO15 | GPIO13 |
+
+#### Onboard LED
+
+| LED   | LED    |
+| :---: | :----: |
+| ESP32 | GPIO12 |
+
+#### Voltage Monitoring
+
+| ADC   | Battery | Solar  |
+| :---: | :-----: | :----: |
+| ESP32 | GPIO35  | GPIO36 |
 
 ## Dimensions
 
 <!-- PCB and enclosure dimension diagrams. -->
 
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
+
 ## Schematic
 
-- [LilyGO-T-SIM7000G GitHub Repository (hardware)](https://github.com/Xinyuan-LilyGO/LilyGO-T-SIM7000G/tree/master/schematic)
+- [T-SIM7000G (2019-12-27) Schematic](/products/t-sim-series/t-sim7000/index/hardware/SIM7000G_20191227.pdf)
+- [T-SIM7000G (2020-04-15) Schematic](/products/t-sim-series/t-sim7000/index/hardware/SIM7000G_20200415.pdf)
 
-## Datasheet
+## Datasheets
 
 - [ESP32 Datasheet](/datasheet/esp32_datasheet_en.pdf)
 - [SIM7000G Hardware Design](/datasheet/SIM7000_Hardware_Design_V1.05.pdf)
 
-## Software Libraries
+## Software Development
 
 - [LilyGO-T-SIM7000G GitHub Repository](https://github.com/Xinyuan-LilyGO/LilyGO-T-SIM7000G)
 

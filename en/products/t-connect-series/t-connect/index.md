@@ -5,6 +5,7 @@ tags: ESP32-S3, RS485, CAN, Industrial
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-connect" />
+<SkuBadge sku="H732-02" />
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-connect-series/t-connect/index/image/t-connect-1.jpg', alt: 'T-Connect front view' },
   { src: '/products/t-connect-series/t-connect/index/image/t-connect-2.jpg', alt: 'T-Connect physical image' },
@@ -17,7 +18,10 @@ T-Connect is an industrial-grade multi-protocol communication board based on **E
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -65,7 +69,10 @@ T-Connect is an industrial-grade multi-protocol communication board based on **E
 1. [PlatformIO](https://platformio.org/)
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 
-## Video
+
+## Related Videos
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Key Features
 
@@ -75,7 +82,7 @@ T-Connect is an industrial-grade multi-protocol communication board based on **E
 - 10 A relay output
 - 7–12 V DC input, 4 × mounting holes, 94 × 83 × 13 mm
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -94,26 +101,45 @@ T-Connect is an industrial-grade multi-protocol communication board based on **E
 | Mounting Holes | 4 × 2 mm |
 | Dimensions | 94 × 83 × 13 mm |
 
-## Pin Diagram
+## Pinout
 
 <img src="/products/t-connect-series/t-connect/index/image/t-connect-en-1.jpg" alt="T-Connect pin diagram" width=100%>
 
 ### Pin Mapping
 
-| APA102 | IO8 (DATA), IO3 (CLOCK) |
-| :--: | :-- |
-| CAN/RS485 TX_1/RX_1 | IO4, IO5 |
-| CAN/RS485 TX_2/RX_2 | IO6, IO7 |
-| CAN/RS485 TX_3/RX_3 | IO17, IO18 |
-| CAN/RS485 TX_4/RX_4 | IO9, IO10 |
+#### QWIIC (UART)
 
-## Dimension Diagram
+| QWIIC    | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+#### RGB LED
+
+| APA102   | DATA  | CLOCK |
+| :------: | :---: | :---: |
+| ESP32-S3 | GPIO8 | GPIO3 |
+
+#### CAN / RS485 Ports
+
+| CAN / RS485 | TX_1  | RX_1  | TX_2  | RX_2  | TX_3   | RX_3   | TX_4  | RX_4   |
+| :---------: | :---: | :---: | :---: | :---: | :----: | :----: | :---: | :----: |
+| ESP32-S3    | GPIO4 | GPIO5 | GPIO6 | GPIO7 | GPIO17 | GPIO18 | GPIO9 | GPIO10 |
+
+The TX and RX suffixes identify module positions 1 through 4, from left to right in the diagram.
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+![T-Connect Package Contents](/products/t-connect-series/t-connect/index/image/package-contents-1.jpg)
 
 ## Schematic
 
-* [T-Connect_V1.0 Schematic](https://github.com/Xinyuan-LilyGO/T-Connect/blob/main/project/T-Connect_V1.0.pdf)
+* [T-Connect_V1.0 Schematic](/products/t-connect-series/t-connect/index/hardware/T-Connect_V1.0.pdf)
 
-## Datasheet
+## Datasheets
 
 * [ESP32-S3 Datasheet](/datasheet/esp32-s3_datasheet_en.pdf)
 
@@ -137,7 +163,7 @@ T-Connect is an industrial-grade multi-protocol communication board based on **E
 * **Q. Why is there no serial data output from the Uart interface?**
   A. The project defaults to USB CDC as Uart0. Set **USB CDC On Boot** to **Disabled** in Arduino Tools, or change `-DARDUINO_USB_CDC_ON_BOOT=true` to `false` in `platformio.ini`.
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |

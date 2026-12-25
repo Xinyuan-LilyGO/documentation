@@ -5,6 +5,7 @@ tags: ESP32-S3, LoRa, SX1262, SX1280, OLED, Meshtastic, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t3-s3-v1-3" />
+<SkuBadge sku="H771" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t3-series/t3-s3-v1.3/index/image/t3-s3-v1.3-1.jpg', alt: 'T3-S3 V1.3 front view' },
@@ -19,7 +20,10 @@ LILYGO T3-S3 V1.3 is an updated revision of the T3-S3, based on the **ESP32-S3FH
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -91,6 +95,7 @@ LILYGO T3-S3 V1.3 is an updated revision of the T3-S3, based on the **ESP32-S3FH
 3. [ESP-IDF](https://www.espressif.com/en/products/sdks/esp-idf)
 4. [MicroPython](https://micropython.org/)
 
+
 ## Related Videos
 
 <!-- Product promo videos and tutorial videos. -->
@@ -128,110 +133,93 @@ LILYGO T3-S3 V1.3 is an updated revision of the T3-S3, based on the **ESP32-S3FH
 
 ![T3-S3 V1.3 Specifications](/products/t3-series/t3-s3-v1.3/index/image/t3-s3-v1.3-info.jpg)
 
-## Pin Diagram
+## Pinout
 
-### SX1262 Pin Mapping
+<img src="/products/t3-series/t3-s3-v1.3/index/image/t3-s3-v1.3-pinout.jpg" alt="T3-S3 V1.3 Pinout" width=100%>
 
-| Signal | GPIO | Available |
-| :----- | :--: | :-------: |
-| QWIIC Uart1 TX | 43 | ✅ |
-| QWIIC Uart1 RX | 44 | ✅ |
-| QWIIC IO10 | 10 | ✅ |
-| QWIIC IO21 | 21 | ✅ |
-| I2C SDA | 18 | ❌ |
-| I2C SCL | 17 | ❌ |
-| SD CS | 13 | ❌ |
-| SD MOSI | 11 | ❌ |
-| SD MISO | 2 | ❌ |
-| SD SCK | 14 | ❌ |
-| LoRa SCK | 5 | ❌ |
-| LoRa MISO | 3 | ❌ |
-| LoRa MOSI | 6 | ❌ |
-| LoRa RESET | 8 | ❌ |
-| LoRa DIO1 | 33 | ❌ |
-| LoRa BUSY | 34 | ❌ |
-| LoRa CS | 7 | ❌ |
-| BOOT Button | 0 | ❌ |
-| Battery ADC | 1 | ❌ |
-| Onboard LED | 37 | ❌ |
+### Pin Mapping
 
-### SX1276 / SX1278 Pin Mapping
+#### OLED Display
 
-| Signal | GPIO | Available |
-| :----- | :--: | :-------: |
-| QWIIC Uart1 TX | 43 | ✅ |
-| QWIIC Uart1 RX | 44 | ✅ |
-| QWIIC IO10 | 10 | ✅ |
-| QWIIC IO21 | 21 | ✅ |
-| I2C SDA | 18 | ❌ |
-| I2C SCL | 17 | ❌ |
-| SD CS | 13 | ❌ |
-| SD MOSI | 11 | ❌ |
-| SD MISO | 2 | ❌ |
-| SD SCK | 14 | ❌ |
-| LoRa SCK | 5 | ❌ |
-| LoRa MISO | 3 | ❌ |
-| LoRa MOSI | 6 | ❌ |
-| LoRa RESET | 8 | ❌ |
-| LoRa DIO0 | 9 | ❌ |
-| LoRa DIO1 | 33 | ❌ |
-| LoRa DIO2 | 34 | ❌ |
-| LoRa DIO3 | 21 | ❌ |
-| LoRa DIO4 | 10 | ❌ |
-| LoRa DIO5 | 36 | ❌ |
-| LoRa CS | 7 | ❌ |
-| BOOT Button | 0 | ❌ |
-| Battery ADC | 1 | ❌ |
-| Onboard LED | 37 | ❌ |
+| SSD1306  | SDA    | SCL    |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO18 | GPIO17 |
 
-> GPIO10 and GPIO21 can be freed by removing the two resistors connecting them to LoRa DIO3/DIO4.
+#### TF Card
 
-### SX1280 Pin Mapping
+| TF       | CS     | MOSI   | MISO  | SCK    |
+| :------: | :----: | :----: | :---: | :----: |
+| ESP32-S3 | GPIO13 | GPIO11 | GPIO2 | GPIO14 |
 
-| Signal | GPIO | Available |
-| :----- | :--: | :-------: |
-| QWIIC Uart1 TX | 43 | ✅ |
-| QWIIC Uart1 RX | 44 | ✅ |
-| I2C SDA | 18 | ❌ |
-| I2C SCL | 17 | ❌ |
-| SD CS | 13 | ❌ |
-| SD MOSI | 11 | ❌ |
-| SD MISO | 2 | ❌ |
-| SD SCK | 14 | ❌ |
-| LoRa SCK | 5 | ❌ |
-| LoRa MISO | 3 | ❌ |
-| LoRa MOSI | 6 | ❌ |
-| LoRa RESET | 8 | ❌ |
-| LoRa DIO1 | 9 | ❌ |
-| LoRa BUSY | 36 | ❌ |
-| LoRa CS | 7 | ❌ |
-| BOOT Button | 0 | ❌ |
-| Battery ADC | 1 | ❌ |
-| Onboard LED | 37 | ❌ |
+#### QWIIC (UART)
 
-### Contrast Comparison
+| QWIIC    | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
 
-![T3-S3 V1.3 Contrast](/products/t3-series/t3-s3-v1.3/index/image/t3-s3-v1.3-contrast.jpg)
+Both QWIIC connectors provide 3V3 and GND. To use **GPIO10 and GPIO21** on the other connector, first remove the two resistors shown above. On SX1276 and SX1278 boards, these pins connect to DIO4 and DIO3 respectively.
 
-### Pinout Diagram
+#### LoRa (SX1262)
 
-![T3-S3 V1.3 Pinout](/products/t3-series/t3-s3-v1.3/index/image/t3-s3-v1.3-pinout.jpg)
+| SX1262   | SCK   | MISO  | MOSI  | RST   | DIO1   | BUSY   | CS    |
+| :------: | :---: | :---: | :---: | :---: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO5 | GPIO3 | GPIO6 | GPIO8 | GPIO33 | GPIO34 | GPIO7 |
+
+#### LoRa (SX1276 / SX1278)
+
+| SX1276 / SX1278 | SCK   | MISO  | MOSI  | RST   | DIO0  | DIO1   | DIO2   | DIO3   | DIO4   | DIO5   | CS    |
+| :-------------: | :---: | :---: | :---: | :---: | :---: | :----: | :----: | :----: | :----: | :----: | :---: |
+| ESP32-S3        | GPIO5 | GPIO3 | GPIO6 | GPIO8 | GPIO9 | GPIO33 | GPIO34 | GPIO21 | GPIO10 | GPIO36 | GPIO7 |
+
+#### LoRa (SX1280)
+
+| SX1280   | SCK   | MISO  | MOSI  | RST   | DIO1  | BUSY   | CS    |
+| :------: | :---: | :---: | :---: | :---: | :---: | :----: | :---: |
+| ESP32-S3 | GPIO5 | GPIO3 | GPIO6 | GPIO8 | GPIO9 | GPIO36 | GPIO7 |
+
+#### Button
+
+| Button   | BOOT  |
+| :------: | :---: |
+| ESP32-S3 | GPIO0 |
+
+#### Battery Measurement
+
+| Battery  | ADC   |
+| :------: | :---: |
+| ESP32-S3 | GPIO1 |
+
+#### Onboard LED
+
+| LED      | LED    |
+| :------: | :----: |
+| ESP32-S3 | GPIO37 |
+
+#### Version Comparison
+
+<img src="/products/t3-series/t3-s3-v1.3/index/image/t3-s3-v1.3-contrast.jpg" alt="T3-S3 V1.3 version comparison" width=100%>
 
 ## Dimensions
 
 <!-- PCB and enclosure dimension diagrams. -->
 
+## Package Contents
+
+
+![Packaging contents image 1](/products/t3-series/t3-s3-v1.3/index/image/package-contents-1.jpg)
+
+
 ## Schematic
 
-* [T3-S3 V1.3 Schematic](https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/schematic/T3_S3_V1.3.pdf)
+* [T3-S3 V1.3 Schematic](/products/t3-series/t3-s3-v1.3/index/hardware/T3_S3_V1.3.pdf)
 
-## Datasheet
+## Datasheets
 
 * [ESP32-S3 Datasheet](/datasheet/esp32-s3_datasheet_en.pdf)
 * [SX1262 Datasheet](/datasheet/DS_SX1261_SX1262.pdf)
 * [SSD1306 Datasheet](/datasheet/SSD1306.pdf)
 
-## Software Libraries
+## Software Development
 
 * [LilyGo-LoRa-Series GitHub Repository](https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series)
 

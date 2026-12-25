@@ -5,6 +5,7 @@ tags: ESP32, LR1121, ExpressLRS, LoRa
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-lora-dual" />
+<SkuBadge sku="H757-03" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-lora-series/t-lora-dual/index/image/t-lora-dual-1.jpg', alt: 'T-Lora-Dual 正面图' },
@@ -19,6 +20,9 @@ T-Lora-Dual 是一款基于 **ESP32-PICO-D4** 微控制器的双频无线通信�
 两个 LR1121 模块共享 SPI 总线，独立 CS 信号实现双频段并发通信；AT2401 射频开关控制天线切换，支持双路发射/接收模式。
 
 ## 快速开始
+
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
 
 ### ExpressLRS 编译（PlatformIO）
 1. 用 VS Code 打开 `ExpressLRS/src` 目录。
@@ -41,14 +45,29 @@ T-Lora-Dual 是一款基于 **ESP32-PICO-D4** 微控制器的双频无线通信�
 2. 如遇烧录失败，尝试降低波特率或更换 USB 线缆。
 3. 烧录完成后按 RESET 按钮重启设备。
 
+### 示例应用
+
+<!-- 待核对：请补充该产品的权威示例链接，或标记为不适用。 -->
+
+### PlatformIO
+
+<!-- 待核对：请补充 PlatformIO 配置，或标记为不适用。 -->
+
+### Arduino
+
+<!-- 待核对：请补充 Arduino 配置，或标记为不适用。 -->
+
 ### 开发平台
 1. [Platform IO](https://platformio.org/)
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [ExpressLRS](https://www.expresslrs.org/quick-start/getting-started/)
 
-## 视频
 
-## 主要特点
+## 相关视频
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 主要特性
 
 - ESP32-PICO-D4：双核，240MHz，Wi-Fi + 蓝牙
 - 双 LR1121 多频段无线芯片（Sub-GHz + 1.9GHz/2.4GHz）
@@ -73,50 +92,56 @@ T-Lora-Dual 是一款基于 **ESP32-PICO-D4** 微控制器的双频无线通信�
 
 ### 引脚映射
 
-**LR1121-1 模块**
+两颗 LR1121 共用 SPI 的 MISO、MOSI 和 SCK，各自使用独立的 CS、DIO9、RST 和 BUSY。
 
-| 信号 | GPIO | 说明 |
-| :-- | :--: | :-- |
-| MISO | 33 | SPI 数据输入 |
-| MOSI | 32 | SPI 数据输出 |
-| SCK | 25 | SPI 时钟 |
-| CS | 27 | 芯片选择 |
-| DIO9 | 37 | 中断信号 |
-| RST | 26 | 模块复位 |
-| BUSY | 36 | 模块状态输出 |
+#### LoRa 1
 
-**LR1121-2 模块**
+| LR1121-1      | MISO   | MOSI   | SCK    | CS     | DIO9   | RST    | BUSY   |
+| :-----------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-PICO-D4 | GPIO33 | GPIO32 | GPIO25 | GPIO27 | GPIO37 | GPIO26 | GPIO36 |
 
-| 信号 | GPIO | 说明 |
-| :-- | :--: | :-- |
-| MISO | 33 | SPI 数据输入（共享） |
-| MOSI | 32 | SPI 数据输出（共享） |
-| SCK | 25 | SPI 时钟（共享） |
-| CS | 13 | 芯片选择 |
-| DIO9 | 34 | 中断信号 |
-| RST | 21 | 模块复位 |
-| BUSY | 39 | 模块状态输出 |
+#### LoRa 2
 
-**AT2401 射频开关**
+| LR1121-2      | MISO   | MOSI   | SCK    | CS     | DIO9   | RST    | BUSY   |
+| :-----------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-PICO-D4 | GPIO33 | GPIO32 | GPIO25 | GPIO13 | GPIO34 | GPIO21 | GPIO39 |
 
-| 信号 | GPIO | 功能 |
-| :-- | :--: | :-- |
-| TX1 | 14 | 发射通道1控制 |
-| TX2 | 15 | 发射通道2控制 |
-| RX1 | 10 | 接收通道1控制 |
-| RX2 | 9 | 接收通道2控制 |
-| LED | 5 | 状态指示灯 |
+#### 射频开关（V1.4）
+
+| AT2401C  | TXEN-1 | RXEN-1 | TXEN-2 | RXEN-2 |
+| :------: | :----: | :----: | :----: | :----: |
+| LR1121-1 | DIO8   | DIO7   |        |        |
+| LR1121-2 |        |        | DIO8   | DIO7   |
+
+V1.4 的两组收发使能信号由各自的 LR1121 驱动。
+
+#### 板载 LED
+
+| LED           | DATA  |
+| :-----------: | :---: |
+| ESP32-PICO-D4 | GPIO5 |
 
 ## 尺寸图
 
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+- 1 × T-LoraDual-LR
+- 1 × 排针
+- 2 × 天线
+
+
+![包装清单图片 1](/products/t-lora-series/t-lora-dual/index/image/package-contents-1.jpg)
+
 ## 原理图
 
-* [T-ELRS GitHub 仓库](https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series)
+* [T-LoRa Dual V1.4 原理图](/products/t-lora-series/t-lora-dual/index/hardware/T-LoRa-Dual_V1.4.pdf)
 
 ## 数据手册
 
-* [LR1121 Datasheet](https://www.semtech.com/products/wireless-rf/lora-connect/lr1121)
-* [ESP32-PICO-D4 Datasheet](/datasheet/esp32-pico-d4_datasheet_en.pdf)
+* [LR1121 数据手册](/datasheet/LR1121_V2_1_data_sheet.pdf)
+* [ESP32-PICO-D4 数据手册](/datasheet/esp32-pico-d4_datasheet_en.pdf)
 
 ## 软件开发
 
@@ -130,16 +155,16 @@ T-Lora-Dual 是一款基于 **ESP32-PICO-D4** 微控制器的双频无线通信�
 
 ## 常见问题
 
-* **Q. 如何进入下载模式？**  
+* **Q. 如何进入下载模式？**<br>
   A. 持续按住 BOOT 按钮，再按 RESET 按钮后松开 RESET，设备即进入下载模式。
 
-* **Q. 两个 LR1121 如何区分使用？**  
+* **Q. 两个 LR1121 如何区分使用？**<br>
   A. 两个模块共享 SPI 总线（SCK/MOSI/MISO），通过独立的 CS 引脚（GPIO27 和 GPIO13）分别选择。
 
-* **Q. 如何配置 ExpressLRS？**  
+* **Q. 如何配置 ExpressLRS？**<br>
   A. 请参考 [ExpressLRS 官方文档](https://www.expresslrs.org/quick-start/getting-started/)，选择 "T-ELRS LR1121 True Diversity" 硬件配置。
 
-## 版本历史
+## 版本迭代
 
 | Version | Update date | Update description |
 | :-----: | :---------: | :---------------- |

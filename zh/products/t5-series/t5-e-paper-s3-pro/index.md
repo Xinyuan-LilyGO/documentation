@@ -4,7 +4,11 @@ show_source: false
 tags: E-Paper, ESP32-S3, LoRa, GPS, Magsafe
 ---
 
-# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t5-e-paper-s3-pro" />
+# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t5-e-paper-s3-pro?variant=52458433740981" />
+<SkuBadge sku="H752-02" />
+<SkuBadge sku="H752-01" />
+<SkuBadge sku="H752-04" />
+<SkuBadge sku="H752-03" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t5-series/t5-e-paper-s3-pro/index/image/t5-e-paper-s3-pro1.jpg', alt: 'T5 E-Paper S3 Pro 正面图' },
@@ -14,13 +18,25 @@ tags: E-Paper, ESP32-S3, LoRa, GPS, Magsafe
 
 ## 概述
 
-T5-4.7-S3 E-Paper Pro 是基于 ESP32-S3-WROOM-1 的多功能物联网设备，搭载 4.7 英寸 ED047TC1 电子墨水屏（960×540，16 级灰度）和 GT911 电容触摸（两点触控），内置 SX1262 LoRa、MIA-M10Q GPS 模块、PCF85063 RTC 和 TPS65185 电子墨水屏电源管理。支持 MagSafe 磁吸充电和 USB 充电，配备 QWIIC 接口和 TF 卡，适用于电子标签、远程监测和户外导航场景。
+T5-4.7-S3 E-Paper Pro 是带 MIA-M10Q GPS 模块的独立硬件版本，基于 ESP32-S3-WROOM-1，搭载 4.7 英寸 ED047TC1 电子墨水屏（960×540，16 级灰度）、GT911 电容触摸、SX1262 LoRa、PCF85063 RTC 和 TPS65185 电子墨水屏电源管理。支持 MagSafe 磁吸充电和 USB 充电，配备 QWIIC 接口和 TF 卡，适用于电子标签、远程监测和户外导航场景。无 GPS 的 H752-A/B/C/D 版本请查看[无 GPS 文档](../t5-e-paper-s3-pro-no-gps/)。
 
-> **版本说明：** H752-01（V1.0-241224）新增 TPS65185 电子墨水屏电源管理、支持局部刷新、可调 Vcom 电压，并支持 epdiy v7 直接驱动；较早版本 H752 不含 GPS 模块。
+带 GPS 版本仅按 LoRa 频段区分：
+
+| 射频版本 | SKU |
+| :-- | :-- |
+| 915 MHz | `H752-02` |
+| 868 MHz | `H752-01` |
+| 433 MHz | `H752-04` |
+| 920 MHz | `H752-03` |
+
+> **版本说明：** H752-01（V1.0-241224）新增 TPS65185 电子墨水屏电源管理、支持局部刷新、可调 Vcom 电压，并支持 epdiy v7 直接驱动。H752-A/B/C/D 是无 GPS 独立硬件版本，详见无 GPS 文档。
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | 描述 |
 | :------ | :----------------: | :---------- |
@@ -74,9 +90,14 @@ T5-4.7-S3 E-Paper Pro 是基于 ESP32-S3-WROOM-1 的多功能物联网设备，�
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [VS Code](https://code.visualstudio.com/)
 
-## 视频
 
-## 主要特点
+## 相关视频
+
+- [在 T5 E-Paper S3 Pro 上快速体验 FastEPD](https://www.youtube.com/watch?v=63ZgNKNFXTc)
+- [使用 SquareLine Studio 为 T5 E-Paper S3 Pro 设计界面](https://www.youtube.com/watch?v=RpUFOx4JTtY)
+- [T5 E-Paper S3 Pro 运行 FastEPD 固件演示](https://www.youtube.com/watch?v=hT0OE63OYAk)
+
+## 主要特性
 
 - ESP32-S3-WROOM-1：16MB Flash，8MB OPI PSRAM，Wi-Fi + 蓝牙 5.0
 - 4.7 英寸 ED047TC1 电子墨水屏（960×540，16 级灰度），GT911 电容触摸
@@ -105,7 +126,7 @@ T5-4.7-S3 E-Paper Pro 是基于 ESP32-S3-WROOM-1 的多功能物联网设备，�
 | 无线 | 2.4GHz Wi-Fi + Bluetooth 5.0 (LE) |
 | USB | 1 × USB Type-C |
 | 扩展接口 | 2 × QWIIC |
-| 按键 | RST + BOOT + IO48 + PWR |
+| 按键 | RST + BOOT + GPIO48 + PWR |
 | 安装孔 | 2 × M4mm |
 | 尺寸 | 129×69×11mm |
 
@@ -115,54 +136,85 @@ T5-4.7-S3 E-Paper Pro 是基于 ESP32-S3-WROOM-1 的多功能物联网设备，�
 
 ### 引脚映射
 
-```c
-#define BOARD_GPS_RXD       44
-#define BOARD_GPS_TXD       43
+**V1.0-241224（H752-01）** 的屏幕和 LoRa 接线与上方引脚图不同。请根据主板版本选择对应的映射。
 
-#define BOARD_SCL           40
-#define BOARD_SDA           39
+#### 电子墨水屏（V1.0-241224）
 
-#define BOARD_SPI_MISO      21
-#define BOARD_SPI_MOSI      13
-#define BOARD_SPI_SCLK      14
+| ED047TC1 | D7    | D6     | D5     | D4     | D3     | D2    | D1    | D0    | BL     | STH    | CKH   | CKV    | STV    | LE     | OE    | MODE  |
+| :------: | :---: | :----: | :----: | :----: | :----: | :---: | :---: | :---: | :----: | :----: | :---: | :----: | :----: | :----: | :---: | :---: |
+| ESP32-S3 | GPIO8 | GPIO18 | GPIO17 | GPIO16 | GPIO15 | GPIO7 | GPIO6 | GPIO5 | GPIO11 | GPIO41 | GPIO4 | GPIO48 | GPIO45 | GPIO42 |       |       |
+| PCA9535  |       |        |        |        |        |       |       |       |        |        |       |        |        |        | P10   | P11   |
 
-#define BOARD_TOUCH_INT     3
-#define BOARD_TOUCH_RST     9
+#### LoRa（V1.0-241224）
 
-#define BOARD_RTC_IRQ       2
+| SX1262   | MISO   | MOSI   | SCLK   | CS     | IRQ    | RST   | BUSY   | Power EN |
+| :------: | :----: | :----: | :----: | :----: | :----: | :---: | :----: | :------: |
+| ESP32-S3 | GPIO21 | GPIO13 | GPIO14 | GPIO46 | GPIO10 | GPIO1 | GPIO47 |          |
+| PCA9535  |        |        |        |        |        |       |        | P00      |
 
-#define BOARD_SD_CS         12
+该版本的 LoRa 和 TF 卡共用 SPI。PCA9535 的 P00 控制 LoRa 和 GPS 共用的 3.3 V 电源。
 
-#define BOARD_LORA_CS       46
-#define BOARD_LORA_IRQ      10
-#define BOARD_LORA_RST      1
-#define BOARD_LORA_BUSY     47
+#### I/O 扩展器（V1.0-241224）
 
-#define BOARD_BL_EN         11
-#define BOARD_PCA9535_INT   38
-#define BOARD_BOOT_BTN      0
+| PCA9535  | SDA    | SCL    | INT    |
+| :------: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO39 | GPIO40 | GPIO38 |
 
-// ED047TC1 e-ink 数据总线
-#define EP_D7  8
-#define EP_D6  18
-#define EP_D5  17
-#define EP_D4  16
-#define EP_D3  15
-#define EP_D2  7
-#define EP_D1  6
-#define EP_D0  5
-#define EP_CKV 48
-#define EP_STH 41
-#define EP_LEH 42
-#define EP_STV 45
-#define EP_CKH 4
-```
+#### 电子墨水屏（引脚图）
+
+| ED047TC1 | D7     | D6     | D5     | D4     | D3     | D2     | D1     | D0     | BL              | STH   | CKH    | CKV    | CFG_CLK | CFG_STR | CFG_DATA |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :-------------: | :---: | :----: | :----: | :-----: | :-----: | :------: |
+| ESP32-S3 | GPIO38 | GPIO45 | GPIO47 | GPIO21 | GPIO14 | GPIO13 | GPIO12 | GPIO11 | GPIO40 / GPIO11 | GPIO9 | GPIO10 | GPIO39 | GPIO42  | GPIO1   | GPIO2    |
+
+中文图将 BL 标为 GPIO40，英文图标为 GPIO11。图中部分显示信号与触摸屏、LoRa 和 TF 卡的引脚标注重叠，接线前请核对实物版本。
+
+#### LoRa（引脚图）
+
+| SX1262   | MISO  | MOSI   | SCLK   | CS     | IRQ    | RST   | BUSY   |
+| :------: | :---: | :----: | :----: | :----: | :----: | :---: | :----: |
+| ESP32-S3 | GPIO8 | GPIO17 | GPIO18 | GPIO46 | GPIO10 | GPIO1 | GPIO47 |
+
+#### GPS
+
+| MIA-M10Q | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+#### 触摸屏
+
+| GT911    | RST   | INT   | SCL    | SDA    |
+| :------: | :---: | :---: | :----: | :----: |
+| ESP32-S3 | GPIO9 | GPIO3 | GPIO40 | GPIO39 |
+
+#### 实时时钟
+
+| PCF85063 | SDA    | SCL    | INT   |
+| :------: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO39 | GPIO40 | GPIO2 |
+
+触摸屏和 RTC 共用 I2C。
+
+#### TF 卡
+
+| TF       | CS     | SCLK   | MOSI   | MISO   |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO12 | GPIO14 | GPIO13 | GPIO21 |
 
 ## 尺寸图
 
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+- 1 × T5S3 4.7 E-Paper PRO
+- 2 × 螺钉
+
+
+![包装清单图片 1](/products/t5-series/t5-e-paper-s3-pro/index/image/package-contents-1.jpg)
+
 ## 原理图
 
-* [T5 E-paper S3 Pro V1.0 原理图](https://github.com/Xinyuan-LilyGO/T5S3-4.7-e-paper-PRO/blob/H752-01/hardware/T5%20E-paper%20S3%20Pro%20V1.0%2024-12-24.pdf)
+* [T5 E-paper S3 Pro V1.0 原理图](/products/t5-series/t5-e-paper-s3-pro/index/hardware/T5-E-paper-S3-Pro-V1.0-24-12-24.pdf)
 
 ## 数据手册
 
@@ -187,19 +239,19 @@ T5-4.7-S3 E-Paper Pro 是基于 ESP32-S3-WROOM-1 的多功能物联网设备，�
 
 ## 常见问题
 
-* **Q. MagSafe 充电和 USB 充电有什么区别？**  
+* **Q. MagSafe 充电和 USB 充电有什么区别？**<br>
   A. MagSafe 提供便捷的磁吸无线充电体验，USB 是传统有线充电方式，两者可同时使用。
 
-* **Q. GPS 示例无法获取定位？**  
+* **Q. GPS 示例无法获取定位？**<br>
   A. GPS 测试需要在户外进行，室内可能无法获取 GPS 信号。
 
-* **Q. 为什么板子一直烧录失败？**  
+* **Q. 为什么板子一直烧录失败？**<br>
   A. 请按住 "BOOT" 按键重新下载程序。
 
-* **Q. 为什么 Arduino IDE 提示升级库文件？**  
+* **Q. 为什么 Arduino IDE 提示升级库文件？**<br>
   A. 建议不升级，不同版本的库文件可能不兼容。
 
-## 版本历史
+## 版本迭代
 
 | Version | Update date | Update description |
 | :-----: | :---------: | :---------------- |

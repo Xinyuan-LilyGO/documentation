@@ -5,6 +5,7 @@ tags: ESP32-S3, USB Dongle, TFT, Wi-Fi, Bluetooth, APA102, TF Card
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-dongle-s3" />
+<SkuBadge sku="K193" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-dongle-series/t-dongle-s3/index/image/t-dongle-s3-1.jpg', alt: 'T-Dongle-S3 正面' },
@@ -18,7 +19,10 @@ LILYGO T-Dongle-S3 是一款 ESP32-S3 USB Dongle 开发板，采用 USB Type-A �
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -61,9 +65,14 @@ LILYGO T-Dongle-S3 是一款 ESP32-S3 USB Dongle 开发板，采用 USB Type-A �
 
 > **注意：** 使用带 USB 名称的示例时，USB Mode 需要切换为 **USB-OTG (TinyUSB)**。如果上传失败，按住 BOOT 键再插入电脑 USB 口，使设备进入下载模式。
 
+### 开发平台
+
+<!-- 待核对：请补充支持的开发平台，或标记为不适用。 -->
+
+
 ## 相关视频
 
-<!-- 产品宣传视频和使用教程视频。 -->
+- [使用 USB-A 转 USB-C 适配器将 T-Dongle-S3 连接到 iPhone](https://www.youtube.com/watch?v=0wTquUF2lCU)
 
 ## 主要特性
 
@@ -97,38 +106,71 @@ LILYGO T-Dongle-S3 是一款 ESP32-S3 USB Dongle 开发板，采用 USB Type-A �
 
 ## 引脚图
 
-| 名称 | GPIO |
-| --- | --- |
-| RGB DIN | GPIO40 |
-| RGB CLK | GPIO39 |
-| SDMMC D0 | GPIO14 |
-| SDMMC D1 | GPIO17 |
-| SDMMC D2 | GPIO21 |
-| SDMMC D3 | GPIO18 |
-| SDMMC CLK | GPIO12 |
-| SDMMC CMD | GPIO16 |
-| Button | GPIO0 |
-| QWIIC TX | GPIO43 |
-| QWIIC RX | GPIO44 |
+<img src="/products/t-dongle-series/t-dongle-s3/index/image/t-dongle-s3-pinout.jpg" alt="T-Dongle-S3 引脚图" width=100%>
 
-![T-Dongle-S3 引脚图](/products/t-dongle-series/t-dongle-s3/index/image/t-dongle-s3-pinout.jpg)
+### 引脚映射
 
-## QWIIC 接口
+#### RGB LED
 
-QWIIC 接口默认配置为串口功能。若需要作为 I2C 使用，需要为外接传感器添加上拉电阻。
+| APA102   | DIN    | CLK    |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO40 | GPIO39 |
+
+#### TF 卡（SDMMC）
+
+| SDMMC    | D0     | D1     | D2     | D3     | CLK    | CMD    |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO14 | GPIO17 | GPIO21 | GPIO18 | GPIO12 | GPIO16 |
+
+#### 按键
+
+| Button   | BOOT  |
+| :------: | :---: |
+| ESP32-S3 | GPIO0 |
+
+#### QWIIC（UART）
+
+| QWIIC    | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+#### USB
+
+| USB      | DN     | DP     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO19 | GPIO20 |
+
+#### 屏幕（仅带屏版）
+
+| ST7735   | CS    | SDA   | SCL   | DC    | RST   | LED    |
+| :------: | :---: | :---: | :---: | :---: | :---: | :----: |
+| ESP32-S3 | GPIO4 | GPIO3 | GPIO5 | GPIO2 | GPIO1 | GPIO38 |
 
 ## 尺寸图
 
 ![T-Dongle-S3 尺寸图](/products/t-dongle-series/t-dongle-s3/index/image/t-dongle-s3-3.jpg)
 
+## 包装清单
+
+
+![包装清单图片 1](/products/t-dongle-series/t-dongle-s3/index/image/package-contents-1.jpg)
+
+![包装清单图片 2](/products/t-dongle-series/t-dongle-s3/index/image/package-contents-2.jpg)
+
+![包装清单图片 3](/products/t-dongle-series/t-dongle-s3/index/image/package-contents-3.jpg)
+
+![包装清单图片 4](/products/t-dongle-series/t-dongle-s3/index/image/package-contents-4.jpg)
+
+
 ## 原理图
 
-- [T-Dongle-S3 GitHub 仓库（硬件资料）](https://github.com/Xinyuan-LilyGO/T-Dongle-S3/tree/main/schematic)
+- [T-Dongle S3 原理图](/products/t-dongle-series/t-dongle-s3/index/hardware/T-Dongle-S3.pdf)
+- [T-Dongle S3 QWIIC 原理图](/products/t-dongle-series/t-dongle-s3/index/hardware/T-Dongle-S3-QWIIC.pdf)
 
 ## 数据手册
 
-- [ST7735 显示屏数据手册](https://github.com/Xinyuan-LilyGO/T-Dongle-S3/blob/main/datasheet/ST773_datasheet.pdf)
-- [APA102 数据手册](https://github.com/Xinyuan-LilyGO/T-Dongle-S3/blob/main/datasheet/APA102%202020%20256%206A.pdf)
+- [ST7735 显示屏数据手册](/datasheet/ST7735_Datasheet.pdf)
+- [APA102 数据手册](/datasheet/APA102-2020-256-6A.pdf)
 
 ## 软件开发
 
@@ -136,10 +178,10 @@ QWIIC 接口默认配置为串口功能。若需要作为 I2C 使用，需要为
 
 ## 常见问题
 
-* **Q. 一直无法烧录？**  
+* **Q. 一直无法烧录？**<br>
   A. 按住 BOOT 键并插入电脑 USB 口，使设备进入下载模式。烧录完成后重新插拔上电，正常启动时不要按住 BOOT。
 
-* **Q. QWIIC 可以直接当 I2C 用吗？**  
+* **Q. QWIIC 可以直接当 I2C 用吗？**<br>
   A. QWIIC 默认是串口功能。如需 I2C，需要为外接传感器添加上拉电阻。
 
 ## 版本迭代
@@ -147,3 +189,8 @@ QWIIC 接口默认配置为串口功能。若需要作为 I2C 使用，需要为
 | 版本 | 日期 | 说明 |
 | --- | --- | --- |
 | V1.0 | | 初版发布 |
+
+
+## QWIIC 接口
+
+QWIIC 接口默认配置为串口功能。若需要作为 I2C 使用，需要为外接传感器添加上拉电阻。

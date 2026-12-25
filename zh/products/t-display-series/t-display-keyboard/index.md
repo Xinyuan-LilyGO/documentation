@@ -5,6 +5,7 @@ tags: ESP32, ST7789V, TFT, Keyboard, Wi-Fi, Bluetooth, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-display-keyboard" />
+<SkuBadge sku="K140" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-display-series/t-display-keyboard/index/image/t-display-keyboard-1.jpg', alt: 'T-Display-Keyboard 正面' },
@@ -18,7 +19,10 @@ LILYGO T-Display-Keyboard 是一款手持式 ESP32 开发套件，将 **T-Displa
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -55,6 +59,7 @@ LILYGO T-Display-Keyboard 是一款手持式 ESP32 开发套件，将 **T-Displa
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [PlatformIO](https://platformio.org/)
 
+
 ## 相关视频
 
 <!-- 产品宣传视频和使用教程视频。 -->
@@ -87,21 +92,35 @@ LILYGO T-Display-Keyboard 是一款手持式 ESP32 开发套件，将 **T-Displa
 
 ## 引脚图
 
+<!-- 待核对：请补充权威引脚图。 -->
+
+
+### 引脚映射
+
+
 <!-- GPIO 映射关系表。 -->
 
-### 显示屏 (ST7789V)
+
+#### 显示屏 (ST7789V)
 
 | ST7789V  | MOSI   | SCK    | CS     | DC     | RST    | BL     |
 | :------: | :----: | :----: | :----: | :----: | :----: | :----: |
 | ESP32    | GPIO19 | GPIO18 | GPIO5  | GPIO16 | GPIO23 | GPIO4  |
 
+
+<!-- 待核对：请说明共享总线、电源使能和预留引脚。 -->
 ## 尺寸图
 
 <!-- PCB 和外壳尺寸图。 -->
 
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
+
 ## 原理图
 
-* [T-Display V1.0 原理图](https://github.com/Xinyuan-LilyGO/TTGO-T-Display/blob/master/schematic/ESP32-TFT(6-26).pdf)
+* [T-Display V1.0 原理图](/products/t-display-series/t-display/index/hardware/ESP32-TFT-6-26.pdf)
 
 ## 数据手册
 
@@ -115,8 +134,6 @@ LILYGO T-Display-Keyboard 是一款手持式 ESP32 开发套件，将 **T-Displa
 
 
 ## 常见问题
-
-<!-- 产品勘误和常见问题解答。 -->
 
 ## 版本迭代
 

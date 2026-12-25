@@ -5,6 +5,7 @@ tags: ESP32-S3, SIM7080G, NB-IoT, Cat-M1, GNSS, GPS, IoT, LTE
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-sim7080-s3" />
+<SkuBadge sku="H606" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-sim-series/t-sim7080x-s3/index/image/t-sim7080x-s3-1.jpg', alt: 'T-SIM7080X-S3 正面' },
@@ -20,7 +21,10 @@ LILYGO T-SIM7080X-S3 是一款紧凑型物联网开发板，将 **ESP32-S3** 双
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 说明 |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -61,9 +65,10 @@ LILYGO T-SIM7080X-S3 是一款紧凑型物联网开发板，将 **ESP32-S3** 双
 1. [ESP-IDF](https://www.espressif.com/en/products/sdks/esp-idf)
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 
+
 ## 相关视频
 
-<!-- 产品宣传视频和使用教程视频。 -->
+- [更新 SIM7080G 系列模块固件](https://www.youtube.com/watch?v=lGctqLDGHz4)
 
 ## 主要特性
 
@@ -99,15 +104,86 @@ LILYGO T-SIM7080X-S3 是一款紧凑型物联网开发板，将 **ESP32-S3** 双
 
 ## 引脚图
 
-<!-- GPIO 映射关系表。 -->
+<img src="/products/t-sim-series/t-sim7080x-s3/index/image/t-sim7080x-s3-pinout.jpg" alt="T-SIM7080G-S3 引脚图" width=100%>
+
+### 引脚映射
+
+#### 蜂窝模块
+
+| SIM7080G | PWR    | DTR    | RI    | RXD   | TXD   |
+| :------: | :----: | :----: | :---: | :---: | :---: |
+| ESP32-S3 | GPIO41 | GPIO42 | GPIO3 | GPIO4 | GPIO5 |
+
+#### 电源管理
+
+| AXP2101  | SDA    | SCL   | INT   |
+| :------: | :----: | :---: | :---: |
+| ESP32-S3 | GPIO15 | GPIO7 | GPIO6 |
+
+#### 选配摄像头
+
+| Camera   | RESET  | XCLK  | SIOD  | SIOC  | Y9    | Y8     | Y7     | Y6     | Y5     | Y4     | Y3     | Y2     | VSYNC  | HREF   | PCLK   |
+| :------: | :----: | :---: | :---: | :---: | :---: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO18 | GPIO8 | GPIO2 | GPIO1 | GPIO9 | GPIO10 | GPIO11 | GPIO13 | GPIO21 | GPIO48 | GPIO47 | GPIO14 | GPIO16 | GPIO17 | GPIO12 |
+
+#### TF 卡
+
+| TF       | CMD    | CLK    | DATA0  |
+| :------: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO39 | GPIO38 | GPIO40 |
+
+TF 卡使用 1 位 SD 接口。下列 FSPI 信号是排针的复用功能。
+
+#### UART
+
+| UART     | U0CTS  | U1TXD  | U1RXD  | TXD    | RXD    |
+| :------: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO16 | GPIO17 | GPIO18 | GPIO43 | GPIO44 |
+
+#### 时钟输出
+
+| Clock    | CLK_OUT1 | CLK_OUT2 |
+| :------: | :------: | :------: |
+| ESP32-S3 | GPIO43   | GPIO44   |
+
+#### 电容触摸通道
+
+| Touch    | TOUCH08 | TOUCH03 | TOUCH01 | TOUCH02 |
+| :------: | :-----: | :-----: | :-----: | :-----: |
+| ESP32-S3 | GPIO8   | GPIO3   | GPIO1   | GPIO2   |
+
+#### FSPI（左侧排针）
+
+| FSPI     | HD    | CS0    | D      | CLK    | Q      | WP     |
+| :------: | :---: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO9 | GPIO10 | GPIO11 | GPIO12 | GPIO13 | GPIO14 |
+
+#### FSPI（右侧排针）
+
+| FSPI     | Q      | CLK    | D      |
+| :------: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO37 | GPIO36 | GPIO35 |
+
+摄像头与左侧 FSPI 排针、部分 UART 和触摸通道共用引脚。使用摄像头时，请勿同时启用这些复用功能。
 
 ## 尺寸图
 
 <!-- PCB 和外壳尺寸图。 -->
 
+## 包装清单
+
+- 1 × T-SIM7080-S3
+- 1 × LTE 天线
+- 1 × GPS 天线
+- 1 × 电源线
+- 2 × 排针
+
+
+![包装清单图片 1](/products/t-sim-series/t-sim7080x-s3/index/image/package-contents-1.jpg)
+
 ## 原理图
 
-* [T-SIM7080G 原理图](https://github.com/Xinyuan-LilyGO/LilyGo-T-SIM7080G/blob/master/schematic/T-SIM7080G_Schematic.pdf)
+* [T-SIM7080G 原理图](/products/t-sim-series/t-sim7080x-s3/index/hardware/T-SIM7080G_Schematic.pdf)
 
 ## 数据手册
 
@@ -119,9 +195,14 @@ LILYGO T-SIM7080X-S3 是一款紧凑型物联网开发板，将 **ESP32-S3** 双
 
 ## 常见问题
 
-- **SIM 卡未检测到：** 请在上电前插入 SIM 卡；SIM7080G 启动后热插卡将无法识别。
-- **关闭设备：** 长按 PWRKEY 6 秒关机；按下 128 ms 开机。
-- **GPIO 35–37 不可用：** 这些引脚已被 Octal SPI PSRAM 内部占用。
+* **Q. 为什么检测不到 SIM 卡？**<br>
+  A. 请在上电前插入 SIM 卡。SIM7080G 启动后热插卡将无法识别。
+
+* **Q. 如何关闭设备？**<br>
+  A. 长按 `PWRKEY` 6 秒关机，按下 128 ms 开机。
+
+* **Q. GPIO35–37 可以使用吗？**<br>
+  A. 不可以。这些引脚已被 Octal SPI PSRAM 内部占用。
 
 ## 版本迭代
 

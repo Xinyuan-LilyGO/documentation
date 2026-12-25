@@ -4,7 +4,8 @@ show_source: false
 tags: ESP32-Pico-D4, LoRa, TCXO, OLED, IoT
 ---
 
-# {{ $frontmatter.title }}
+# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t3-tcxo?variant=44851616972981" />
+<SkuBadge sku="Q442" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t3-series/t3-txco/index/image/t3-txco-1.jpg', alt: 'T3-TXCO 正面图' },
@@ -18,7 +19,10 @@ LILYGO LORA32 TCXO 是一款基于 ESP32-Pico-D4 的 LoRa 无线通信开发板�
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :------ | :----------------: | :-----: | :---------- |
@@ -62,9 +66,12 @@ LILYGO LORA32 TCXO 是一款基于 ESP32-Pico-D4 的 LoRa 无线通信开发板�
 3. [VS Code](https://code.visualstudio.com/)
 4. [Micropython](https://micropython.org/)
 
-## 视频
 
-## 主要特点
+## 相关视频
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 主要特性
 
 - ESP32-Pico-D4：4MB Flash，2MB PSRAM，Wi-Fi + 蓝牙 4.2 + BLE
 - SX1276 LoRa（868/915MHz），TCXO 温度补偿晶振（±0.5ppm，-40°C~+85°C）
@@ -108,30 +115,50 @@ LILYGO LORA32 TCXO 是一款基于 ESP32-Pico-D4 的 LoRa 无线通信开发板�
 
 ### 引脚映射
 
-| 名称 | GPIO | 可用 |
-| :-- | :--: | :--: |
-| OLED (SSD1306) SDA | 21 | ❌ |
-| OLED (SSD1306) SCL | 22 | ❌ |
-| SD CS | 13 | ❌ |
-| SD MOSI | 15 | ❌ |
-| SD MISO | 2 | ❌ |
-| SD SCK | 14 | ❌ |
-| LoRa (SX1276) SCK | 5 | ❌ |
-| LoRa (SX1276) MISO | 19 | ❌ |
-| LoRa (SX1276) MOSI | 27 | ❌ |
-| LoRa (SX1276) RESET | 23 | ❌ |
-| LoRa (SX1276) DIO0 | 26 | ❌ |
-| LoRa (SX1276) DIO1 | 32 | ❌ |
-| LoRa (SX1276) CS | 7 | ❌ |
-| LoRa (SX1276) TCXO EN | 12 | ❌ |
-| Battery ADC | 35 | ❌ |
-| 板载 LED | 25 | ❌ |
+#### OLED 显示屏
+
+| SSD1306       | SDA    | SCL    | RST   |
+| :-----------: | :----: | :----: | :---: |
+| ESP32-PICO-D4 | GPIO21 | GPIO22 | GPIO4 |
+
+#### TF 卡
+
+| TF            | CS     | MOSI   | MISO  | SCK    |
+| :-----------: | :----: | :----: | :---: | :----: |
+| ESP32-PICO-D4 | GPIO13 | GPIO15 | GPIO2 | GPIO14 |
+
+#### LoRa
+
+| SX1276        | SCK   | MISO   | MOSI   | RST    | DIO0   | DIO1   | CS     | TCXO EN    |
+| :-----------: | :---: | :----: | :----: | :----: | :----: | :----: | :----: | :--------: |
+| ESP32-PICO-D4 | GPIO5 | GPIO19 | GPIO27 | GPIO23 | GPIO26 | GPIO32 | GPIO18 | **GPIO12** |
+
+初始化 LoRa 模块前，须将 **GPIO12 置为高电平**，开启 TCXO。
+
+#### 电池检测
+
+| Battery       | ADC    |
+| :-----------: | :----: |
+| ESP32-PICO-D4 | GPIO35 |
+
+#### 板载 LED
+
+| LED           | LED    |
+| :-----------: | :----: |
+| ESP32-PICO-D4 | GPIO25 |
 
 ## 尺寸图
 
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
+
 ## 原理图
 
-* [T3-TXCO V3.0 原理图](https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/schematic/T3_V3.0.pdf)
+* [T3-TXCO V3.0 原理图](/products/t3-series/t3-txco/index/hardware/T3_V3.0.pdf)
 
 ## 数据手册
 
@@ -152,20 +179,20 @@ LILYGO LORA32 TCXO 是一款基于 ESP32-Pico-D4 的 LoRa 无线通信开发板�
 
 ## 常见问题
 
-* **Q. 如何调节外接天线电阻？**  
-  A. 参考下图调整电阻方向：  
-  <img src="/products/t3-series/t3-txco/index/image/t3-txco-4.jpg" alt="天线电阻调节" width=60%>
+* **Q. 如何调节外接天线电阻？**<br>
+  A. 参考下图调整电阻方向：<br>
+  <img src="/products/t3-series/t3-txco/index/image/t3-txco-4.jpg" alt="天线电阻调节" width=100%>
 
-* **Q. TCXO 相比普通晶振有什么优势？**  
+* **Q. TCXO 相比普通晶振有什么优势？**<br>
   A. TCXO（温度补偿晶振）在温度变化时能保持更高的频率稳定性，适合环境温度变化大的应用场景。
 
-* **Q. 支持哪些供电方式？**  
+* **Q. 支持哪些供电方式？**<br>
   A. 支持 USB Type-C、3.7V 锂电池和太阳能输入，可通过电池开关切换。
 
-* **Q. 为什么板子烧录失败？**  
+* **Q. 为什么板子烧录失败？**<br>
   A. 请按住 "BOOT" 按键同时按 "RST" 按键，释放 "RST" 后进入下载模式重新烧录。
 
-## 版本历史
+## 版本迭代
 
 | Version | Update date | Update description |
 | :-----: | :---------: | :---------------- |

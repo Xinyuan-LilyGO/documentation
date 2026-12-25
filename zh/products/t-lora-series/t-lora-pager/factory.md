@@ -115,14 +115,14 @@ T-Lora Pager 主要通过**旋转编码器**和 **QWERTY 键盘**操作。
 1. 在设置页面，选择一个**昵称**和一个 **ESP-NOW 信道**，然后按 **Start**。（如果 Wi-Fi
    已连接，信道会锁定为 Wi-Fi 信道。）
 
-    ![](/products/t-lora-series/t-lora-pager/factory/image/walkie_setup.jpg)
+![T-LoRaPager 对讲设置界面](/products/t-lora-series/t-lora-pager/factory/image/walkie_setup.jpg)
 
 2. 在通话页面，附近的 Pager 会自动出现在 **Contacts** 列表中。
 
 3. **按住**麦克风按钮（PTT）讲话；**松开**收听。状态会显示 *TALKING / RECEIVING / IDLE*
    以及当前正在通话的人。
 
-    ![](/products/t-lora-series/t-lora-pager/factory/image/walkie_talking.jpg)
+![T-LoRaPager 对讲界面](/products/t-lora-series/t-lora-pager/factory/image/walkie_talking.jpg)
 
 ### GPS
 

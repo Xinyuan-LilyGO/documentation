@@ -4,7 +4,8 @@ show_source: false
 tags: ESP32-S3, CC1101, Sub-GHz, NFC, PN532, IoT
 ---
 
-# {{ $frontmatter.title }}
+# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-embed" />
+<SkuBadge sku="K230" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-embed-series/t-embed-cc1101/index/image/t-embed-cc1101-1.jpg', alt: 'T-Embed CC1101 front view' },
@@ -18,7 +19,10 @@ LILYGO T-Embed CC1101 is a highly integrated IoT development board based on **ES
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -65,9 +69,14 @@ LILYGO T-Embed CC1101 is a highly integrated IoT development board based on **ES
 1. [ESP-IDF](https://www.espressif.com/en/products/sdks/esp-idf)
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 
-## Video
 
-[T-Embed CC1101 screen replacement](https://www.youtube.com/watch?v=CTUad0YVT5Y)
+## Related Videos
+
+- [Getting started with T-Embed CC1101](https://www.youtube.com/watch?v=U06XI1wtp4U)
+- [How to flash Bruce firmware on T-Embed CC1101](https://www.youtube.com/watch?v=xu8ZPNcjuuM)
+- [T-Embed CC1101 power consumption test after shutdown](https://www.youtube.com/watch?v=8J03Y1oc6NE)
+- [T-Embed CC1101 screen replacement](https://www.youtube.com/watch?v=CTUad0YVT5Y)
+- [External antenna modification for T-Embed CC1101 Plus](https://www.youtube.com/watch?v=Gcck92icI88)
 
 ## Key Features
 
@@ -81,7 +90,7 @@ LILYGO T-Embed CC1101 is a highly integrated IoT development board based on **ES
 - BQ25896 + BQ27220 battery management, 1300 mAh Li-Po
 - 2 × QWIIC interfaces
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -101,17 +110,104 @@ LILYGO T-Embed CC1101 is a highly integrated IoT development board based on **ES
 | Expansion | 2 × QWIIC |
 | Dimensions | 97.5 × 39 × 31 mm |
 
-## Pin Diagram
+## Pinout
 
 <img src="/products/t-embed-series/t-embed-cc1101/index/image/t-embed-cc1101-en.jpg" alt="T-Embed CC1101 pin diagram" width=100%>
 
-## Dimension Diagram
+### Pin Mapping
+
+#### Radio Transceiver
+
+| CC1101   | CS     | SCK    | MOSI  | MISO   | LORA_GPIO2 | LORA_GPIO0 | SW1    | SW0    |
+| :------: | :----: | :----: | :---: | :----: | :--------: | :--------: | :----: | :----: |
+| ESP32-S3 | GPIO12 | GPIO11 | GPIO9 | GPIO10 | GPIO38     | GPIO3      | GPIO47 | GPIO48 |
+
+#### Display
+
+| ST7789V  | BL     | DC     | CS     | CLK    | MOSI  | RES    |
+| :------: | :----: | :----: | :----: | :----: | :---: | :----: |
+| ESP32-S3 | GPIO21 | GPIO16 | GPIO41 | GPIO11 | GPIO9 | GPIO40 |
+
+#### TF Card
+
+| TF       | CS     | SCK    | MOSI  | MISO   |
+| :------: | :----: | :----: | :---: | :----: |
+| ESP32-S3 | GPIO13 | GPIO11 | GPIO9 | GPIO10 |
+
+The CC1101, display and TF card share the SPI clock and MOSI. Their CS pins are GPIO12, GPIO41 and GPIO13 respectively. The LORA prefix in the diagram labels CC1101 signals.
+
+#### RGB LED
+
+| WS2812   | DATA   |
+| :------: | :----: |
+| ESP32-S3 | GPIO14 |
+
+#### Infrared
+
+| IR       | EN    | RX    |
+| :------: | :---: | :---: |
+| ESP32-S3 | GPIO2 | GPIO1 |
+
+#### Microphone
+
+| Microphone | DATA   | CLK    |
+| :--------: | :----: | :----: |
+| ESP32-S3   | GPIO42 | GPIO39 |
+
+#### Speaker
+
+| I2S      | BCLK   | WCLK   | DOUT  |
+| :------: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO46 | GPIO40 | GPIO7 |
+
+The diagram labels GPIO40 as both display RES and speaker WCLK. Check the wiring on your revision before using both.
+
+#### Rotary Encoder
+
+| Encoder  | A     | B     | Button / BOOT |
+| :------: | :---: | :---: | :-----------: |
+| ESP32-S3 | GPIO4 | GPIO5 | GPIO0         |
+
+#### Button
+
+| Button   | Key   |
+| :------: | :---: |
+| ESP32-S3 | GPIO6 |
+
+#### NFC
+
+| PN532    | SDA   | SCL    | RF_RES | IRQ    |
+| :------: | :---: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO8 | GPIO18 | GPIO45 | GPIO17 |
+
+#### QWIIC (I2C)
+
+| QWIIC    | SDA   | SCL    |
+| :------: | :---: | :----: |
+| ESP32-S3 | GPIO8 | GPIO18 |
+
+This connector shares the I2C bus with the PN532.
+
+#### QWIIC (UART)
+
+| QWIIC    | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
 
 ## Schematic
 
-* [T-Embed-CC1101 V1.0 Schematic](https://github.com/Xinyuan-LilyGO/T-Embed-CC1101/blob/master/hardware/T-Embed-CC1101%20V1.0%2024-07-29.pdf)
+* [T-Embed-CC1101 V1.0 Schematic](/products/t-embed-series/t-embed-cc1101/index/hardware/T-Embed-CC1101-V1.0-24-07-29.pdf)
 
-## Datasheet
+## Datasheets
 
 * [PN532](/datasheet/PN532_C1.pdf)
 * [BQ25896](/datasheet/bq25896.pdf)
@@ -135,7 +231,7 @@ LILYGO T-Embed CC1101 is a highly integrated IoT development board based on **ES
 
 ## FAQ
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |

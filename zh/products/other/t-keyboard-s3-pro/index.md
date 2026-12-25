@@ -5,6 +5,8 @@ tags: ESP32-S3, Keyboard, Mechanical, RGB, Multi-screen
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-keyboard-s3-pro" />
+<SkuBadge sku="H734" />
+<SkuBadge sku="H734-01" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/other/t-keyboard-s3-pro/index/image/t-keyboard-s3-pro-1.jpg', alt: 'T-Keyboard S3 Pro 正面图' },
@@ -16,13 +18,16 @@ tags: ESP32-S3, Keyboard, Mechanical, RGB, Multi-screen
 
 ## 概述
 
-T-Keyboard S3 Pro 是一款基于**双 MCU 架构**（ESP32-S3-WROOM-1 + STM32G030F6P6）的高端可编程键盘。核心亮点包括 **4 块 0.85 英寸 GC9107 TFT LCD 屏幕**（128×128）、4 个热插拔机械按键、**WS2812C RGB** 灯效、旋转编码器、2 × QWIIC 以及 4 × 磁吸扩展接口（最多支持 6 个从机）。ESP32-S3 负责图形渲染与 Wi-Fi 通信，STM32 确保低延迟按键输入。**尺寸：164 × 46 × 42 mm。**
+T-Keyboard S3 Pro 是一款基于**双 MCU 架构**（ESP32-S3-WROOM-1 + STM32G030F6P6）的可编程键盘，主机通过 USB Type-C 供电，可用于自定义快捷键和媒体控制。主机配备 **4 块 0.85 英寸 GC9107 TFT LCD 屏幕**（128×128）、4 个热插拔机械按键、**WS2812C RGB** 灯效、旋转编码器、2 个 QWIIC 接口和 4 个磁吸扩展接口。通过磁吸接口最多可连接 6 台设备（含主机）。ESP32-S3 负责图形渲染与 Wi-Fi 通信，STM32 负责低延迟按键输入。**尺寸为 164 × 46 × 42 mm。**
 
 ## 快速开始
 
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
 > **推荐：** 使用 [T-Keyboard-S3-Pro-Library](library) 统一驱动显示屏、按键、RGB 灯和编码器，无需手动配置引脚。详见 [Library 使用指南](library)，包含安装说明、快速入门和完整 API 参考。
 
-### 示例支持
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -76,9 +81,13 @@ T-Keyboard S3 Pro 是一款基于**双 MCU 架构**（ESP32-S3-WROOM-1 + STM32G0
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. STM32CubeMX + ARM Keil μVision5（用于 STM32 协处理器）
 
-## 视频
 
-## 主要特点
+## 相关视频
+
+- [T-Keyboard S3 Pro 可编程键盘介绍](https://www.youtube.com/watch?v=SFlroZCgJVw)
+- [自定义 T-Keyboard S3 Pro 按键](https://www.youtube.com/watch?v=jZla6naLzik)
+
+## 主要特性
 
 - ESP32-S3-WROOM-1 (R8) @ 240 MHz，16 MB Flash，8 MB OPI PSRAM，Wi-Fi + 蓝牙 5.0
 - 4 × 0.85 英寸 GC9107 TFT（128×128），4 × 热插拔机械按键，WS2812C RGB
@@ -109,31 +118,78 @@ T-Keyboard S3 Pro 是一款基于**双 MCU 架构**（ESP32-S3-WROOM-1 + STM32G0
 
 <img src="/products/other/t-keyboard-s3-pro/index/image/t-keyboard-s3-pro-zh.jpg" alt="T-Keyboard S3 Pro 引脚图" width=100%>
 
-### ESP32-S3 引脚映射
+### 引脚映射
 
-| 名称 | GPIO |
-| :--: | :--: |
-| I2C1 SDA | IO42 |
-| I2C1 SCL | IO2 |
-| I2C2 SDA（外扩） | IO6 |
-| I2C2 SCL（外扩） | IO7 |
-| LCD MOSI | IO40 |
-| LCD SCLK | IO41 |
-| LCD DC | IO39 |
-| LCD RST | IO38 |
-| LCD BL | IO1 |
-| 编码器 A | IO4 |
-| 编码器 B | IO5 |
-| 编码器按键 | IO0 |
+#### STM32协处理器
+
+| STM32从机 | I2C SDA | I2C SCL |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO42 | GPIO2 |
+
+#### 屏幕
+
+| GC9107 | LCD MOSI | LCD SCLK | LCD DC | LCD RST | LCD BL | LCD CS1 | LCD CS2 | LCD CS3 | LCD CS4 | LCD CS5 |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO40 | GPIO41 | GPIO39 | GPIO38 | GPIO1 |     |     |     |     |     |
+| STM32    |       |       |       |       |       | PA4    | PA11    | PB0    | PA6    | PA5    |
+
+各屏幕共用 MOSI、SCLK、DC、RST 和 BL 信号，因此会同时复位。STM32 通过独立的 CS 信号选择要刷新的屏幕。主机的第 5 个屏幕位置安装了旋转编码器。
+
+#### KEY
+
+| KEY      | KEY1   | KEY2   | KEY3   | KEY4   | KEY5   |
+| :------: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 |        |        |        |        | GPIO0  |
+| STM32    | PA1    | PA0    | PC15   | PB4    | PA12   |
+
+主机的 KEY5 是编码器按键，同时用作 ESP32-S3 的 BOOT 键。读取按键时需**启用内部上拉**。
+
+#### 编码器
+
+| 编码器 | A | B |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO4 | GPIO5 |
+
+#### RGB LED
+
+| WS2812 | DATA |
+| :------: | :----: |
+| STM32 | PA7 |
+
+#### QWIIC(UART)
+
+| QWIIC | TX | RX |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+#### QWIIC(I2C)
+
+| QWIIC | SDA | SCL |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO6 | GPIO7 |
 
 ## 尺寸图
 
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+- T-Keyboard S3 Pro
+  - 1 × T-Keyboard S3 Pro
+  - 1 × USB Type-C 数据线，1 m，180° 可旋转
+
+  ![T-Keyboard S3 Pro 主机和 USB Type-C 数据线](/products/other/t-keyboard-s3-pro/index/image/package-contents-1.jpg)
+
+- Slave Keyboard
+
+  ![带有 5 个屏幕按键的从机键盘](/products/other/t-keyboard-s3-pro/index/image/package-contents-2.jpg)
+
 ## 原理图
 
-* [T-Keyboard-S3-Pro MCU V1.1](https://github.com/Xinyuan-LilyGO/T-Keyboard-S3-Pro/blob/main/project/SCH_T-Keyboard-S3-Pro_MCU_V1.1.pdf)
-* [T-Keyboard-S3-Pro Keyboard V1.1](https://github.com/Xinyuan-LilyGO/T-Keyboard-S3-Pro/blob/main/project/SCH_T-Keyboard-S3-Pro_Keyboard_V1.1.pdf)
-* [T-Keyboard-S3-Pro Magnet Female V1.0](https://github.com/Xinyuan-LilyGO/T-Keyboard-S3-Pro/blob/main/project/SCH_T-Keyboard-S3-Pro_Magnet_Female_V1.0.pdf)
-* [T-Keyboard-S3-Pro Magnet Male V1.0](https://github.com/Xinyuan-LilyGO/T-Keyboard-S3-Pro/blob/main/project/SCH_T-Keyboard-S3-Pro_Magnet_Male_V1.0.pdf)
+* [T-Keyboard-S3-Pro MCU V1.1](/products/other/t-keyboard-s3-pro/index/hardware/SCH_T-Keyboard-S3-Pro_MCU_V1.1.pdf)
+* [T-Keyboard-S3-Pro Keyboard V1.1](/products/other/t-keyboard-s3-pro/index/hardware/SCH_T-Keyboard-S3-Pro_Keyboard_V1.1.pdf)
+* [T-Keyboard-S3-Pro Magnet Female V1.0](/products/other/t-keyboard-s3-pro/index/hardware/SCH_T-Keyboard-S3-Pro_Magnet_Female_V1.0.pdf)
+* [T-Keyboard-S3-Pro Magnet Male V1.0](/products/other/t-keyboard-s3-pro/index/hardware/SCH_T-Keyboard-S3-Pro_Magnet_Male_V1.0.pdf)
 
 ## 数据手册
 
@@ -166,7 +222,7 @@ T-Keyboard S3 Pro 是一款基于**双 MCU 架构**（ESP32-S3-WROOM-1 + STM32G0
 * **Q. 双 MCU 架构有什么优势？**
   A. ESP32-S3 处理复杂的图形界面和无线通信，STM32 负责实时输入处理，确保低延迟的按键响应。
 
-## 版本历史
+## 版本迭代
 
 | 版本 | 发布日期 | 更新说明 |
 | :-----: | :----------: | :----------------: |

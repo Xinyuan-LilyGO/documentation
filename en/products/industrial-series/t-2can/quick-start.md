@@ -85,7 +85,7 @@ Open `platformio.ini`, uncomment the `default_envs` line for the desired example
 
 ---
 
-## Examples
+## Example Applications
 
 | Example | Description |
 | :-----: | :---------- |

@@ -5,6 +5,7 @@ tags: ESP32, WROVER, Wi-Fi, Bluetooth, MicroPython, IoT, General Purpose
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/en-us/products/t7-v1-3-mini-32-esp32" />
+<SkuBadge sku="H201" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t7-series/t7/index/image/t7-1.jpg', alt: 'T7 front view' },
@@ -18,11 +19,18 @@ LILYGO T7 (Mini32) is a compact general-purpose ESP32-WROVER development board. 
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
 | [TTGO-T7-Demo](https://github.com/LilyGO/TTGO-T7-Demo) | ✓ | | GPIO, PSRAM, Wi-Fi examples |
+
+### PlatformIO
+
+<!-- Pending verification: add the PlatformIO configuration or mark this platform not applicable. -->
 
 ### Arduino
 
@@ -36,6 +44,15 @@ LILYGO T7 (Mini32) is a compact general-purpose ESP32-WROVER development board. 
 | Flash Size | **4MB (32Mb)** or **16MB (128Mb)** |
 | Partition Scheme | **Huge APP (3MB No OTA/1MB SPIFFS)** |
 | PSRAM | **Enabled** |
+
+### Development Platforms
+
+<!-- Pending verification: list supported development platforms or mark them not applicable. -->
+
+
+## Related Videos
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Key Features
 
@@ -58,9 +75,65 @@ LILYGO T7 (Mini32) is a compact general-purpose ESP32-WROVER development board. 
 | USB Serial | CH9102 |
 | Dimensions | 40 × 31 mm |
 
-## Software Libraries
+## Pinout
+
+<img src="/products/t7-series/t7/index/image/t7-1.jpg" alt="T7 V1.3 board silkscreen pin labels" width=100%>
+
+### Pin Mapping
+
+Orient V1.3 as in the front view, with USB at the bottom. Read each column from top to bottom. Numbers on the silkscreen are shown as GPIO numbers. Other labels follow the silkscreen, with NC indicating an unconnected pin.
+
+#### Left Header (Outer Column)
+
+| Left outer | 1     | 2     | 3     | 4      | 5      | 6      | 7     | 8     | 9     | 10    |
+| :--------: | :---: | :---: | :---: | :----: | :----: | :----: | :---: | :---: | :---: | :---: |
+| ESP32      | GND   | NC    | VN    | GPIO35 | GPIO33 | GPIO34 | TMS   | NC    | SD2   | CMD   |
+
+#### Left Header (Inner Column)
+
+| Left inner | 1     | 2     | 3      | 4      | 5      | 6      | 7     | 8     | 9     | 10    |
+| :--------: | :---: | :---: | :----: | :----: | :----: | :----: | :---: | :---: | :---: | :---: |
+| ESP32      | RST   | VP    | GPIO26 | GPIO18 | GPIO19 | GPIO23 | GPIO5 | 3V3   | TCK   | SD3   |
+
+#### Right Header (Inner Column)
+
+| Right inner | 1     | 2     | 3      | 4      | 5      | 6      | 7     | 8     | 9     | 10    |
+| :---------: | :---: | :---: | :----: | :----: | :----: | :----: | :---: | :---: | :---: | :---: |
+| ESP32       | TXD   | RXD   | GPIO22 | GPIO21 | GPIO17 | GPIO16 | GND   | 5V    | TDO   | SD0   |
+
+#### Right Header (Outer Column)
+
+| Right outer | 1     | 2      | 3      | 4      | 5     | 6     | 7     | 8     | 9     | 10    |
+| :---------: | :---: | :----: | :----: | :----: | :---: | :---: | :---: | :---: | :---: | :---: |
+| ESP32       | GND   | GPIO27 | GPIO25 | GPIO32 | TDI   | GPIO4 | GPIO0 | GPIO2 | SD1   | CLK   |
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+- 1 × TTGOT7 Mini32 V1.3 Development Board
+- 2 × Long female pins
+- 4 × Short female pins
+- 2 × pins
+
+![T7 V1.3 Mini32 package contents](/products/t7-series/t7/index/image/t7-package.jpg)
+
+
+## Schematic
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Datasheets
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Software Development
 
 * [TTGO-T7-Demo GitHub Repository](https://github.com/LilyGO/TTGO-T7-Demo)
+
+## FAQ
 
 ## Changelog
 

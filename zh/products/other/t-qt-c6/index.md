@@ -5,6 +5,9 @@ tags: ESP32-C6, Wearable, TFT, IMU, QWIIC
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-qt-c6" />
+<SkuBadge sku="H714" />
+<SkuBadge sku="H714-01" />
+<SkuBadge sku="H714-02" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/other/t-qt-c6/index/image/t-qt-c6-1.jpg', alt: 'T-QT C6 正面图' },
@@ -18,7 +21,10 @@ LILYGO T-QT-C6 是基于 ESP32-C6-MINI-1U 微控制器的智能可穿戴开发�
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | 描述 |
 | :------ | :----------------: | :---------- |
@@ -29,7 +35,7 @@ LILYGO T-QT-C6 是基于 ESP32-C6-MINI-1U 微控制器的智能可穿戴开发�
 | [IMU](https://github.com/Xinyuan-LilyGO/T-QT-C6/tree/master/examples/IMU) | ✓ | 六轴 IMU 示例 |
 | [IMU_Level](https://github.com/Xinyuan-LilyGO/T-QT-C6/tree/master/examples/IMU_Level) | ✓ | IMU 水平仪示例 |
 | [Battery_Voltage](https://github.com/Xinyuan-LilyGO/T-QT-C6/tree/master/examples/Battery_Voltage) | ✓ | 电池电量检测 |
-| [Breathing_Light](https://github.com/Xinyuan-LilyGO/T-QT-C6/tree/arduino-esp32-libs_V3.0.2/examples/Breathing_Light) | ✓ | 呼吸灯示例 |
+| [Breathing_Light](https://github.com/Xinyuan-LilyGO/T-QT-C6/tree/main/examples/Breathing_Light) | ✓ | 呼吸灯示例 |
 | [Deep_Sleep](https://github.com/Xinyuan-LilyGO/T-QT-C6/tree/master/examples/Deep_Sleep) | ✓ | 深度睡眠（约 172µA） |
 | [Light_Sleep](https://github.com/Xinyuan-LilyGO/T-QT-C6/tree/master/examples/Light_Sleep) | ✓ | 轻度睡眠（约 517µA） |
 | [SGM41562](https://github.com/Xinyuan-LilyGO/T-QT-C6/tree/master/examples/SGM41562) | ✓ | 电源管理芯片（V1.2） |
@@ -64,9 +70,12 @@ LILYGO T-QT-C6 是基于 ESP32-C6-MINI-1U 微控制器的智能可穿戴开发�
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [Micropython](https://micropython.org/)
 
-## 视频
 
-## 主要特点
+## 相关视频
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 主要特性
 
 - ESP32-C6-MINI-1U：4MB Flash，Wi-Fi 6 + 蓝牙 5.0 (LE)
 - 0.85 英寸 GC9107 TFT LCD（128×128px），CST816T 电容触摸
@@ -76,7 +85,7 @@ LILYGO T-QT-C6 是基于 ESP32-C6-MINI-1U 微控制器的智能可穿戴开发�
 
 ## 产品参数
 
-<img src="/products/other/t-qt-c6/index/image/t-qt-c6-info-zh.jpg" alt="T-QT C6 概述图" width=80%>
+<img src="/products/other/t-qt-c6/index/image/t-qt-c6-info-zh.jpg" alt="T-QT C6 概述图" width=100%>
 
 | 组件 | 描述 |
 | :--: | :--: |
@@ -95,14 +104,6 @@ LILYGO T-QT-C6 是基于 ESP32-C6-MINI-1U 微控制器的智能可穿戴开发�
 | 按键 | RESET + BOOT |
 | 尺寸 | 33×24×44.5mm |
 
-## 功耗参考
-
-| 硬件版本 | 模式 / 测试固件 | 电流 |
-| :-- | :-- | :-- |
-| T-QT-C6 V1.2 | 浅睡眠 | 553 µA |
-| T-QT-C6 V1.2 | 深度睡眠 | 170 µA |
-
-> 数据在电池输入端使用官方睡眠测试固件测得，详见 [T-QT-C6 V1.2 功耗测试报告](https://github.com/Xinyuan-LilyGO/T-QT-C6/blob/arduino-esp32-libs_V3.0.2/relevant_test/PowerConsumptionTestLog_%5BT-QT-C6_V1.2%5D_20241122.pdf)。V1.0-V1.1 使用不同的 PMU，结果可能不同。
 
 ## 引脚图
 
@@ -110,32 +111,76 @@ LILYGO T-QT-C6 是基于 ESP32-C6-MINI-1U 微控制器的智能可穿戴开发�
 
 ### 引脚映射
 
-| 名称 | GPIO |
-| :-- | :--: |
-| TFT MOSI | IO15 |
-| TFT SCLK | IO18 |
-| TFT RST | IO20 |
-| TFT BL | IO2 |
-| TFT CS | IO14 |
-| TFT DC | IO19 |
-| 触摸 SDA / PMU SDA / IMU SDA | IO21 |
-| 触摸 SCL / PMU SCL / IMU SCL | IO22 |
-| 触摸 RST | IO23 |
-| 触摸 INT / 睡眠唤醒 | IO7 |
-| IMU 地址选择 | IO3 |
-| IMU INT1 / INT2 | IO0 / IO1 |
-| PMU INT（V1.2） | IO4 |
-| 电池 ADC | IO6 |
-| 电池测量控制 | IO8 |
-| 呼吸灯 | IO9 |
+#### 屏幕
 
-> 详细引脚定义请参考原理图。
+| GC9107   | MOSI   | SCLK   | RST    | BL    | CS     | DC     |
+| :------: | :----: | :----: | :----: | :---: | :----: | :----: |
+| ESP32-C6 | GPIO15 | GPIO18 | GPIO20 | GPIO2 | GPIO14 | GPIO19 |
+
+#### 触摸
+
+| CST816T  | SDA    | SCL    | RST    | INT   |
+| :------: | :----: | :----: | :----: | :---: |
+| ESP32-C6 | GPIO21 | GPIO22 | GPIO23 | GPIO7 |
+
+触摸控制器、充电芯片和选配电池背板上的 IMU 共用 I2C 总线。
+
+#### 电池检测
+
+| Battery  | CTRL  | ADC   |
+| :------: | :---: | :---: |
+| ESP32-C6 | GPIO8 | GPIO6 |
+
+#### 呼吸灯
+
+| LED      | DATA  |
+| :------: | :---: |
+| ESP32-C6 | GPIO9 |
+
+#### 惯性传感器（V1.1–V1.2）
+
+| LSM6DSLTR | SDA    | SCL    | INT1  | INT2  | SA0/EN |
+| :-------: | :----: | :----: | :---: | :---: | :----: |
+| ESP32-C6  | GPIO21 | GPIO22 | GPIO0 | GPIO1 | GPIO3  |
+
+使用电池背板 V1.1 时，GPIO3 用于选择 I2C 地址。V1.2 将 GPIO3 用作 **IMU 使能**。
+
+#### 充电管理（主板 V1.0–V1.1）
+
+| ETA4662  | SDA    | SCL    |
+| :------: | :----: | :----: |
+| ESP32-C6 | GPIO21 | GPIO22 |
+
+#### 充电管理（主板 V1.2）
+
+| SGM41562 | SDA    | SCL    | INT   |
+| :------: | :----: | :----: | :---: |
+| ESP32-C6 | GPIO21 | GPIO22 | GPIO4 |
 
 ## 尺寸图
 
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+### T-QT C6（H714）
+
+- 1 × T-Qt-C6
+- 1 × 电源线（PH1.25）
+- 1 × 4 针双排 1.27 mm 排针
+
+[![T-QT C6 包装清单](/products/other/t-qt-c6/index/image/package-contents-1.jpg)](https://cdn.shopify.com/s/files/1/0617/7190/7253/files/LILYGO-TQT-C6.jpg?v=1734339048)
+
+### T-QT C6 With Ring（H714-01）
+
+该版本附带 200mAh 电池
+
+[![T-QT C6 With Ring 包装清单](/products/other/t-qt-c6/index/image/package-contents-2.jpg)](https://cdn.shopify.com/s/files/1/0617/7190/7253/files/LILYGO-T-QT-C6_2.jpg?v=1761550240)
+
 ## 原理图
 
-* [T-QT-C6 V1.2 原理图](https://github.com/Xinyuan-LilyGO/T-QT-C6/blob/master/project/T-QT-C6_V1.2)
+* [T-QT-C6 V1.2 主控原理图](/products/other/t-qt-c6/index/hardware/T-QT-C6_MCU_V1.2.pdf)
+* [T-QT-C6 V1.1 电池原理图](/products/other/t-qt-c6/index/hardware/T-QT-C6_Battery_V1.1.pdf)
 
 ## 数据手册
 
@@ -155,23 +200,37 @@ LILYGO T-QT-C6 是基于 ESP32-C6-MINI-1U 微控制器的智能可穿戴开发�
 
 ## 常见问题
 
-* **Q. T-QT C6 的主要应用场景是什么？**  
+* **Q. T-QT C6 的主要应用场景是什么？**<br>
   A. 专为智能可穿戴设备设计，适用于运动监测、健康追踪、智能戒指和便携式交互设备等场景。
 
-* **Q. 如何连接外部传感器？**  
+* **Q. 如何连接外部传感器？**<br>
   A. 通过板载 QWIIC 4pin 接口快速连接兼容传感器模块，也可通过 2×7 扩展 IO 接口连接其他外设。
 
-* **Q. 如何实现低功耗运行？**  
+* **Q. 如何实现低功耗运行？**<br>
   A. V1.2 官方实测深度睡眠约 170 µA、浅睡眠约 553 µA。V1.0-V1.1 使用不同的 PMU，结果可能不同。
 
-* **Q. V1.0/V1.1 和 V1.2 有什么区别？**  
+* **Q. V1.0/V1.1 和 V1.2 有什么区别？**<br>
   A. V1.2 将电源管理芯片更换为 SGM41562（原为 ETA4662），稳定性更好；电池背板 V1.2 改用 2pin 1.25mm 间距引脚座连接，提高系统稳定性。
 
-## 版本历史
+## 版本迭代
 
 | Version | Update date | Update description |
 | :-----: | :---------: | :---------------- |
-| T-QT-C6_MCU_V1.0 | 2023-12-20 | 初始版本 |
-| T-QT-C6_MCU_V1.1 | 2024-03-27 | 新增电池背板支持 |
-| T-QT-C6_MCU_V1.2 | 2024-06-13 | 电源管理芯片改为 SGM41562 |
 | T-QT-C6_Battery_V1.2 | 2025-08-11 | 背板改用 2pin 1.25mm 电池座，提高稳定性 |
+| T-QT-C6_MCU_V1.2 | 2024-06-13 | 电源管理芯片改为 SGM41562 |
+| T-QT-C6_MCU_V1.1 | 2024-03-27 | 新增电池背板支持 |
+| T-QT-C6_MCU_V1.0 | 2023-12-20 | 初始版本 |
+
+
+## SKU 配置
+
+**T-QT C6 With Ring** 版本（SKU `H714-01`）附带 200mAh 电池，详细信息请参考[商品页面](https://lilygo.cc/products/t-qt-c6?variant=44907529666741)。
+
+## 功耗参考
+
+| 硬件版本 | 模式 / 测试固件 | 电流 |
+| :-- | :-- | :-- |
+| T-QT-C6 V1.2 | 浅睡眠 | 553 µA |
+| T-QT-C6 V1.2 | 深度睡眠 | 170 µA |
+
+> 数据在电池输入端使用官方睡眠测试固件测得，详见 [T-QT-C6 V1.2 功耗测试报告](https://github.com/Xinyuan-LilyGO/T-QT-C6/blob/main/relevant_test/PowerConsumptionTestLog_%5BT-QT-C6_V1.2%5D_20241122.pdf)。V1.0-V1.1 使用不同的 PMU，结果可能不同。

@@ -4,7 +4,8 @@ show_source: false
 tags: ESP32, LTE, A7670, 4G, Cat1, IoT
 ---
 
-# {{ $frontmatter.title }}
+# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-sim-a7670e?variant=42534734495925" />
+<SkuBadge sku="Q334" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-sim-series/t-a7670/index/image/t-a7670e-1.jpg', alt: 'T-A7670E 正面图' },
@@ -20,17 +21,13 @@ T-A7670X R2 是一款基于 **ESP32-WROVER-E**（4 MB Flash，8 MB PSRAM）和 *
 
 > ⚠️ 4G 版本只支持数据传输，不支持语音及 SIM 卡语音功能。
 
-## 型号对比
-
-| 型号 | 调制解调器 | 地区 | LTE-FDD | LTE-TDD | GSM |
-| :--: | :------: | :--- | :------ | :------ | :-- |
-| T-A7670E | A7670E | 欧洲 / 中东 / 非洲 / 韩国 / 泰国 | B1/B3/B5/B8/B20 | — | 900/1800 MHz |
-| T-A7670G | A7670G | 全球 | B1/B2/B3/B4/B5/B7/B8/B12/B13/B18/B19/B20/B25/B26/B28/B66 | B34/B38/B39/B40/B41 | 850/900/1800/1900 MHz |
-| T-A7670SA | A7670SA | 南美 / 新西兰 / 澳大利亚 | B1/B2/B3/B4/B5/B7/B8/B28/B66 | — | 850/900/1800/1900 MHz |
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :--: | :----------------: | :-----: | :--: |
@@ -70,7 +67,10 @@ T-A7670X R2 是一款基于 **ESP32-WROVER-E**（4 MB Flash，8 MB PSRAM）和 *
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [ESP-IDF](https://www.espressif.com/zh-hans/products/sdks/esp-idf)
 
-## 视频
+
+## 相关视频
+
+<!-- 待核对：请补充权威产品信息。 -->
 
 ## 主要特性
 
@@ -110,11 +110,66 @@ T-A7670X R2 是一款基于 **ESP32-WROVER-E**（4 MB Flash，8 MB PSRAM）和 *
 
 <img src="/products/t-sim-series/t-a7670/index/image/a7670sa.jpg" alt="T-A7670SA 引脚图" width=100%>
 
+### 引脚映射
+
+#### 蜂窝模块
+
+| A7670E / A7670G / A7670SA | TX     | RX     | DTR    | RI     | POWER | EN     |
+| :-----------------------: | :----: | :----: | :----: | :----: | :---: | :----: |
+| ESP32                     | GPIO26 | GPIO27 | GPIO25 | GPIO33 | GPIO4 | GPIO12 |
+
+**拉高 GPIO12** 为蜂窝模块供电，GPIO4 控制 PWRKEY。
+
+#### UART
+
+| UART  | TXD   | RXD   |
+| :---: | :---: | :---: |
+| ESP32 | GPIO1 | GPIO3 |
+
+#### I2C
+
+| I2C   | SCL    | SDA    |
+| :---: | :----: | :----: |
+| ESP32 | GPIO22 | GPIO21 |
+
+#### VSPI
+
+| VSPI  | MOSI   | MISO   | SCK    | CS    |
+| :---: | :----: | :----: | :----: | :---: |
+| ESP32 | GPIO23 | GPIO19 | GPIO18 | GPIO5 |
+
+#### TF 卡
+
+| TF    | MISO  | MOSI   | SCLK   | CS     |
+| :---: | :---: | :----: | :----: | :----: |
+| ESP32 | GPIO2 | GPIO15 | GPIO14 | GPIO13 |
+
+#### 模拟输入
+
+| ADC   | S_VN   | S_VP   | ADC    |
+| :---: | :----: | :----: | :----: |
+| ESP32 | GPIO39 | GPIO36 | GPIO35 |
+
+#### 电容触摸通道
+
+| Touch | TOUCH0 | TOUCH1 | TOUCH2 | TOUCH3 | TOUCH4 | TOUCH5 | TOUCH6 | TOUCH7 | TOUCH8 | TOUCH9 |
+| :---: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32 | GPIO4  | GPIO0  | GPIO2  | GPIO15 | GPIO13 | GPIO12 | GPIO14 | GPIO27 | GPIO33 | GPIO32 |
+
+TOUCH0、TOUCH5、TOUCH7 和 TOUCH8 与蜂窝模块复用，TOUCH2、TOUCH3、TOUCH4 和 TOUCH6 与 TF 卡复用。
+
 ## 尺寸图
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
 
 ## 原理图
 
-* [T-A7670X V1.4 原理图](https://github.com/Xinyuan-LilyGO/LilyGO-T-A76XX/blob/main/schematic/esp32/T-A7670X-V1.4.pdf)
+* [T-A7670X V1.4 原理图](/products/t-sim-series/t-a7670/index/hardware/T-A7670X-V1.4.pdf)
 
 ## 数据手册
 
@@ -149,8 +204,17 @@ T-A7670X R2 是一款基于 **ESP32-WROVER-E**（4 MB Flash，8 MB PSRAM）和 *
 * **Q. 4G 版本是否支持语音通话？**
   A. 不支持 —— 4G 版本仅支持数据传输，不支持电路交换语音通话和短信。
 
-## 版本历史
+## 版本迭代
 
 | 版本 | 日期 | 说明 |
 | :--: | :--: | :--- |
 | T-A7670X R2 | — | 当前版本 |
+
+
+## 型号对比
+
+| 型号 | 调制解调器 | 地区 | LTE-FDD | LTE-TDD | GSM |
+| :--: | :------: | :--- | :------ | :------ | :-- |
+| T-A7670E | A7670E | 欧洲 / 中东 / 非洲 / 韩国 / 泰国 | B1/B3/B5/B8/B20 | — | 900/1800 MHz |
+| T-A7670G | A7670G | 全球 | B1/B2/B3/B4/B5/B7/B8/B12/B13/B18/B19/B20/B25/B26/B28/B66 | B34/B38/B39/B40/B41 | 850/900/1800/1900 MHz |
+| T-A7670SA | A7670SA | 南美 / 新西兰 / 澳大利亚 | B1/B2/B3/B4/B5/B7/B8/B28/B66 | — | 850/900/1800/1900 MHz |

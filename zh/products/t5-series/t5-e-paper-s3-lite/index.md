@@ -4,7 +4,8 @@ show_source: false
 tags: E-Paper, ESP32-S3, Touch, E-Ink, Lite
 ---
 
-# {{ $frontmatter.title }}
+# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t5-e-paper-s3-pro-lite?variant=52289801158837" />
+<SkuBadge sku="K273" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t5-series/t5-e-paper-s3-lite/index/image/t5-e-paper-lite-1.jpg', alt: 'T5 E-Paper S3 Lite 正面图' },
@@ -18,25 +19,13 @@ LILYGO T5-4.7-S3 系列是基于 ESP32-S3-WROOM-1-N16R8（16 MB Flash，8 MB PSR
 
 **Lite 版**专为低成本墨水屏应用优化，移除了 GPS 与 LoRa 模块，屏幕玻璃采用 **AG 防眩光工艺**，背光改为**暖色调**，保留 ESP32-S3 核心性能、电子墨水屏（540×960）、GT911 两点触控、PCF8563 RTC 等核心功能，适用于电子书、气象站等纯显示类应用。
 
-## 版本差异
-
-![Pro vs Lite 对比图](/products/t5-series/t5-e-paper-s3-lite/index/image/对比图.jpg)
-
-| 功能 | T5-4.7-S3 Pro | T5-4.7-S3 Lite |
-| :--: | :---: | :---: |
-| 核心芯片 | ESP32-S3-WROOM-1-N16R8 | ESP32-S3-WROOM-1-N16R8 |
-| Flash/PSRAM | 16MB/8MB | 16MB/8MB |
-| 电子墨水屏 | 4.7英寸 EDO47TC1 (540×960) | 4.7英寸 EDO47TC1 (540×960) |
-| 触控功能 | GT911 两点电容触控 | GT911 两点电容触控 |
-| RTC 时钟 | PCF8563 | PCF8563 |
-| GPS/LoRa 模块 | ✅ 支持 | ❌ 移除 |
-| 玻璃工艺 | 普通玻璃 | AG 防眩光玻璃 |
-| 背光 | 标准白光 | 暖色调背光 |
-| 适用场景 | 全功能物联网终端 | 电子书/相册/气象站等纯显示应用 |
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 ```txt
 examples/
@@ -88,9 +77,12 @@ examples/
 3. [VS Code](https://code.visualstudio.com/)
 4. [Micropython](https://micropython.org/)
 
-## 视频
 
-## 主要特点
+## 相关视频
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 主要特性
 
 - ESP32-S3-WROOM-1-N16R8：16 MB Flash，8 MB PSRAM，Wi-Fi + 蓝牙 5.0
 - 4.7 英寸 EDO47TC1 电子墨水屏（540×960），AG 防眩光玻璃，暖色调背光
@@ -126,30 +118,56 @@ examples/
 
 ### 引脚映射
 
-| GPIO | 连接至 | 可用 |
-| :--: | :----: | :--: |
-| 13 | 74HCT4094D CFG_DATA | ❌ |
-| 12 | 74HCT4094D CFG_CLK | ❌ |
-| 0 | 74HCT4094D CFG_STR | ❌ |
-| 38 | E-paper CKV | ❌ |
-| 40 | E-paper STH | ❌ |
-| 41 | E-paper CKH | ❌ |
-| 8–7 | E-paper D0–D7 | ❌ |
-| 21 | Button | ❌ |
-| 14 | Battery ADC | ❌ |
-| 16/15/11/42 | SD MISO/MOSI/SCK/CS | ❌* |
-| 18 | SDA | ❌ |
-| 17 | SCL | ❌ |
-| 47 | Touch IRQ | ❌ |
-| 45/10/48/39 | — | ✅ |
+下表适用于上图的 **T5-4.7-S3 E-Paper Pro Lite**。本页链接的 Screen-4.7-S3 V2.4 原理图对应另一块主板，不能混用两者的引脚定义。
 
-> *SD 引脚（16、15、11、42）在不使用 SD 卡时可以自由使用。GPIO10 可连接到 GPIO47 以实现触摸唤醒功能（参见 [issue #93](https://github.com/Xinyuan-LilyGO/LilyGo-EPD47/issues/93)）。
+#### 4.7 英寸电子墨水屏
+
+| ED047TC1 | D7     | D6     | D5     | D4     | D3     | D2     | D1     | D0     | BL     | STH   | CKH    | CKV    | CFG_CLK | CFG_STR | CFG_DATA |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :---: | :----: | :----: | :-----: | :-----: | :------: |
+| ESP32-S3 | GPIO38 | GPIO45 | GPIO47 | GPIO21 | GPIO14 | GPIO13 | GPIO12 | GPIO11 | GPIO11 | GPIO9 | GPIO10 | GPIO39 | GPIO42  | GPIO1   | GPIO2    |
+
+引脚图将 BL 和 D0 都标为 GPIO11，且多根显示数据线与 TF 卡引脚重叠。请先核对主板版本和信号复用关系。
+
+#### 触摸屏
+
+| GT911    | RST   | INT   | SCL    | SDA    |
+| :------: | :---: | :---: | :----: | :----: |
+| ESP32-S3 | GPIO9 | GPIO3 | GPIO40 | GPIO39 |
+
+#### 实时时钟
+
+| PCF8563  | SDA    | SCL    | IRQ   |
+| :------: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO39 | GPIO40 | GPIO2 |
+
+触摸屏和 RTC 共用 I2C。
+
+#### TF 卡
+
+| TF       | CS     | SCLK   | MOSI   | MISO   |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO12 | GPIO14 | GPIO13 | GPIO21 |
+
+#### 按键
+
+| Button   | User   |
+| :------: | :----: |
+| ESP32-S3 | GPIO48 |
+
+引脚图未标出 BOOT、RST 和 PWR 对应的 GPIO，引脚待核对。请勿直接套用 V2.4 的[触摸唤醒接线方法](https://github.com/Xinyuan-LilyGO/LilyGo-EPD47/issues/93)。
 
 ## 尺寸图
 
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
+
 ## 原理图
 
-* [T5-ePaper-S3-V2.4](https://github.com/Xinyuan-LilyGO/LilyGo-EPD47/blob/esp32s3/schematic/Screen-4.7-S3-V2.4%2024-12-03.pdf)
+* [T5-ePaper-S3-V2.4](/products/t5-series/t5-e-paper/index/hardware/Screen-4.7-S3-V2.4-24-12-03.pdf)
 
 ## 数据手册
 
@@ -169,27 +187,44 @@ examples/
 
 ## 常见问题
 
-* **Q. 看了以上教程我还是不会搭建编程环境怎么办？**  
+* **Q. 看了以上教程我还是不会搭建编程环境怎么办？**<br>
   A. 可以参考 [LilyGo-Document](https://github.com/Xinyuan-LilyGO/LilyGo-Document) 文档说明来搭建。
 
-* **Q. 为什么打开Arduino IDE时会提醒升级库文件？**  
+* **Q. 为什么打开Arduino IDE时会提醒升级库文件？**<br>
   A. 选择不升级，不同版本的库可能不兼容，建议保持当前测试通过的版本。
 
-* **Q. 电子墨水屏的刷新率如何？**  
+* **Q. 电子墨水屏的刷新率如何？**<br>
   A. 电子墨水屏刷新率较低，适合显示静态或更新不频繁的内容，具有极低的功耗。
 
-* **Q. 为什么我的板子一直烧录失败？**  
+* **Q. 为什么我的板子一直烧录失败？**<br>
   A. 请按住 BOOT 按键重新下载程序。
 
-* **Q. Lite 版和 Pro 版的代码可以通用吗？**  
+* **Q. Lite 版和 Pro 版的代码可以通用吗？**<br>
   A. 核心显示、触控、RTC 等功能代码完全通用；Pro 版专属的 GPS/LoRa 相关代码在 Lite 版上不适用。
 
-* **Q. AG 防眩光玻璃和暖色调背光有什么优势？**  
+* **Q. AG 防眩光玻璃和暖色调背光有什么优势？**<br>
   A. AG 防眩光玻璃可大幅减少屏幕反光，户外阳光下可视性提升明显；暖色调背光更接近纸质书观感，长时间阅读更护眼。
 
-## 版本历史
+## 版本迭代
 
 | Version | Update date | Update description |
 | :-----: | :---------: | :----------------: |
 | T5-ePaper-S3-V2.4 | — | Pro 版当前版本 |
 | T5-ePaper-S3-Lite | — | Lite 版（移除 GPS/LoRa，AG 玻璃+暖光背光） |
+
+
+## 版本差异
+
+![Pro vs Lite 对比图](/products/t5-series/t5-e-paper-s3-lite/index/image/对比图.jpg)
+
+| 功能 | T5-4.7-S3 Pro | T5-4.7-S3 Lite |
+| :--: | :---: | :---: |
+| 核心芯片 | ESP32-S3-WROOM-1-N16R8 | ESP32-S3-WROOM-1-N16R8 |
+| Flash/PSRAM | 16MB/8MB | 16MB/8MB |
+| 电子墨水屏 | 4.7英寸 EDO47TC1 (540×960) | 4.7英寸 EDO47TC1 (540×960) |
+| 触控功能 | GT911 两点电容触控 | GT911 两点电容触控 |
+| RTC 时钟 | PCF8563 | PCF8563 |
+| GPS/LoRa 模块 | ✅ 支持 | ❌ 移除 |
+| 玻璃工艺 | 普通玻璃 | AG 防眩光玻璃 |
+| 背光 | 标准白光 | 暖色调背光 |
+| 适用场景 | 全功能物联网终端 | 电子书/相册/气象站等纯显示应用 |

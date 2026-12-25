@@ -5,6 +5,7 @@ tags: ESP32-S3, 4G, LoRa, E-Paper, GPS
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-deck-pro" />
+<SkuBadge sku="H693-A" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-deck-series/t-deck-pro/index/image/t-deck-pro1.jpg', alt: 'T-Deck Pro 正面图' },
@@ -18,9 +19,12 @@ LILYGO T-Deck Pro 是一款基于 ESP32-S3 芯片的高度集成多功能开发�
 
 ## 快速开始
 
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
 > **MeshCore 用户注意（V1.1）：** 由于 V1.1 版本存在若干硬件配置和触摸芯片变更，使用 MeshCore 固件的用户请加入 [MeshCore Discord](https://meshcore.gg/) 并进入 **#ripple-gui** 频道，MeshCore 团队可在那里直接为您提供支持。
 
-### 示例支持
+### 示例应用
 
 | 示例 | PlatformIO | Arduino | 描述 |
 | :------ | :----: | :-----: | :---------- |
@@ -64,9 +68,14 @@ LILYGO T-Deck Pro 是一款基于 ESP32-S3 芯片的高度集成多功能开发�
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [VS Code](https://code.visualstudio.com/)
 
-## 视频
 
-## 主要特点
+## 相关视频
+
+- [T-Deck MAX 与 T-Deck Pro 功能对比](https://www.youtube.com/watch?v=QYoC8_AWoQM)
+- [在 T-Deck Pro 上运行 MeshCore](https://www.youtube.com/watch?v=z2yCTWdZ-cI)
+- [在 T-Deck Pro 上运行 Meshtastic](https://www.youtube.com/watch?v=qfrOp8PxDvA)
+
+## 主要特性
 
 - ESP32-S3FN16R8：16 MB Flash，8 MB PSRAM，Wi-Fi + 蓝牙 5.0
 - SX1262 LoRa（433~920MHz），MIA-M10Q GPS，A7682E 4G LTE（可选）
@@ -124,85 +133,102 @@ A7682E 为 LTE Cat1 模块，支持 LTE-FDD/GSM/GPRS/EDGE 无线通信，通过 
 
 <img src="/products/t-deck-series/t-deck-pro/index/image/t-deck-pro3.jpg" alt="T-Deck Pro 引脚图" width=100%>
 
-### 引脚定义
+### 引脚映射
 
-```c
-// I2C
-#define BOARD_I2C_SDA  13
-#define BOARD_I2C_SCL  14
+以下列出 V1.0 的引脚。键盘、触摸屏和 IMU 共用 I2C。上图中键盘和触摸屏的 SDA、SCL 标注与 [V1.0 示例配置](https://github.com/Xinyuan-LilyGO/T-Deck-Pro/blob/master/examples/factory/utilities.h) 相反，表中按示例列出。
 
-// I2C 设备地址
-// CST328 触摸:      0x1A
-// LTR-553ALS 光线:  0x23
-// BHI260AP 陀螺仪:  0x28
-// TCA8418 键盘:     0x34
-// BQ27220 电量:     0x55
-// BQ25896 充电:     0x6B
+#### 键盘
 
-// 键盘
-#define BOARD_KEYBOARD_INT 15
-#define BOARD_KEYBOARD_LED 42
+| TCA8418  | SDA    | SCL    | INT    | LED    |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO13 | GPIO14 | GPIO15 | GPIO42 |
 
-// 触摸
-#define BOARD_TOUCH_INT 12
-#define BOARD_TOUCH_RST 45
+#### 触摸屏
 
-// SPI
-#define BOARD_SPI_SCK  36
-#define BOARD_SPI_MOSI 33
-#define BOARD_SPI_MISO 47
+| CST328   | SDA    | SCL    | INT    | RST    |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO13 | GPIO14 | GPIO12 | GPIO45 |
 
-// EPD 电子墨水屏
-#define BOARD_EPD_DC   35
-#define BOARD_EPD_CS   34
-#define BOARD_EPD_BUSY 37
+#### IMU
 
-// SD 卡
-#define BOARD_SD_CS    48
+| BHI260AP | SDA    | SCL    | INT    | 1V8 EN |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO13 | GPIO14 | GPIO21 | GPIO38 |
 
-// LoRa
-#define BOARD_LORA_CS   3
-#define BOARD_LORA_BUSY 6
-#define BOARD_LORA_RST  4
-#define BOARD_LORA_INT  5
+#### 电子纸
 
-// GPS
-#define BOARD_GPS_RXD 44
-#define BOARD_GPS_TXD 43
-#define BOARD_GPS_PPS  1
+| GDEQ031T10 | SCK    | MOSI   | DC     | CS     | BUSY   |
+| :--------: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3   | GPIO36 | GPIO33 | GPIO35 | GPIO34 | GPIO37 |
 
-// A7682E 4G（可选版本）
-#define BOARD_A7682E_RXD    10
-#define BOARD_A7682E_TXD    11
-#define BOARD_A7682E_RST     9
-#define BOARD_A7682E_PWRKEY 40
+#### TF 卡
 
-// PCM512A 音频（可选版本）
-#define BOARD_I2S_BCLK  7
-#define BOARD_I2S_DOUT  8
-#define BOARD_I2S_LRC   9
+| TF       | CS     | SCK    | MOSI   | MISO   |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO48 | GPIO36 | GPIO33 | GPIO47 |
 
-// 麦克风
-#define BOARD_MIC_DATA  17
-#define BOARD_MIC_CLOCK 18
+#### LoRa
 
-// 使能引脚
-#define BOARD_GPS_EN  39
-#define BOARD_1V8_EN  38
-#define BOARD_6609_EN 41
-#define BOARD_LORA_EN 46
+| SX1262   | CS    | SCK    | MOSI   | MISO   | BUSY  | RST   | INT   | EN     |
+| :------: | :---: | :----: | :----: | :----: | :---: | :---: | :---: | :----: |
+| ESP32-S3 | GPIO3 | GPIO36 | GPIO33 | GPIO47 | GPIO6 | GPIO4 | GPIO5 | GPIO46 |
 
-// 其他
-#define BOARD_MOTOR_PIN 2
-#define BOARD_BOOT_PIN  0
-```
+电子纸、TF 卡和 LoRa 共享 SPI 总线，片选引脚分别为 GPIO34、GPIO48 和 GPIO3。
+
+#### GNSS
+
+| MIA-M10Q | RXD    | TXD    | PPS   | EN     |
+| :------: | :----: | :----: | :---: | :----: |
+| ESP32-S3 | GPIO44 | GPIO43 | GPIO1 | GPIO39 |
+
+#### 4G 模块（可选）
+
+| A7682E   | RXD    | TXD    | RI    | ITR   | RST   | PWRKEY | EN     |
+| :------: | :----: | :----: | :---: | :---: | :---: | :----: | :----: |
+| ESP32-S3 | GPIO10 | GPIO11 | GPIO7 | GPIO8 | GPIO9 | GPIO40 | GPIO41 |
+
+#### 音频（可选）
+
+| PCM5102A | BCLK  | DOUT  | LRC   |
+| :------: | :---: | :---: | :---: |
+| ESP32-S3 | GPIO7 | GPIO8 | GPIO9 |
+
+4G 和音频为两种可选配置，GPIO7、GPIO8 和 GPIO9 的用途取决于所装模块。
+
+#### 麦克风
+
+| Microphone | DATA   | CLOCK  |
+| :--------: | :----: | :----: |
+| ESP32-S3   | GPIO17 | GPIO18 |
+
+#### 振动马达
+
+| Motor    | MOTOR_PIN |
+| :------: | :-------: |
+| ESP32-S3 | GPIO2     |
+
+#### 按键
+
+| Button   | BOOT  |
+| :------: | :---: |
+| ESP32-S3 | GPIO0 |
 
 ## 尺寸图
 
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+
+![包装清单图片 1](/products/t-deck-series/t-deck-pro/index/image/package-contents-1.jpg)
+
+![包装清单图片 2](/products/t-deck-series/t-deck-pro/index/image/package-contents-2.jpg)
+
+
 ## 原理图
 
-* [T-DeckPro V1.0](https://github.com/Xinyuan-LilyGO/T-Deck-Pro/blob/master/hardware/T-Deckpro%20v1.0%2024-05-16/T-DeckPro%20V1.0%2024-05-16.pdf)
-* [T-DeckPro V1.1](https://github.com/Xinyuan-LilyGO/T-Deck-Pro/tree/HD-V2-250915/hardware/T-Deckpro%20v1.1%2025-09-15)
+* [T-Deck Pro V1.0 原理图](/products/t-deck-series/t-deck-pro/index/hardware/T-DeckPro-V1.0-24-05-16.pdf)
+* [T-Deck Pro V1.1 原理图](/products/t-deck-series/t-deck-pro/index/hardware/H693-H779-T-DeckPro-V1.1-25-09-15.pdf)
 
 ## 数据手册
 
@@ -230,19 +256,19 @@ A7682E 为 LTE Cat1 模块，支持 LTE-FDD/GSM/GPRS/EDGE 无线通信，通过 
 
 ## 常见问题
 
-* **Q. 看了教程还是不会搭建编程环境怎么办？**  
+* **Q. 看了教程还是不会搭建编程环境怎么办？**<br>
   A. 参考 [LilyGo-Document](https://github.com/Xinyuan-LilyGO/LilyGo-Document) 文档说明来搭建。
 
-* **Q. Arduino IDE 提示升级库文件，应该升级吗？**  
+* **Q. Arduino IDE 提示升级库文件，应该升级吗？**<br>
   A. 建议不升级，不同版本的库文件可能不兼容，确认运行正常后再考虑升级。
 
-* **Q. 电子墨水屏出现残影怎么办？**  
+* **Q. 电子墨水屏出现残影怎么办？**<br>
   A. 连续使用快速刷新或局部刷新 5 次后，必须执行一次全屏刷新来消除残影。
 
-* **Q. 板子一直烧录失败？**  
+* **Q. 板子一直烧录失败？**<br>
   A. 请按住 "BOOT" 按键重新下载程序。
 
-## 版本历史
+## 版本迭代
 
 不同硬件版本代码不兼容，请确认硬件版本后进入相应 git 分支。
 

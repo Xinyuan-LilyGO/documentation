@@ -5,6 +5,7 @@ tags: CAN, ESP32-S3, Communication
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-2can" />
+<SkuBadge sku="H784" />
 <ImageGallery :columns="3" :images="[
   { src: '/products/industrial-series/t-2can/index/image/t-2can-1.jpg', alt: 'T-2Can front view' },
   { src: '/products/industrial-series/t-2can/index/image/t-2can-2.jpg', alt: 'T-2Can physical image' },
@@ -17,7 +18,10 @@ T-2CAN is a compact dual-channel CAN communication module based on **ESP32-S3-WR
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -63,7 +67,10 @@ T-2CAN is a compact dual-channel CAN communication module based on **ESP32-S3-WR
 1. [PlatformIO](https://platformio.org/)
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 
-## Video
+
+## Related Videos
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Key Features
 
@@ -74,7 +81,7 @@ T-2CAN is a compact dual-channel CAN communication module based on **ESP32-S3-WR
 - IPEX antenna interface, QWIIC expansion interface
 - 18 × 39 × 91 mm
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -92,17 +99,54 @@ T-2CAN is a compact dual-channel CAN communication module based on **ESP32-S3-WR
 | Buttons | RESET + BOOT |
 | Dimensions | 18 × 39 × 91 mm |
 
-## Pin Diagram
+## Pinout
 
 <img src="/products/industrial-series/t-2can/index/image/t-2can-pin.jpg" alt="T-2Can pin diagram" width=100%>
 
-## Dimension Diagram
+### Pin Mapping
+
+#### QWIIC (UART)
+
+| QWIIC    | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+#### QWIIC (I2C)
+
+| QWIIC    | SDA   | SCL   |
+| :------: | :---: | :---: |
+| ESP32-S3 | GPIO1 | GPIO2 |
+
+#### CAN Controller (SPI)
+
+| MCP2515  | CS     | SCLK   | MOSI   | MISO   | RST   | INT   |
+| :------: | :----: | :----: | :----: | :----: | :---: | :---: |
+| ESP32-S3 | GPIO10 | GPIO12 | GPIO11 | GPIO13 | GPIO9 | GPIO8 |
+
+#### Buttons
+
+| Button   | BOOT  |
+| :------: | :---: |
+| ESP32-S3 | GPIO0 |
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+- 1 × T-2CAN
+- 1 × antenna
+
+
+![Packaging contents image 1](/products/industrial-series/t-2can/index/image/package-contents-1.jpg)
+
 
 ## Schematic
 
-* [T-2Can_V1.0 Schematic](https://github.com/Xinyuan-LilyGO/T-2Can/blob/main/project/T-2Can_V1.0.pdf)
+* [T-2Can_V1.0 Schematic](/products/industrial-series/t-2can/index/hardware/T-2Can_V1.0.pdf)
 
-## Datasheet
+## Datasheets
 
 * [ESP32-S3 Datasheet](/datasheet/esp32-s3_datasheet_en.pdf)
 * [MCP2515 Datasheet](/datasheet/MCP2515-Family-Data-Sheet-DS20001801K.pdf)
@@ -124,7 +168,7 @@ T-2CAN is a compact dual-channel CAN communication module based on **ESP32-S3-WR
 * **Q. Why is there no serial data output from the Uart interface?**
   A. The project defaults to USB CDC as Uart0. Set **USB CDC On Boot** to **Disabled** in Arduino Tools, or change `-DARDUINO_USB_CDC_ON_BOOT=true` to `false` in `platformio.ini`.
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |

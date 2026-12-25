@@ -5,6 +5,11 @@ tags: LoRa, GPS, ESP32-S3, OLED, AXP2101
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-beam-1w" />
+<SkuBadge sku="H768-01" />
+<SkuBadge sku="H768" />
+<SkuBadge sku="H768-04" />
+<SkuBadge sku="H768-03" />
+<SkuBadge sku="H768-02" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-beam-series/t-beam-1w/index/image/t-beam-1w-1.jpg', alt: 'T-Beam 1W 正面图' },
@@ -23,6 +28,13 @@ T-Beam-1W 是一款集成了 **ESP32-S3** 双核处理器、**LoRa SX1262** 模�
 > 4. 本板上 RF 模块最大输出功率为 32dBm。
 
 ## 快速开始
+
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
+
+<!-- 待核对：请补充该产品的权威示例链接，或标记为不适用。 -->
 
 ### PlatformIO
 1. 安装 [Visual Studio Code](https://code.visualstudio.com/) 并安装 "PlatformIO IDE" 扩展，安装后重启。
@@ -56,9 +68,12 @@ T-Beam-1W 是一款集成了 **ESP32-S3** 双核处理器、**LoRa SX1262** 模�
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [VS Code](https://code.visualstudio.com/)
 
-## 视频
 
-## 主要特点
+## 相关视频
+
+- [T-Beam 1W 版本介绍](https://www.youtube.com/watch?v=MM8kIs7dl1o)
+
+## 主要特性
 
 - ESP32-S3FN8：16 MB Flash，8 MB OPI PSRAM，Wi-Fi + 蓝牙 5.0
 - SX1262 LoRa（830~945MHz），最大输出功率 32dBm
@@ -102,55 +117,96 @@ T-Beam-1W 是一款集成了 **ESP32-S3** 双核处理器、**LoRa SX1262** 模�
 
 ### 引脚映射
 
-| 名称 | GPIO | 可用 |
-| :-- | :--: | :--: |
-| Uart1 TX | 43 | ✅ |
-| Uart1 RX | 44 | ✅ |
-| I2C SDA | 8 | ❌ |
-| I2C SCL | 9 | ❌ |
-| SPI MOSI | 11 | ❌ |
-| SPI MISO | 12 | ❌ |
-| SPI SCK | 13 | ❌ |
-| SD CS | 10 | ❌ |
-| GPS TX | 6 | ❌ |
-| GPS RX | 5 | ❌ |
-| GPS PPS | 7 | ❌ |
-| GPS Wake-up | 16 | ❌ |
-| LoRa RESET | 3 | ❌ |
-| LoRa DIO1 | 1 | ❌ |
-| LoRa CS | 15 | ❌ |
-| LoRa LDO EN | 40 | ❌ |
-| LoRa Ctrl | 21 | ❌ |
-| LoRa BUSY | 38 | ❌ |
-| BOOT 按键 | 0 | ❌ |
-| 自定义按键 | 17 | ❌ |
-| 板载 LED | 18 | ❌ |
-| NTC ADC | 14 | ❌ |
-| 电池 ADC | 4 | ❌ |
-| 风扇控制 | 41 | ❌ |
+#### QWIIC (UART1)
 
-> 注意：LDO EN 为模块内部使能引脚（高电平打开 Radio）；LoRa Ctrl 为内部 LNA 控制引脚（接收时高电平，发送/休眠时低电平）。
+| QWIIC    | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
 
-### 按键与 LED 说明
+仅 UART1 的 TX 和 RX 标为可用，其余信号已连接板载外设。
 
-| 按键 | 功能 |
-| :-- | :-- |
-| IO17 | 自定义按键 |
-| BOOT | 下载模式/自定义 |
-| RST | 复位 |
-| PWR | 长按 6 秒关机 |
+#### OLED 屏幕
 
-| LED | 说明 |
-| :-- | :-- |
-| IO18 LED | 受 GPIO18 控制 |
-| PPS LED | 随 GPS 脉冲闪烁 |
-| USB LED | USB 连接时亮起 |
+| SH1106   | SDA   | SCL   |
+| :------: | :---: | :---: |
+| ESP32-S3 | GPIO8 | GPIO9 |
+
+#### TF 卡
+
+| microSD  | MOSI   | MISO   | SCK    | CS     |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO11 | GPIO12 | GPIO13 | GPIO10 |
+
+#### GNSS
+
+| L76K     | ESP TX | ESP RX | PPS   | WAKE   |
+| :------: | :----: | :----: | :---: | :----: |
+| ESP32-S3 | GPIO6  | GPIO5  | GPIO7 | GPIO16 |
+
+#### LoRa
+
+| SX1262   | MOSI   | MISO   | SCK    | RST   | DIO1  | CS     | LDO EN | CTRL   | BUSY   |
+| :------: | :----: | :----: | :----: | :---: | :---: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO11 | GPIO12 | GPIO13 | GPIO3 | GPIO1 | GPIO15 | GPIO40 | GPIO21 | GPIO38 |
+
+TF 卡和 SX1262 共用 SPI 总线。V1.0、V1.1 原理图和示例均使用 **MISO = GPIO12、SCK = GPIO13**。上图将这两脚标反。
+
+将 LDO EN **拉高**以开启射频模块。CTRL 控制内部 LNA，接收时**拉高**，发送或休眠时**拉低**。
+
+#### 按键
+
+| Button   | BOOT  | User   |
+| :------: | :---: | :----: |
+| ESP32-S3 | GPIO0 | GPIO17 |
+
+BOOT 用于进入下载模式，也可自定义。RST 用于复位，长按 PWR 6 秒关机。
+
+#### 板载 LED
+
+| LED      | User   |
+| :------: | :----: |
+| ESP32-S3 | GPIO18 |
+
+PPS 灯随 GPS 脉冲闪烁，USB 灯在接入 USB 时亮起。
+
+#### 温度检测
+
+| NTC      | ADC    |
+| :------: | :----: |
+| ESP32-S3 | GPIO14 |
+
+#### 电池检测
+
+| Battery  | ADC   |
+| :------: | :---: |
+| ESP32-S3 | GPIO4 |
+
+V1.0 和 V1.1 原理图将 GPIO4 接到电池采样电路，示例也将其用作 ADC。上图将 GPIO4 标为 AXP2101 IRQ，请按实物版本核对。
+
+#### 风扇
+
+| Fan      | CTRL   |
+| :------: | :----: |
+| ESP32-S3 | GPIO41 |
 
 ## 尺寸图
 
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+- 1 × T-Beam 1W
+- 1 × 868 MHz 天线
+- 2 × 排针
+
+
+![包装清单图片 1](/products/t-beam-series/t-beam-1w/index/image/package-contents-1.jpg)
+
+![包装清单图片 2](/products/t-beam-series/t-beam-1w/index/image/package-contents-2.jpg)
+
 ## 原理图
 
-* [T-Beam-1W V1.0 原理图](https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/schematic/T-Beam_1W_V1.0.pdf)
+* [T-Beam-1W V1.0 原理图](/products/t-beam-series/t-beam-1w/index/hardware/T-Beam_1W_V1.0.pdf)
 
 ## 数据手册
 
@@ -170,17 +226,26 @@ T-Beam-1W 是一款集成了 **ESP32-S3** 双核处理器、**LoRa SX1262** 模�
 
 ## 常见问题
 
-* **Q. 为什么烧录时 USB 设备不停闪烁？**  
+* **Q. 为什么烧录时 USB 设备不停闪烁？**<br>
   A. 请检查是否选择了正确的开发板型号，并确保 `utilities.h` 中 `T_BEAM_1W` 宏定义已打开。
 
-* **Q. 为什么 LoRa 发送距离很近？**  
+* **Q. 为什么 LoRa 发送距离很近？**<br>
   A. 请确认天线已连接，且 RF Switch 切换正确，输出功率设置合理。
 
-* **Q. 电池供电时为何无法开机？**  
+* **Q. 电池供电时为何无法开机？**<br>
   A. 请检查电池电压是否在 7.4V 左右，电池放电能力是否 ≥ 2A。
 
-* **Q. GPS 定位慢或无信号？**  
+* **Q. GPS 定位慢或无信号？**<br>
   A. 请确保在室外空旷环境使用，并检查天线连接。
+
+
+## 版本迭代
+
+| Version | Update date | Update description |
+| :-----: | :---------: | :---------------- |
+| T-Beam-1W_V1.0 | 2024-06-15 | 初始版本 |
+| T-Beam-1W_V1.1 | 2024-08-22 | 优化电源电路，增加风扇控制 |
+
 
 ## RF 参数说明
 
@@ -190,10 +255,3 @@ T-Beam-1W 是一款集成了 **ESP32-S3** 双核处理器、**LoRa SX1262** 模�
 | 433MHz | SX1262 (XY16P354) | 400~520MHz | 32dBm | LoRa/FSK/GMSK |
 
 > **重要：** 发射前务必连接天线；建议 PA 稳定时间 > 800µs；发射前需提前切换 RF Switch 至 TX 通道，否则可能损坏 PA。
-
-## 版本历史
-
-| Version | Update date | Update description |
-| :-----: | :---------: | :---------------- |
-| T-Beam-1W_V1.0 | 2024-06-15 | 初始版本 |
-| T-Beam-1W_V1.1 | 2024-08-22 | 优化电源电路，增加风扇控制 |

@@ -5,6 +5,7 @@ tags: ESP32-S3, Round Display, GC9A01, Rotary Encoder, Wi-Fi, Bluetooth, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-encoder-esp32" />
+<SkuBadge sku="H535" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-encoder-series/t-encoder/index/image/t-encoder-1.jpg', alt: 'T-Encoder front view' },
@@ -19,7 +20,10 @@ LILYGO T-Encoder is a compact ESP32-S3 development board combining a **1.28-inch
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -60,6 +64,7 @@ LILYGO T-Encoder is a compact ESP32-S3 development board combining a **1.28-inch
 2. [PlatformIO](https://platformio.org/)
 3. [ESP-IDF](https://www.espressif.com/en/products/sdks/esp-idf)
 
+
 ## Related Videos
 
 <!-- Product promo videos and tutorial videos. -->
@@ -88,43 +93,63 @@ LILYGO T-Encoder is a compact ESP32-S3 development board combining a **1.28-inch
 
 ![T-Encoder Specifications](/products/t-encoder-series/t-encoder/index/image/t-encoder-info.jpg)
 
-## Pin Diagram
+## Pinout
 
-![T-Encoder Pinout](/products/t-encoder-series/t-encoder/index/image/t-encoder-pinout.jpg)
+<img src="/products/t-encoder-series/t-encoder/index/image/t-encoder-pinout.jpg" alt="T-Encoder Pinout" width=100%>
 
-### Display (GC9A01)
+### Pin Mapping
 
-| Signal | GPIO |
-| :----: | :--: |
-| SPI MOSI | 13 |
-| SPI SCK  | 12 |
-| CS       | 10 |
-| DC       | 11 |
-| RST      | 14 |
-| BL       | 9  |
+These tables cover the ESP32 Pico board shown above and used by the [official T-Encoder example](https://github.com/Xinyuan-LilyGO/T-Encoder). The diagram does not show ESP32-S3 or GC9A01 wiring. Pin assignments for the display version remain pending verification.
 
-### Rotary Encoder
+#### Rotary Encoder
 
-| Signal | GPIO |
-| :----: | :--: |
-| ENC A  | 4 |
-| ENC B  | 5 |
-| Button | 0 |
+| Encoder | A      | B      | C      |
+| :-----: | :----: | :----: | :----: |
+| ESP32   | GPIO36 | GPIO37 | GPIO38 |
+
+A indicates clockwise rotation, B indicates counterclockwise rotation and C indicates a press.
+
+#### Buzzer
+
+| Buzzer | BUZZER |
+| :----: | :----: |
+| ESP32  | GPIO19 |
+
+#### RGB LED (WS2812 Version)
+
+| WS2812 | DATA   |
+| :----: | :----: |
+| ESP32  | GPIO25 |
+
+#### RGB LED (Separate Color Channels)
+
+| RGB LED | Red    | Green  | Blue   |
+| :-----: | :----: | :----: | :----: |
+| ESP32   | GPIO27 | GPIO25 | GPIO26 |
+
+The diagram above shows the WS2812 version. The [repository diagram](https://github.com/Xinyuan-LilyGO/T-Encoder/blob/main/image/T-Encoder-EN.jpg) shows separate red, green and blue channels. Use the table for the LED fitted to your board.
+
+From top to bottom in the diagram, the left header carries GPIO15, GPIO2, GPIO4 and GND. The right header carries GPIO13, GPIO12, GPIO14 and VBUS.
 
 ## Dimensions
 
 <!-- PCB and enclosure dimension diagrams. -->
 
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
+
 ## Schematic
 
-- [T-Encoder GitHub Repository (hardware)](https://github.com/Xinyuan-LilyGO/T-Encoder)
+- [T-Encoder Schematic](/products/t-encoder-series/t-encoder/index/hardware/T-Encoder.pdf)
 
-## Datasheet
+## Datasheets
 
 - [ESP32-S3 Datasheet](/datasheet/esp32-s3_datasheet_en.pdf)
 - [GC9A01 Datasheet](/datasheet/GC9A01A.pdf)
 
-## Software Libraries
+## Software Development
 
 - [T-Encoder GitHub Repository](https://github.com/Xinyuan-LilyGO/T-Encoder)
 

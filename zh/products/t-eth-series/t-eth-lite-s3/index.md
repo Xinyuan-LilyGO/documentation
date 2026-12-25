@@ -5,6 +5,7 @@ tags: ESP32-S3, Ethernet, W5500, PoE, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-eth-lite?variant=43120880779445" />
+<SkuBadge sku="H674" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-eth-series/t-eth-lite-s3/index/image/t-eth-lite-s3-1.jpg', alt: 'T-ETH-Lite S3 正面图' },
@@ -20,9 +21,16 @@ T-ETH-Lite ESP32-S3 是一款基于 ESP32-S3 芯片的嵌入式开发模块，�
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 更多示例代码请参考 [GitHub 仓库](https://github.com/Xinyuan-LilyGO/LilyGO-T-ETH-Series)。
+
+### PlatformIO
+
+<!-- 待核对：请补充 PlatformIO 配置，或标记为不适用。 -->
 
 ### Arduino
 1. 安装[Arduino](https://www.arduino.cc/en/software)，根据你的系统类型选择安装。
@@ -54,9 +62,12 @@ T-ETH-Lite ESP32-S3 是一款基于 ESP32-S3 芯片的嵌入式开发模块，�
 3. [VS Code](https://code.visualstudio.com/)
 4. [Micropython](https://micropython.org/)
 
-## 视频
 
-## 主要特点
+## 相关视频
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 主要特性
 
 - ESP32-S3：16 MB Flash，8 MB PSRAM，Wi-Fi + 蓝牙 5.0
 - W5500 以太网控制器，支持可选 PoE 供电扩展
@@ -85,13 +96,44 @@ T-ETH-Lite ESP32-S3 是一款基于 ESP32-S3 芯片的嵌入式开发模块，�
 
 <img src="/products/t-eth-series/t-eth-lite-s3/index/image/t-eth-lite-s3-pin-zh.jpg" alt="T-ETH-Lite S3 引脚图" width=100%>
 
-<img src="/products/t-eth-series/t-eth-lite-s3/index/image/t-eth-lite-s3-info-zh.jpg" alt="T-ETH-Lite S3 概述图" width=100%>
+### 引脚映射
+
+#### TF 卡
+
+| TF       | MISO  | SCLK  | MOSI  | CS     |
+| :------: | :---: | :---: | :---: | :----: |
+| ESP32-S3 | GPIO5 | GPIO7 | GPIO6 | GPIO42 |
+
+#### UART
+
+| UART     | TXD    | RXD    |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+#### 按键
+
+| Button   | BOOT  |
+| :------: | :---: |
+| ESP32-S3 | GPIO0 |
+
+#### 以太网
+
+| W5500    | MISO   | MOSI   | SCLK   | CS    | RST    | ADDR  | INT    |
+| :------: | :----: | :----: | :----: | :---: | :----: | :---: | :----: |
+| ESP32-S3 | GPIO11 | GPIO12 | GPIO10 | GPIO9 | GPIO14 | GPIO1 | GPIO13 |
 
 ## 尺寸图
 
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
+
 ## 原理图
 
-* [T-ETH-Lite-ESP32S3](https://github.com/Xinyuan-LilyGO/LilyGO-T-ETH-Series/blob/master/schematic/T-ETH-Lite-ESP32S3.pdf)
+* [T-ETH-Lite-ESP32S3](/products/t-eth-series/t-eth-lite-s3/index/hardware/T-ETH-Lite-ESP32S3.pdf)
 
 ## 数据手册
 
@@ -115,10 +157,10 @@ T-ETH-Lite ESP32-S3 是一款基于 ESP32-S3 芯片的嵌入式开发模块，�
 
 ## 常见问题
 
-* **Q. T-ETH-Lite S3 和 T-ETH-Lite 有什么区别？**  
+* **Q. T-ETH-Lite S3 和 T-ETH-Lite 有什么区别？**<br>
   A. T-ETH-Lite S3 基于 ESP32-S3，配备 16MB Flash 和 8MB OPI PSRAM；T-ETH-Lite 基于 ESP32，配备 16MB Flash 和 8MB PSRAM，以太网芯片为 RTL8201。
 
-## 版本历史
+## 版本迭代
 
 | Version | Update date | Update description |
 | :-----: | :---------: | :----------------: |

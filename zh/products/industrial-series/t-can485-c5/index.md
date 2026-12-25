@@ -5,6 +5,7 @@ tags: ESP32-C5, CAN, RS485, 以太网, 工业设备
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-can485-c5" />
+<SkuBadge sku="Q331-A" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/industrial-series/t-can485-c5/index/image/t-can485-c5-1.jpg', alt: 'T-CAN485-C5 正反面' },
@@ -33,7 +34,7 @@ idf.py flash monitor
 
 在 `menuconfig` 中通过 **Example Configuration > Select the example to build** 选择示例。
 
-### 示例程序
+### 示例应用
 
 - [板卡综合测试](https://github.com/Xinyuan-LilyGO/T-CAN485-C5/tree/main/main/examples/general_test)
 - [CAN 与 RS485](https://github.com/Xinyuan-LilyGO/T-CAN485-C5/tree/main/main/examples/rs485_can)
@@ -41,6 +42,23 @@ idf.py flash monitor
 - [microSD 卡](https://github.com/Xinyuan-LilyGO/T-CAN485-C5/tree/main/main/examples/sd)
 - [ADC 与数字输入](https://github.com/Xinyuan-LilyGO/T-CAN485-C5/tree/main/main/examples/adc_digital_input)
 - [RGB 灯](https://github.com/Xinyuan-LilyGO/T-CAN485-C5/tree/main/main/examples/ws2812)
+
+### PlatformIO
+
+<!-- 待核对：请补充 PlatformIO 配置，或标记为不适用。 -->
+
+### Arduino
+
+<!-- 待核对：请补充 Arduino 配置，或标记为不适用。 -->
+
+### 开发平台
+
+<!-- 待核对：请补充支持的开发平台，或标记为不适用。 -->
+
+
+## 相关视频
+
+<!-- 待核对：请补充权威产品信息。 -->
 
 ## 主要特性
 
@@ -66,51 +84,86 @@ idf.py flash monitor
 
 ## 引脚图
 
-<img src="/products/industrial-series/t-can485-c5/index/image/t-can485-c5-pin.jpg" alt="T-CAN485-C5 引脚图" width="100%" />
+<img src="/products/industrial-series/t-can485-c5/index/image/t-can485-c5-pin.jpg" alt="T-CAN485-C5 引脚图" width=100% />
 
-引脚映射依据板级配置文件 [config.h](https://github.com/Xinyuan-LilyGO/lilygo_device_driver/blob/main/src/device/t_can485_c5/config.h)。
+### 引脚映射
 
-### CAN
+#### CAN
 
-| SN65HVD251DR | TX | RX |
-| :---: | :---: | :---: |
-| ESP32-C5 | GPIO8 | GPIO9 |
+| SN65HVD251DR | TX    | RX    |
+| :----------: | :---: | :---: |
+| ESP32-C5     | GPIO8 | GPIO9 |
 
-### RS485
+#### RS485
 
-| MAX13487E | TX | RX |
-| :---: | :---: | :---: |
-| ESP32-C5 | GPIO0 | GPIO1 |
+| MAX13487E | TX    | RX    |
+| :-------: | :---: | :---: |
+| ESP32-C5  | GPIO0 | GPIO1 |
 
-### 以太网与 microSD
+#### 以太网
 
-| Device | MISO | MOSI | SCK | CS | INT | RESET |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| W5500 | GPIO2 | GPIO7 | GPIO6 | GPIO23 | GPIO27 | GPIO5 |
-| microSD | GPIO2 | GPIO7 | GPIO6 | GPIO10 | | |
+| W5500    | MISO  | MOSI  | SCK   | CS     | INT    | RESET |
+| :------: | :---: | :---: | :---: | :----: | :----: | :---: |
+| ESP32-C5 | GPIO2 | GPIO7 | GPIO6 | GPIO23 | GPIO27 | GPIO5 |
 
-### 输入与 RGB 灯
+#### microSD
 
-| Device | Signal |
-| :---: | :---: |
-| ADC 输入 | GPIO4 |
-| 光耦输入 | GPIO24 |
-| WS2812B | GPIO3 |
+| microSD  | MISO  | MOSI  | SCK   | CS     |
+| :------: | :---: | :---: | :---: | :----: |
+| ESP32-C5 | GPIO2 | GPIO7 | GPIO6 | GPIO10 |
+
+W5500 和 microSD 共用 SPI 总线。V1.0 原理图将 W5500 的 CS 接到 GPIO23，microSD 的 CS 接到 **GPIO10**。上图将两者都标为 GPIO23。
+
+#### 模拟输入
+
+| ADC      | IN    |
+| :------: | :---: |
+| ESP32-C5 | GPIO4 |
+
+#### 光耦隔离输入
+
+| 光耦     | IN     |
+| :------: | :----: |
+| ESP32-C5 | GPIO24 |
+
+#### RGB LED
+
+| WS2812B  | DATA  |
+| :------: | :---: |
+| ESP32-C5 | GPIO3 |
+
+#### QWIIC (UART)
+
+| QWIIC    | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-C5 | GPIO11 | GPIO12 |
+
+#### 按键
+
+| Button   | BOOT   |
+| :------: | :----: |
+| ESP32-C5 | GPIO28 |
 
 ## 尺寸图
 
-<img src="/products/industrial-series/t-can485-c5/index/image/t-can485-c5-2.jpg" alt="T-CAN485-C5 尺寸图" width="100%" />
+<img src="/products/industrial-series/t-can485-c5/index/image/t-can485-c5-2.jpg" alt="T-CAN485-C5 尺寸图" width=100% />
+
+## 包装清单
+- 1 × T-CAN485-C5
+- 1 × 天线
+
+![包装清单图片 1](/products/industrial-series/t-can485-c5/index/image/package-contents-1.jpg)
 
 ## 原理图
 
-- [T-CAN485-C5 V1.0 原理图（PDF）](https://github.com/Xinyuan-LilyGO/T-CAN485-C5/blob/main/project/T-CAN485-C5-V1.0.pdf)
+- [T-CAN485-C5 V1.0 原理图（PDF）](/products/industrial-series/t-can485-c5/index/hardware/T-CAN485-C5-V1.0.pdf)
 
 ## 数据手册
 
-- [ESP32-C5-WROOM-1/1U](https://www.espressif.com/en/products/modules/esp32-c5-wroom-1)
-- [SN65HVD251](https://www.ti.com/lit/ds/symlink/sn65hvd251.pdf)
-- [MAX13487E](https://github.com/Xinyuan-LilyGO/T-CAN485-C5/blob/main/docs/MAX13487E_Datasheet.pdf)
-- [W5500](https://github.com/Xinyuan-LilyGO/T-CAN485-C5/blob/main/docs/W5500_Datasheet.pdf)
+- [ESP32-C5-WROOM-1/1U](/datasheet/esp32-c5-wroom-1_wroom-1u_datasheet_en.pdf)
+- [SN65HVD251](/datasheet/sn65hvd251.pdf)
+- [MAX13487E](/datasheet/MAX13487E_Datasheet.pdf)
+- [W5500](/datasheet/W5500_Datasheet.pdf)
 
 ## 软件开发
 
@@ -120,11 +173,14 @@ idf.py flash monitor
 
 ## 常见问题
 
-**烧录失败？** 选择 ESP32-C5 目标芯片，开始上传时按住 **BOOT** 按键。
+* **Q. 烧录失败怎么办？**<br>
+  A. 选择 ESP32-C5 目标芯片，开始上传时按住 **BOOT** 按键。
 
-**缺少驱动组件？** 在仓库中运行 `git submodule update --init --recursive`。
+* **Q. 缺少驱动组件怎么办？**<br>
+  A. 在仓库中运行 `git submodule update --init --recursive`。
 
-> W5500 以太网接口不支持 PoE，请勿通过网线供电。
+* **Q. W5500 以太网接口支持 PoE 吗？**<br>
+  A. 不支持，请勿通过网线供电。
 
 ## 版本迭代
 

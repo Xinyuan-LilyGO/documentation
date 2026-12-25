@@ -5,6 +5,7 @@ tags: ESP32, LoRa, SX1276, SX1278, OLED, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/lora3" />
+<SkuBadge sku="Q168" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t3-series/t3-lora32/index/image/lora32-1.jpg', alt: 'LoRa32 正面图' },
@@ -20,7 +21,10 @@ The board supports SX1276/SX1278 dual-band LoRa, providing Wi-Fi + Bluetooth 4.2
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :------ | :----------------: | :-----: | :---------- |
@@ -69,6 +73,7 @@ The board supports SX1276/SX1278 dual-band LoRa, providing Wi-Fi + Bluetooth 4.2
 3. [VS Code](https://code.visualstudio.com/)
 4. [MicroPython](https://micropython.org/)
 
+
 ## Related Videos
 
 <!-- Product promo videos and tutorial videos. -->
@@ -99,90 +104,88 @@ The board supports SX1276/SX1278 dual-band LoRa, providing Wi-Fi + Bluetooth 4.2
 | Mounting holes | 2 × 2 mm |
 | Dimensions | 66 × 36 × 15 mm |
 
-## Pin Diagram
+## Pinout
 
 <img src="/products/t3-series/t3-lora32/index/image/lora32-pin.jpg" alt="LoRa32 pin diagram" width=100%>
 
-### Pin Mapping (LoRa32 V1.3)
+### Pin Mapping
 
-| Name | GPIO | Available |
-| :--- | :--: | :-------: |
-| OLED SDA | 21 | ❌ |
-| OLED SCL | 22 | ❌ |
-| LoRa SCK | 18 | ❌ |
-| LoRa MISO | 19 | ❌ |
-| LoRa MOSI | 27 | ❌ |
-| LoRa RST | 14 | ❌ |
-| LoRa DIO0 | 26 | ❌ |
-| LoRa DIO1 | 33 | ❌ |
-| LoRa CS | 18 | ❌ |
-| Battery ADC | 35 | ❌ |
+The diagram shows V1.6.1. The tables distinguish V1.3, V1.6.1 and V3.0 TCXO using the [LoRa32 example configuration](https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/examples/ArduinoLoRa/LoRaSender/utilities.h).
 
-### Pin Mapping (LoRa32 V1.6.1)
+#### OLED Display
 
-| Name | GPIO | Available |
-| :--- | :--: | :-------: |
-| OLED SDA | 21 | ❌ |
-| OLED SCL | 22 | ❌ |
-| SD CS | 13 | ❌ |
-| SD MOSI | 15 | ❌ |
-| SD MISO | 2 | ❌ |
-| SD SCK | 14 | ❌ |
-| LoRa SCK | 5 | ❌ |
-| LoRa MISO | 19 | ❌ |
-| LoRa MOSI | 27 | ❌ |
-| LoRa RST | 23 | ❌ |
-| LoRa DIO1 | 33 | ❌ |
-| LoRa DIO2 | 32 | ❌ |
-| LoRa CS | 18 | ❌ |
-| Battery ADC | 35 | ❌ |
-| Onboard LED | 25 | ❌ |
+| SSD1306 | SDA    | SCL    |
+| :-----: | :----: | :----: |
+| ESP32   | GPIO21 | GPIO22 |
 
-### Pin Mapping (LoRa32 TCXO)
+#### LoRa (V1.3)
 
-| Name | GPIO | Available |
-| :--- | :--: | :-------: |
-| OLED SDA | 21 | ❌ |
-| OLED SCL | 22 | ❌ |
-| SD CS | 13 | ❌ |
-| SD MOSI | 15 | ❌ |
-| SD MISO | 2 | ❌ |
-| SD SCK | 14 | ❌ |
-| LoRa SCK | 5 | ❌ |
-| LoRa MISO | 19 | ❌ |
-| LoRa MOSI | 27 | ❌ |
-| LoRa RST | 23 | ❌ |
-| LoRa DIO0 | 26 | ❌ |
-| LoRa DIO1 | 32 | ❌ |
-| LoRa CS | 7 | ❌ |
-| LoRa TCXO EN | 12 | ❌ |
-| Battery ADC | 35 | ❌ |
-| Onboard LED | 25 | ❌ |
+| SX1276 / SX1278 | SCK   | MISO   | MOSI   | RST    | DIO0   | DIO1   | DIO2   | CS     |
+| :-------------: | :---: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32           | GPIO5 | GPIO19 | GPIO27 | GPIO14 | GPIO26 | GPIO33 | GPIO32 | GPIO18 |
 
-> Notes:
-> - GPIO33 and above are input-only; they cannot be configured as outputs.
-> - Remove the SD card before uploading firmware, otherwise the upload may fail.
-> - TCXO EN must be set HIGH before initializing LoRa.
+#### LoRa (V1.6.1)
+
+| SX1276 / SX1278 | SCK   | MISO   | MOSI   | RST    | DIO0   | DIO1   | DIO2   | CS     |
+| :-------------: | :---: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32           | GPIO5 | GPIO19 | GPIO27 | GPIO23 | GPIO26 | GPIO33 | GPIO32 | GPIO18 |
+
+#### LoRa (V3.0 TCXO)
+
+| SX1276 | SCK   | MISO   | MOSI   | RST    | DIO0   | DIO1   | CS     | TCXO EN    |
+| :----: | :---: | :----: | :----: | :----: | :----: | :----: | :----: | :--------: |
+| ESP32  | GPIO5 | GPIO19 | GPIO27 | GPIO23 | GPIO26 | GPIO32 | GPIO18 | **GPIO12** |
+
+On V3.0 TCXO, **drive GPIO12 high** before initializing the LoRa radio.
+
+#### TF Card (V1.6.1 and V3.0 TCXO)
+
+| TF    | CS     | MOSI   | MISO  | SCK    |
+| :---: | :----: | :----: | :---: | :----: |
+| ESP32 | GPIO13 | GPIO15 | GPIO2 | GPIO14 |
+
+Remove the TF card before uploading firmware to avoid upload failures.
+
+#### Battery Measurement
+
+| Battery | ADC    |
+| :-----: | :----: |
+| ESP32   | GPIO35 |
+
+GPIO35 is input-only.
+
+#### Onboard LED (V1.6.1 and V3.0 TCXO)
+
+| LED   | LED    |
+| :---: | :----: |
+| ESP32 | GPIO25 |
 
 ## Dimensions
 
 <!-- PCB and enclosure dimension diagrams. -->
 
+## Package Contents
+
+
+![Packaging contents image 1](/products/t3-series/t3-lora32/index/image/package-contents-1.jpg)
+
+
 ## Schematic
 
-* [LoRa32 T3_V1.3 Schematic](https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/schematic/T3_V1.3.pdf)
-* [LoRa32 T3_V1.6.1 Schematic](https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/schematic/T3_V1.6.1.pdf)
-* [LoRa32 T3_TCXO Schematic](https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/schematic/T3_V3.0.pdf)
+* [LoRa32 T3_V1.3 Schematic](/products/t3-series/t3-lora32/index/hardware/T3_V1.3.pdf)
+* [LoRa32 T3_V1.6.1 Schematic](/products/t3-series/t3-lora32/index/hardware/T3_V1.6.1.pdf)
+* [LoRa32 T3_TCXO Schematic](/products/t3-series/t3-txco/index/hardware/T3_V3.0.pdf)
 
-## Datasheet
+## Datasheets
 
-* [ESP32 Datasheet](/datasheet/esp32_datasheet_en.pdf)
-* [SX1276 Datasheet](/datasheet/SX1276-7-8-9_Datasheet.pdf)
-* [SX1278 Datasheet](/datasheet/SX1276-7-8-9_Datasheet.pdf)
+* [ESP32 Datasheet (English)](/datasheet/esp32_datasheet_en.pdf)
+* [ESP32 Datasheet (Chinese)](/datasheet/esp32_datasheet_cn.pdf)
+* [SX1276/SX1278 Datasheet](/datasheet/SX1276-7-8-9_Datasheet.pdf)
 * [SSD1306 Datasheet](/datasheet/SSD1306.pdf)
-* [CH9102 Datasheet](https://www.wch.cn/products/CH9102.html)
+* [CH9102 Datasheet (English)](/datasheet/CH9102DS1-en.pdf)
+* [CH9102 Datasheet (Chinese)](/datasheet/CH9102DS1.pdf)
 
-## Software Libraries
+## Software Development
 
 * [LilyGo-LoRa-Series GitHub Repository](https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series)
 
@@ -202,12 +205,12 @@ The board supports SX1276/SX1278 dual-band LoRa, providing Wi-Fi + Bluetooth 4.2
   A. Choose based on your regional frequency regulations: SX1276 supports 868/915/923 MHz; SX1278 supports 433 MHz.
 
 * **Q. The OLED display is not showing anything?**
-  A. Check the I²C address (SSD1306 is typically 0x3C) and confirm SDA=IO21, SCL=IO22 wiring.
+  A. Check the I²C address (SSD1306 is typically 0x3C) and confirm SDA=GPIO21, SCL=GPIO22 wiring.
 
 * **Q. Firmware upload fails?**
   A. Ensure the CH9102 driver is correctly installed. Hold the BOOT button and press RESET to enter download mode.
 
-## Version History
+## Changelog
 
 | Version | Release Date | Notes |
 | :-----: | :---------: | :---- |

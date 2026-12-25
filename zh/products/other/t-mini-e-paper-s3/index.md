@@ -5,6 +5,9 @@ tags: ESP32-S3, E-Paper, LoRa, Low Power, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-mini-epaper-s3" />
+<SkuBadge sku="H676-01" />
+<SkuBadge sku="H676-02" />
+<SkuBadge sku="H676-03" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/other/t-mini-e-paper-s3/index/image/t-mini-e-paper-s3-1.jpg', alt: 'T-Mini E-Paper S3 正面图' },
@@ -16,9 +19,20 @@ tags: ESP32-S3, E-Paper, LoRa, Low Power, IoT
 
 LILYGO T-MINI E-Paper S3 Kit 是一款紧凑型（102×24.5×53mm）多功能开发板，搭载 ESP32-S3FN4R2 双核处理器，集成 1.02 英寸低功耗电子墨水屏（128×80）、SX1262 LoRa 远距离通信模块（868/915/923MHz）和 PCF85063ATL RTC 实时时钟，支持 18350 锂电池供电。板载 TF 卡扩展和丰富 GPIO 接口，支持深度睡眠，适用于远程环境监测节点、低功耗信息显示标签、便携式数据记录器等物联网场景。
 
+该产品的 PCB、外壳和主控保持一致，销售页仅按 LoRa 射频频段区分 SKU，因此共用本页文档。
+
+| 射频版本 | SKU |
+| :-- | :-- |
+| 868 MHz | `H676-01` |
+| 915 MHz | `H676-02` |
+| 433 MHz | `H676-03` |
+
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | 描述 |
 | :------ | :----------------: | :---------- |
@@ -70,9 +84,12 @@ LILYGO T-MINI E-Paper S3 Kit 是一款紧凑型（102×24.5×53mm）多功能开
 3. [VS Code](https://code.visualstudio.com/)
 4. [Micropython](https://micropython.org/)
 
-## 视频
 
-## 主要特点
+## 相关视频
+
+- [T-Mini E-Paper S3 低功耗电子纸开发板介绍](https://www.youtube.com/watch?v=l7I-NLcHeAw)
+
+## 主要特性
 
 - ESP32-S3FN4R2：4MB Flash，2MB QSPI PSRAM，Wi-Fi + 蓝牙 5.0
 - 1.02 英寸 E-Paper 电子墨水屏（128×80，SPI）
@@ -82,7 +99,7 @@ LILYGO T-MINI E-Paper S3 Kit 是一款紧凑型（102×24.5×53mm）多功能开
 
 ## 产品参数
 
-<img src="/products/other/t-mini-e-paper-s3/index/image/t-mini-e-paper-s3-info.jpg" alt="T-Mini E-Paper S3 概述图" width=80%>
+<img src="/products/other/t-mini-e-paper-s3/index/image/t-mini-e-paper-s3-info.jpg" alt="T-Mini E-Paper S3 概述图" width=100%>
 
 | 组件 | 描述 |
 | :--: | :--: |
@@ -107,38 +124,59 @@ LILYGO T-MINI E-Paper S3 Kit 是一款紧凑型（102×24.5×53mm）多功能开
 
 ### 引脚映射
 
-| GPIO | LoRa | TF 卡 | EPD (SPI) | RTC | 按键 | USB |
-| :--: | :--: | :---: | :-------: | :--: | :--: | :--: |
-| IO0 | | | | | Button_BOOT | |
-| IO3 | | | | | Button_RIGHT | |
-| IO4 | | | | | Button_LEFT | |
-| IO5 | Lora_DIO1 | | | | | |
-| IO6 | Lora_MISO | | | | | |
-| IO8 | Lora_SCK | | | | | |
-| IO9 | | | | RTC_SCL | | |
-| IO10 | | | EPD_BUSY | | | |
-| IO11 | | | EPD_RST | | | |
-| IO13 | | | EPD_CS | | | |
-| IO14 | | | EPD_SCLK | | | |
-| IO15 | | | EPD_MOSI | | | |
-| IO16 | Lora_BUSY | | | | | |
-| IO17 | Lora_MOSI | | | | | |
-| IO18 | | | | RTC_SDA | | |
-| IO19 | | | | | | USB_N |
-| IO20 | | | | | | USB_P |
-| IO21 | Lora_RST | | | | | |
-| IO38 | | TF_MISO | | | | |
-| IO39 | | TF_MOSI | | | | |
-| IO40 | | TF_CS | | | | |
-| IO41 | | TF_SCK | | | | |
-| IO42 | | | EPD_EN | | | |
+#### LoRa
+
+| SX1262   | DIO1  | MISO  | CS    | SCK   | BUSY   | MOSI   | RST    |
+| :------: | :---: | :---: | :---: | :---: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO5 | GPIO6 | GPIO7 | GPIO8 | GPIO16 | GPIO17 | GPIO21 |
+
+#### TF 卡
+
+| microSD  | MISO   | MOSI   | CS     | SCK    |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO38 | GPIO39 | GPIO40 | GPIO41 |
+
+#### 电子墨水屏（SPI）
+
+| EPD      | BUSY   | RST    | DC     | CS     | SCLK   | MOSI   | EN     |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO10 | GPIO11 | GPIO12 | GPIO13 | GPIO14 | GPIO15 | GPIO42 |
+
+GPIO42 控制屏幕供电。屏幕没有 MISO 连接，示例将其设为 `-1`。
+
+#### RTC
+
+| PCF85063ATL | SCL   | SDA    |
+| :---------: | :---: | :----: |
+| ESP32-S3    | GPIO9 | GPIO18 |
+
+#### 按键
+
+| Button   | BOOT  | RIGHT | LEFT  |
+| :------: | :---: | :---: | :---: |
+| ESP32-S3 | GPIO0 | GPIO3 | GPIO4 |
+
+按键名称沿用官方 README 中的 `Button_RIGHT` 和 `Button_LEFT`。按上图的方向，左箭头对应 GPIO3，右箭头对应 GPIO4。
+
+#### USB
+
+| USB      | USB_N  | USB_P  |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO19 | GPIO20 |
 
 ## 尺寸图
 
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+![包装清单图片 1](/products/other/t-mini-e-paper-s3/index/image/package-contents-1.jpg)
+
+
 ## 原理图
 
-* [T-Mini-E-paper-S3 V1.2 原理图](https://github.com/Xinyuan-LilyGO/LilyGO-Mini-Epaper-S3/blob/main/schematic/Mini-Epaper-S3-V1.2.pdf)
-* [LoRa Shield 原理图](https://github.com/Xinyuan-LilyGO/LilyGO-Mini-Epaper-S3/blob/main/schematic/Mini%20e-paper-LoRa%20Shield_Schematic.pdf)
+* [T-Mini-E-paper-S3 V1.2 原理图](/products/other/t-mini-e-paper-s3/index/hardware/Mini-Epaper-S3-V1.2.pdf)
+* [LoRa Shield 原理图](/products/other/t-mini-e-paper-s3/index/hardware/Mini-e-paper-LoRa-Shield_Schematic.pdf)
 
 ## 数据手册
 
@@ -164,16 +202,16 @@ LILYGO T-MINI E-Paper S3 Kit 是一款紧凑型（102×24.5×53mm）多功能开
 
 ## 常见问题
 
-* **Q. 如何进入下载模式？**  
+* **Q. 如何进入下载模式？**<br>
   A. 长按 BOOT 键不松开，同时按下 RST 键，松开 RST 键，再松开 BOOT 键，即可进入下载模式。
 
-* **Q. 如何启用 USB 串口打印？**  
+* **Q. 如何启用 USB 串口打印？**<br>
   A. T-Mini-E-Paper-S3 使用 USB 作为 JTAG 上传端口。如需通过 USB 打印串口信息，需开启 `USB_CDC_ON_BOOT` 配置。
 
-* **Q. 烧录失败或 USB 设备持续闪烁怎么办？**  
+* **Q. 烧录失败或 USB 设备持续闪烁怎么办？**<br>
   A. 可尝试烧录 [固件文件](https://github.com/Xinyuan-LilyGO/LilyGO-Mini-Epaper-S3/blob/main/firmware/README.MD) 以检测硬件是否正常。
 
-## 版本历史
+## 版本迭代
 
 | Version | Update date | Update description |
 | :-----: | :---------: | :---------------- |

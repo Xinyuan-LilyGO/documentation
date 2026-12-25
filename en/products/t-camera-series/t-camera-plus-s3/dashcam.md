@@ -2,7 +2,7 @@
 
 A dashcam firmware for the LILYGO T-CameraPlus-S3 development board. Records camera video and microphone audio into standard AVI files saved to a microSD card, with real-time preview on the LCD.
 
-![](/products/t-camera-series/t-camera-plus-s3/dashcam/image/dashcam.gif)
+![T-Camera Plus S3 dashcam example](/products/t-camera-series/t-camera-plus-s3/dashcam/image/dashcam.gif)
 
 ## Hardware Requirements
 

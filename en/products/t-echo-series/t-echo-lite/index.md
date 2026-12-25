@@ -5,10 +5,11 @@ tags: LoRa, nRF52840, E-Paper, Low Power, Meshtastic, Keyboard
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-echo-lite?_pos=1&_sid=79b4c08e7&_ss=r&variant=45331277906101" />
+<SkuBadge sku="H762" />
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-echo-series/t-echo-lite/index/image/t-echo-lite01.jpg', alt: 'T-Echo Lite front view' },
   { src: '/products/t-echo-series/t-echo-lite/index/image/t-echo-lite02.jpg', alt: 'T-Echo Lite physical image' },
-  { src: '/products/t-echo-series/t-echo-lite/index/image/t-echo-lite03.jpg', alt: 'T-Echo Lite software overview' }
+  { src: '/products/t-echo-series/t-echo-lite/index/image/t-echo-lite03.jpg', alt: 'T-Echo Lite pinout' }
 ]" />
 
 ## Overview
@@ -19,7 +20,10 @@ T-Echo-Lite is a lightweight version of T-Echo featuring a smaller form factor a
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 #### T-Echo-Lite Examples
 
@@ -69,6 +73,10 @@ T-Echo-Lite is a lightweight version of T-Echo featuring a smaller form factor a
 7. Enter DFU boot mode: press and release RST, wait for LED1 to light, then press and release RST again. LED1 will dim then brighten — DFU mode is active.
 8. Click **✓** to compile, then **→** to upload
 
+### Development Platforms
+
+<!-- Pending verification: list supported development platforms or mark them not applicable. -->
+
 ### JLINK Flashing
 
 1. Install [nRF Connect for Desktop](https://www.nordicsemi.com/Products/Development-tools/nRF-Connect-for-Desktop)
@@ -80,7 +88,15 @@ T-Echo-Lite is a lightweight version of T-Echo featuring a smaller form factor a
 4. Open nRF Connect for Desktop, install and open the **Programmer** tool
 5. Add both the bootloader file and firmware file, click **Erase & Write** to flash
 
-## Video
+### Antenna Identification
+
+<img src="/products/t-echo-series/t-echo-lite/index/image/14.png" alt="T-Echo Lite antenna identification" width=100%>
+
+> The Bluetooth and LoRa antennas are identified in the image above.
+
+## Related Videos
+
+- [From T-Echo Lite Core to T-Echo Lite Keyboard](https://www.youtube.com/watch?v=7Lnb_8jzAKY)
 
 ## Key Features
 
@@ -94,7 +110,7 @@ T-Echo-Lite is a lightweight version of T-Echo featuring a smaller form factor a
 - Deep sleep power consumption: 2–10 µA minimum
 - KeyShield expansion: TCA8418 keyboard + ES8311 audio + AW86224 vibration + AW21009QNR backlight
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -119,25 +135,88 @@ T-Echo-Lite is a lightweight version of T-Echo featuring a smaller form factor a
 | Vibration Motor | AW86224 | I2C |
 | Speaker / Microphone | ES8311 | I2C + I2S |
 
-## Pin Diagram
+## Pinout
 
-For pin definitions, refer to the configuration files in the repository:
+<img src="/products/t-echo-series/t-echo-lite/index/image/t-echo-lite03.jpg" alt="T-Echo Lite pinout" width=100%>
 
-* [t_echo_lite_config.h](https://github.com/Xinyuan-LilyGO/T-Echo-Lite/tree/main/libraries/private_library/t_echo_lite_config.h)
-* [t_echo_lite_keyshield_config.h](https://github.com/Xinyuan-LilyGO/T-Echo-Lite/tree/main/libraries/private_library/t_echo_lite_keyshield_config.h)
+### Pin Mapping
 
-<img src="/products/t-echo-series/t-echo-lite/index/image/14.png" alt="T-Echo Lite antenna identification" width=60%>
+#### 1.22-inch E-Paper Display
 
-> **Antenna note:** The Bluetooth and LoRa antennas are separate — see the diagram above to distinguish them.
+| GDEM0122T61 | BS1   | BUSY  | RST   | DC    | CS    | SCLK  | MOSI  |
+| :---------: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| nRF52840    | P1.12 | P0.03 | P0.28 | P0.21 | P0.22 | P0.19 | P0.20 |
 
-## Dimension Diagram
+#### LoRa
+
+| SX1262   | CS    | RST   | SCLK  | MOSI  | MISO  | BUSY  | DIO1 / INT | DIO2  | RF_VC1 | RF_VC2 |
+| :------: | :---: | :---: | :---: | :---: | :---: | :---: | :--------: | :---: | :----: | :----: |
+| nRF52840 | P0.11 | P0.07 | P0.13 | P0.15 | P0.17 | P0.14 | P1.08      | P0.05 | P0.27  | P1.01  |
+
+#### Button
+
+| Button   | BOOT  |
+| :------: | :---: |
+| nRF52840 | P0.24 |
+
+#### LED
+
+| LED      | LED_1 | LED_2 | LED_3 |
+| :------: | :---: | :---: | :---: |
+| nRF52840 | P1.07 | P1.05 | P1.14 |
+
+#### IMU
+
+| ICM20948 | SDA   | SCL   | INT   |
+| :------: | :---: | :---: | :---: |
+| nRF52840 | P1.04 | P1.02 | P0.16 |
+
+The diagram omits some external flash and KeyShield signals. For KeyShield connections, see the kit pinout.
+
+#### GNSS (Optional)
+
+| L76K     | RX    | TX    | 1PPS  | WAKE  |
+| :------: | :---: | :---: | :---: | :---: |
+| nRF52840 | P1.13 | P1.15 | P0.29 | P1.10 |
+
+The table follows the diagram. The [board configuration](https://github.com/Xinyuan-LilyGO/T-Echo-Lite/blob/main/libraries/private_library/t_echo_lite_config.h) assigns RX, TX, 1PPS and WAKE to P1.10, P0.29, P1.15 and P1.13 respectively. Check the L76K expansion board revision and wiring before connecting it.
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+- **Base configuration**
+  - 1 × T-Echo Lite base
+  - 1 × antenna
+  - 2 × pins
+  - 2 × power cables
+- **L76K configuration**
+  - 1 × T-Echo Lite L76K
+  - 1 × GPS antenna
+- **SMA configuration**
+  - 1 × T-Echo Lite
+  - 2 × pins
+  - 2 × power cables
+  - 1 × SMA antenna connector
+  - 1 × antenna
+
+
+![Packaging contents image 1](/products/t-echo-series/t-echo-lite/index/image/package-contents-1.jpg)
+
+![Packaging contents image 2](/products/t-echo-series/t-echo-lite/index/image/package-contents-2.jpg)
+
+![Packaging contents image 3](/products/t-echo-series/t-echo-lite/index/image/package-contents-3.jpg)
+
+![Packaging contents image 4](/products/t-echo-series/t-echo-lite/index/image/package-contents-4.jpg)
 
 ## Schematic
 
-* [T-Echo-Lite V1.0 Schematic](https://github.com/Xinyuan-LilyGO/T-Echo-Lite/blob/main/project/T-Echo-Lite_V1.0/T-Echo-Lite_V1.0.pdf)
-* [T-Echo-Lite-Eapper V1.0 Schematic](https://github.com/Xinyuan-LilyGO/T-Echo-Lite/blob/main/project/T-Echo-Lite_V1.0/T-Echo-Lite-Eapper_V1.0.pdf)
+* [T-Echo-Lite V1.0 Schematic](/products/t-echo-series/t-echo-lite/index/hardware/T-Echo-Lite_V1.0.pdf)
+* [T-Echo-Lite-Eapper V1.0 Schematic](/products/t-echo-series/t-echo-lite/index/hardware/T-Echo-Lite-Epaper_V1.0.pdf)
 
-## Datasheet
+## Datasheets
 
 * [nRF52840 Datasheet](/datasheet/nRF52840_PS_v1.11.pdf)
 * [GDEM0122T61 (E-Paper)](/datasheet/GDEM0122T61.pdf)
@@ -179,7 +258,7 @@ For pin definitions, refer to the configuration files in the repository:
 * **Q. E-paper display shows ghosting?**
   A. GDEM0122T61 does not support fast refresh. Use full refresh only.
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |
@@ -187,6 +266,9 @@ For pin definitions, refer to the configuration files in the repository:
 | T-Echo-Lite-KeyShield V1.0 | 2025-10-14 | KeyShield expansion board |
 
 ---
+
+
+
 
 ## Related Tests
 

@@ -5,6 +5,10 @@ tags: ESP32-S3, 4G, LoRa, E-Paper, GPS, IMU, Keyboard
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-deck-max" />
+<SkuBadge sku="H807-01" />
+<SkuBadge sku="H807" />
+<SkuBadge sku="H807-02" />
+<SkuBadge sku="DEH807" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-deck-series/t-deck-max/index/image/t-deck-max-1.jpg', alt: 'T-Deck MAX front view' },
@@ -21,6 +25,9 @@ LILYGO T-Deck MAX is a highly integrated multi-functional development platform b
 Suitable for IoT terminals, outdoor devices, smart communication equipment, and portable industrial control applications.
 
 ## Quick Start
+
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
 
 ### Firmware Flash
 
@@ -41,7 +48,7 @@ Download [LILYGO Spark](https://lilygo.cc/en-us/pages/lilygo-spark), search for 
 
 Download the [WireScan](https://github.com/Xinyuan-LilyGO/T-Deck-MAX/raw/master/firmware/examples/WireScan.bin) firmware, open the serial monitor, and confirm all I2C modules are detected.
 
-### Example Support
+### Example Applications
 
 | Example | Description |
 | :------ | :---------- |
@@ -108,9 +115,14 @@ Download the [WireScan](https://github.com/Xinyuan-LilyGO/T-Deck-MAX/raw/master/
 
 5. Click **Upload**
 
+### Development Platforms
+
+<!-- Pending verification: list supported development platforms or mark them not applicable. -->
+
+
 ## Related Videos
 
-<!-- Product promo videos and tutorial videos. -->
+- [Comparing T-Deck MAX and T-Deck Pro](https://www.youtube.com/watch?v=QYoC8_AWoQM)
 
 ## Key Features
 
@@ -152,65 +164,130 @@ Download the [WireScan](https://github.com/Xinyuan-LilyGO/T-Deck-MAX/raw/master/
 
 <img src="/products/t-deck-series/t-deck-max/index/image/t-deck-max-info.jpg" alt="T-Deck MAX info" width=100%>
 
-## Module Notes
 
-### A7682E 4G Module
-
-A7682E is an LTE Cat 1 module supporting LTE-FDD/GSM/GPRS/EDGE. Supports voice calls, SMS, and data. Insert a SIM card to enable these functions.
-
-| Spec | Value |
-| :--: | :---- |
-| Frequency Bands | LTE-FDD B1/B3/B5/B7/B8/B20, GSM/GPRS/EDGE 900/1800 MHz |
-| LTE Cat 1 | Downlink 10 Mbps / Uplink 5 Mbps |
-| GPRS | Up to 85.6 Kbps |
-| Supply Voltage | 3.4–4.2 V |
-| Protocols | TCP/IP, IPv4/IPv6, HTTP/HTTPS, FTP/FTPS, DNS, SSL |
-| Other | Voice calls, SMS, FOTA, RNDIS/PPP/ECM |
-
-> The A7682E and ES8311 share the same speaker. Set **XL9555 IO12 HIGH** to route A7682E audio output. Set **XL9555 IO06 HIGH** to enable the power amplifier if volume is too low.
-
-### ES8311 Audio
-
-> Set **XL9555 IO12 LOW** to route ES8311 audio output. Set **XL9555 IO06 HIGH** to enable the power amplifier if volume is too low.
-
-### LoRa Antenna Selection
-
-| Antenna | XL9555 IO04 |
-| :-----: | :---------: |
-| Internal (default) | HIGH |
-| External | LOW |
-
-## Pin Diagram
+## Pinout
 
 <img src="/products/t-deck-series/t-deck-max/index/image/t-deck-max-pinout.jpg" alt="T-Deck MAX pin diagram" width=100%>
 
-Pin definitions are consolidated in:
+### Pin Mapping
 
-[`lib/TDeckMaxBoard/src/TDeckMaxBoard.h`](https://github.com/Xinyuan-LilyGO/T-Deck-MAX/blob/master/lib/TDeckMaxBoard/src/TDeckMaxBoard.h)
+The tables follow the [T-Deck MAX V0.1 pin map](https://github.com/Xinyuan-LilyGO/T-Deck-MAX/blob/master/docs/pinmap_cn.md) and [`TDeckMaxBoard.h`](https://github.com/Xinyuan-LilyGO/T-Deck-MAX/blob/master/lib/TDeckMaxBoard/src/TDeckMaxBoard.h). The XL9555 rows use expander port numbers. For example, P07 corresponds to XL9555_0_7 in the diagram.
 
-Include in your sketch with:
-```c
-#include <TDeckMaxBoard.h>
-```
+#### I2C Expander
 
-Full pin map: [pinmap](https://github.com/Xinyuan-LilyGO/T-Deck-MAX/blob/master/docs/pinmap_cn.md)
+| XL9555   | SDA    | SCL    |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO13 | GPIO14 |
+
+The XL9555 uses I2C address `0x20`. P13 through P17 are reserved. The touch controller, keyboard, IMU, motor driver and audio codec share this bus.
+
+#### 4G Modem
+
+| A7682E   | RXD    | TXD    | RI    | DTR / ITR | Power EN | PWRKEY |
+| :------: | :----: | :----: | :---: | :-------: | :------: | :----: |
+| ESP32-S3 | GPIO10 | GPIO11 | GPIO7 | GPIO8     |          |        |
+| XL9555   |        |        |       |           | P00      | P10    |
+
+#### E-Paper Display
+
+| GDEQ031T10 | SCK    | MOSI   | RST   | DC     | BUSY   | CS     | BL     |
+| :--------: | :----: | :----: | :---: | :----: | :----: | :----: | :----: |
+| ESP32-S3   | GPIO36 | GPIO33 | GPIO9 | GPIO35 | GPIO37 | GPIO34 | GPIO41 |
+
+#### Touch Panel
+
+| CST328   | SDA    | SCL    | INT    | RST   |
+| :------: | :----: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO13 | GPIO14 | GPIO12 |       |
+| XL9555   |        |        |        | P07   |
+
+The V0.1 pin map lists CST328, while the specifications list CST3530. Select the driver for the fitted touch controller.
+
+#### Keyboard
+
+| TCA8418  | SDA    | SCL    | INT    | LED    | RST   |
+| :------: | :----: | :----: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO13 | GPIO14 | GPIO15 | GPIO42 |       |
+| XL9555   |        |        |        |        | P11   |
+
+The diagram labels keyboard SCL and SDA as GPIO13 and GPIO14 respectively, reversing the V0.1 schematic and board header assignments. Both keyboard and touch resets are **active low**.
+
+#### IMU
+
+| BHI260AP | SDA    | SCL    | INT    | 1V8 EN |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO13 | GPIO14 | GPIO21 |        |
+| XL9555   |        |        |        | P03    |
+
+#### Vibration Motor
+
+| DRV2605  | SDA    | SCL    | EN    |
+| :------: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO13 | GPIO14 |       |
+| XL9555   |        |        | P05   |
+
+#### LoRa
+
+| SX1262   | SCK    | MOSI   | MISO   | CS    | BUSY  | RST   | INT   | EN    | ANT SEL |
+| :------: | :----: | :----: | :----: | :---: | :---: | :---: | :---: | :---: | :-----: |
+| ESP32-S3 | GPIO36 | GPIO33 | GPIO47 | GPIO3 | GPIO6 | GPIO4 | GPIO5 |       |         |
+| XL9555   |        |        |        |       |       |       |       | P01   | P04     |
+
+Set P04 **high** for the internal antenna or **low** for the external antenna.
+
+#### TF Card
+
+| TF       | CS     | SCK    | MOSI   | MISO   |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO48 | GPIO36 | GPIO33 | GPIO47 |
+
+The display, LoRa radio and TF card share the SPI clock and MOSI, with separate CS lines. The radio and TF card also share MISO.
+
+#### GNSS
+
+| MIA-M10Q | RXD   | TXD    | PPS   | EN    |
+| :------: | :---: | :----: | :---: | :---: |
+| ESP32-S3 | GPIO2 | GPIO16 | GPIO1 |       |
+| XL9555   |       |        |       | P02   |
+
+GNSS RXD and TXD are labeled from the ESP32-S3 side. The 4G table uses the A7682E side.
+
+#### Audio
+
+| ES8311   | SDA    | SCL    | MCLK   | SCLK   | ASDOUT | LRCK   | DSDIN  | AMP EN | AUDIO SEL |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :-------: |
+| ESP32-S3 | GPIO13 | GPIO14 | GPIO38 | GPIO39 | GPIO40 | GPIO18 | GPIO17 |        |           |
+| XL9555   |        |        |        |        |        |        |        | P06    | P12       |
+
+Set P12 **low** to select the ES8311 or **high** to select the A7682E.
+
+#### Button
+
+| Button   | BOOT  |
+| :------: | :---: |
+| ESP32-S3 | GPIO0 |
 
 ## Dimensions
 
 <img src="/products/t-deck-series/t-deck-max/index/image/t-deck-max-3.jpg" alt="T-Deck MAX dimensions" width=100%>
 
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
+
 ## Schematic
 
-* [T-Deck MAX Hardware](https://github.com/Xinyuan-LilyGO/T-Deck-MAX/tree/master/hardware)
+* [T-Deck MAX V0.1 Schematic](/products/t-deck-series/t-deck-max/index/hardware/T-Deck-Pro-Max-V0.1-25-09-11.pdf)
 
-## Datasheet
+## Datasheets
 
 * [ESP32-S3 Datasheet](/datasheet/esp32-s3_datasheet_en.pdf)
 * [SX1262 Datasheet](/datasheet/DS_SX1261_SX1262.pdf)
-* [A7682E Product Page](https://en.simcom.com/product/A7682E.html)
+* [A7682E Hardware Design V1.05](/datasheet/A7682E_Hardware_Design_V1.05.pdf)
 * [BHI260AP Datasheet](/datasheet/bst-bhi260ap-ds000.pdf)
 
-## Software Libraries
+## Software Development
 
 * [T-Deck-MAX GitHub Repository](https://github.com/Xinyuan-LilyGO/T-Deck-MAX)
 * [TDeckMax-Reader](https://github.com/ShallowGreen123/TDeckMax-Reader)
@@ -252,3 +329,32 @@ esphome/ESP32-audioI2S
 | Version | Date | Notes |
 | :-----: | :--: | :---- |
 | V1.0 | — | Initial release — XL9555 IO expander, integrated 4G + audio, DRV2605 haptic motor |
+
+
+## Module Notes
+
+### A7682E 4G Module
+
+A7682E is an LTE Cat 1 module supporting LTE-FDD/GSM/GPRS/EDGE. Supports voice calls, SMS, and data. Insert a SIM card to enable these functions.
+
+| Spec | Value |
+| :--: | :---- |
+| Frequency Bands | LTE-FDD B1/B3/B5/B7/B8/B20, GSM/GPRS/EDGE 900/1800 MHz |
+| LTE Cat 1 | Downlink 10 Mbps / Uplink 5 Mbps |
+| GPRS | Up to 85.6 Kbps |
+| Supply Voltage | 3.4–4.2 V |
+| Protocols | TCP/IP, IPv4/IPv6, HTTP/HTTPS, FTP/FTPS, DNS, SSL |
+| Other | Voice calls, SMS, FOTA, RNDIS/PPP/ECM |
+
+> The A7682E and ES8311 share the same speaker. Set **XL9555 IO12 HIGH** to route A7682E audio output. Set **XL9555 IO06 HIGH** to enable the power amplifier if volume is too low.
+
+### ES8311 Audio
+
+> Set **XL9555 IO12 LOW** to route ES8311 audio output. Set **XL9555 IO06 HIGH** to enable the power amplifier if volume is too low.
+
+### LoRa Antenna Selection
+
+| Antenna | XL9555 IO04 |
+| :-----: | :---------: |
+| Internal (default) | HIGH |
+| External | LOW |

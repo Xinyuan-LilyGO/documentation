@@ -29,3 +29,5 @@ category_order:
 ---
 
 <ProductGrid />
+
+[Product source audit](./source-audit)

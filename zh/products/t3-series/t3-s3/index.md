@@ -5,6 +5,7 @@ tags: LoRa, ESP32-S3, OLED, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t3s3-v1-0?_pos=1&_psq=T3&_ss=e&_v=1.0" />
+<SkuBadge sku="H594" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t3-series/t3-s3/index/image/t3s3-1.jpg', alt: 'T3S3 正面图' },
@@ -20,7 +21,10 @@ T3S3 (LILYGO T3-S3 V1.2) 是一款集成 ESP32-S3 主控与多频段 LoRa 通信
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :------ | :----------------: | :-----: | :---------- |
@@ -66,9 +70,12 @@ T3S3 (LILYGO T3-S3 V1.2) 是一款集成 ESP32-S3 主控与多频段 LoRa 通信
 3. [VS Code](https://code.visualstudio.com/)
 4. [Micropython](https://micropython.org/)
 
-## 视频
 
-## 主要特点
+## 相关视频
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 主要特性
 
 - ESP32-S3FH4R2：4 MB Flash，2 MB PSRAM，Wi-Fi + 蓝牙 5.0
 - LoRa：SX1262/SX1276（433/868/915MHz）或 SX1280（2.4GHz）可选
@@ -98,92 +105,82 @@ T3S3 (LILYGO T3-S3 V1.2) 是一款集成 ESP32-S3 主控与多频段 LoRa 通信
 
 ## 引脚图
 
-<img src="/products/t3-series/t3-s3/index/image/t3s3-pin.jpg" alt="T3S3 引脚图" width=100%>
+<img src="/products/t3-series/t3-s3/index/image/t3s3-pin.jpg" alt="T3-S3 引脚图" width=100%>
 
-### 引脚映射（SX1262）
+### 引脚映射
 
-| 名称 | GPIO | 可用 |
-| :-- | :--: | :--: |
-| QWIIC Uart1 TX | 43 | ✅ |
-| QWIIC Uart1 RX | 44 | ✅ |
-| QWIIC IO10 | 10 | ✅ |
-| QWIIC IO21 | 21 | ✅ |
-| SDA | 18 | ❌ |
-| SCL | 17 | ❌ |
-| SD CS | 13 | ❌ |
-| SD MOSI | 11 | ❌ |
-| SD MISO | 2 | ❌ |
-| SD SCK | 14 | ❌ |
-| LoRa SCK | 5 | ❌ |
-| LoRa MISO | 3 | ❌ |
-| LoRa MOSI | 6 | ❌ |
-| LoRa RST | 8 | ❌ |
-| LoRa DIO1 | 33 | ❌ |
-| LoRa BUSY | 34 | ❌ |
-| LoRa CS | 7 | ❌ |
-| BOOT 按键 | 0 | ❌ |
-| 电池 ADC | 1 | ❌ |
-| 板载 LED | 37 | ❌ |
+#### OLED 显示屏
 
-### 引脚映射（SX1276/SX1278）
+| SSD1306  | SDA    | SCL    |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO18 | GPIO17 |
 
-| 名称 | GPIO | 可用 |
-| :-- | :--: | :--: |
-| QWIIC Uart1 TX | 43 | ✅ |
-| QWIIC Uart1 RX | 44 | ✅ |
-| QWIIC IO10* | 10 | ✅ |
-| QWIIC IO21* | 21 | ✅ |
-| SDA | 18 | ❌ |
-| SCL | 17 | ❌ |
-| SD CS | 13 | ❌ |
-| SD MOSI | 11 | ❌ |
-| SD MISO | 2 | ❌ |
-| SD SCK | 14 | ❌ |
-| LoRa SCK | 5 | ❌ |
-| LoRa MISO | 3 | ❌ |
-| LoRa MOSI | 6 | ❌ |
-| LoRa RST | 8 | ❌ |
-| LoRa DIO0 | 9 | ❌ |
-| LoRa DIO1 | 33 | ❌ |
-| LoRa DIO2 | 34 | ❌ |
-| LoRa DIO3 | 21 | ❌ |
-| LoRa DIO4 | 10 | ❌ |
-| LoRa DIO5 | 36 | ❌ |
-| LoRa CS | 7 | ❌ |
-| BOOT 按键 | 0 | ❌ |
-| 电池 ADC | 1 | ❌ |
-| 板载 LED | 37 | ❌ |
+#### TF 卡
 
-> 注意：可通过移除两个电阻来将 GPIO10 和 GPIO21 用作自由 IO，否则默认连接至 LoRa DIO3/DIO4。
+| TF       | CS     | MOSI   | MISO  | SCK    |
+| :------: | :----: | :----: | :---: | :----: |
+| ESP32-S3 | GPIO13 | GPIO11 | GPIO2 | GPIO14 |
 
-### 引脚映射（SX1280）
+#### QWIIC（UART）
 
-| 名称 | GPIO | 可用 |
-| :-- | :--: | :--: |
-| QWIIC Uart1 TX | 43 | ✅ |
-| QWIIC Uart1 RX | 44 | ✅ |
-| SDA | 18 | ❌ |
-| SCL | 17 | ❌ |
-| SD CS | 13 | ❌ |
-| SD MOSI | 11 | ❌ |
-| SD MISO | 2 | ❌ |
-| SD SCK | 14 | ❌ |
-| LoRa SCK | 5 | ❌ |
-| LoRa MISO | 3 | ❌ |
-| LoRa MOSI | 6 | ❌ |
-| LoRa RST | 8 | ❌ |
-| LoRa DIO1 | 9 | ❌ |
-| LoRa BUSY | 36 | ❌ |
-| LoRa CS | 7 | ❌ |
-| BOOT 按键 | 0 | ❌ |
-| 电池 ADC | 1 | ❌ |
-| 板载 LED | 37 | ❌ |
+| QWIIC    | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+两个 QWIIC 接口均提供 3V3 和 GND。要在另一个接口上使用 **GPIO10 和 GPIO21**，请先按上图移除对应的两个电阻。SX1276 和 SX1278 版本的这两根线分别连接 DIO4 和 DIO3。
+
+#### LoRa（SX1262）
+
+| SX1262   | SCK   | MISO  | MOSI  | RST   | DIO1   | BUSY   | CS    |
+| :------: | :---: | :---: | :---: | :---: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO5 | GPIO3 | GPIO6 | GPIO8 | GPIO33 | GPIO34 | GPIO7 |
+
+#### LoRa（SX1276 / SX1278）
+
+| SX1276 / SX1278 | SCK   | MISO  | MOSI  | RST   | DIO0  | DIO1   | DIO2   | DIO3   | DIO4   | DIO5   | CS    |
+| :-------------: | :---: | :---: | :---: | :---: | :---: | :----: | :----: | :----: | :----: | :----: | :---: |
+| ESP32-S3        | GPIO5 | GPIO3 | GPIO6 | GPIO8 | GPIO9 | GPIO33 | GPIO34 | GPIO21 | GPIO10 | GPIO36 | GPIO7 |
+
+#### LoRa（SX1280）
+
+| SX1280   | SCK   | MISO  | MOSI  | RST   | DIO1  | BUSY   | CS    |
+| :------: | :---: | :---: | :---: | :---: | :---: | :----: | :---: |
+| ESP32-S3 | GPIO5 | GPIO3 | GPIO6 | GPIO8 | GPIO9 | GPIO36 | GPIO7 |
+
+#### 按键
+
+| Button   | BOOT  |
+| :------: | :---: |
+| ESP32-S3 | GPIO0 |
+
+#### 电池检测
+
+| Battery  | ADC   |
+| :------: | :---: |
+| ESP32-S3 | GPIO1 |
+
+#### 板载 LED
+
+| LED      | LED    |
+| :------: | :----: |
+| ESP32-S3 | GPIO37 |
 
 ## 尺寸图
 
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+- 1 × T3-S3
+- 2 × 排针
+- 1 × 天线
+
+
+![包装清单图片 1](/products/t3-series/t3-s3/index/image/package-contents-1.jpg)
+
 ## 原理图
 
-* [T3S3 V1.3 原理图](https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/schematic/T3_S3_V1.3.pdf)
+* [T3S3 V1.3 原理图](/products/t3-series/t3-s3-v1.3/index/hardware/T3_S3_V1.3.pdf)
 
 ## 数据手册
 
@@ -203,19 +200,19 @@ T3S3 (LILYGO T3-S3 V1.2) 是一款集成 ESP32-S3 主控与多频段 LoRa 通信
 
 ## 常见问题
 
-* **Q. 如何选择 LoRa 模块版本？**  
+* **Q. 如何选择 LoRa 模块版本？**<br>
   A. SX1262/SX1276 适用于 Sub-1GHz 频段，通信距离更远；SX1280 适用于 2.4GHz 频段，数据速率更高。
 
-* **Q. OLED 屏幕不显示？**  
+* **Q. OLED 屏幕不显示？**<br>
   A. 检查屏幕排线连接，确认 I2C 地址配置正确（SSD1306 通常为 0x3C）。
 
-* **Q. SD 卡无法识别？**  
+* **Q. SD 卡无法识别？**<br>
   A. 确保 SD 卡格式正确（FAT32），检查卡片是否插好，尝试不同的 SD 卡。
 
-* **Q. 程序烧录失败？**  
+* **Q. 程序烧录失败？**<br>
   A. 按住 BOOT 按键再点击 RESET 进入下载模式，确保驱动安装正确。
 
-## 版本历史
+## 版本迭代
 
 | Version | Update date | Update description |
 | :-----: | :---------: | :---------------- |

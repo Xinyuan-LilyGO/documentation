@@ -5,6 +5,10 @@ tags: K230, AIoT, LoRa, AMOLED, RISC-V
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-display-k230" />
+<SkuBadge sku="K256-A" />
+<SkuBadge sku="K256" />
+<SkuBadge sku="K256-C" />
+<SkuBadge sku="K256-B" />
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-display-series/t-display-k230/index/image/t-display-k230-1.jpg', alt: 'T-Display K230 front view' },
   { src: '/products/t-display-series/t-display-k230/index/image/t-display-k230-2.jpg', alt: 'T-Display K230 physical image' },
@@ -13,17 +17,35 @@ tags: K230, AIoT, LoRa, AMOLED, RISC-V
 
 ## Overview
 
-T-Display K230 is based on Canaan Technology's **K230** chip — dual-core RISC-V (1.6 GHz + 0.8 GHz) with up to 1.6 TOPS NPU and 1 GB LPDDR4 memory. The board uses **RTL8189FS SDIO Wi-Fi**; Bluetooth requires a USB Bluetooth adapter or the optional nRF52840 base board. Features a **4.1-inch AMOLED** display (568 × 1232, MIPI DSI), **GT9895** capacitive touch, **SX1262/SX1280 LoRa** (433–923 MHz), 3-channel MIPI CSI-2 camera, HDMI 1080P output, Ethernet, and 3.5 mm audio. Suitable for AI inference, remote wireless data transmission, IoT monitoring, and video interaction in a 104 × 51 × 15.5 mm form factor.
+T-Display K230 is based on Canaan Technology's **K230** chip — dual-core RISC-V (1.6 GHz + 0.8 GHz) with up to 1.6 TOPS NPU and 1 GB LPDDR4 memory. The board uses **RTL8189FS SDIO Wi-Fi**; Bluetooth requires a USB Bluetooth adapter or the optional nRF52840 base board. Features a **4.1-inch AMOLED** display (568 × 1232, MIPI DSI), **GT9895** capacitive touch, **SX1262/SX1280 LoRa** (433–923 MHz), 3-channel MIPI CSI-2 camera, HDMI 1080P output, Ethernet, and 3.5 mm audio. Suitable for AI inference, remote wireless data transmission, IoT monitoring, and video interaction in a 104 × 51 × 15.5 mm form factor. See [T-Display K230 Kit](../t-display-k230-kit/) for the cased kit.
 
 <a href="/products/t-display-series/t-display-k230/k230/index.html?lang=en" target="_blank" rel="noopener noreferrer">K230 40Pin Pinout Tool</a>
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
 | [K230 SDK](https://github.com/kendryte/k230_sdk) | | | K230 Linux/RT-Smart dual-core SDK |
+
+### PlatformIO
+
+<!-- Pending verification: add the PlatformIO configuration or mark this platform not applicable. -->
+
+### Arduino
+
+<!-- Pending verification: add the Arduino configuration or mark this platform not applicable. -->
+
+### Development Platforms
+
+1. [T-Display-K230 BSP](https://github.com/Xinyuan-LilyGO/T-Display-K230) — board Linux/RT-Smart image
+2. [K230 SDK](https://github.com/kendryte/k230_sdk) — upstream K230 development
+3. [K230 CanMV](https://github.com/kendryte/k230_canmv/) — K230 MicroPython
+4. [nRF52840 base-board firmware](https://github.com/Xinyuan-LilyGO/T-Display-K230-nRF52840) — optional BLE peripheral
 
 ### T-Display K230 SDK Setup
 
@@ -57,16 +79,11 @@ On Windows, use [Rufus](https://rufus.ie/en) and select **DD Image mode** if pro
 
 Pre-built board images, when published, are listed in the [T-Display-K230 Releases](https://github.com/Xinyuan-LilyGO/T-Display-K230/releases). Generic images from the Canaan community require a matching board configuration.
 
-### Development Platforms
 
-1. [T-Display-K230 BSP](https://github.com/Xinyuan-LilyGO/T-Display-K230) — board Linux/RT-Smart image
-2. [K230 SDK](https://github.com/kendryte/k230_sdk) — upstream K230 development
-3. [K230 CanMV](https://github.com/kendryte/k230_canmv/) — K230 MicroPython
-4. [nRF52840 base-board firmware](https://github.com/Xinyuan-LilyGO/T-Display-K230-nRF52840) — optional BLE peripheral
-
-## Video
+## Related Videos
 
 * [K230 SDK Video Tutorial](https://www.youtube.com/watch?v=lxcQWDoruOI)
+- [Using T-Display K230 with keyboard on the go](https://www.youtube.com/watch?v=lmuDfnzagDg)
 
 ## Key Features
 
@@ -80,7 +97,9 @@ Pre-built board images, when published, are listed in the [T-Display-K230 Releas
 - 1 GB LPDDR4, 16 MB Flash, TF card slot
 - 104 × 51 × 15.5 mm
 
-## Product Parameters
+## Specifications
+
+<img src="/products/t-display-series/t-display-k230/index/image/t-display-k230-specifications.jpg" alt="T-Display K230 specifications" width=100%>
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -100,32 +119,96 @@ Pre-built board images, when published, are listed in the [T-Display-K230 Releas
 | Expansion | 2 × 20-pin dual-row header |
 | Dimensions | 104 × 51 × 15.5 mm |
 
-## Product Details
 
-<img src="/products/t-display-series/t-display-k230/index/image/t-display-k230-specifications.jpg" alt="T-Display K230 specifications" width=100%>
-
-## Pin Diagram
+## Pinout
 
 <img src="/products/t-display-series/t-display-k230/index/image/t-display-k230-cn.jpg" alt="T-Display K230 pin diagram" width=100%>
 
 <img src="/products/t-display-series/t-display-k230/index/image/t-display-k230-40pin.jpg" alt="T-Display K230 2 × 20-pin header pinout" width=100%>
 
-## Expansion Board
+### Pin Mapping
 
-<img src="/products/t-display-series/t-display-k230/index/image/t-display-k230-keyboard-extension.jpg" alt="T-Display K230 keyboard extension board" width=100%>
+#### LoRa
 
-For the complete keyboard, battery, docking-pin, and optional nRF9151 information, see [T-Display Keyboard Expansion](../t-display-keyboard-expansion/).
+| SX1262 / SX1280 | EN     | IRQ    | RST   | CS     | SCK    | MOSI   | MISO   | BUSY   |
+| :-------------: | :----: | :----: | :---: | :----: | :----: | :----: | :----: | :----: |
+| K230            | GPIO44 | GPIO20 | GPIO5 | GPIO14 | GPIO15 | GPIO16 | GPIO17 | GPIO19 |
 
-## Dimension Diagram
+The board diagram labels GPIO20 as LoRa IRQ. The 40-pin header diagram and V1.0 schematic label GPIO20 as DIO1 and GPIO4 as IRQ. Check the module and board revision before configuring interrupts.
+
+#### AMOLED Display
+
+| AMOLED | EN     | RST    |
+| :----: | :----: | :----: |
+| K230   | GPIO25 | GPIO22 |
+
+#### Touch
+
+| GT9895 | RST    | INT    | SCL    | SDA    |
+| :----: | :----: | :----: | :----: | :----: |
+| K230   | GPIO24 | GPIO23 | GPIO36 | GPIO37 |
+
+#### HDMI
+
+| HDMI  | RST    | INT    | SCL    | SDA    |
+| :---: | :----: | :----: | :----: | :----: |
+| K230  | GPIO24 | GPIO23 | GPIO36 | GPIO37 |
+
+Touch and HDMI share the I2C bus (GPIO36 and GPIO37), reset (GPIO24), and interrupt (GPIO23).
+
+#### SD Card
+
+| SD    | CMD    | CLK    | D0     | D1     | D2     | D3     |
+| :---: | :----: | :----: | :----: | :----: | :----: | :----: |
+| K230  | GPIO54 | GPIO55 | GPIO56 | GPIO57 | GPIO58 | GPIO59 |
+
+#### Camera Cam0
+
+| Cam0  | SCL    | SDA    |
+| :---: | :----: | :----: |
+| K230  | GPIO48 | GPIO49 |
+
+#### Camera Cam1
+
+| Cam1  | SCL    | SDA    |
+| :---: | :----: | :----: |
+| K230  | GPIO40 | GPIO41 |
+
+#### Camera Cam2
+
+| Cam2  | SCL   | SDA   |
+| :---: | :---: | :---: |
+| K230  | GPIO7 | GPIO8 |
+
+#### 40-Pin Expansion Header
+
+| Header | 1     | 2     | 3     | 4     | 5      | 6      | 7      | 8      | 9      | 10     | 11     | 12     | 13     | 14     | 15     | 16     | 17     | 18     | 19     | 20     | 21    | 22     | 23    | 24    | 25     | 26     | 27     | 28    | 29     | 30    | 31     | 32     | 33     | 34     | 35     | 36     | 37    | 38    | 39    | 40        |
+| :----: | :---: | :---: | :---: | :---: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :---: | :----: | :---: | :---: | :----: | :----: | :----: | :---: | :----: | :---: | :----: | :----: | :----: | :----: | :----: | :----: | :---: | :---: | :---: | :-------: |
+| K230   | ADC0  | ADC2  | ADC1  | GND   | GPIO47 | GPIO43 | GPIO14 | GPIO46 | GPIO17 | GPIO18 | GPIO53 | GPIO52 | GPIO33 | GPIO62 | GPIO34 | GPIO32 | GPIO29 | GPIO31 | GPIO28 | GPIO30 | GPIO6 | GPIO26 | GPIO3 | GPIO5 | GPIO63 | GPIO27 | GPIO35 | GPIO4 | GPIO45 | GPIO2 | GPIO44 | GPIO42 | GPIO15 | GPIO16 | GPIO19 | GPIO20 | 5V    | 3V3   | GND   | USB-IN-5V |
+
+The diagram leaves INT0, BOOT0, the reset key, and the microphone unassigned. Their host GPIOs remain pending verification.
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+- 1 × T-Display K230
+- 1 × antenna
+- 1 × header pin
+
+
+![Packaging contents image 1](/products/t-display-series/t-display-k230/index/image/package-contents-1.jpg)
 
 ## Schematic
 
 * [T-Display K230 V1.0 Schematic](/products/t-display-series/t-display-k230/index/hardware/T-Display-K230_V1.0_Schematic.pdf)
 
-## Datasheet
+## Datasheets
 
-* [K230 Datasheet](https://www.kendryte.com/k230/en/main/00_hardware/K230_datasheet.html)
-* [K230 SDK Documentation](https://github.com/kendryte/k230_docs)
+* [K230 Datasheet (offline edition)](/datasheet/K230_Datasheet.pdf)
+* [K230 SDK User Guide (offline edition)](/datasheet/K230_SDK_User_Guide.pdf)
 
 ## Software Development
 
@@ -148,7 +231,7 @@ For the complete keyboard, battery, docking-pin, and optional nRF9151 informatio
 * **Q. Is Wi-Fi or Bluetooth provided by an ESP32-S3 on this board?**
   A. No. The T-Display-K230 BSP uses RTL8189FS over SDIO for Wi-Fi. Bluetooth requires a USB Bluetooth adapter or the optional nRF52840 base board; identify the exact wireless hardware and driver on your board revision.
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |

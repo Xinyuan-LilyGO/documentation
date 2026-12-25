@@ -4,9 +4,10 @@ show_source: false
 tags: ESP32-S3, E-Paper, 4.7-inch, AXP2602, XL9555, M5GFX, Wi-Fi, Bluetooth LE, TF Card
 ---
 
-# {{ $frontmatter.title }} <ShopLink href="" />
+# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t5-e-paper-basic?variant=53532550430901" />
+<SkuBadge sku="H822" />
 
-<ImageGallery :columns="2" :images="[
+<ImageGallery :columns="3" :images="[
   { src: '/products/t5-series/t5-e-paper-basic/index/image/t5-e-paper-basic-1.jpg', alt: 'T5-E-Paper-Basic front and back views' },
   { src: '/products/t5-series/t5-e-paper-basic/index/image/t5-e-paper-basic-2.jpg', alt: 'T5-E-Paper-Basic angled views' },
 ]" />
@@ -22,6 +23,22 @@ LILYGO T5 e-Paper Basic is an ESP32-S3 development board for a large-format para
 | Example repository | PlatformIO | Arduino IDE | Description |
 | :---: | :---: | :---: | :--- |
 | [T5-E-Paper-Basic](https://github.com/Xinyuan-LilyGO/T5-E-Paper-Basic) | Yes | Manual setup | Display, SD card, Wi-Fi, AXP2602, factory-test, and employee-badge examples |
+### Example Applications
+
+<!-- Pending verification: add authoritative examples or mark this platform not applicable. -->
+
+### PlatformIO
+
+<!-- Pending verification: add the PlatformIO configuration or mark this platform not applicable. -->
+
+### Arduino
+
+<!-- Pending verification: add the Arduino configuration or mark this platform not applicable. -->
+
+### Development Platforms
+
+<!-- Pending verification: list supported development platforms or mark them not applicable. -->
+
 
 ## Related Videos
 
@@ -54,34 +71,68 @@ LILYGO T5 e-Paper Basic is an ESP32-S3 development board for a large-format para
 | USB | USB-C, USB CDC and download interface |
 | Board power | USB-C and single-cell lithium battery interface |
 
-## Pin Diagram
+## Pinout
 
-| Function | Pin |
-| :--- | :--- |
-| I2C SDA | GPIO3 |
-| I2C SCL | GPIO2 |
-| XL9555 interrupt | GPIO1 |
-| AXP2602 interrupt | GPIO21 |
-| EPD data D0..D7 | GPIO6, 14, 7, 12, 9, 11, 8, 10 |
-| EPD XSTL | GPIO13 |
-| EPD SPV / CKV | GPIO17 / GPIO18 |
-| EPD power / boost enable | GPIO45 / GPIO46 |
-| SD MOSI / SCK / MISO / CS | GPIO38 / GPIO39 / GPIO40 / GPIO47 |
-| BOOT button | GPIO0 |
+<!-- Pending verification: add the authoritative pin diagram. -->
+
+### Pin Mapping
+
+#### I/O Expander
+
+| XL9555   | SDA   | SCL   | INT   |
+| :------: | :---: | :---: | :---: |
+| ESP32-S3 | GPIO3 | GPIO2 | GPIO1 |
+
+#### Fuel Gauge
+
+| AXP2602  | SDA   | SCL   | INT    |
+| :------: | :---: | :---: | :----: |
+| ESP32-S3 | GPIO3 | GPIO2 | GPIO21 |
+
+The XL9555, AXP2602 and external I2C devices share GPIO3 and GPIO2.
+
+#### E-Paper Display
+
+| EPD      | D0    | D1     | D2    | D3     | D4    | D5     | D6    | D7     | XSTL   | XLE    | XCL    | SPV    | CKV    | EPD_PWR | BST_EN |
+| :------: | :---: | :----: | :---: | :----: | :---: | :----: | :---: | :----: | :----: | :----: | :----: | :----: | :----: | :-----: | :----: |
+| ESP32-S3 | GPIO6 | GPIO14 | GPIO7 | GPIO12 | GPIO9 | GPIO11 | GPIO8 | GPIO10 | GPIO13 | GPIO15 | GPIO16 | GPIO17 | GPIO18 | GPIO45  | GPIO46 |
+
+GPIO45 controls the panel logic supply. GPIO46 enables the boost converter.
+
+#### TF Card
+
+| TF       | MOSI   | SCK    | MISO   | CS     | Card Detect |
+| :------: | :----: | :----: | :----: | :----: | :---------: |
+| ESP32-S3 | GPIO38 | GPIO39 | GPIO40 | GPIO47 |             |
+| XL9555   |        |        |        |        | P05         |
+
+#### Buttons
+
+| Button   | BOOT  | KEY6    | KEY7  | KEY1  | KEY2  | KEY3  | KEY4  | KEY5  |
+| :------: | :---: | :-----: | :---: | :---: | :---: | :---: | :---: | :---: |
+| ESP32-S3 | GPIO0 | CHIP_PU | GPIO1 |       |       |       |       |       |
+| XL9555   |       |         |       | P00   | P01   | P02   | P03   | P04   |
+
+KEY6 resets the board. KEY7 shares GPIO1 with the XL9555 interrupt. P00 through P05 are XL9555 ports.
 
 ## Dimensions
 
 <img src="/products/t5-series/t5-e-paper-basic/index/image/t5-e-paper-basic-3.jpg" alt="T5-E-Paper-Basic dimensions" width=100%>
 
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
+
 ## Schematic
 
-- [T5-E-Paper-Basic schematic](https://github.com/Xinyuan-LilyGO/T5-E-Paper-Basic/blob/master/hardware/T5%20e-Paper%20Basic.pdf)
+- [T5-E-Paper-Basic schematic](/products/t5-series/t5-e-paper-basic/index/hardware/T5-e-Paper-Basic.pdf)
 
-## Datasheet
+## Datasheets
 
-- [E0470A03-AF-S panel datasheet](https://github.com/Xinyuan-LilyGO/T5-E-Paper-Basic/blob/master/hardware/E0470A03-AF-S%20A%E7%89%88%E8%A7%84%E6%A0%BC%E4%B9%A6.pdf)
-- [E0470A01-AF-CF panel datasheet](https://github.com/Xinyuan-LilyGO/T5-E-Paper-Basic/blob/master/hardware/E0470A01-AF-CF%28A%29%281%29.pdf)
-- [AXP2602 design guide](https://github.com/Xinyuan-LilyGO/T5-E-Paper-Basic/blob/master/hardware/AXP2602%E8%AE%BE%E8%AE%A1%E6%8C%87%E5%8D%97_V1.0.pdf)
+- [E0470A03-AF-S panel datasheet](/datasheet/E0470A03-AF-S_RevA.pdf)
+- [E0470A01-AF-CF panel datasheet](/datasheet/E0470A01-AF-CF_A.pdf)
+- [AXP2602 design guide](/datasheet/AXP2602_Design_Guide_V1.0.pdf)
 
 ## Software Development
 
@@ -92,15 +143,27 @@ LILYGO T5 e-Paper Basic is an ESP32-S3 development board for a large-format para
 
 ## FAQ
 
-| Problem | Check |
-| :--- | :--- |
-| Display is blank | Confirm the EPD cable, USB power, board definition, and panel resolution configuration. |
-| Display has lines or severe ghosting | Power-cycle the board, check the panel cable, and allow the full refresh to finish. |
-| SD card is not detected | Use a FAT32 card and check MOSI `GPIO38`, SCK `GPIO39`, MISO `GPIO40`, CS `GPIO47`, and XL9555 `P05` card detect. |
-| Wi-Fi scan finds no network | Use a 2.4 GHz access point; ESP32-S3 does not scan 5 GHz-only networks. |
-| Buttons do not respond | Check I2C on GPIO2/GPIO3 and the XL9555 connections on `P00` to `P04`. |
-| Upload fails | Enter download mode manually and retry with a data-capable USB cable. |
+* **Q. What should I check when the display is blank?**<br>
+  A. Confirm the EPD cable, USB power, board definition, and panel resolution configuration.
 
-## Version History
+* **Q. What should I do when the display has lines or severe ghosting?**<br>
+  A. Power-cycle the board, check the panel cable, and allow the full refresh to finish.
+
+* **Q. Why is the SD card not detected?**<br>
+  A. Use a FAT32 card and check MOSI `GPIO38`, SCK `GPIO39`, MISO `GPIO40`, CS `GPIO47`, and XL9555 `P05` card detect.
+
+* **Q. Why does Wi-Fi find no network?**<br>
+  A. Use a 2.4 GHz access point. ESP32-S3 does not scan 5 GHz-only networks.
+
+* **Q. Why do the buttons not respond?**<br>
+  A. Check I2C on GPIO2/GPIO3 and the XL9555 connections on `P00` to `P04`.
+
+* **Q. What should I do if uploading fails?**<br>
+  A. Enter download mode manually and retry with a data-capable USB cable.
+
+## Changelog
 
 <!-- The GitHub repository does not provide release-history entries. -->
+| Version | Release Date | Update Description |
+| :-----: | :----------: | :----------------: |
+| — | — | Pending verification against authoritative product information. |

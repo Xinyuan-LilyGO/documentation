@@ -5,6 +5,7 @@ tags: ESP32-S3, AMOLED, LoRa, Power Management
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-display-s3-amoled-plus" />
+<SkuBadge sku="H754" />
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-display-series/t-display-s3-amoled-plus/index/image/t-display-s3-amoled-plus-1.jpg', alt: 'T-Display S3 AMOLED Plus front view' },
   { src: '/products/t-display-series/t-display-s3-amoled-plus/index/image/t-display-s3-amoled-plus-2.jpg', alt: 'T-Display S3 AMOLED Plus physical image' },
@@ -17,7 +18,10 @@ T-Display S3 AMOLED Plus is a highly integrated development board based on **ESP
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -62,7 +66,10 @@ T-Display S3 AMOLED Plus is a highly integrated development board based on **ESP
 2. [PlatformIO](https://platformio.org/)
 3. [MicroPython](https://micropython.org/)
 
-## Video
+
+## Related Videos
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Key Features
 
@@ -73,7 +80,7 @@ T-Display S3 AMOLED Plus is a highly integrated development board based on **ESP
 - TF card, STEMMA QT/QWIIC, 2×13 dual-row expansion header
 - 60 × 32 × 12 mm, 4 × 2 mm positioning holes
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -93,26 +100,78 @@ T-Display S3 AMOLED Plus is a highly integrated development board based on **ESP
 | Mounting Holes | 4 × 2 mm |
 | Dimensions | 60 × 32 × 12 mm |
 
-## Power Consumption Reference
 
-| Operating Condition | Current | Wake-Up Source |
-| :-- | :-- | :-- |
-| CPU at 240 MHz, Wi-Fi on | 90-230+ mA | - |
-| Sleep | About 230-700 µA (dynamic) | External GPIO0 |
+## Pinout
 
-> Values published in the [official LilyGo AMOLED Series repository](https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series#current-consumption). Actual current depends on display brightness, wireless activity, enabled peripherals, and firmware.
+<img src="/products/t-display-series/t-display-s3-amoled-plus/index/image/t-display-s3-amoled-plus-3.jpg" alt="T-Display AMOLED Plus pin diagram" width=100%>
 
-## Pin Diagram
+### Pin Mapping
 
-<img src="/products/t-display-series/t-display-s3-amoled-plus/index/image/t-display-s3-amoled-plus-3.jpg" alt="T-Display S3 AMOLED Plus pin diagram" width=100%>
+#### AMOLED Display
 
-## Dimension Diagram
+| RM67162  | CS    | SCK    | MOSI   | RST    | EN     | DC    | TE    |
+| :------: | :---: | :----: | :----: | :----: | :----: | :---: | :---: |
+| ESP32-S3 | GPIO6 | GPIO47 | GPIO18 | GPIO17 | GPIO38 | GPIO7 | GPIO9 |
+
+#### Touch
+
+| Touch    | SDA   | SCL   | IRQ    |
+| :------: | :---: | :---: | :----: |
+| ESP32-S3 | GPIO3 | GPIO2 | GPIO21 |
+
+#### RTC
+
+| PCF85063ATL | SDA   | SCL   | INT    |
+| :---------: | :---: | :---: | :----: |
+| ESP32-S3    | GPIO3 | GPIO2 | GPIO15 |
+
+#### SD Card
+
+| SD       | MISO   | MOSI   | SCK    | CS     |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO13 | GPIO12 | GPIO14 | GPIO11 |
+
+#### Power Management
+
+| AXPM65611 | SDA   | SCL   | IRQ   |
+| :-------: | :---: | :---: | :---: |
+| ESP32-S3  | GPIO3 | GPIO2 | GPIO1 |
+
+#### QWIIC (I2C)
+
+| QWIIC    | SDA   | SCL   |
+| :------: | :---: | :---: |
+| ESP32-S3 | GPIO3 | GPIO2 |
+
+The touch controller, RTC, power management IC, and QWIIC connector share the I2C bus on GPIO3 (SDA) and GPIO2 (SCL).
+
+#### QWIIC (UART)
+
+| QWIIC    | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+#### Battery Voltage
+
+| Battery  | ADC   |
+| :------: | :---: |
+| ESP32-S3 | GPIO4 |
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+
+![Packaging contents image 1](/products/t-display-series/t-display-s3-amoled-plus/index/image/package-contents-1.jpg)
+
 
 ## Schematic
 
-* [T-Display S3 AMOLED Plus Schematic](https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series/blob/master/schematic/T-Display-S3-AMOLED-Plus.pdf)
+* [T-Display S3 AMOLED Plus Schematic](/products/t-display-series/t-display-s3-amoled-plus/index/hardware/T-Display-S3-AMOLED-Plus.pdf)
 
-## Datasheet
+## Datasheets
 
 * [ESP32-S3 Datasheet](/datasheet/esp32-s3_datasheet_en.pdf)
 
@@ -139,8 +198,18 @@ T-Display S3 AMOLED Plus is a highly integrated development board based on **ESP
 * **Q. How to use the power management functions?**
   A. Use the XPowersLib library to control the AXPM65611 and BQ25896 chips for low-power operation and battery management.
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |
 | T-Display-S3-AMOLED-Plus V1.0 | 2024-01-01 | Initial version |
+
+
+## Power Consumption Reference
+
+| Operating Condition | Current | Wake-Up Source |
+| :-- | :-- | :-- |
+| CPU at 240 MHz, Wi-Fi on | 90-230+ mA | - |
+| Sleep | About 230-700 µA (dynamic) | External GPIO0 |
+
+> Values published in the [official LilyGo AMOLED Series repository](https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series#current-consumption). Actual current depends on display brightness, wireless activity, enabled peripherals, and firmware.

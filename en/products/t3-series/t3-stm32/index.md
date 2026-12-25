@@ -5,6 +5,7 @@ tags: STM32WL55, LoRa, OLED, Low Power, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t3-stm32" />
+<SkuBadge sku="Q443" />
 <ImageGallery :columns="3" :images="[
   { src: '/products/t3-series/t3-stm32/index/image/t3-stm32-1.jpg', alt: 'T3-STM32 front view' },
   { src: '/products/t3-series/t3-stm32/index/image/t3-stm32-2.jpg', alt: 'T3-STM32 physical image' },
@@ -17,7 +18,10 @@ LILYGO T3-STM32 is a versatile IoT development board based on the **STM32WL55CCU
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -39,14 +43,6 @@ LILYGO T3-STM32 is a versatile IoT development board based on the **STM32WL55CCU
 
 </details>
 
-### STM32CubeIDE
-
-1. Install [STM32CubeIDE](https://www.st.com/en/development-tools/stm32cubeide.html#get-software)
-2. Install [STM32CubeProgrammer](https://www.st.com/en/development-tools/stm32cubeprog.html)
-3. Install debugger driver: [ST-Link](https://www.st.com/en/development-tools/stsw-link009.html) or [J-Link](https://www.segger.com/downloads/jlink/#J-LinkSoftwareAndDocumentationPack)
-4. Connect the debugger to the board's 4-pin SWD interface
-5. Open the project in STM32CubeIDE, compile and flash
-
 ### PlatformIO
 
 1. Install [Visual Studio Code](https://code.visualstudio.com/) and [Python](https://www.python.org/)
@@ -55,13 +51,28 @@ LILYGO T3-STM32 is a versatile IoT development board based on the **STM32WL55CCU
 4. Open `platformio.ini`, uncomment the example under `[platformio]`
 5. Connect the debugger, click **✓** to compile, click **→** to upload
 
+### Arduino
+
+<!-- Pending verification: add the Arduino configuration or mark this platform not applicable. -->
+
 ### Development Platforms
 
 1. [STM32CubeIDE](https://www.st.com/en/development-tools/stm32cubeide.html#get-software)
 2. [Visual Studio Code](https://code.visualstudio.com/)
 3. [PlatformIO](https://platformio.org/)
 
-## Video
+### STM32CubeIDE
+
+1. Install [STM32CubeIDE](https://www.st.com/en/development-tools/stm32cubeide.html#get-software)
+2. Install [STM32CubeProgrammer](https://www.st.com/en/development-tools/stm32cubeprog.html)
+3. Install debugger driver: [ST-Link](https://www.st.com/en/development-tools/stsw-link009.html) or [J-Link](https://www.segger.com/downloads/jlink/#J-LinkSoftwareAndDocumentationPack)
+4. Connect the debugger to the board's 4-pin SWD interface
+5. Open the project in STM32CubeIDE, compile and flash
+
+
+## Related Videos
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Key Features
 
@@ -73,7 +84,7 @@ LILYGO T3-STM32 is a versatile IoT development board based on the **STM32WL55CCU
 - 4-pin SWD debug interface
 - 2 × QWIIC, 2.54mm 2×13 GPIO expansion
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -93,17 +104,121 @@ LILYGO T3-STM32 is a versatile IoT development board based on the **STM32WL55CCU
 | Mounting Holes | 2 × M2 |
 | Dimensions | 66 × 27 × 13 mm |
 
-## Pin Diagram
+## Pinout
 
 <img src="/products/t3-series/t3-stm32/index/image/t3-stm32-3.jpg" alt="T3-STM32 pin diagram" width=100%>
 
-## Dimension Diagram
+### Pin Mapping
+
+#### OLED Display
+
+| SSD1315   | CS    | SDA   | SCL   | DC    |
+| :-------: | :---: | :---: | :---: | :---: |
+| STM32WL55 | PB12  | PA7   | PA5   | PA8   |
+
+B12, A7, A5 and A8 in the diagram correspond to PB12, PA7, PA5 and PA8 on the schematic. The OLED and TF card share PA7 and PA5 and have separate CS pins.
+
+#### TF Card
+
+| TF        | CS    | MOSI  | SCK   | MISO  |
+| :-------: | :---: | :---: | :---: | :---: |
+| STM32WL55 | PA4   | PA7   | PA5   | PA6   |
+
+#### Onboard LEDs
+
+| LED       | LED1  | LED2  |
+| :-------: | :---: | :---: |
+| STM32WL55 | PA0   | PA1   |
+
+The following tables show alternate header functions. Where a signal has multiple pin options, select the one that matches the wiring.
+
+#### SPI1
+
+| SPI1      | SCK       | MISO       | MOSI             | NSS   |
+| :-------: | :-------: | :--------: | :--------------: | :---: |
+| STM32WL55 | PB3 / PA1 | PB4 / PA11 | PB5 / PA7 / PA12 | PA15  |
+
+#### SPI2
+
+| SPI2      | SCK   |
+| :-------: | :---: |
+| STM32WL55 | PA8   |
+
+#### I2C1
+
+| I2C1      | SCL       | SMBA      |
+| :-------: | :-------: | :-------: |
+| STM32WL55 | PB6 / PB8 | PB5 / PA1 |
+
+#### I2C2
+
+| I2C2      | SCL   | SDA         |
+| :-------: | :---: | :---------: |
+| STM32WL55 | PA12  | PA15 / PA11 |
+
+#### I2C3
+
+| I2C3      | SDA   | SMBA  |
+| :-------: | :---: | :---: |
+| STM32WL55 | PB4   | PA0   |
+
+#### I2S
+
+| I2S       | I2S_CKIN | I2S2_MCK | I2S2_CK |
+| :-------: | :------: | :------: | :-----: |
+| STM32WL55 | PA0      | PA3      | PA8     |
+
+#### Timer 1
+
+| TIM1      | CH1N  | CH2N  | CH1   | ETR   | CH4   |
+| :-------: | :---: | :---: | :---: | :---: | :---: |
+| STM32WL55 | PA7   | PB8   | PA8   | PA12  | PA11  |
+
+#### Timer 2
+
+| TIM2      | CH1        | CH2       | CH3   | CH4   |
+| :-------: | :--------: | :-------: | :---: | :---: |
+| STM32WL55 | PA0 / PA15 | PB3 / PA1 | PA2   | PA3   |
+
+#### Low-Power Timer
+
+| LPTIM1    | IN1   | ETR   |
+| :-------: | :---: | :---: |
+| STM32WL55 | PB5   | PB6   |
+
+#### UART
+
+| UART      | TXD   | RXD   |
+| :-------: | :---: | :---: |
+| STM32WL55 | PA9   | PA10  |
+
+#### UART2
+
+| UART2     | TXD   | RXD   |
+| :-------: | :---: | :---: |
+| STM32WL55 | PA2   | PA3   |
+
+On the V1.0 schematic, the TXD and RXD header pins connect to UART_TX and UART_RX. UART2 shares PA2 and PA3 with TIM2 channels CH3 and CH4.
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+- 1 × T3 STM32
+- 1 × cable
+- 2 × pins
+- 1 × antenna
+
+
+![Packaging contents image 1](/products/t3-series/t3-stm32/index/image/package-contents-1.jpg)
 
 ## Schematic
 
-* [T3-STM32 V1.0 Schematic](https://github.com/Xinyuan-LilyGO/T3-STM32/blob/master/hardware/T3_STM32%20V1.0%2024-07-30.pdf)
+* [T3-STM32 V1.0 Schematic](/products/t3-series/t3-stm32/index/hardware/T3_STM32-V1.0-24-07-30.pdf)
 
-## Datasheet
+## Datasheets
 
 * [STM32WL55 Datasheet](/datasheet/stm32wl55cc.pdf)
 * [SSD1315 Datasheet](/datasheet/SSD1315-15ec98b4.pdf)
@@ -130,7 +245,7 @@ LILYGO T3-STM32 is a versatile IoT development board based on the **STM32WL55CCU
 * **Q. How to select LoRa frequency band?**
   A. Three frequency versions are available: 433 MHz, 868 MHz, 915 MHz. Select per regional regulations.
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |

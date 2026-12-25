@@ -46,7 +46,7 @@ show_source: false
 
 ---
 
-## Examples
+## Example Applications
 
 | Example | Description |
 | :-----: | :---------- |

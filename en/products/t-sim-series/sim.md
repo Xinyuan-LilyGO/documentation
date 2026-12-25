@@ -50,12 +50,12 @@ The only difference lies in the internal chip manufacturing process of the modul
 
 ### Differences between T-A7608 and T-A7608-V2
 Removed:
-* Modem reset pin (IO5)
-* Power-on pin (IO12)
+* Modem reset pin (GPIO5)
+* Power-on pin (GPIO12)
 
 Added:
-* Onboard LED (controlled via IO12)
-* Solar voltage detection function (IO34, ADC)
+* Onboard LED (controlled via GPIO12)
+* Solar voltage detection function (GPIO34, ADC)
 
 
 ## Functional Limitations

@@ -5,6 +5,7 @@ tags: AMOLED, ESP32-S3, Display, Touch
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-display-s3-amoled-1-64?variant=44437365031093" />
+<SkuBadge sku="H708" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-display-series/t-display-s3-amoled-1.64/index/image/t-display-s3-amoled-1.64-1.jpg', alt: 'T-Display S3 AMOLED 1.64 正面图' },
@@ -20,7 +21,10 @@ T-Display-S3 AMOLED 1.64 是一款基于 ESP32-S3R8 双核 LX7 微处理器的�
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :------ | :----------------: | :-----: | :---------- |
@@ -75,9 +79,12 @@ T-Display-S3 AMOLED 1.64 是一款基于 ESP32-S3R8 双核 LX7 微处理器的�
 2. [Platform IO](https://platformio.org/)
 3. [ESP-IDF](https://www.espressif.com/en/products/sdks/esp-idf)
 
-## 视频
 
-## 主要特点
+## 相关视频
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 主要特性
 
 - ESP32-S3R8 双核 LX7 @ 240 MHz，16 MB Flash，8 MB PSRAM，Wi-Fi + 蓝牙 5.0
 - 1.64 英寸 ICMA3311 AMOLED 显示屏（280×456），QSPI 接口
@@ -110,13 +117,62 @@ T-Display-S3 AMOLED 1.64 是一款基于 ESP32-S3R8 双核 LX7 微处理器的�
 
 <img src="/products/t-display-series/t-display-s3-amoled-1.64/index/image/t-display-s3-amoled-1.64-zh.jpg" alt="T-Display S3 AMOLED 1.64 引脚图" width=100%>
 
-<img src="/products/t-display-series/t-display-s3-amoled-1.64/index/image/t-display-s3-amoled-1.64-info-zh.jpg" alt="T-Display S3 AMOLED 1.64 概述图" width=80%>
+### 引脚映射
+
+#### AMOLED 显示屏（QSPI）
+
+| ICNA3311 | EN     | CS     | RST    | CLK    | D0     | D1     | D2     | D3     |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO16 | GPIO10 | GPIO17 | GPIO12 | GPIO11 | GPIO13 | GPIO14 | GPIO15 |
+
+#### 触摸
+
+| FT3168   | INT   | SDA   | RST   | SCL   |
+| :------: | :---: | :---: | :---: | :---: |
+| ESP32-S3 | GPIO9 | GPIO7 | GPIO8 | GPIO6 |
+
+#### 电源管理
+
+| SY6970   | SDA   | SCL   |
+| :------: | :---: | :---: |
+| ESP32-S3 | GPIO7 | GPIO6 |
+
+#### QWIIC（I2C）
+
+| QWIIC    | SDA   | SCL   |
+| :------: | :---: | :---: |
+| ESP32-S3 | GPIO7 | GPIO6 |
+
+V1.0 原理图中，P4 接口与触摸控制器、SY6970 共用 SDA（GPIO7）和 SCL（GPIO6）。引脚图底部的接口标注将两者对调，接线前请核对板卡版本。
+
+#### QWIIC（UART）
+
+| QWIIC    | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+#### 电池电压检测
+
+| Battery  | ADC   |
+| :------: | :---: |
+| ESP32-S3 | GPIO4 |
+
+引脚图与 V1.0 原理图均未标出 PCF8563（SDA、SCL、INT）和 SD 卡（MISO、MOSI、SCK、CS）的 GPIO，相关映射待核对。
+
+> 图片还标出 GPIO1、GPIO2、GPIO3、GPIO5、GPIO18、GPIO21、GPIO47 和 GPIO48 等排针引脚，但未指定板载外设功能。
 
 ## 尺寸图
 
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
+
 ## 原理图
 
-* [T-Display-S3-AMOLED-1.64_V1.0](https://github.com/Xinyuan-LilyGO/T-Display-S3-AMOLED-1.64/blob/arduino-esp32-libs_V2.0.14/project/T-Display-AMOLED-1.64_V1.0.pdf)
+* [T-Display-S3-AMOLED-1.64_V1.0](/products/t-display-series/t-display-s3-amoled-1.64/index/hardware/T-Display-AMOLED-1.64_V1.0.pdf)
 
 ## 数据手册
 
@@ -138,16 +194,16 @@ T-Display-S3 AMOLED 1.64 是一款基于 ESP32-S3R8 双核 LX7 微处理器的�
 
 ## 常见问题
 
-* **Q. 看了以上教程我还是不会搭建编程环境怎么办？**  
+* **Q. 看了以上教程我还是不会搭建编程环境怎么办？**<br>
   A. 可以参考 [LilyGo-Document](https://github.com/Xinyuan-LilyGO/LilyGo-Document) 文档说明来搭建。
 
-* **Q. 为什么打开Arduino IDE时会提醒升级库文件？**  
+* **Q. 为什么打开Arduino IDE时会提醒升级库文件？**<br>
   A. 选择不升级，不同版本的库可能不兼容，建议保持当前版本。
 
-* **Q. 为什么我的板子一直烧录失败？**  
+* **Q. 为什么我的板子一直烧录失败？**<br>
   A. 请按住 BOOT 按键重新下载程序。
 
-## 版本历史
+## 版本迭代
 
 | Version | Update date | Update description |
 | :-----: | :---------: | :---------------- |

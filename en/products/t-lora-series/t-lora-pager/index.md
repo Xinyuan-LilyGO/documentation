@@ -5,6 +5,7 @@ tags: LoRa, GPS, AI Sensor, Keyboard, ESP32-S3
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-lora-pager" />
+<SkuBadge sku="K257-01-A" />
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-lora-series/t-lora-pager/index/image/t-lorapager-1.jpg', alt: 'T-LoraPager front view' },
   { src: '/products/t-lora-series/t-lora-pager/index/image/t-lorapager-2.jpg', alt: 'T-LoraPager physical image' },
@@ -20,7 +21,10 @@ The development board is feature-rich, integrating QWERT keyboard, AI-enabled IM
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -100,8 +104,14 @@ The development board is feature-rich, integrating QWERT keyboard, AI-enabled IM
 3. [Micropython](https://micropython.org/)
 4. [VS Code](https://code.visualstudio.com/)
 
-## Video
 
+## Related Videos
+
+- [T-Lora Pager feature overview](https://www.youtube.com/watch?v=CvtOr8OsB6A)
+- [LoRa communication with MicroPython on T-Lora Pager](https://www.youtube.com/watch?v=PMOP43-QOH4)
+- [How to flash MeshCore firmware on T-Lora Pager](https://www.youtube.com/watch?v=WCCGwVM5Tgs)
+- [MeshCore communication between T-Lora Pager and T-Deck](https://www.youtube.com/watch?v=Y05rDxq5ICs)
+- [ESP Launcher demo on T-Lora Pager](https://www.youtube.com/watch?v=FFwzBDE82ts)
 
 ## Key Features
 
@@ -121,7 +131,7 @@ The development board is feature-rich, integrating QWERT keyboard, AI-enabled IM
 - 1/4-inch fixed screw interface + 4 × M2 mounting holes + lanyard support
 - Dimensions: 106 × 89 × 23 mm
 
-## Product Parameters
+## Specifications
 
 | Features                         | Params                           |
 | :------------------------------: | :------------------------------: |
@@ -148,121 +158,139 @@ The development board is feature-rich, integrating QWERT keyboard, AI-enabled IM
 | GPIO Expand                      | XINLUDA XL9555             |
 | SD Card Socket                   | Maximum 32GB (FAT32 format)    |
 
-## Electrical Parameters
 
-| Feature | Details |
-| :-- | :-- |
-| USB-C Input Voltage | 3.9 V - 6 V |
-| USB-C Output Voltage | 4.55 V - 5.55 V |
-| USB-C Output Current | 0.5 A - 1 A |
-| Charge Current | 0 - 3008 mA (programmable) |
-| Battery Voltage | 3.7 V |
-| Battery Capacity | 1500 mAh (5.55 Wh) |
-| Charge Temperature Range | 0 - 60°C |
+## Pinout
 
-> Recommended charging current: **< 750 mA**. The charging current should not exceed half of the battery capacity.
+<img src="/products/t-lora-series/t-lora-pager/index/image/t-lorapager-3.jpg" alt="T-LoRaPager pin diagram" width=100%>
 
-## Pin Diagram
+### Pin Mapping
 
-<img src="/products/t-lora-series/t-lora-pager/index/image/t-lorapager-3.jpg" alt="summary" width=100%>
+The display, SD card, NFC reader and LoRa radio share SPI. XL9555 ports P00–P07 and P10–P17 correspond to driver bit indices 0–7 and 8–15. An empty cell means that device does not control the signal.
 
-### Display
+#### Display
 
-| ST7796   | BL     | RESET  | SCK    | MOSI   | MISO   | CS     | DC     |
-| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
-| ESP32-S3 | GPIO42 | NC     | GPIO35 | GPIO34 | GPIO33 | GPIO38 | GPIO37 |
+| ST7796   | BL     | RESET | SCK    | MOSI   | MISO   | CS     | DC     |
+| :------: | :----: | :---: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO42 | NC    | GPIO35 | GPIO34 | GPIO33 | GPIO38 | GPIO37 |
 
-### SDCard
+#### SD Card
 
-| SDCard   | SCK    | MOSI   | MISO   | CS     | Power EN | Insert Detect |
-| :------: | :----: | :----: | :----: | :----: | :------: | :-----------: |
-| ESP32-S3 | GPIO35 | GPIO34 | GPIO33 | GPIO21 |          |               |
-| XL9555   |        |        |        |        | GPIO14   | GPIO12        |
+| SD       | SCK    | MOSI   | MISO   | CS     | Power EN | Card Detect |
+| :------: | :----: | :----: | :----: | :----: | :------: | :---------: |
+| ESP32-S3 | GPIO35 | GPIO34 | GPIO33 | GPIO21 |          |             |
+| XL9555   |        |        |        |        | P14      | P12         |
 
-### Audio
+Drive XL9555 **P14 high** to power the SD card. A low level on P12 indicates card insertion.
 
-| ES8311   | WS     | SCK    | MCLK   | DATA-OUT | DATA-IN |
-| :------: | :----: | :----: | :----: | :------: | :-----: |
-| ESP32-S3 | GPIO18 | GPIO11 | GPIO10 | GPIO45   | GPIO17  |
+#### Audio
 
-### Keyboard & Encoder & Button
+| ES8311   | SCL   | SDA   | WS     | SCK    | MCLK   | DOUT   | DIN    | PA EN |
+| :------: | :---: | :---: | :----: | :----: | :----: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO2 | GPIO3 | GPIO18 | GPIO11 | GPIO10 | GPIO45 | GPIO17 |       |
+| XL9555   |       |       |        |        |        |        |        | P01   |
 
-| TCA8418  | SCL    | SDA    | INT    | Power EN | RESET  |
-| :------: | :----: | :----: | :----: | :------: | :----: |
-| ESP32-S3 | GPIO2  | GPIO3  | GPIO6  |          |        |
-| XL9555   |        |        |        | GPIO10   | GPIO2  |
+#### Keyboard
+
+| TCA8418  | SCL   | SDA   | INT   | BL     | Power EN | RESET |
+| :------: | :---: | :---: | :---: | :----: | :------: | :---: |
+| ESP32-S3 | GPIO2 | GPIO3 | GPIO6 | GPIO46 |          |       |
+| XL9555   |       |       |       |        | P10      | P02   |
+
+#### Rotary Encoder
 
 | Encoder  | A      | B      | Center |
 | :------: | :----: | :----: | :----: |
 | ESP32-S3 | GPIO40 | GPIO41 | GPIO7  |
 
-| Button   | Pin    |
-| :------: | :----: |
-| ESP32-S3 | GPIO0  |
+#### Buttons
 
-### NFC
+| Button   | BOOT  |
+| :------: | :---: |
+| ESP32-S3 | GPIO0 |
 
-| ST25R3916 | SCK    | MOSI   | MISO   | CS     | INT    | Power EN |
-| :-------: | :----: | :----: | :----: | :----: | :----: | :------: |
-| ESP32-S3  | GPIO35 | GPIO34 | GPIO33 | GPIO39 | GPIO1  |          |
-| XL9555    |        |        |        |        |        | GPIO5    |
+#### NFC
 
-### Sensor
+| ST25R3916 | SCK    | MOSI   | MISO   | CS     | INT   | Power EN |
+| :-------: | :----: | :----: | :----: | :----: | :---: | :------: |
+| ESP32-S3  | GPIO35 | GPIO34 | GPIO33 | GPIO39 | GPIO5 |          |
+| XL9555    |        |        |        |        |       | P05      |
 
-| TCA8418  | SCL    | SDA    | INT    |
-| :------: | :----: | :----: | :----: |
-| ESP32-S3 | GPIO2  | GPIO3  | GPIO8  |
+#### Inertial Sensor
 
-| DRV2605  | SCL    | SDA    |
-| :------: | :----: | :----: |
-| ESP32-S3 | GPIO2  | GPIO3  |
+| BHI260AP | SCL   | SDA   | INT   |
+| :------: | :---: | :---: | :---: |
+| ESP32-S3 | GPIO2 | GPIO3 | GPIO8 |
 
-| BQ27220  | SCL    | SDA    |
-| :------: | :----: | :----: |
-| ESP32-S3 | GPIO2  | GPIO3  |
+#### Real-Time Clock
 
-| BQ25896  | SCL    | SDA    |
-| :------: | :----: | :----: |
-| ESP32-S3 | GPIO2  | GPIO3  |
+| PCF85063A | SCL   | SDA   | INT   |
+| :-------: | :---: | :---: | :---: |
+| ESP32-S3  | GPIO2 | GPIO3 | GPIO1 |
 
-### GNSS
+#### Haptic Driver
 
-| MIA-M10Q | TXD    | RXD    | PPS    | Power EN | RESET  |
-| :------: | :----: | :----: | :----: | :------: | :----: |
-| ESP32-S3 | GPIO12 | GPIO4  | GPIO13 |          |        |
-| XL9555   |        |        |        | GPIO4    | GPIO7  |
+| DRV2605  | SCL   | SDA   | EN    |
+| :------: | :---: | :---: | :---: |
+| ESP32-S3 | GPIO2 | GPIO3 |       |
+| XL9555   |       |       | P00   |
 
-### LoRa
+#### Fuel Gauge
+
+| BQ27220  | SCL   | SDA   |
+| :------: | :---: | :---: |
+| ESP32-S3 | GPIO2 | GPIO3 |
+
+#### Battery Charger
+
+| BQ25896  | SCL   | SDA   |
+| :------: | :---: | :---: |
+| ESP32-S3 | GPIO2 | GPIO3 |
+
+#### GNSS
+
+| MIA-M10Q | TXD    | RXD   | PPS    | Power EN | RESET |
+| :------: | :----: | :---: | :----: | :------: | :---: |
+| ESP32-S3 | GPIO12 | GPIO4 | GPIO13 |          |       |
+| XL9555   |        |       |        | P04      | P07   |
+
+#### LoRa
 
 | SX1262 / SX1280 | SCK    | MOSI   | MISO   | CS     | INT    | RESET  | BUSY   | Power EN |
 | :-------------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :------: |
 | ESP32-S3        | GPIO35 | GPIO34 | GPIO33 | GPIO36 | GPIO14 | GPIO47 | GPIO48 |          |
-| XL9555          |        |        |        |        |        |        |        | GPIO3    |
+| XL9555          |        |        |        |        |        |        |        | P03      |
 
-### Expand(XL9555)
+#### I/O Expander
 
-| XL9555   | SCL    | SDA    |
-| :------: | :----: | :----: |
-| ESP32-S3 | GPIO2  | GPIO3  |
+| XL9555   | SCL   | SDA   |
+| :------: | :---: | :---: |
+| ESP32-S3 | GPIO2 | GPIO3 |
 
-### External scoket(Adaptation nRF24L01)
+The XL9555 uses address 0x20 on the I2C bus shared with the keyboard, audio codec and sensors.
 
-| FUNC     | SCL       | SDA        | MISO     | SCK       | TXD       |           |
-| :------: | :-------: | :--------: | :------: | :-------: | :-------: | :-------: |
-| PIN      | GPIO2     | GPIO3      | GPIO33   | GPIO35    | GPIO43    | GND       |
-| PIN      | 5V        | XL9555 IO9 | GPIO9    | GPIO34    | GPIO44    | 3V3       |
-| FUNC     |           | CE         | GPIO     | MOSI      | RXD       |           |
+#### External Socket (nRF24L01)
+
+| nRF24L01 | SCL   | SDA   | MISO   | SCK    | TXD    | GPIO  | MOSI   | RXD    | CE    |
+| :------: | :---: | :---: | :----: | :----: | :----: | :---: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO2 | GPIO3 | GPIO33 | GPIO35 | GPIO43 | GPIO9 | GPIO34 | GPIO44 |       |
+| XL9555   |       |       |        |        |        |       |        |        | P11   |
+
+With the screen facing up, the top row reads SCL, SDA, MISO, SCK, TXD, GND from left to right. The bottom row reads 5V, CE, GPIO9, MOSI, RXD, 3V3. CE is XL9555 bit 9.
+
+## Dimensions
+
+<img src="/products/t-lora-series/t-lora-pager/index/image/t-lorapager-three-views-en.jpg" alt="T-LoRaPager pin diagram" width=100%>
+
+## Package Contents
 
 
-## Dimension Diagram
-
-<img src="/products/t-lora-series/t-lora-pager/index/image/t-lorapager-three-views-en.jpg" alt="summary" width=100%>
+> **Pending verification:** No package list is recorded in this repository snapshot.
 
 ## Schematic
 
-* [T-Lora Pager Schematic PDF](https://github.com/Xinyuan-LilyGO/LilyGoLib/blob/master/schematic/T-Lora%20Pager%20V1.0%20SCH%2025-06-13.pdf)
+* [T-Lora Pager Schematic PDF](/products/t-lora-series/t-lora-pager/index/hardware/T-Lora%20Pager%20V1.0%20SCH%2025-06-13.pdf)
 
-## Datasheet
+## Datasheets
 
 * [ESP32-S3 Datasheet](/datasheet/esp32-s3_datasheet_en.pdf)
 * [SX1262 Datasheet](/datasheet/DS_SX1261_SX1262.pdf)
@@ -288,13 +316,31 @@ The development board is feature-rich, integrating QWERT keyboard, AI-enabled IM
 * **Q. GPS positioning is slow or no signal?**
   A. Ensure use in outdoor open areas, and check if the antenna connection is good.
 
-## Version History
+## Changelog
 
 | Version | Release date | Update description |
 | :-----: | :----------: | :----------------: |
 | V1.0    | 2024-08-05   | Initial Version    |
 
 ---
+
+
+
+
+## Electrical Parameters
+
+| Feature | Details |
+| :-- | :-- |
+| USB-C Input Voltage | 3.9 V - 6 V |
+| USB-C Output Voltage | 4.55 V - 5.55 V |
+| USB-C Output Current | 0.5 A - 1 A |
+| Charge Current | 0 - 3008 mA (programmable) |
+| Battery Voltage | 3.7 V |
+| Battery Capacity | 1500 mAh (5.55 Wh) |
+| Charge Temperature Range | 0 - 60°C |
+
+> Recommended charging current: **< 750 mA**. The charging current should not exceed half of the battery capacity.
+
 
 ## Related Tests
 

@@ -5,6 +5,7 @@ tags: ESP32-S3, TFT, 旋转编码器, APA102, 扬声器, MicroSD, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-embed" />
+<SkuBadge sku="K167" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-embed-series/t-embed/index/image/t-embed-1.jpg', alt: 'T-Embed 正面' },
@@ -19,7 +20,10 @@ LILYGO T-Embed 是一款多功能 ESP32-S3 开发平台，配备 **1.9 英寸 ST
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :--: | :----------------: | :-----: | :--: |
@@ -60,9 +64,10 @@ LILYGO T-Embed 是一款多功能 ESP32-S3 开发平台，配备 **1.9 英寸 ST
 1. [ESP-IDF](https://www.espressif.com/en/products/sdks/esp-idf)
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 
+
 ## 相关视频
 
-<!-- 产品宣传视频和教程视频。 -->
+- [T-Embed 可编程物联网面板介绍](https://www.youtube.com/watch?v=yQoFaGVZFDw)
 
 ## 主要特性
 
@@ -77,7 +82,7 @@ LILYGO T-Embed 是一款多功能 ESP32-S3 开发平台，配备 **1.9 英寸 ST
 - 支持 3.7 V 锂电池（含 1300 mAh 电池）
 - 2 × QWIIC（I2C）扩展接口
 
-## 规格参数
+## 产品参数
 
 | 参数 | 值 |
 | --- | --- |
@@ -99,21 +104,86 @@ LILYGO T-Embed 是一款多功能 ESP32-S3 开发平台，配备 **1.9 英寸 ST
 
 ## 引脚图
 
-![T-Embed 引脚图](/products/t-embed-series/t-embed/index/image/t-embed-pinout.jpg)
+<img src="/products/t-embed-series/t-embed/index/image/t-embed-pinout.jpg" alt="T-Embed 引脚图" width=100%>
+
+### 引脚映射
+
+#### 屏幕
+
+| ST7789V  | BL     | DC     | CS     | CLK    | MOSI   | RES   |
+| :------: | :----: | :----: | :----: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO15 | GPIO13 | GPIO10 | GPIO12 | GPIO11 | GPIO9 |
+
+#### 麦克风
+
+| ES7210   | BCLK   | LRCK   | DIN    | MCLK   |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO47 | GPIO21 | GPIO14 | GPIO48 |
+
+#### 扬声器
+
+| MAX98357A | BCLK  | WCLK  | DOUT  |
+| :-------: | :---: | :---: | :---: |
+| ESP32-S3  | GPIO7 | GPIO5 | GPIO6 |
+
+#### RGB LED
+
+| APA102   | CLK    | DI     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO45 | GPIO42 |
+
+#### 旋转编码器
+
+| Encoder  | A     | B     | Button |
+| :------: | :---: | :---: | :----: |
+| ESP32-S3 | GPIO2 | GPIO1 | BOOT   |
+
+编码器按键兼作 BOOT 键。
+
+#### TF 卡
+
+| TF       | CS     | SCLK   | MOSI   | MISO   |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO39 | GPIO40 | GPIO41 | GPIO38 |
+
+#### I2C（IDC 接口）
+
+| I2C      | SDA    | SCL    |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO16 | GPIO17 |
+
+#### UART（JST-GH 接口）
+
+| UART     | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+TF 卡使用独立的 SPI 总线。扩展接口上的 3V3 和 GND 分别为电源和地。
+
+#### 电源控制
+
+| Power    | Power_On |
+| :------: | :------: |
+| ESP32-S3 | GPIO46   |
 
 ## 尺寸图
 
 <!-- PCB 和外壳尺寸图。 -->
 
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
+
 ## 原理图
 
-- [T-Embed GitHub 仓库（硬件）](https://github.com/Xinyuan-LilyGO/T-Embed/tree/main/schematic)
+- [T-Embed 原理图](/products/t-embed-series/t-embed/index/hardware/T-Embed.pdf)
 
 ## 数据手册
 
 - [ESP32-S3 数据手册](/datasheet/esp32-s3_datasheet_en.pdf)
 
-## 软件库
+## 软件开发
 
 - [T-Embed GitHub 仓库](https://github.com/Xinyuan-LilyGO/T-Embed)
 
@@ -132,7 +202,7 @@ LILYGO T-Embed 是一款多功能 ESP32-S3 开发平台，配备 **1.9 英寸 ST
 * **Q. T-Embed 和 T-Embed CC1101 有何区别？**
   A. T-Embed CC1101 额外增加了 Sub-GHz CC1101 射频模块和 PN532 NFC 模块；而基础版 T-Embed 专注于显示、音频和 LED 控制，不包含 Wi-Fi/BT 以外的无线射频功能。
 
-## 更新日志
+## 版本迭代
 
 | 版本 | 日期 | 说明 |
 | --- | --- | --- |

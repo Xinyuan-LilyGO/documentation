@@ -42,7 +42,7 @@ For each URL the user provided, use the WebFetch tool to retrieve the page conte
 | `overview` | Shop description, README intro paragraph |
 | `features` | Bullet list of key features, README feature section |
 | `specs` | Specs table (SOC, Flash, PSRAM, Wireless, Weight, Package size) |
-| `pinout` | GPIO mapping table in README or wiki; reformat to the canonical Pin Diagram style (see Step 5) |
+| `pinout` | GPIO mapping table in the product's own pinout image, official schematic, configuration header, or official source code; reformat to the canonical Pinout style (see Step 5) |
 | `schematic_url` | Links ending in `.pdf`, `.png`, `.jpg` near words "schematic" / "原理图" |
 | `datasheet_urls` | Links near words "datasheet" / "数据手册" |
 | `library_urls` | GitHub repo links near "library" / "driver" / "example" |
@@ -152,7 +152,7 @@ tags: {tags}
 | Weight | {weight} |
 | Package size | {package_size} |
 
-## Pin Diagram
+## Pinout
 
 {pinout image if available, e.g.:
 <img src="/products/{series}/{product}/index/image/{product}-pin.jpg" alt="pin diagram" width=100%>
@@ -168,7 +168,7 @@ tags: {tags}
 | XL9555   |         | GPIO{N} |         | ...    |
 
 Rules:
-- Section heading is "## Pin Diagram" (not "Pinout")
+- Section heading is "## Pinout"
 - One `### {Peripheral Name}` per peripheral (e.g. Display, SDCard, Audio, LoRa, GNSS, NFC, etc.)
 - All columns center-aligned with `:------:`
 - First column is the chip/expander name (e.g. ESP32-S3, XL9555, TCA8418)
@@ -178,6 +178,13 @@ Rules:
 - Not connected: `NC`
 - If multiple chips share the same peripheral (e.g. IO expander handles power enable), add a second row for that chip in the same table — do not create a separate table
 - Empty cells are left blank (two spaces between pipes)
+- Format host-controller pins as `GPIO<n>` such as `GPIO10` or `GPIO0`. Do not write host GPIO mappings as `IO<n>`. Keep distinct labels for port-qualified pins, IO expanders, serial aliases, power rails, and `NC` when the source uses those labels.
+- Use only values supported by the same product and hardware revision. Do not copy a GPIO from a similar board or infer it from a default MCU peripheral assignment.
+- Put the local pinout image before the tables whenever the repository contains one. Keep signal labels visible in the table even when the image does not give a host GPIO.
+- Leave an unverified value blank, mark an explicitly unconnected signal `NC`, or add a visible pending note. Never replace an unknown value with a guess.
+- Keep the pinout section focused on the image and mapping tables. Do not add a prose `Pinout source` or `引脚来源` blockquote. Verify each value against the product's own pinout image, schematic, configuration header, or official source file before adding it.
+- Write pinout table values as plain text without Markdown inline-code backticks, including signal labels and `GPIO<n>` values.
+- Mirror the evidence and every mapping table in the Chinese page. Check the local image path and run `python3 scripts/check-pinout-docs.py --strict` before finishing.
 
 Example (Display + IO expander):
 
@@ -203,15 +210,19 @@ If no pinout data was found: <!-- GPIO mapping table. -->
 
 <!-- PCB and enclosure dimension diagrams. -->
 
+## Package Contents
+
+<!-- List the device, accessories, and documentation included in the package. When the trusted shop page has a "What's In The Box" image, save it under /products/{series}/{product}/index/image/package-contents-N.ext and insert it here with a source note. Keep this section and mark it pending when the source does not provide a confirmed list or image. -->
+
 ## Schematic
 
 {schematic link, or <!-- Link to public schematic PDF or image. -->}
 
-## Datasheet
+## Datasheets
 
 {datasheet links, or <!-- Links to SOC and peripheral datasheets. -->}
 
-## Software Libraries
+## Software Development
 
 {library links, or <!-- Links to supported driver libraries and example repos. -->}
 
@@ -288,11 +299,15 @@ tags: {tags}
 
 ## 引脚图
 
-{Same Pin Diagram content as the English page — tables are not translated, GPIO numbers and pin function labels stay in English. Only the section heading changes to 引脚图. If no pinout data was found: <!-- GPIO 映射关系表。 -->}
+{Same Pinout content as the English page — tables are not translated, GPIO numbers and pin function labels stay in English. Only the section heading changes to 引脚图. If no pinout data was found: <!-- GPIO 映射关系表。 -->}
 
 ## 尺寸图
 
 <!-- PCB 和外壳尺寸图。 -->
+
+## 包装清单
+
+<!-- 列出产品、配件和随附文档。可信购买页面有 "What's In The Box" 图片时，将图片保存到 /products/{series}/{product}/index/image/package-contents-N.ext 并在此插入，同时保留来源说明。来源未确认时保留本章节并注明待核对。 -->
 
 ## 原理图
 

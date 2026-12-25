@@ -5,6 +5,7 @@ tags: RP2350, ESP32-C6, Raspberry Pi, Dual-Core
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-pico?variant=45197490585781" />
+<SkuBadge sku="H553-01" />
 <ImageGallery :columns="3" :images="[
   { src: '/products/other/t-pico-2350/index/image/t-pico-2350-03.jpg', alt: 'T-PICO-2350 front view' },
   { src: '/products/other/t-pico-2350/index/image/t-pico-2350-04.jpg', alt: 'T-PICO-2350 physical image' },
@@ -13,11 +14,14 @@ tags: RP2350, ESP32-C6, Raspberry Pi, Dual-Core
 
 ## Overview
 
-T-PICO-2350 is a dual-processor development board based on **Raspberry Pi RP2350** (16 MB Flash) and **ESP32-C6-MINI-1U** (4 MB Flash, Wi-Fi 6 + BT). Features a **2.33-inch IPS LCD** (ST7796S), **XL9535** touch, **HDMI output**, TF card, 2 × QWIIC, 2×13 IO expansion, and PMU. Reversible USB for programming both chips independently. Supports battery and USB power.
+T-PICO-2350 is an independent hardware variant in the T-Pico family. It combines **Raspberry Pi RP2350** (16 MB Flash) and **ESP32-C6-MINI-1U** (4 MB Flash, Wi-Fi 6 + BT), with a **2.33-inch IPS LCD** (ST7796S), **XL9535** touch, **HDMI output**, TF card, 2 × QWIIC, 2×13 IO expansion, and PMU. Reversible USB programs both chips independently. T-Pico Pro and T-Pico C3 use different MCU or display combinations. See the [T-Pico Pro](../t-pico-pro/) and [T-Pico C3](../t-pico-c3/) pages.
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | C/C++ | Description |
 | :-----: | :----------------: | :---: | :---------: |
@@ -49,7 +53,10 @@ T-PICO-2350 is a dual-processor development board based on **Raspberry Pi RP2350
 2. [Arduino IDE](https://www.arduino.cc/en/software) (via Arduino-Pico)
 3. [MicroPython](https://micropython.org/)
 
-## Video
+
+## Related Videos
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Key Features
 
@@ -57,7 +64,7 @@ T-PICO-2350 is a dual-processor development board based on **Raspberry Pi RP2350
 - 2.33-inch IPS LCD (ST7796S, SPI), XL9535 capacitive touch (I2C)
 - HDMI output, TF card, 2 × QWIIC, 2×13 IO expansion, reversible USB
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -78,21 +85,122 @@ T-PICO-2350 is a dual-processor development board based on **Raspberry Pi RP2350
 | Power Supply | Battery + USB |
 | Mounting Holes | 4 × M1.4 |
 
-## Pin Diagram
+## Pinout
 
 <img src="/products/other/t-pico-2350/index/image/t-pico-2350-01.jpg" alt="T-PICO-2350 pin diagram" width=100%>
 
-## Dimension Diagram
+### Pin Mapping
+
+#### Interprocessor UART (V1.2 Schematic)
+
+| UART     | TX     | RX     | CTS    | RTS    | EN    | Reserved |
+| :------: | :----: | :----: | :----: | :----: | :---: | :------: |
+| RP2350   | GPIO28 | GPIO29 | GPIO26 | GPIO27 |       | GPIO22   |
+| ESP32-C6 | GPIO15 | GPIO18 | GPIO14 | GPIO6  | EN    | GPIO7    |
+| XL9535   |        |        |        |        | P03   |          |
+
+Each column shows one connection, labeled from the RP2350 side. TX connects to ESP32-C6 RX and vice versa. P03 on the XL9535 drives ESP32-C6 EN.
+
+The diagram above lists GPIO7, GPIO6, GPIO5, GPIO4, GPIO8 and GPIO10 for ESP32-C6 TX, RX, CTS, RTS, EN and the reserved line. These differ from the V1.2 schematic. Check the board revision before configuring the UART.
+
+#### I2C I/O Expander
+
+| XL9535 | SDA   | SCL   | INT    |
+| :----: | :---: | :---: | :----: |
+| RP2350 | GPIO0 | GPIO1 | GPIO10 |
+
+#### Display
+
+| ST7796S | MISO  | SCK   | MOSI  | CS    | DC    | BL    | RST   |
+| :-----: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| RP2350  | GPIO4 | GPIO6 | GPIO7 | GPIO8 | GPIO9 |       |       |
+| XL9535  |       |       |       |       |       | P01   | P00   |
+
+#### Touch
+
+| Touch  | SDA   | SCL   | RST   | INT   |
+| :----: | :---: | :---: | :---: | :---: |
+| RP2350 | GPIO0 | GPIO1 |       |       |
+| XL9535 |       |       | P02   | P04   |
+
+The touch controller and XL9535 share the RP2350 I2C bus. The numbers in the XL9535 row refer to ports on the expander.
+
+#### HDMI
+
+| HDMI   | CK_N   | CK_P   | D0_N   | D0_P   | D1_N   | D1_P   | D2_N   | D2_P   | HOTPLUGDET |
+| :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :--------: |
+| RP2350 | GPIO12 | GPIO13 | GPIO14 | GPIO15 | GPIO16 | GPIO17 | GPIO18 | GPIO19 |            |
+| XL9535 |        |        |        |        |        |        |        |        | P06        |
+
+#### TF Card
+
+| microSD | MISO  | SCK   | MOSI  | CS    |
+| :-----: | :---: | :---: | :---: | :---: |
+| RP2350  | GPIO4 | GPIO6 | GPIO7 | GPIO5 |
+
+The display and TF card share the SPI bus. Their chip selects are GPIO8 and GPIO5, respectively.
+
+#### QWIIC (I2C)
+
+| QWIIC  | SDA   | SCL   |
+| :----: | :---: | :---: |
+| RP2350 | GPIO2 | GPIO3 |
+
+#### QWIIC (UART)
+
+| QWIIC  | TX     | RX     |
+| :----: | :----: | :----: |
+| RP2350 | GPIO20 | GPIO21 |
+
+#### ESP32-C6 Expansion Header
+
+| Header   | E-TX  | E-RX  | E-IO02 | E-IO03 | E-IO04 | E-IO05 | E-IO21 | E-IO20 | E-IO08 | E-IO19 | E-IO09 |
+| :------: | :---: | :---: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-C6 | TXD0  | RXD0  | GPIO2  | GPIO3  | GPIO4  | GPIO5  | GPIO21 | GPIO20 | GPIO8  | GPIO19 | GPIO9  |
+
+E-IO09 is shared with the C6-Boot button.
+
+#### Buttons
+
+| Button   | BTN1   | BOOT  |
+| :------: | :----: | :---: |
+| RP2350   | GPIO23 |       |
+| ESP32-C6 |        | GPIO9 |
+
+GPIO23 at the lower right of the diagram is RP2350 BTN1. The V1.2 schematic connects the adjacent C6-Boot button to ESP32-C6 GPIO9.
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+- **T-Pico2350 configuration**
+  - 1 × T-Pico2350
+  - 2 × pins
+  - 1 × cable
+- See the current T-Pico 2350 store option for the included accessories.
+
+
+![Packaging contents image 1](/products/other/t-pico-2350/index/image/package-contents-1.jpg)
+
+![Packaging contents image 2](/products/other/t-pico-2350/index/image/package-contents-2.jpg)
+
+![Packaging contents image 3](/products/other/t-pico-2350/index/image/package-contents-3.jpg)
+
+![Packaging contents image 4](/products/other/t-pico-2350/index/image/package-contents-4.jpg)
 
 ## Schematic
 
-* [T-PICO-2350 V1.2 Schematic](https://github.com/Xinyuan-LilyGO/Lilygo-T-Pico2/blob/master/hardware/T_Pico2350_V1.2.pdf)
+* [T-PICO-2350 V1.2 Schematic](/products/other/t-pico-2350/index/hardware/T_Pico2350_V1.2.pdf)
 
-## Datasheet
+## Datasheets
 
 * [RP2350 Documentation](/datasheet/RP-008373-DS-2-rp2350-datasheet.pdf)
-* [ESP32-C6 Datasheet](/datasheet/esp32-c6-mini-1_mini-1u_datasheet_en.pdf)
+* [ESP32-C6-MINI-1/1U Datasheet](/datasheet/esp32-c6-mini-1_mini-1u_datasheet_en.pdf)
 * [ST7796S Datasheet](/datasheet/ST7796S-Sitronix.pdf)
+* [LTR-553ALS-01 Datasheet](/datasheet/LTR-553ALS-01.pdf)
+* [SY6970 Datasheet](/datasheet/AN_SY6970.pdf)
 
 ## Software Development
 
@@ -123,7 +231,7 @@ T-PICO-2350 is a dual-processor development board based on **Raspberry Pi RP2350
 * **Q. No serial output?**
   A. In Arduino IDE, select **Debug Port: "Serial"** in the toolbar and enable the **DTR** option in your serial monitor.
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |

@@ -5,6 +5,10 @@ tags: ESP32-S3, 4G, LoRa, E-Paper, GPS, IMU, Keyboard
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-deck-max" />
+<SkuBadge sku="H807-01" />
+<SkuBadge sku="H807" />
+<SkuBadge sku="H807-02" />
+<SkuBadge sku="DEH807" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-deck-series/t-deck-max/index/image/t-deck-max-1.jpg', alt: 'T-Deck MAX 正面图' },
@@ -21,6 +25,9 @@ LILYGO T-Deck MAX 是基于 **ESP32-S3** 的高度集成多功能开发平台，
 适用于 IoT 终端、户外设备、智能通信设备和便携工业控制等场景。
 
 ## 快速开始
+
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
 
 ### 固件烧录
 
@@ -108,11 +115,16 @@ LILYGO T-Deck MAX 是基于 **ESP32-S3** 的高度集成多功能开发平台，
 
 5. 点击 **上传**
 
+### 开发平台
+
+<!-- 待核对：请补充支持的开发平台，或标记为不适用。 -->
+
+
 ## 相关视频
 
-<!-- 产品宣传视频和使用教程视频。 -->
+- [T-Deck MAX 与 T-Deck Pro 功能对比](https://www.youtube.com/watch?v=QYoC8_AWoQM)
 
-## 主要特点
+## 主要特性
 
 - ESP32-S3 双核 LX7 @ 240 MHz，16 MB Flash，8 MB PSRAM，Wi-Fi + 蓝牙 5.0 LE
 - SX1262 LoRa（433–920 MHz），通过 XL9555 切换内置/外置天线
@@ -152,62 +164,127 @@ LILYGO T-Deck MAX 是基于 **ESP32-S3** 的高度集成多功能开发平台，
 
 <img src="/products/t-deck-series/t-deck-max/index/image/t-deck-max-info.jpg" alt="T-Deck MAX 详情图" width=100%>
 
-## 模块说明
-
-### A7682E 4G 模块
-
-A7682E 是 LTE Cat 1 模块，支持 LTE-FDD/GSM/GPRS/EDGE。插入 SIM 卡后支持打电话、收发短信和上网。
-
-| 参数 | 值 |
-| :--: | :-- |
-| 频段 | LTE-FDD B1/B3/B5/B7/B8/B20，GSM/GPRS/EDGE 900/1800 MHz |
-| LTE Cat 1 | 下行 10 Mbps / 上行 5 Mbps |
-| GPRS | 最高 85.6 Kbps |
-| 供电电压 | 3.4–4.2 V |
-| 网络协议 | TCP/IP、IPv4/IPv6、HTTP/HTTPS、FTP/FTPS、DNS、SSL |
-| 其他 | 语音通话、短信、FOTA、RNDIS/PPP/ECM |
-
-> A7682E 和 ES8311 的扬声器共用。将 **XL9555 IO12 设为 HIGH** 输出 A7682E 音频。音量过小时，将 **XL9555 IO06 设为 HIGH** 启用功率放大器。
-
-### ES8311 音频
-
-> 将 **XL9555 IO12 设为 LOW** 输出 ES8311 音频。音量过小时，将 **XL9555 IO06 设为 HIGH** 启用功率放大器。
-
-### LoRa 天线选择
-
-| 天线 | XL9555 IO04 |
-| :--: | :---------: |
-| 内置天线（默认） | HIGH |
-| 外置天线 | LOW |
 
 ## 引脚图
 
 <img src="/products/t-deck-series/t-deck-max/index/image/t-deck-max-pinout.jpg" alt="T-Deck MAX 引脚图" width=100%>
 
-引脚定义统一收录于：
+### 引脚映射
 
-[`lib/TDeckMaxBoard/src/TDeckMaxBoard.h`](https://github.com/Xinyuan-LilyGO/T-Deck-MAX/blob/master/lib/TDeckMaxBoard/src/TDeckMaxBoard.h)
+以下按 [T-Deck MAX V0.1 引脚定义](https://github.com/Xinyuan-LilyGO/T-Deck-MAX/blob/master/docs/pinmap_cn.md) 和 [`TDeckMaxBoard.h`](https://github.com/Xinyuan-LilyGO/T-Deck-MAX/blob/master/lib/TDeckMaxBoard/src/TDeckMaxBoard.h) 列出。XL9555 行使用扩展芯片的端口号，例如 P07 对应图中的 XL9555_0_7。
 
-示例中直接引用：
-```c
-#include <TDeckMaxBoard.h>
-```
+#### I2C 扩展芯片
 
-完整引脚映射：[pinmap](https://github.com/Xinyuan-LilyGO/T-Deck-MAX/blob/master/docs/pinmap_cn.md)
+| XL9555   | SDA    | SCL    |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO13 | GPIO14 |
+
+XL9555 的 I2C 地址为 `0x20`，P13 至 P17 预留。触摸、键盘、IMU、振动马达驱动和音频编解码器共用这条总线。
+
+#### 4G 模块
+
+| A7682E   | RXD    | TXD    | RI    | DTR / ITR | Power EN | PWRKEY |
+| :------: | :----: | :----: | :---: | :-------: | :------: | :----: |
+| ESP32-S3 | GPIO10 | GPIO11 | GPIO7 | GPIO8     |          |        |
+| XL9555   |        |        |       |           | P00      | P10    |
+
+#### 电子纸
+
+| GDEQ031T10 | SCK    | MOSI   | RST   | DC     | BUSY   | CS     | BL     |
+| :--------: | :----: | :----: | :---: | :----: | :----: | :----: | :----: |
+| ESP32-S3   | GPIO36 | GPIO33 | GPIO9 | GPIO35 | GPIO37 | GPIO34 | GPIO41 |
+
+#### 触摸屏
+
+| CST328   | SDA    | SCL    | INT    | RST   |
+| :------: | :----: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO13 | GPIO14 | GPIO12 |       |
+| XL9555   |        |        |        | P07   |
+
+V0.1 的引脚定义列出 CST328，产品参数列出 CST3530。请按实际触摸芯片选择驱动。
+
+#### 键盘
+
+| TCA8418  | SDA    | SCL    | INT    | LED    | RST   |
+| :------: | :----: | :----: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO13 | GPIO14 | GPIO15 | GPIO42 |       |
+| XL9555   |        |        |        |        | P11   |
+
+上图将键盘 SCL、SDA 依次标为 GPIO13、GPIO14，与 V0.1 原理图及配置头文件相反。键盘和触摸复位均为**低电平有效**。
+
+#### IMU
+
+| BHI260AP | SDA    | SCL    | INT    | 1V8 EN |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO13 | GPIO14 | GPIO21 |        |
+| XL9555   |        |        |        | P03    |
+
+#### 振动马达
+
+| DRV2605  | SDA    | SCL    | EN    |
+| :------: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO13 | GPIO14 |       |
+| XL9555   |        |        | P05   |
+
+#### LoRa
+
+| SX1262   | SCK    | MOSI   | MISO   | CS    | BUSY  | RST   | INT   | EN    | ANT SEL |
+| :------: | :----: | :----: | :----: | :---: | :---: | :---: | :---: | :---: | :-----: |
+| ESP32-S3 | GPIO36 | GPIO33 | GPIO47 | GPIO3 | GPIO6 | GPIO4 | GPIO5 |       |         |
+| XL9555   |        |        |        |       |       |       |       | P01   | P04     |
+
+P04 设为**高电平**选择内置天线，设为**低电平**选择外置天线。
+
+#### TF 卡
+
+| TF       | CS     | SCK    | MOSI   | MISO   |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO48 | GPIO36 | GPIO33 | GPIO47 |
+
+电子纸、LoRa 和 TF 卡共用 SPI 时钟和 MOSI，各自使用独立片选。LoRa 和 TF 卡共用 MISO。
+
+#### GNSS
+
+| MIA-M10Q | RXD   | TXD    | PPS   | EN    |
+| :------: | :---: | :----: | :---: | :---: |
+| ESP32-S3 | GPIO2 | GPIO16 | GPIO1 |       |
+| XL9555   |       |        |       | P02   |
+
+GNSS 的 RXD 和 TXD 按 ESP32-S3 方向标注，4G 的 RXD 和 TXD 按 A7682E 方向标注。
+
+#### 音频
+
+| ES8311   | SDA    | SCL    | MCLK   | SCLK   | ASDOUT | LRCK   | DSDIN  | AMP EN | AUDIO SEL |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :-------: |
+| ESP32-S3 | GPIO13 | GPIO14 | GPIO38 | GPIO39 | GPIO40 | GPIO18 | GPIO17 |        |           |
+| XL9555   |        |        |        |        |        |        |        | P06    | P12       |
+
+P12 设为**低电平**选择 ES8311，设为**高电平**选择 A7682E。
+
+#### 按键
+
+| Button   | BOOT  |
+| :------: | :---: |
+| ESP32-S3 | GPIO0 |
 
 ## 尺寸图
 
 <img src="/products/t-deck-series/t-deck-max/index/image/t-deck-max-3.jpg" alt="T-Deck MAX 尺寸图" width=100%>
 
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
+
 ## 原理图
 
-* [T-Deck MAX 硬件资料](https://github.com/Xinyuan-LilyGO/T-Deck-MAX/tree/master/hardware)
+* [T-Deck MAX V0.1 原理图](/products/t-deck-series/t-deck-max/index/hardware/T-Deck-Pro-Max-V0.1-25-09-11.pdf)
 
 ## 数据手册
 
 * [ESP32-S3 数据手册](/datasheet/esp32-s3_datasheet_en.pdf)
-* [SX1262 产品页面](/datasheet/DS_SX1261_SX1262.pdf)
-* [A7682E 产品页面](https://en.simcom.com/product/A7682E.html)
+* [SX1262 数据手册](/datasheet/DS_SX1261_SX1262.pdf)
+* [A7682E 硬件设计指南 V1.05](/datasheet/A7682E_Hardware_Design_V1.05.pdf)
 * [BHI260AP 数据手册](/datasheet/bst-bhi260ap-ds000.pdf)
 
 ## 软件开发
@@ -247,8 +324,37 @@ esphome/ESP32-audioI2S
 * **Q. 无法烧录固件？**
   A. 按住 BOOT 键后重试。确认已选择正确的分区方案（16M Flash 3MB APP/9.9MB FATFS）。
 
-## 版本历史
+## 版本迭代
 
 | 版本 | 日期 | 说明 |
 | :--: | :--: | :--- |
 | V1.0 | — | 初始版本 — 新增 XL9555 IO 扩展，集成 4G + 音频，DRV2605 振动马达 |
+
+
+## 模块说明
+
+### A7682E 4G 模块
+
+A7682E 是 LTE Cat 1 模块，支持 LTE-FDD/GSM/GPRS/EDGE。插入 SIM 卡后支持打电话、收发短信和上网。
+
+| 参数 | 值 |
+| :--: | :-- |
+| 频段 | LTE-FDD B1/B3/B5/B7/B8/B20，GSM/GPRS/EDGE 900/1800 MHz |
+| LTE Cat 1 | 下行 10 Mbps / 上行 5 Mbps |
+| GPRS | 最高 85.6 Kbps |
+| 供电电压 | 3.4–4.2 V |
+| 网络协议 | TCP/IP、IPv4/IPv6、HTTP/HTTPS、FTP/FTPS、DNS、SSL |
+| 其他 | 语音通话、短信、FOTA、RNDIS/PPP/ECM |
+
+> A7682E 和 ES8311 的扬声器共用。将 **XL9555 IO12 设为 HIGH** 输出 A7682E 音频。音量过小时，将 **XL9555 IO06 设为 HIGH** 启用功率放大器。
+
+### ES8311 音频
+
+> 将 **XL9555 IO12 设为 LOW** 输出 ES8311 音频。音量过小时，将 **XL9555 IO06 设为 HIGH** 启用功率放大器。
+
+### LoRa 天线选择
+
+| 天线 | XL9555 IO04 |
+| :--: | :---------: |
+| 内置天线（默认） | HIGH |
+| 外置天线 | LOW |

@@ -51,7 +51,7 @@ Copy the project `lib/` directory to your Arduino libraries folder, or install t
 
 ---
 
-## Examples
+## Example Applications
 
 | Example | Description |
 | :-----: | :---------- |

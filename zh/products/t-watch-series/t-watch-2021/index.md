@@ -5,6 +5,7 @@ tags: ESP32, 智能手表, AXP202, BMA423, TFT, Wi-Fi, 蓝牙, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-watch-2021" />
+<SkuBadge sku="N/A" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-watch-series/t-watch-2021/index/image/t-watch-2021-1.jpg', alt: 'T-Watch 2021 正面' },
@@ -18,7 +19,10 @@ LILYGO T-Watch 2021 是一款基于 ESP32 的开源智能手表开发平台。�
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :--: | :----------------: | :-----: | :--: |
@@ -55,9 +59,10 @@ LILYGO T-Watch 2021 是一款基于 ESP32 的开源智能手表开发平台。�
 1. [Arduino IDE](https://www.arduino.cc/en/software)
 2. [PlatformIO](https://platformio.org/)
 
+
 ## 相关视频
 
-<!-- 产品宣传视频和教程视频。 -->
+- [T-Watch 2021 智能手表展示](https://www.youtube.com/watch?v=qosHKgTNLYc)
 
 ## 主要特性
 
@@ -71,7 +76,7 @@ LILYGO T-Watch 2021 是一款基于 ESP32 的开源智能手表开发平台。�
 - 振动马达，支持触觉反馈
 - 4 MB Flash，8 MB PSRAM
 
-## 规格参数
+## 产品参数
 
 | 参数 | 值 |
 | --- | --- |
@@ -93,47 +98,78 @@ LILYGO T-Watch 2021 是一款基于 ESP32 的开源智能手表开发平台。�
 
 ## 引脚图
 
-### 显示屏（ST7789V）
+<img src="/products/t-watch-series/t-watch-2021/index/image/t-watch-2021-pinout.jpg" alt="T-Watch 2021 引脚图" width=100%>
 
-| 信号 | GPIO |
-| :--: | :--: |
-| MOSI | 19 |
-| SCLK | 18 |
-| CS   | 5  |
-| DC   | 27 |
-| BL   | 12 |
-| RST  | — （硬件连接） |
+### 引脚映射
 
-### I2C 总线（AXP202、BMA423、FT6236）
+#### 显示屏
 
-| 信号 | GPIO |
-| :--: | :--: |
-| SDA | 21 |
-| SCL | 22 |
+| GC9A01 | MOSI   | DC     | CLK    | CS     | RST    | BL     |
+| :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32  | GPIO13 | GPIO19 | GPIO14 | GPIO15 | GPIO27 | GPIO21 |
 
-### GNSS（S76G，UART）
+上图为 GC9A01 圆屏版。产品参数中列出的 ST7789V 未提供对应的引脚映射，使用前请核对屏幕型号。
 
-| 信号 | GPIO |
-| :--: | :--: |
-| TX  | 34 |
-| RX  | 33 |
-| PPS | 37 |
+#### 触摸屏
+
+| Touch | SDA    | SCL    | RST    | INT    |
+| :---: | :----: | :----: | :----: | :----: |
+| ESP32 | GPIO26 | GPIO25 | GPIO33 | GPIO32 |
+
+#### 磁力计
+
+| QMC5883L | SDA    | SCL    | DRDY       |
+| :------: | :----: | :----: | :--------: |
+| ESP32    | GPIO26 | GPIO25 | **GPIO12** |
+
+按引脚图要求，保持 DRDY 输出禁用。
+
+#### 实时时钟
+
+| RTC   | SDA    | SCL    |
+| :---: | :----: | :----: |
+| ESP32 | GPIO26 | GPIO25 |
+
+#### 加速度计
+
+| BMA423 | SDA    | SCL    | INT1   | INT2   |
+| :----: | :----: | :----: | :----: | :----: |
+| ESP32  | GPIO26 | GPIO25 | GPIO22 | GPIO39 |
+
+触摸屏、QMC5883L、RTC 和 BMA423 共用 I2C 总线。
+
+#### 振动马达
+
+| Motor | Motor |
+| :---: | :---: |
+| ESP32 | GPIO4 |
+
+#### 电源与检测
+
+| Power | Power | Charge Status | Battery Voltage |
+| :---: | :---: | :-----------: | :-------------: |
+| ESP32 | GPIO5 | GPIO2         | GPIO36          |
 
 ## 尺寸图
 
 <!-- PCB 和外壳尺寸图。 -->
 
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
+
 ## 原理图
 
-- [T-Watch 2021 GitHub 仓库（硬件）](https://github.com/Xinyuan-LilyGO/TTGO_TWatch_Library/tree/master/docs)
+- [T-Watch 2021 原理图](/products/t-watch-series/t-watch-2021/index/hardware/T-Watch-2021.pdf)
 
 ## 数据手册
 
 - [ESP32 数据手册](/datasheet/esp32_datasheet_en.pdf)
-- [AXP202 数据手册](/datasheet/AXP192%20Brief.pdf)
+- [AXP202 数据手册](/datasheet/AXP202_Datasheet_v1.0_en.pdf)
 - [BMA423 数据手册](/datasheet/BMA423.PDF)
 
-## 软件库
+## 软件开发
 
 - [TTGO_TWatch_Library GitHub 仓库](https://github.com/Xinyuan-LilyGO/TTGO_TWatch_Library)
 
@@ -149,12 +185,12 @@ LILYGO T-Watch 2021 是一款基于 ESP32 的开源智能手表开发平台。�
   A. 在 sketch 中，于 `#include "LilyGoWatch.h"` 之前添加 `#define LILYGO_WATCH_2021`，这将自动配置 2021 版本的引脚分配。
 
 * **Q. 触摸屏无响应，如何排查？**
-  A. 确认 FT6236 的 I2C 地址为 0x38，SDA = GPIO21，SCL = GPIO22，并确保 AXP202 在触摸初始化之前已为显示背光供电。
+  A. 确认 FT6236 的 I2C 地址为 0x38，SDA = GPIO26，SCL = GPIO25，并确保 AXP202 在触摸初始化之前已为显示背光供电。
 
 * **Q. 表带可以更换吗？**
   A. 可以。T-Watch 使用标准 20 mm 表带，任何 20 mm 快拆表带均兼容。
 
-## 更新日志
+## 版本迭代
 
 | 版本 | 日期 | 说明 |
 | --- | --- | --- |

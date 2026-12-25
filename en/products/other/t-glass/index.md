@@ -5,6 +5,7 @@ tags: ESP32-S3, AMOLED, Wearable, BHI260AP, Smart Glasses
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-glass" />
+<SkuBadge sku="H715" />
 <ImageGallery :columns="3" :images="[
   { src: '/products/other/t-glass/index/image/t-glass-1.jpg', alt: 'T-Glass front view' },
   { src: '/products/other/t-glass/index/image/t-glass-2.jpg', alt: 'T-Glass physical image' },
@@ -17,7 +18,10 @@ T-Glass is a smart wearable development board based on **ESP32-S3 FN4R2** (4 MB 
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -68,7 +72,11 @@ T-Glass is a smart wearable development board based on **ESP32-S3 FN4R2** (4 MB 
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [MicroPython](https://micropython.org/)
 
-## Video
+
+## Related Videos
+
+- [Getting started with T-Glass](https://www.youtube.com/watch?v=rgEPRtPb2PQ)
+- [T-Glass exploration edition and its prism display](https://www.youtube.com/watch?v=7bza881G9mA)
 
 ## Key Features
 
@@ -78,7 +86,7 @@ T-Glass is a smart wearable development board based on **ESP32-S3 FN4R2** (4 MB 
 - Microphone, vibration motor, side touch button, side power switch
 - Sleep current ~300 µA (touch button wakeup), 2 × QWIIC
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -100,17 +108,74 @@ T-Glass is a smart wearable development board based on **ESP32-S3 FN4R2** (4 MB 
 | Buttons | RESET + BOOT + side power switch |
 | Dimensions | 140 × 67 × 111 mm |
 
-## Pin Diagram
+## Pinout
 
 <img src="/products/other/t-glass/index/image/t-glass-pin-en.jpg" alt="T-Glass pin diagram" width=100%>
 
-## Dimension Diagram
+### Pin Mapping
+
+#### IMU
+
+| BHI260AP | IRQ    | CS     | SCK    | MISO   | MOSI   | RST    | EN     |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO37 | GPIO36 | GPIO35 | GPIO34 | GPIO33 | GPIO47 | GPIO48 |
+
+The diagram labels two pins BHI_MOSI. The driver header `LilyGo_Wristband.h` assigns MOSI to GPIO33 and **BHI_EN** to GPIO48.
+
+#### RTC
+
+| PCF85063A | SDA   | SCL   | IRQ   |
+| :-------: | :---: | :---: | :---: |
+| ESP32-S3  | GPIO9 | GPIO8 | GPIO7 |
+
+#### Buttons
+
+| Button   | Touch  | BOOT  |
+| :------: | :----: | :---: |
+| ESP32-S3 | GPIO14 | GPIO0 |
+
+#### Vibration Motor
+
+| Motor    | EN     |
+| :------: | :----: |
+| ESP32-S3 | GPIO38 |
+
+#### Battery Measurement
+
+| Battery  | ADC    |
+| :------: | :----: |
+| ESP32-S3 | GPIO13 |
+
+#### Display
+
+| AMOLED   | DC     | CS     | SCK    | RST    | MOSI   |
+| :------: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO21 | GPIO17 | GPIO15 | GPIO18 | GPIO16 |
+
+#### Microphone
+
+| Microphone | CLOCK | DATA  |
+| :--------: | :---: | :---: |
+| ESP32-S3   | GPIO6 | GPIO5 |
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+- 1 × prism
+
+
+![Packaging contents image 1](/products/other/t-glass/index/image/package-contents-1.jpg)
+
+![Packaging contents image 2](/products/other/t-glass/index/image/package-contents-2.jpg)
 
 ## Schematic
 
-* [T-Glass / T-Wristband Schematic](https://github.com/Xinyuan-LilyGO/LilyGO-T-Wristband-and-T-Glass/blob/master/schematic/LilyGO-T-Wristband-and-T-Glass.pdf)
+* [T-Glass / T-Wristband Schematic](/products/other/t-glass/index/hardware/LilyGO-T-Wristband-and-T-Glass.pdf)
 
-## Datasheet
+## Datasheets
 
 * [ESP32-S3 Datasheet](/datasheet/esp32-s3_datasheet_en.pdf)
 
@@ -135,7 +200,7 @@ T-Glass is a smart wearable development board based on **ESP32-S3 FN4R2** (4 MB 
 * **Q. No serial output when powered by battery?**
   A. Disable `USB_CDC_ON_BOOT` when using battery power: in Arduino Tools set **USB CDC On Boot → Disabled**, or add `-UARDUINO_USB_CDC_ON_BOOT` in PlatformIO `build_flags`.
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |

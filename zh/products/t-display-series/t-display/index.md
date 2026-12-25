@@ -5,6 +5,7 @@ tags: ESP32, ST7789V, TFT, Wi-Fi, Bluetooth, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-display" />
+<SkuBadge sku="Q224-A" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-display-series/t-display/index/image/t-display-1.jpg', alt: 'T-Display 正面' },
@@ -16,7 +17,10 @@ LILYGO T-Display 是一款集成 **1.14 英寸 ST7789V IPS TFT LCD**（240 × 13
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -53,6 +57,7 @@ LILYGO T-Display 是一款集成 **1.14 英寸 ST7789V IPS TFT LCD**（240 × 13
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [PlatformIO](https://platformio.org/)
 
+
 ## 相关视频
 
 <!-- 产品宣传视频和使用教程视频。 -->
@@ -86,29 +91,42 @@ LILYGO T-Display 是一款集成 **1.14 英寸 ST7789V IPS TFT LCD**（240 × 13
 ![T-Display 规格参数](/products/t-display-series/t-display/index/image/t-display-info.jpg)
 
 ## 引脚图
-
 ![T-Display 引脚图](/products/t-display-series/t-display/index/image/t-display-pinout.jpg)
 
-### 显示屏 (ST7789V)
+
+
+
+### 引脚映射
+
+
+#### 显示屏 (ST7789V)
+
 
 | ST7789V  | MOSI   | SCK    | CS     | DC     | RST    | BL     |
 | :------: | :----: | :----: | :----: | :----: | :----: | :----: |
 | ESP32    | GPIO19 | GPIO18 | GPIO5  | GPIO16 | GPIO23 | GPIO4  |
 
-### 按键
+#### 按键
 
-| 功能 | GPIO   |
-| :-------: | :----: |
-| 按键 1  | GPIO0  |
-| 按键 2  | GPIO35 |
 
+| 按键 | 按键 1 | 按键 2 |
+| :------: | :----: | :----: |
+| ESP32 | GPIO0 | GPIO35 |
+
+
+<!-- 待核对：请说明共享总线、电源使能和预留引脚。 -->
 ## 尺寸图
 
 <!-- PCB 和外壳尺寸图。 -->
 
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
+
 ## 原理图
 
-* [T-Display V1.0 原理图](https://github.com/Xinyuan-LilyGO/TTGO-T-Display/blob/master/schematic/ESP32-TFT(6-26).pdf)
+* [T-Display V1.0 原理图](/products/t-display-series/t-display/index/hardware/ESP32-TFT-6-26.pdf)
 
 ## 数据手册
 
@@ -122,8 +140,6 @@ LILYGO T-Display 是一款集成 **1.14 英寸 ST7789V IPS TFT LCD**（240 × 13
 
 
 ## 常见问题
-
-<!-- 产品勘误和常见问题解答。 -->
 
 ## 版本迭代
 

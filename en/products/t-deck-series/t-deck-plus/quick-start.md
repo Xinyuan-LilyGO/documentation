@@ -70,7 +70,7 @@ If upload fails: hold the trackball center button (**BOOT**), insert USB, then c
 
 ---
 
-## Examples
+## Example Applications
 
 | Example | Description |
 | :-----: | :---------- |

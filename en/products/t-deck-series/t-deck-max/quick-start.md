@@ -79,7 +79,7 @@ Click **Upload**. If upload fails: hold **BOOT**, press and release **RST**, the
 
 ---
 
-## Examples
+## Example Applications
 
 | Example | Description |
 | :-----: | :---------- |

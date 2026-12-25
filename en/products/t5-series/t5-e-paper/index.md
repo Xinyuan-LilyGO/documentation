@@ -4,7 +4,8 @@ show_source: false
 tags: E-Paper, ESP32-S3, Touch, E-Ink
 ---
 
-# {{ $frontmatter.title }}
+# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t5-4-7-inch-e-paper-v2-3?variant=43808049365173" />
+<SkuBadge sku="H716" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t5-series/t5-e-paper/index/image/t5-e-paper-1.jpg', alt: 'T5 E-Paper front view' },
@@ -18,7 +19,10 @@ The LILYGO T5-4.7-S3 is a **4.7-inch E-Ink (E-Paper) development board** based o
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -81,7 +85,7 @@ examples/
 
 6. Select the correct port and click **Upload**
 
-> If upload fails: hold **BOOT (IO0)**, press **RST**, release RST, release BOOT, then click Upload.
+> If upload fails: hold **BOOT (GPIO0)**, press **RST**, release RST, release BOOT, then click Upload.
 
 ### Development Platforms
 
@@ -90,7 +94,10 @@ examples/
 3. [Visual Studio Code](https://code.visualstudio.com/)
 4. [MicroPython](https://micropython.org/)
 
-## Video
+
+## Related Videos
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Key Features
 
@@ -102,7 +109,7 @@ examples/
 - TF card slot, USB-C, JST-GH 2.0 mm Li-Po
 - 2.5D curved design
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -122,38 +129,84 @@ examples/
 | Mounting Holes | 6 × 3.8 mm |
 | Dimensions | 121 × 67 × 12 mm |
 
-## Pin Diagram
+## Pinout
 
 <img src="/products/t5-series/t5-e-paper/index/image/t5-e-paper-pin-en.jpg" alt="T5 E-Paper pin diagram" width=100%>
 
 ### Pin Mapping
 
-| GPIO | Connected To | Available |
-| :--: | :----------: | :-------: |
-| 13 | 74HCT4094D CFG_DATA | ❌ |
-| 12 | 74HCT4094D CFG_CLK | ❌ |
-| 0 | 74HCT4094D CFG_STR | ❌ |
-| 38 | E-paper CKV | ❌ |
-| 40 | E-paper STH | ❌ |
-| 41 | E-paper CKH | ❌ |
-| 8–7 | E-paper D0–D7 | ❌ |
-| 21 | Button | ❌ |
-| 14 | Battery ADC | ❌ |
-| 16/15/11/42 | SD MISO/MOSI/SCK/CS | ❌* |
-| 18 | SDA | ❌ |
-| 17 | SCL | ❌ |
-| 47 | Touch IRQ | ❌ |
-| 45/10/48/39 | — | ✅ |
+#### Shift Register
 
-> *SD pins (16, 15, 11, 42) are free if SD card is not used. GPIO10 can be connected to GPIO47 to enable touch wake-up (see [issue #93](https://github.com/Xinyuan-LilyGO/LilyGo-EPD47/issues/93)).
+| 74HCT4094D | CFG_DATA | CFG_CLK | CFG_STR |
+| :--------: | :------: | :-----: | :-----: |
+| ESP32-S3   | GPIO13   | GPIO12  | GPIO0   |
 
-## Dimension Diagram
+#### 4.7-inch E-Paper Display
+
+| ED047TC1 | D0    | D1    | D2    | D3    | D4    | D5    | D6    | D7    | CKV    | STH    | CKH    |
+| :------: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO8 | GPIO1 | GPIO2 | GPIO3 | GPIO4 | GPIO5 | GPIO6 | GPIO7 | GPIO38 | GPIO40 | GPIO41 |
+
+The pin diagram labels STV and LE as GPIO45 and GPIO48 respectively. In the V2.4 schematic dated 2024-12-03, the 74HCT4094D drives STV and LE.
+
+#### Buttons
+
+| Button   | User   | BOOT  |
+| :------: | :----: | :---: |
+| ESP32-S3 | GPIO21 | GPIO0 |
+
+BOOT shares GPIO0 with the shift register’s CFG_STR signal.
+
+#### Battery
+
+| Battery  | ADC    |
+| :------: | :----: |
+| ESP32-S3 | GPIO14 |
+
+#### TF Card
+
+| TF       | MISO   | MOSI   | SCK    | CS     |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO16 | GPIO15 | GPIO11 | GPIO42 |
+
+GPIO16, GPIO15, GPIO11 and GPIO42 are available when the TF card is unused.
+
+#### Touch Panel
+
+| GT911    | SDA    | SCL    | INT    |
+| :------: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO18 | GPIO17 | GPIO47 |
+
+#### Real-Time Clock
+
+| PCF8563  | SDA    | SCL    | INT   |
+| :------: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO18 | GPIO17 | GPIO9 |
+
+The touch panel and RTC share I2C. To enable touch wake-up, connect GPIO10 to GPIO47 as described in [issue #93](https://github.com/Xinyuan-LilyGO/LilyGo-EPD47/issues/93).
+
+#### Expansion SPI (V2.4)
+
+| SPI      | MISO   | MOSI   | SCLK   | CS     |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO45 | GPIO10 | GPIO48 | GPIO39 |
+
+The table follows the V2.4 example. The diagram labels MISO and SCLK as GPIO48 and GPIO45 respectively. Check the board revision before wiring. Pins used by the display or touch wake-up are unavailable for expansion.
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
 
 ## Schematic
 
-* [T5-ePaper-S3 V2.4 Schematic](https://github.com/Xinyuan-LilyGO/LilyGo-EPD47/blob/esp32s3/schematic/Screen-4.7-S3-V2.4%2024-12-03.pdf)
+* [T5-ePaper-S3 V2.4 Schematic](/products/t5-series/t5-e-paper/index/hardware/Screen-4.7-S3-V2.4-24-12-03.pdf)
 
-## Datasheet
+## Datasheets
 
 * [ESP32-S3 Datasheet](/datasheet/esp32-s3_datasheet_en.pdf)
 * [ED047TC1 Datasheet](/datasheet/ED047TC1.pdf)
@@ -178,12 +231,12 @@ examples/
   A. Upload [examples/screen_repair](https://github.com/Xinyuan-LilyGO/LilyGo-EPD47/tree/esp32s3/examples/screen_repair). Note: it cannot guarantee 100% removal.
 
 * **Q. Upload fails or USB port not found?**
-  A. Enable `USB_CDC_ON_BOOT`. To enter download mode manually: hold **BOOT(IO0)** → press **RST** → release RST → release BOOT → click Upload.
+  A. Enable `USB_CDC_ON_BOOT`. To enter download mode manually: hold **BOOT(GPIO0)** → press **RST** → release RST → release BOOT → click Upload.
 
 * **Q. Arduino IDE prompts to upgrade libraries?**
   A. Do not upgrade — stay with the library versions tested with this project.
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |

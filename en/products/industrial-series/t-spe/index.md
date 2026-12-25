@@ -4,7 +4,8 @@ show_source: false
 tags: ESP32, Ethernet, RS485, Industrial, LAN8671
 ---
 
-# {{ $frontmatter.title }} <ShopLink href="" />
+# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-spe?_pos=1&_psq=spe&_psid=7e38b701d&_ss=e" />
+<SkuBadge sku="H813" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/industrial-series/t-spe/index/image/t-spe-1.jpg', alt: 'T-Spe front view' },
@@ -22,7 +23,10 @@ T-Spe is a compact controller board designed for industrial multi-network commun
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | ESP-IDF v5.5.3 | Description |
 | :--: | :------------: | :--: |
@@ -31,6 +35,18 @@ T-Spe is a compact controller board designed for industrial multi-network commun
 | [rs485](https://github.com/Xinyuan-LilyGO/T-Spe/tree/main/main/examples/rs485) | ✅ | RS485 communication example |
 | [wifi](https://github.com/Xinyuan-LilyGO/T-Spe/tree/main/main/examples/wifi) | ✅ | Wi-Fi example |
 | [wifi_http_download_file](https://github.com/Xinyuan-LilyGO/T-Spe/tree/main/main/examples/wifi_http_download_file) | ✅ | HTTP file download |
+
+### PlatformIO
+
+<!-- Pending verification: add the PlatformIO configuration or mark this platform not applicable. -->
+
+### Arduino
+
+<!-- Pending verification: add the Arduino configuration or mark this platform not applicable. -->
+
+### Development Platforms
+
+<!-- Pending verification: list supported development platforms or mark them not applicable. -->
 
 ### ESP-IDF (Visual Studio Code)
 
@@ -77,7 +93,7 @@ If you cloned without submodules, run:
 - Supports Wi-Fi + Bluetooth dual-mode wireless communication
 - Suitable for edge computing and protocol conversion in factory automation, automotive systems, smart grids, etc.
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :--: | :--: |
@@ -91,34 +107,52 @@ If you cloned without submodules, run:
 | Wireless | Wi-Fi 802.11 b/g/n + Bluetooth 4.2 BR/EDR/BLE |
 | Dimensions | TBD |
 
-## Pinout Diagram
+## Pinout
 
-<img src="/products/industrial-series/t-spe/index/image/t-spe-pin.jpg" alt="T-Spe pinout diagram" width="100%" />
+<img src="/products/industrial-series/t-spe/index/image/t-spe-pin.jpg" alt="T-Spe pinout diagram" width=100%>
 
-Pin definitions refer to the configuration file:  
-[t_spe_config.h](https://github.com/Xinyuan-LilyGO/lilygo_device_driver/blob/main/src/device/t_spe/t_spe_config.h)
+### Pin Mapping
 
-> See the header file above for specific GPIO mapping and peripheral connections.
+The right header carries 5V, VBUS, GPIO15, GPIO2, GPIO0, GPIO12, GPIO5, GPIO35, GPIO34, GPIO39, GPIO36, U0RX, U0TX, 3.3V and GND from top to bottom. GPIO15 and GPIO5 also serve the RS485 transceiver.
 
-### Main Interface Description
+The left terminals are labeled P, N, VIN, VIN, GND, GND, EGND, AGND, A and B from top to bottom.
 
-| Interface | Description |
-| :--: | :--: |
-| Ethernet | LAN8671 connects to ESP32 via RMII |
-| RS485 | Connects to ESP32 via UART |
-| Power Input | 5–75V wide input, stepped down by SY8513 |
-| BOOT Button | For download mode and custom function |
-| RST Button | Reset |
+#### Ethernet
 
-## Dimension Diagram
+| LAN8671 | WAKE_UP | INT   | RECEIVE_ERROR |
+| :-----: | :-----: | :---: | :-----------: |
+| ESP32   | GPIO13  | GPIO4 | GPIO18        |
 
-<img src="/products/industrial-series/t-spe/index/image/t-spe-3.jpg" alt="T-Spe dimension diagram" width="100%" />
+#### RS485
+
+| TD301D485H-A | TX     | RX    |
+| :----------: | :----: | :---: |
+| ESP32        | GPIO15 | GPIO5 |
+
+#### UART Next to USB
+
+| UART  | TX    | RX    |
+| :---: | :---: | :---: |
+| ESP32 | GPIO1 | GPIO3 |
+
+The diagram marks RX and TX as 03 and 01, respectively. The other two pins are 3V3 and GND.
+
+## Dimensions
+
+<img src="/products/industrial-series/t-spe/index/image/t-spe-3.jpg" alt="T-Spe dimension diagram" width=100% />
+
+## Package Contents
+
+- 1 × T-SPE
+- 1 × antenna
+
+![Packaging contents image](/products/industrial-series/t-spe/index/image/t-spe-package.jpg)
 
 ## Schematic
 
-- [T-Spe V1.0 Schematic PDF](https://github.com/Xinyuan-LilyGO/T-Spe/tree/main/project/T-Spe_V1.0_202603131624.pdf)
+- [T-Spe V1.0 Schematic PDF](/products/industrial-series/t-spe/index/hardware/T-Spe_V1.0_202603131624.pdf)
 
-## Datasheet
+## Datasheets
 
 - [ESP32-WROVER-E Datasheet](/datasheet/esp32-wrover-e_esp32-wrover-ie_datasheet_en.pdf)
 - [LAN8671 Datasheet](/datasheet/LAN8671C2T-E-U3B.pdf)
@@ -132,16 +166,16 @@ Pin definitions refer to the configuration file:
 
 ## FAQ
 
-**Q: What if I still can't set up the development environment after reading the tutorial?**  
-A: Please refer to the [LilyGo-Document](https://github.com/Xinyuan-LilyGO/LilyGo-Document) for more detailed guidance.
+**Q. What if I still can't set up the development environment after reading the tutorial?**<br>
+A. Please refer to the [LilyGo-Document](https://github.com/Xinyuan-LilyGO/LilyGo-Document) for more detailed guidance.
 
-**Q: Why does my board keep failing to flash?**  
-A: Press and hold the **BOOT** button while re-downloading the program to ensure download mode is entered.
+**Q. Why does my board keep failing to flash?**<br>
+A. Press and hold the **BOOT** button while re-downloading the program to ensure download mode is entered.
 
-**Q: Which development frameworks are supported?**  
-A: Official support is currently for **ESP-IDF v5.5.3**. Arduino or PlatformIO examples are not yet provided; community contributions are welcome.
+**Q. Which development frameworks are supported?**<br>
+A. Official support is currently for **ESP-IDF v5.5.3**. Arduino or PlatformIO examples are not yet provided; community contributions are welcome.
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :--: | :------: | :--: |

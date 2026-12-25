@@ -5,6 +5,7 @@ tags: ESP32-S3, 4G, LoRa, E-Paper, GPS
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-deck-pro" />
+<SkuBadge sku="H693-A" />
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-deck-series/t-deck-pro/index/image/t-deck-pro-1.jpg', alt: 'T-Deck Pro front view' },
   { src: '/products/t-deck-series/t-deck-pro/index/image/t-deck-pro2.jpg', alt: 'T-Deck Pro physical image' },
@@ -21,9 +22,12 @@ Suitable for IoT, outdoor devices, smart terminals, environmental monitoring, an
 
 ## Quick Start
 
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
 > **Note for MeshCore users on V1.1:** Since version 1.1 has several hardware configuration and touch chip updates, please join the [MeshCore Discord](https://meshcore.gg/) and enter the **#ripple-gui** channel — the MeshCore team can directly assist you there.
 
-### Example Support
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -82,7 +86,12 @@ Suitable for IoT, outdoor devices, smart terminals, environmental monitoring, an
 3. [ESP-IDF](https://www.espressif.com/en/products/sdks/esp-idf)
 4. [PlatformIO](https://platformio.org/)
 
-## Video
+
+## Related Videos
+
+- [Comparing T-Deck MAX and T-Deck Pro](https://www.youtube.com/watch?v=QYoC8_AWoQM)
+- [Getting started with MeshCore on T-Deck Pro](https://www.youtube.com/watch?v=z2yCTWdZ-cI)
+- [Getting started with Meshtastic on T-Deck Pro](https://www.youtube.com/watch?v=qfrOp8PxDvA)
 
 ## Key Features
 
@@ -98,7 +107,7 @@ Suitable for IoT, outdoor devices, smart terminals, environmental monitoring, an
 - 3.7 V 1500 mAh lithium polymer battery
 - 16 MB Flash + 8 MB PSRAM + TF card slot
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -133,59 +142,108 @@ Suitable for IoT, outdoor devices, smart terminals, environmental monitoring, an
 | Protocols | TCP/IP, IPv4/IPv6, HTTP/HTTPS, FTP/FTPS, DNS, SSL |
 | Other | Voice calls, SMS, FOTA, RNDIS/PPP/ECM |
 
-## Pin Diagram
+## Pinout
+
+<img src="/products/t-deck-series/t-deck-pro/index/image/t-deck-pro3.jpg" alt="T-Deck Pro pin diagram" width=100%>
 
 ### Pin Mapping
 
-| Signal | GPIO |
-| :----- | :--: |
-| I2C SDA | 13 |
-| I2C SCL | 14 |
-| Keyboard INT | 15 |
-| Keyboard LED | 42 |
-| Touch INT | 12 |
-| Touch RST | 45 |
-| ALS INT | 16 |
-| Gyroscope INT | 21 |
-| SPI SCK | 36 |
-| SPI MOSI | 33 |
-| SPI MISO | 47 |
-| EPD DC | 35 |
-| EPD CS | 34 |
-| EPD BUSY | 37 |
-| SD CS | 48 |
-| LoRa CS | 3 |
-| LoRa BUSY | 6 |
-| LoRa RST | 4 |
-| LoRa INT | 5 |
-| GPS RXD | 44 |
-| GPS TXD | 43 |
-| GPS PPS | 1 |
-| A7682E RI | 7 |
-| A7682E ITR | 8 |
-| A7682E RST | 9 |
-| A7682E RXD | 10 |
-| A7682E TXD | 11 |
-| A7682E PWRKEY | 40 |
-| I2S BCLK (PCM, V1) | 7 |
-| I2S DOUT (PCM, V1) | 8 |
-| I2S LRC (PCM, V1) | 9 |
-| MIC DATA | 17 |
-| MIC CLOCK | 18 |
-| Motor | 2 |
-| BOOT | 0 |
-| GPS EN | 39 |
-| 1V8 EN | 38 |
-| 4G EN | 41 |
-| LoRa EN | 46 |
+These tables cover V1.0. The keyboard, touch controller and IMU share I2C. The diagram reverses the keyboard and touch SDA and SCL labels relative to the [V1.0 example configuration](https://github.com/Xinyuan-LilyGO/T-Deck-Pro/blob/master/examples/factory/utilities.h). The tables follow the example.
 
-## Dimension Diagram
+#### Keyboard
+
+| TCA8418  | SDA    | SCL    | INT    | LED    |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO13 | GPIO14 | GPIO15 | GPIO42 |
+
+#### Touch Panel
+
+| CST328   | SDA    | SCL    | INT    | RST    |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO13 | GPIO14 | GPIO12 | GPIO45 |
+
+#### IMU
+
+| BHI260AP | SDA    | SCL    | INT    | 1V8 EN |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO13 | GPIO14 | GPIO21 | GPIO38 |
+
+#### E-Paper Display
+
+| GDEQ031T10 | SCK    | MOSI   | DC     | CS     | BUSY   |
+| :--------: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3   | GPIO36 | GPIO33 | GPIO35 | GPIO34 | GPIO37 |
+
+#### TF Card
+
+| TF       | CS     | SCK    | MOSI   | MISO   |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO48 | GPIO36 | GPIO33 | GPIO47 |
+
+#### LoRa
+
+| SX1262   | CS    | SCK    | MOSI   | MISO   | BUSY  | RST   | INT   | EN     |
+| :------: | :---: | :----: | :----: | :----: | :---: | :---: | :---: | :----: |
+| ESP32-S3 | GPIO3 | GPIO36 | GPIO33 | GPIO47 | GPIO6 | GPIO4 | GPIO5 | GPIO46 |
+
+The display, TF card and LoRa radio share SPI. Their CS pins are GPIO34, GPIO48 and GPIO3 respectively.
+
+#### GNSS
+
+| MIA-M10Q | RXD    | TXD    | PPS   | EN     |
+| :------: | :----: | :----: | :---: | :----: |
+| ESP32-S3 | GPIO44 | GPIO43 | GPIO1 | GPIO39 |
+
+#### 4G Modem (Optional)
+
+| A7682E   | RXD    | TXD    | RI    | ITR   | RST   | PWRKEY | EN     |
+| :------: | :----: | :----: | :---: | :---: | :---: | :----: | :----: |
+| ESP32-S3 | GPIO10 | GPIO11 | GPIO7 | GPIO8 | GPIO9 | GPIO40 | GPIO41 |
+
+#### Audio (Optional)
+
+| PCM5102A | BCLK  | DOUT  | LRC   |
+| :------: | :---: | :---: | :---: |
+| ESP32-S3 | GPIO7 | GPIO8 | GPIO9 |
+
+The 4G and audio options use GPIO7, GPIO8 and GPIO9 for different signals. Use the table for the installed module.
+
+#### Microphone
+
+| Microphone | DATA   | CLOCK  |
+| :--------: | :----: | :----: |
+| ESP32-S3   | GPIO17 | GPIO18 |
+
+#### Vibration Motor
+
+| Motor    | MOTOR_PIN |
+| :------: | :-------: |
+| ESP32-S3 | GPIO2     |
+
+#### Button
+
+| Button   | BOOT  |
+| :------: | :---: |
+| ESP32-S3 | GPIO0 |
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+
+![Packaging contents image 1](/products/t-deck-series/t-deck-pro/index/image/package-contents-1.jpg)
+
+![Packaging contents image 2](/products/t-deck-series/t-deck-pro/index/image/package-contents-2.jpg)
+
 
 ## Schematic
 
-* [T-Deck Pro V1.0 Schematic](https://github.com/Xinyuan-LilyGO/T-Deck-Pro/tree/HD-V1-250326/hardware/T-Deckpro%20v1.0%2024-05-16)
+* [T-Deck Pro V1.0 Schematic](/products/t-deck-series/t-deck-pro/index/hardware/T-DeckPro-V1.0-24-05-16.pdf)
+* [T-Deck Pro V1.1 Schematic](/products/t-deck-series/t-deck-pro/index/hardware/H693-H779-T-DeckPro-V1.1-25-09-15.pdf)
 
-## Datasheet
+## Datasheets
 
 * [ESP32-S3 Datasheet](/datasheet/esp32-s3_datasheet_en.pdf)
 
@@ -225,7 +283,7 @@ esphome/ESP32-audioI2S#v3.0.12
 * **Q. Arduino IDE prompts to upgrade libraries?**
   A. Do not upgrade. Stay with the library versions included in the project.
 
-## Version History
+## Changelog
 
 | Version | Git Branch | Schematic | Firmware | Status |
 | :-----: | :--------: | :-------: | :------: | :----: |
@@ -234,6 +292,9 @@ esphome/ESP32-audioI2S#v3.0.12
 | T-Deck-Pro MAX V1.0 | [HD-V3-250911](https://github.com/Xinyuan-LilyGO/T-Deck-Pro/tree/HD-V3-250911) | [SCH](https://github.com/Xinyuan-LilyGO/T-Deck-Pro/tree/HD-V3-250911/hardware) | [V3](https://github.com/Xinyuan-LilyGO/T-Deck-Pro/tree/HD-V3-250911/firmware) | Not Available |
 
 ---
+
+
+
 
 ## Related Tests
 

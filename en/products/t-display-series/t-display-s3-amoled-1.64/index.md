@@ -4,7 +4,8 @@ show_source: false
 tags: ESP32-S3, AMOLED, Display, Touch
 ---
 
-# {{ $frontmatter.title }}
+# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-display-s3-amoled-1-64?variant=44437365031093" />
+<SkuBadge sku="H708" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-display-series/t-display-s3-amoled-1.64/index/image/t-display-s3-amoled-1.64-1.jpg', alt: 'T-Display S3 AMOLED 1.64 front view' },
@@ -20,7 +21,10 @@ T-Display S3 AMOLED 1.64 is a high-performance IoT development board based on **
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -72,7 +76,10 @@ T-Display S3 AMOLED 1.64 is a high-performance IoT development board based on **
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [PlatformIO](https://platformio.org/)
 
-## Video
+
+## Related Videos
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Key Features
 
@@ -83,7 +90,7 @@ T-Display S3 AMOLED 1.64 is a high-performance IoT development board based on **
 - TF card slot, 2 × STEMMA QT/QWIIC, JST-GH battery connector
 - 28 × 42 × 11 mm
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -101,17 +108,68 @@ T-Display S3 AMOLED 1.64 is a high-performance IoT development board based on **
 | Expansion | 2 × STEMMA QT/QWIIC + JST-GH battery connector |
 | Dimensions | 28 × 42 × 11 mm |
 
-## Pin Diagram
+## Pinout
 
 <img src="/products/t-display-series/t-display-s3-amoled-1.64/index/image/t-display-s3-amoled-1.64-en.jpg" alt="T-Display S3 AMOLED 1.64 pin diagram" width=100%>
 
-## Dimension Diagram
+### Pin Mapping
+
+#### AMOLED Display (QSPI)
+
+| ICNA3311 | EN     | CS     | RST    | CLK    | D0     | D1     | D2     | D3     |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO16 | GPIO10 | GPIO17 | GPIO12 | GPIO11 | GPIO13 | GPIO14 | GPIO15 |
+
+#### Touch
+
+| FT3168   | INT   | SDA   | RST   | SCL   |
+| :------: | :---: | :---: | :---: | :---: |
+| ESP32-S3 | GPIO9 | GPIO7 | GPIO8 | GPIO6 |
+
+#### Power Management
+
+| SY6970   | SDA   | SCL   |
+| :------: | :---: | :---: |
+| ESP32-S3 | GPIO7 | GPIO6 |
+
+#### QWIIC (I2C)
+
+| QWIIC    | SDA   | SCL   |
+| :------: | :---: | :---: |
+| ESP32-S3 | GPIO7 | GPIO6 |
+
+In the V1.0 schematic, connector P4 shares SDA (GPIO7) and SCL (GPIO6) with the touch controller and SY6970. The connector label at the bottom of the pin diagram reverses the two signals. Check your board revision before wiring.
+
+#### QWIIC (UART)
+
+| QWIIC    | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+#### Battery Voltage
+
+| Battery  | ADC   |
+| :------: | :---: |
+| ESP32-S3 | GPIO4 |
+
+The pin diagram and V1.0 schematic leave the PCF8563 signals (SDA, SCL, INT) and SD card signals (MISO, MOSI, SCK, CS) unassigned. Their GPIOs remain pending verification.
+
+> The image also labels header pins GPIO1, GPIO2, GPIO3, GPIO5, GPIO18, GPIO21, GPIO47, and GPIO48 without assigning onboard peripheral functions.
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
 
 ## Schematic
 
-* [T-Display-S3-AMOLED-1.64 V1.0 Schematic](https://github.com/Xinyuan-LilyGO/T-Display-S3-AMOLED-1.64/blob/arduino-esp32-libs_V2.0.14/project/T-Display-AMOLED-1.64_V1.0.pdf)
+* [T-Display-S3-AMOLED-1.64 V1.0 Schematic](/products/t-display-series/t-display-s3-amoled-1.64/index/hardware/T-Display-AMOLED-1.64_V1.0.pdf)
 
-## Datasheet
+## Datasheets
 
 * [FT3168](/datasheet/FT3168.pdf)
 * [AN_SY6970](/datasheet/AN_SY6970.pdf)
@@ -131,7 +189,7 @@ T-Display S3 AMOLED 1.64 is a high-performance IoT development board based on **
 
 ## FAQ
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |

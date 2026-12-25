@@ -5,6 +5,7 @@ tags: LoRa, ESP32, OLED, IoT, SX1276, SX1278
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/lora3" />
+<SkuBadge sku="Q168" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t3-series/t3-lora32/index/image/lora32-1.jpg', alt: 'LoRa32 正面图' },
@@ -20,7 +21,10 @@ LILYGO T3_V1.6.1（LoRa32 V2.1.6）多协议物联网开发板是一款集成 ES
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :------ | :----------------: | :-----: | :---------- |
@@ -66,9 +70,12 @@ LILYGO T3_V1.6.1（LoRa32 V2.1.6）多协议物联网开发板是一款集成 ES
 3. [VS Code](https://code.visualstudio.com/)
 4. [Micropython](https://micropython.org/)
 
-## 视频
 
-## 主要特点
+## 相关视频
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 主要特性
 
 - ESP32：4 MB Flash，Wi-Fi + 蓝牙 4.2 + BLE
 - SX1276（868/915/923MHz）或 SX1278（433MHz）LoRa，+14dBm 发射，9.9mA 接收
@@ -102,82 +109,82 @@ LILYGO T3_V1.6.1（LoRa32 V2.1.6）多协议物联网开发板是一款集成 ES
 
 <img src="/products/t3-series/t3-lora32/index/image/lora32-pin.jpg" alt="LoRa32 引脚图" width=100%>
 
-### 引脚映射（LoRa32 V1.3）
+### 引脚映射
 
-| 名称 | GPIO | 可用 |
-| :-- | :--: | :--: |
-| OLED SDA | 21 | ❌ |
-| OLED SCL | 22 | ❌ |
-| LoRa SCK | 18 | ❌ |
-| LoRa MISO | 19 | ❌ |
-| LoRa MOSI | 27 | ❌ |
-| LoRa RST | 14 | ❌ |
-| LoRa DIO0 | 26 | ❌ |
-| LoRa DIO1 | 33 | ❌ |
-| LoRa CS | 18 | ❌ |
-| 电池 ADC | 35 | ❌ |
+上图为 V1.6.1。下表按 [LoRa32 示例配置](https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/examples/ArduinoLoRa/LoRaSender/utilities.h) 区分 V1.3、V1.6.1 和 V3.0 TCXO。
 
-### 引脚映射（LoRa32 V1.6.1）
+#### OLED 显示屏
 
-| 名称 | GPIO | 可用 |
-| :-- | :--: | :--: |
-| OLED SDA | 21 | ❌ |
-| OLED SCL | 22 | ❌ |
-| SD CS | 13 | ❌ |
-| SD MOSI | 15 | ❌ |
-| SD MISO | 2 | ❌ |
-| SD SCK | 14 | ❌ |
-| LoRa SCK | 5 | ❌ |
-| LoRa MISO | 19 | ❌ |
-| LoRa MOSI | 27 | ❌ |
-| LoRa RST | 23 | ❌ |
-| LoRa DIO1 | 33 | ❌ |
-| LoRa DIO2 | 32 | ❌ |
-| LoRa CS | 18 | ❌ |
-| 电池 ADC | 35 | ❌ |
-| 板载 LED | 25 | ❌ |
+| SSD1306 | SDA    | SCL    |
+| :-----: | :----: | :----: |
+| ESP32   | GPIO21 | GPIO22 |
 
-### 引脚映射（LoRa32 TCXO）
+#### LoRa（V1.3）
 
-| 名称 | GPIO | 可用 |
-| :-- | :--: | :--: |
-| OLED SDA | 21 | ❌ |
-| OLED SCL | 22 | ❌ |
-| SD CS | 13 | ❌ |
-| SD MOSI | 15 | ❌ |
-| SD MISO | 2 | ❌ |
-| SD SCK | 14 | ❌ |
-| LoRa SCK | 5 | ❌ |
-| LoRa MISO | 19 | ❌ |
-| LoRa MOSI | 27 | ❌ |
-| LoRa RST | 23 | ❌ |
-| LoRa DIO0 | 26 | ❌ |
-| LoRa DIO1 | 32 | ❌ |
-| LoRa CS | 7 | ❌ |
-| LoRa TCXO EN | 12 | ❌ |
-| 电池 ADC | 35 | ❌ |
-| 板载 LED | 25 | ❌ |
+| SX1276 / SX1278 | SCK   | MISO   | MOSI   | RST    | DIO0   | DIO1   | DIO2   | CS     |
+| :-------------: | :---: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32           | GPIO5 | GPIO19 | GPIO27 | GPIO14 | GPIO26 | GPIO33 | GPIO32 | GPIO18 |
 
-> 注意：
-> - GPIO33 及以上的 GPIO 只能用于输入功能，不能设置为输出
-> - 上传代码时需要移除 SD 卡，否则代码无法下载
-> - TCXO EN 必须在初始化 LoRa 之前设置为高电平
+#### LoRa（V1.6.1）
+
+| SX1276 / SX1278 | SCK   | MISO   | MOSI   | RST    | DIO0   | DIO1   | DIO2   | CS     |
+| :-------------: | :---: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32           | GPIO5 | GPIO19 | GPIO27 | GPIO23 | GPIO26 | GPIO33 | GPIO32 | GPIO18 |
+
+#### LoRa（V3.0 TCXO）
+
+| SX1276 | SCK   | MISO   | MOSI   | RST    | DIO0   | DIO1   | CS     | TCXO EN    |
+| :----: | :---: | :----: | :----: | :----: | :----: | :----: | :----: | :--------: |
+| ESP32  | GPIO5 | GPIO19 | GPIO27 | GPIO23 | GPIO26 | GPIO32 | GPIO18 | **GPIO12** |
+
+初始化 V3.0 TCXO 版的 LoRa 模块前，须将 **GPIO12 置为高电平**。
+
+#### TF 卡（V1.6.1 和 V3.0 TCXO）
+
+| TF    | CS     | MOSI   | MISO  | SCK    |
+| :---: | :----: | :----: | :---: | :----: |
+| ESP32 | GPIO13 | GPIO15 | GPIO2 | GPIO14 |
+
+上传固件前请取出 TF 卡，以免上传失败。
+
+#### 电池检测
+
+| Battery | ADC    |
+| :-----: | :----: |
+| ESP32   | GPIO35 |
+
+GPIO35 仅支持输入。
+
+#### 板载 LED（V1.6.1 和 V3.0 TCXO）
+
+| LED   | LED    |
+| :---: | :----: |
+| ESP32 | GPIO25 |
 
 ## 尺寸图
 
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+
+![包装清单图片 1](/products/t3-series/t3-lora32/index/image/package-contents-1.jpg)
+
+
 ## 原理图
 
-* [LoRa32 T3_V1.3 原理图](https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/schematic/T3_V1.3.pdf)
-* [LoRa32 T3_V1.6.1 原理图](https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/schematic/T3_V1.6.1.pdf)
-* [LoRa32 T3_TCXO 原理图](https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/schematic/T3_V3.0.pdf)
+* [LoRa32 T3_V1.3 原理图](/products/t3-series/t3-lora32/index/hardware/T3_V1.3.pdf)
+* [LoRa32 T3_V1.6.1 原理图](/products/t3-series/t3-lora32/index/hardware/T3_V1.6.1.pdf)
+* [LoRa32 T3_TCXO 原理图](/products/t3-series/t3-txco/index/hardware/T3_V3.0.pdf)
 
 ## 数据手册
 
-* [ESP32 Datasheet](/datasheet/esp32_datasheet_cn.pdf)
-* [SX1276 Datasheet](/datasheet/SX1276-7-8-9_Datasheet.pdf)
-* [SX1278 Datasheet](/datasheet/SX1276-7-8-9_Datasheet.pdf)
-* [SSD1306 Datasheet](/datasheet/SSD1306.pdf)
-* [CH9102 Datasheet](https://www.wch.cn/products/CH9102.html)
+* [ESP32 数据手册（英文）](/datasheet/esp32_datasheet_en.pdf)
+* [ESP32 数据手册（中文）](/datasheet/esp32_datasheet_cn.pdf)
+* [SX1276/SX1278 数据手册](/datasheet/SX1276-7-8-9_Datasheet.pdf)
+* [SSD1306 数据手册](/datasheet/SSD1306.pdf)
+* [CH9102 数据手册（英文）](/datasheet/CH9102DS1-en.pdf)
+* [CH9102 数据手册（中文）](/datasheet/CH9102DS1.pdf)
 
 ## 软件开发
 
@@ -192,19 +199,19 @@ LILYGO T3_V1.6.1（LoRa32 V2.1.6）多协议物联网开发板是一款集成 ES
 
 ## 常见问题
 
-* **Q. LoRa32 和 T3-S3 有什么区别？**  
+* **Q. LoRa32 和 T3-S3 有什么区别？**<br>
   A. LoRa32 使用 ESP32 + SX1276/78，T3-S3 使用 ESP32-S3 + SX1262/80，处理器和 LoRa 芯片都不同。
 
-* **Q. 如何选择 SX1276 和 SX1278 版本？**  
+* **Q. 如何选择 SX1276 和 SX1278 版本？**<br>
   A. 根据所在地区频率法规：SX1276 支持 868/915/923MHz，SX1278 支持 433MHz。
 
-* **Q. OLED 屏幕不显示？**  
-  A. 检查 I2C 地址（SSD1306 通常为 0x3C），确认 SDA=IO21、SCL=IO22 的连接。
+* **Q. OLED 屏幕不显示？**<br>
+  A. 检查 I2C 地址（SSD1306 通常为 0x3C），确认 SDA=GPIO21、SCL=GPIO22 的连接。
 
-* **Q. 程序烧录失败？**  
+* **Q. 程序烧录失败？**<br>
   A. 确保 CH9102 驱动安装正确，按住 BOOT 按键再点击 RESET 进入下载模式。
 
-## 版本历史
+## 版本迭代
 
 | Version | Update date | Update description |
 | :-----: | :---------: | :---------------- |

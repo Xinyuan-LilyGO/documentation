@@ -5,6 +5,7 @@ tags: ESP32-S3, LoRa, SX1278, BPF, GPS, OLED, AXP2101, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-beam" />
+<SkuBadge sku="Q438" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-beam-series/t-beam-bpf/index/image/t-beam-bpf-1.jpg', alt: 'T-Beam-BPF front view' },
@@ -26,7 +27,10 @@ LILYGO T-Beam-BPF is a variant of the T-Beam series featuring an integrated **Ba
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -76,6 +80,7 @@ LILYGO T-Beam-BPF is a variant of the T-Beam series featuring an integrated **Ba
 2. [PlatformIO](https://platformio.org/)
 3. [ESP-IDF](https://www.espressif.com/en/products/sdks/esp-idf)
 
+
 ## Related Videos
 
 <!-- Product promo videos and tutorial videos. -->
@@ -108,54 +113,116 @@ LILYGO T-Beam-BPF is a variant of the T-Beam series featuring an integrated **Ba
 
 ![T-Beam-BPF Specifications](/products/t-beam-series/t-beam-bpf/index/image/t-beam-bpf-info.jpg)
 
-## Pin Diagram
+## Pinout
 
-![T-Beam-BPF Pinout](/products/t-beam-series/t-beam-bpf/index/image/t-beam-bpf-pinout.jpg)
+<img src="/products/t-beam-series/t-beam-bpf/index/image/t-beam-bpf-pinout.jpg" alt="T-Beam-BPF Pinout" width=100%>
 
-### Pins Map
+### Pin Mapping
 
-| Name | GPIO | Free |
-| ---- | ---- | ---- |
-| UART1 TX | 43 (External QWIIC Socket) | ✅ |
-| UART1 RX | 44 (External QWIIC Socket) | ✅ |
-| SDA | 8 (External QWIIC Socket) | ❌ |
-| SCL | 9 (External QWIIC Socket) | ❌ |
-| OLED (SH1106) SDA | Share with I2C bus | ❌ |
-| OLED (SH1106) SCL | Share with I2C bus | ❌ |
-| SPI MOSI | 11 | ❌ |
-| SPI MISO | 13 | ❌ |
-| SPI SCK | 12 | ❌ |
-| SD CS | 10 | ❌ |
-| SD MOSI | Share with SPI bus | ❌ |
-| SD MISO | Share with SPI bus | ❌ |
-| SD SCK | Share with SPI bus | ❌ |
-| GNSS (L76K) TX | 6 | ❌ |
-| GNSS (L76K) RX | 5 | ❌ |
-| GNSS (L76K) PPS | 7 | ❌ |
-| LoRa (SX1278) SCK | Share with SPI bus | ❌ |
-| LoRa (SX1278) MISO | Share with SPI bus | ❌ |
-| LoRa (SX1278) MOSI | Share with SPI bus | ❌ |
-| LoRa (SX1278) RESET | 18 | ❌ |
-| LoRa (SX1278) DIO0 | 14 | ❌ |
-| LoRa (SX1278) DIO1 | 21 | ❌ |
-| LoRa (SX1278) CS | 1 | ❌ |
-| LoRa (SX1278) LDO EN | 16 | ❌ |
-| LoRa (SX1278) Ctrl | 39 | ❌ |
-| Button1 (BOOT) | 0 | ❌ |
-| Button2 | 3 | ❌ |
-| PMU (AXP2101) IRQ | 4 | ❌ |
-| PMU (AXP2101) SDA | Share with I2C bus | ❌ |
-| PMU (AXP2101) SCL | Share with I2C bus | ❌ |
+#### QWIIC (UART1)
 
-> **Note:** LDO EN is the Radio power control pin — High = Radio ON, Low = Radio OFF.
-> LoRa Ctrl is the internal LNA power control — set High when receiving, Low when transmitting or sleeping.
+| QWIIC    | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
 
-### I2C Device Addresses
+#### QWIIC (I2C)
 
-| Device | 7-Bit Address | Shared Bus |
-| ------ | ------------- | ---------- |
-| OLED SH1106 | 0x3C | ✅ |
-| PMU AXP2101 | 0x34 | ✅ |
+| QWIIC    | SDA   | SCL   |
+| :------: | :---: | :---: |
+| ESP32-S3 | GPIO8 | GPIO9 |
+
+#### OLED Display
+
+| OLED     | SDA   | SCL   |
+| :------: | :---: | :---: |
+| ESP32-S3 | GPIO8 | GPIO9 |
+
+The diagram identifies the OLED controller as SSD1306. The example uses SH1106. Select the driver for the installed display.
+
+#### TF Card
+
+| microSD  | CS     | MOSI   | MISO   | SCK    |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO10 | GPIO11 | GPIO13 | GPIO12 |
+
+#### GNSS
+
+| L76K     | ESP TX | ESP RX | PPS   |
+| :------: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO6  | GPIO5  | GPIO7 |
+
+#### LoRa
+
+| SX1278   | SCK    | MISO   | MOSI   | RST    | DIO0   | DIO1   | CS    | LDO EN | CTRL   |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :---: | :----: | :----: |
+| ESP32-S3 | GPIO12 | GPIO13 | GPIO11 | GPIO18 | GPIO14 | GPIO21 | GPIO1 | GPIO16 | GPIO39 |
+
+The SX1278 and TF card share the SPI bus. LDO EN controls power to the radio, and CTRL powers the internal LNA.
+
+#### Buttons
+
+| Button   | BTN1 (BOOT) | BTN2  |
+| :------: | :---------: | :---: |
+| ESP32-S3 | GPIO0       | GPIO3 |
+
+#### Power Management
+
+| AXP2101  | IRQ   | SDA   | SCL   |
+| :------: | :---: | :---: | :---: |
+| ESP32-S3 | GPIO4 | GPIO8 | GPIO9 |
+
+The OLED (7-bit address 0x3C) and AXP2101 (7-bit address 0x34) share the I2C bus with the external QWIIC connector.
+
+## Dimensions
+
+<!-- PCB and enclosure dimension diagrams. -->
+![T-Beam-BPF Dimensions](/products/t-beam-series/t-beam-bpf/index/image/t-beam-bpf-3.jpg)
+
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
+
+## Schematic
+
+* [LilyGo_TBeam_BPF.pdf](/products/t-beam-series/t-beam-bpf/index/hardware/LilyGo_TBeam_BPF.pdf)
+
+## Datasheets
+
+* [ESP32-S3 Datasheet](/datasheet/esp32-s3_datasheet_en.pdf)
+* [SX1278 Datasheet](/datasheet/SX1276-7-8-9_Datasheet.pdf)
+
+## Software Development
+
+* [LilyGo-LoRa-Series GitHub Repository](https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series)
+
+### Dependent Libraries
+
+* [RadioLib](https://github.com/jgromes/RadioLib)
+* [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus)
+* [U8g2](https://github.com/olikraus/u8g2)
+* [XPowersLib](https://github.com/lewisxhe/XPowersLib)
+
+## FAQ
+
+* **Q. What is the BPF (Band-Pass Filter)?**
+  A. The built-in band-pass filter limits the receivable frequency range to 144–148 MHz VHF, effectively reducing out-of-band interference and improving reception sensitivity in dense RF environments.
+
+* **Q. Can it be used for APRS?**
+  A. Yes. The 144 MHz VHF band is the standard APRS frequency in most regions, and the BPF is specifically designed for this application.
+
+* **Q. The device won't power on after inserting the battery.**
+  A. The onboard BMS ships in shipping mode. Connect USB-C to activate. If the battery is removed and reinserted, repeat this step.
+
+* **Q. How do I enable PSRAM?**
+  A. In Arduino IDE, set PSRAM to **OPI PSRAM**. In ESP-IDF, enable SPIRAM support in menuconfig.
+
+## Changelog
+
+| Version | Date | Notes |
+| --- | --- | --- |
+| V1.0 | | Initial release |
+
 
 ## Electrical Parameters
 
@@ -187,19 +254,25 @@ LILYGO T-Beam-BPF is a variant of the T-Beam series featuring an integrated **Ba
 | CPUSLDO | Unused |
 | VBACKUP | Unused |
 
+
+
 ## Button Description
 
 | Button | Function |
 | ------ | -------- |
-| IO3 | Customizable |
+| GPIO3 | Customizable |
 | PWR | PMU button — press to power on; hold 6 s to power off |
 | BOOT | Boot mode / customizable |
 | RST | Reset |
+
+
 
 ## LED Description
 
 - **CHG LED**: Always on while charging, off when fully charged. Can be controlled by firmware.
 - **PPS LED**: Connected to GPS PPS pin. Flashes when PPS pulse arrives. Cannot be turned off.
+
+
 
 ## RF Parameters
 
@@ -216,48 +289,3 @@ LILYGO T-Beam-BPF is a variant of the T-Beam series featuring an integrated **Ba
 > 2. Switch the RF switch to TX/RX channel before transmitting/receiving (SX127X RXTX/RFMOD: High = TX, Low = RX).
 > 3. Maximum output power: +10 dBm, not exceeding +12 dBm.
 > 4. When dormant with TCXO_EN high, the TCXO oscillator consumes ~2.5 mA. Set TCXO_EN low for true sleep (SX127X config is lost and must be reinitialized on wake).
-
-## Dimensions
-
-<!-- PCB and enclosure dimension diagrams. -->
-![T-Beam-BPF Dimensions](/products/t-beam-series/t-beam-bpf/index/image/t-beam-bpf-3.jpg)
-## Schematic
-
-* [LilyGo_TBeam_BPF.pdf](/products/t-beam-series/t-beam-bpf/index/hardware/LilyGo_TBeam_BPF.pdf)
-* [LilyGo-LoRa-Series Hardware](https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/tree/master/schematic)
-
-## Datasheet
-
-* [ESP32-S3 Datasheet](/datasheet/esp32-s3_datasheet_en.pdf)
-* [SX1278 Datasheet](/datasheet/SX1276-7-8-9_Datasheet.pdf)
-
-## Software Libraries
-
-* [LilyGo-LoRa-Series GitHub Repository](https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series)
-
-### Dependent Libraries
-
-* [RadioLib](https://github.com/jgromes/RadioLib)
-* [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus)
-* [U8g2](https://github.com/olikraus/u8g2)
-* [XPowersLib](https://github.com/lewisxhe/XPowersLib)
-
-## FAQ
-
-* **Q. What is the BPF (Band-Pass Filter)?**
-  A. The built-in band-pass filter limits the receivable frequency range to 144–148 MHz VHF, effectively reducing out-of-band interference and improving reception sensitivity in dense RF environments.
-
-* **Q. Can it be used for APRS?**
-  A. Yes. The 144 MHz VHF band is the standard APRS frequency in most regions, and the BPF is specifically designed for this application.
-
-* **Q. The device won't power on after inserting the battery.**
-  A. The onboard BMS ships in shipping mode. Connect USB-C to activate. If the battery is removed and reinserted, repeat this step.
-
-* **Q. How do I enable PSRAM?**
-  A. In Arduino IDE, set PSRAM to **OPI PSRAM**. In ESP-IDF, enable SPIRAM support in menuconfig.
-
-## Changelog
-
-| Version | Date | Notes |
-| --- | --- | --- |
-| V1.0 | | Initial release |

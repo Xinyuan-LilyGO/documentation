@@ -77,7 +77,7 @@ https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32
 
 将 T-Dongle-S3 插入电脑 USB 口，打开示例并点击「上传」。如果上传失败，按住 **BOOT** 键并插入电脑 USB 口，使设备进入下载模式后再上传。烧录完成后重新插拔设备，正常启动时不要按住 BOOT。
 
-## 示例程序
+## 示例应用
 
 | 示例 | 说明 |
 | :--: | :--- |

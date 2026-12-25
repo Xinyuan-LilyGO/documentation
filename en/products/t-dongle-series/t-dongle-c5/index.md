@@ -5,6 +5,7 @@ tags: ESP32-C5, USB Dongle, TFT, Wi-Fi 6, Bluetooth, TF Card, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-dongle-c5" />
+<SkuBadge sku="K193-A" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-dongle-series/t-dongle-c5/index/image/t-dongle-c5-1.jpg', alt: 'T-Dongle-C5 front view' },
@@ -18,7 +19,10 @@ LILYGO T-Dongle-C5 is a compact ESP32-C5-based USB dongle development board in a
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -57,6 +61,7 @@ LILYGO T-Dongle-C5 is a compact ESP32-C5-based USB dongle development board in a
 1. [ESP-IDF](https://www.espressif.com/en/products/sdks/esp-idf)
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 
+
 ## Related Videos
 
 <!-- Product promo videos and tutorial videos. -->
@@ -87,23 +92,69 @@ LILYGO T-Dongle-C5 is a compact ESP32-C5-based USB dongle development board in a
 
 ![T-Dongle-C5 Specifications](/products/t-dongle-series/t-dongle-c5/index/image/t-dongle-c5-info.jpg)
 
-## Pin Diagram
+## Pinout
 
-![T-Dongle-C5 Pinout](/products/t-dongle-series/t-dongle-c5/index/image/t-dongle-c5-pinout.jpg)
+<img src="/products/t-dongle-series/t-dongle-c5/index/image/t-dongle-c5-pinout.jpg" alt="T-Dongle-C5 pin diagram" width=100%>
+
+### Pin Mapping
+
+#### Button
+
+| Button   | BOOT   |
+| :------: | :----: |
+| ESP32-C5 | GPIO28 |
+
+#### TF Card (SDMMC)
+
+| SDMMC    | D0    | CS     | CLK   | CMD   |
+| :------: | :---: | :----: | :---: | :---: |
+| ESP32-C5 | GPIO7 | GPIO23 | GPIO6 | GPIO2 |
+
+#### USB
+
+| USB      | DN     | DP     |
+| :------: | :----: | :----: |
+| ESP32-C5 | GPIO13 | GPIO14 |
+
+#### RGB LED
+
+| RGB LED  | DI    | CI    |
+| :------: | :---: | :---: |
+| ESP32-C5 | GPIO2 | GPIO7 |
+
+#### Display
+
+| ST7735   | CS     | SCK   | MISO  | MOSI  | RS    | BL    | RST   |
+| :------: | :----: | :---: | :---: | :---: | :---: | :---: | :---: |
+| ESP32-C5 | GPIO10 | GPIO6 | GPIO7 | GPIO2 | GPIO3 | GPIO0 | GPIO1 |
+
+The display and TF card share GPIO2, GPIO6 and GPIO7. GPIO2 and GPIO7 also connect to the RGB LED.
+
+#### QWIIC (UART)
+
+| QWIIC    | RX     | TX     |
+| :------: | :----: | :----: |
+| ESP32-C5 | GPIO12 | GPIO11 |
 
 ## Dimensions
 
 ![T-Dongle-C5 Dimensions Diagram](/products/t-dongle-series/t-dongle-c5/index/image/t-dongle-c5-3.jpg)
 
+## Package Contents
+
+
+![Packaging contents image 1](/products/t-dongle-series/t-dongle-c5/index/image/package-contents-1.jpg)
+
+
 ## Schematic
 
-- [T-Dongle-C5 GitHub Repository (hardware)](https://github.com/Xinyuan-LilyGO/T-Dongle-C5/tree/master/hardware)
+- [T-Dongle C5 V1.1 Schematic](/products/t-dongle-series/t-dongle-c5/index/hardware/T-Dongle-C5-V1.1.pdf)
 
-## Datasheet
+## Datasheets
 
 - [ESP32-C5 Datasheet](/datasheet/esp32-c5_datasheet_en.pdf)
 
-## Software Libraries
+## Software Development
 
 - [T-Dongle-C5 GitHub Repository](https://github.com/Xinyuan-LilyGO/T-Dongle-C5)
 

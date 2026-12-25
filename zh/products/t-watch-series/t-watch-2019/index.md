@@ -5,6 +5,7 @@ tags: ESP32, 智能手表, 触摸屏, 物联网
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://item.taobao.com/item.htm?id=750160296086" />
+<SkuBadge sku="N/A" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-watch-series/t-watch-2019/index/image/t-watch-2019-1.jpg', alt: 'T-Watch 2019' },
@@ -16,9 +17,20 @@ T-Watch 2019 是一个基于 ESP32 的功能强大、功能丰富的智能手表
 
 ## 快速开始
 
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
 ### 硬件组装
 
 T-Watch 2019 是预装配的。基本使用不需要焊接。对于扩展模块，请按照模块指南进行组装，并参考特定模块文档。
+
+### 示例应用
+
+<!-- 待核对：请补充该产品的权威示例链接，或标记为不适用。 -->
+
+### PlatformIO
+
+<!-- 待核对：请补充 PlatformIO 配置，或标记为不适用。 -->
 
 ### Arduino
 
@@ -28,6 +40,10 @@ T-Watch 2019 是预装配的。基本使用不需要焊接。对于扩展模块�
 4. 在每个示例的 `config.h` 中选择您的 T-Watch 型号
 5. 在 Arduino IDE 中选择 **TTGO T-Watch** 作为开发板
 6. 上传代码
+
+### 开发平台
+
+<!-- 待核对：请补充支持的开发平台，或标记为不适用。 -->
 
 ### ESP-IDF
 
@@ -66,37 +82,49 @@ T-Watch 2019 是预装配的。基本使用不需要焊接。对于扩展模块�
 
 ## 引脚图
 
-### 显示屏
+<!-- 待核对：请补充权威引脚图。 -->
 
-| 芯片 | BL | RESET | SCK | MOSI | MISO | CS | DC |
-| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
-| ESP32 | GPIO12 | GPIO5 | GPIO18 | GPIO19 | GPIO23 | GPIO27 | GPIO33 |
+### 引脚映射
 
-### 触摸面板
+下表适用于 2019 触摸版。触摸屏使用独立的 I2C 总线，加速度计、电源管理芯片和实时时钟共用另一条 I2C 总线。
 
-| 芯片 | SDA | SCL | INT |
-| :------: | :----: | :----: | :----: |
-| FT6336 | GPIO21 | GPIO22 | GPIO38 |
+#### 显示屏
 
-### IMU（BMA423）
+| ST7789V | BL     | SCK    | MOSI   | CS    | DC     |
+| :-----: | :----: | :----: | :----: | :---: | :----: |
+| ESP32   | GPIO12 | GPIO18 | GPIO19 | GPIO5 | GPIO27 |
 
-| 芯片 | SDA | SCL | INT |
-| :------: | :----: | :----: | :----: |
-| BMA423 | GPIO21 | GPIO22 | GPIO39 |
+显示屏仅写入数据，MISO 和 RESET 未连接。显示屏通过电源时序复位。
 
-### 电源管理（AXP202）
+#### 触摸屏
 
-| 芯片 | SDA | SCL | INT |
-| :------: | :----: | :----: | :----: |
-| AXP202 | GPIO21 | GPIO22 | GPIO35 |
+| FT6336 | SDA    | SCL    | INT    |
+| :----: | :----: | :----: | :----: |
+| ESP32  | GPIO23 | GPIO32 | GPIO38 |
 
-### 实时时钟（PCF8563）
+#### 加速度计
 
-| 芯片 | SDA | SCL |
-| :------: | :----: | :----: |
-| PCF8563 | GPIO21 | GPIO22 |
+| BMA423 | SDA    | SCL    | INT    |
+| :----: | :----: | :----: | :----: |
+| ESP32  | GPIO21 | GPIO22 | GPIO39 |
 
-### 可选外设
+#### 电源管理
+
+| AXP202 | SDA    | SCL    | INT    |
+| :----: | :----: | :----: | :----: |
+| ESP32  | GPIO21 | GPIO22 | GPIO35 |
+
+#### 实时时钟
+
+| PCF8563 | SDA    | SCL    | INT    |
+| :-----: | :----: | :----: | :----: |
+| ESP32   | GPIO21 | GPIO22 | GPIO37 |
+
+#### 按键
+
+| Button | User   |
+| :----: | :----: |
+| ESP32  | GPIO36 |
 
 <!-- GPS（高通 L76K，2020-V2）：GPIO13、GPIO15 UART
 麦克风（SPM1423HM4H，2020-V3）：I2S 接口
@@ -107,9 +135,14 @@ T-Watch 2019 是预装配的。基本使用不需要焊接。对于扩展模块�
 
 <!-- PCB 和外壳尺寸图。 -->
 
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
+
 ## 原理图
 
-<!-- 可公开的原理图链接或图片。原理图可在 GitHub 仓库中找到：https://github.com/Xinyuan-LilyGO/TTGO_TWatch_Library/tree/master/Schematic -->
+T-Watch 2019 的原理图待核实。
 
 ## 数据手册
 
@@ -117,7 +150,7 @@ T-Watch 2019 是预装配的。基本使用不需要焊接。对于扩展模块�
 - [ST7789V 显示控制器](/datasheet/ST7789V.pdf)
 - [FT6336 触摸屏控制器](/datasheet/FT6236-FT6336-FT6436L-FT6436_Datasheet.pdf)
 - [BMA423 IMU 传感器](/datasheet/BMA423.PDF)
-- [AXP202 电源管理芯片](/datasheet/AXP192%20Brief.pdf)
+- [AXP202 电源管理芯片](/datasheet/AXP202_Datasheet_v1.0_en.pdf)
 
 ## 软件开发
 
@@ -129,17 +162,17 @@ T-Watch 2019 是预装配的。基本使用不需要焊接。对于扩展模块�
 
 ## 常见问题
 
-**Q：库只支持 esp-idf core 3.0 及以下版本。为什么？**  
-A：硬件驱动针对旧版 ESP-IDF 版本进行了优化。建议使用 core 2.0.14 以获得最佳兼容性。
+**Q.库只支持 esp-idf core 3.0 及以下版本。为什么？**<br>
+A.硬件驱动针对旧版 ESP-IDF 版本进行了优化。建议使用 core 2.0.14 以获得最佳兼容性。
 
-**Q：上传失败，显示"Failed to write to target RAM"？**  
-A：将 Arduino IDE 中的上传波特率从 115200 更改为 921600。
+**Q.上传失败，显示"Failed to write to target RAM"？**<br>
+A.将 Arduino IDE 中的上传波特率从 115200 更改为 921600。
 
-**Q：我如何选择正确的 T-Watch 型号？**  
-A：打开每个示例中的 `config.h` 并取消注释与您的硬件版本相匹配的行（LILYGO_WATCH_2020_V1、V2、V3 等）。
+**Q.我如何选择正确的 T-Watch 型号？**<br>
+A.打开每个示例中的 `config.h` 并取消注释与您的硬件版本相匹配的行（LILYGO_WATCH_2020_V1、V2、V3 等）。
 
-**Q：我可以不使用库来使用 T-Watch 吗？**  
-A：可以，库是可选的。但是，库大大简化了硬件初始化并提供了预构建的驱动程序支持。
+**Q.我可以不使用库来使用 T-Watch 吗？**<br>
+A.可以，库是可选的。但是，库大大简化了硬件初始化并提供了预构建的驱动程序支持。
 
 ## 版本迭代
 

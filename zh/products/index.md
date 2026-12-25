@@ -29,3 +29,5 @@ category_order:
 ---
 
 <ProductGrid />
+
+[产品来源核对表](./source-audit)

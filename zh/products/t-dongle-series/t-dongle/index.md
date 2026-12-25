@@ -5,6 +5,7 @@ tags: ESP32, USB Dongle, TFT, Wi-Fi, Bluetooth, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-dongle-esp32-s2-1-14-inch-lcd-board" />
+<SkuBadge sku="H557" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-dongle-series/t-dongle/index/image/t-dongle-1.jpg', alt: 'T-Dongle 正面' },
@@ -18,7 +19,10 @@ LILYGO T-Dongle 是一款基于 **ESP32** 的紧凑型 USB 无线开发板。搭
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -55,6 +59,7 @@ LILYGO T-Dongle 是一款基于 **ESP32** 的紧凑型 USB 无线开发板。搭
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [MicroPython](https://micropython.org/)
 
+
 ## 相关视频
 
 <!-- 产品宣传视频和使用教程视频。 -->
@@ -89,15 +94,38 @@ LILYGO T-Dongle 是一款基于 **ESP32** 的紧凑型 USB 无线开发板。搭
 
 ## 引脚图
 
-![T-Dongle 引脚图](/products/t-dongle-series/t-dongle/index/image/t-dongle-pinout.jpg)
+<img src="/products/t-dongle-series/t-dongle/index/image/t-dongle-pinout.jpg" alt="T-Dongle 引脚图" width=100%>
+
+### 引脚映射
+
+#### TF 卡
+
+| TF       | CS     | SCLK   | MISO   | MOSI   |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S2 | GPIO10 | GPIO12 | GPIO13 | GPIO11 |
+
+#### 屏幕
+
+| LCD      | BL     | MISO  | MOSI   | SCLK   | CS     | DC     | RST    |
+| :------: | :----: | :---: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S2 | GPIO33 | GPIO4 | GPIO35 | GPIO36 | GPIO34 | GPIO37 | GPIO38 |
+
+图中将显示控制器标为 ST7789V，产品参数列出 ST7735。初始化前请核对屏幕型号。
+
+四针接口依次为 VDD、GPIO43、GPIO44 和 GND。图中未标出 BOOT 和 Reset 按键的 GPIO，具体连接待核对。
 
 ## 尺寸图
 
 ![T-Dongle 尺寸图](/products/t-dongle-series/t-dongle/index/image/t-dongle-3.jpg)
 
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
+
 ## 原理图
 
-- [LilyGO T-Dongle GitHub 仓库](https://github.com/Xinyuan-LilyGO/T-Dongle-ESP32S2)
+- [T-Dongle ESP32-S2 原理图](/products/t-dongle-series/t-dongle/index/hardware/T-Dongle-ESP32S2.pdf)
 
 ## 数据手册
 
@@ -108,8 +136,6 @@ LILYGO T-Dongle 是一款基于 **ESP32** 的紧凑型 USB 无线开发板。搭
 - [LilyGO T-Dongle GitHub 仓库](https://github.com/Xinyuan-LilyGO/T-Dongle-ESP32S2)
 
 ## 常见问题
-
-<!-- 产品勘误和常见问题解答。 -->
 
 ## 版本迭代
 

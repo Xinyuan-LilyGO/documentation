@@ -56,7 +56,7 @@ Connect via Micro USB and click **Upload**.
 
 ---
 
-## Examples
+## Example Applications
 
 | Example | Description |
 | :-----: | :---------- |

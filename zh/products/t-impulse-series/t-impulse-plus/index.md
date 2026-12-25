@@ -5,6 +5,8 @@ tags: nRF52840, LoRa, GPS, OLED, IMU, BLE
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-lmpulse-plus" />
+<SkuBadge sku="K265-01" />
+<SkuBadge sku="K265-02" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-impulse-series/t-impulse-plus/index/image/t-impulse-plus-1.jpg', alt: 'T-Impulse Plus 正面' },
@@ -17,7 +19,10 @@ T-Impulse Plus 是一款基于 **nRF52840** 芯片的低功耗腕带设备，采
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | Arduino / PlatformIO | 描述 |
 | :-----: | :------------------: | :---------: |
@@ -32,7 +37,7 @@ T-Impulse Plus 是一款基于 **nRF52840** 芯片的低功耗腕带设备，采
 | [GPS](https://github.com/Xinyuan-LilyGO/T-Impulse-Plus/tree/main/examples/GPS) | ✓ | GPS 基础示例 |
 | [gps_2](https://github.com/Xinyuan-LilyGO/T-Impulse-Plus/tree/main/examples/gps_2) | ✓ | GPS 示例变体 |
 | [GPS_Full](https://github.com/Xinyuan-LilyGO/T-Impulse-Plus/tree/main/examples/GPS_Full) | ✓ | GPS 完整功能示例 |
-| [ICM20948](https://github.com/Xinyuan-LilyGO/T-Impulse-Plus/tree/main/examples/ICM20948) | ✓ | IMU 传感器测试 |
+| [ICM20948](https://github.com/Xinyuan-LilyGO/T-Impulse-Plus/tree/main/libraries/ICM20948_WE-1.1.11/examples) | ✓ | IMU 传感器测试 |
 | [IIC_Scan_2](https://github.com/Xinyuan-LilyGO/T-Impulse-Plus/tree/main/examples/IIC_Scan_2) | ✓ | I²C 总线扫描 |
 | [sgm41562](https://github.com/Xinyuan-LilyGO/T-Impulse-Plus/tree/main/examples/sgm41562) | ✓ | 电源管理 IC 测试 |
 | [SX126x_PingPong](https://github.com/Xinyuan-LilyGO/T-Impulse-Plus/tree/main/examples/SX126x_PingPong) | ✓ | LoRa 收发测试 |
@@ -63,6 +68,12 @@ T-Impulse Plus 是一款基于 **nRF52840** 芯片的低功耗腕带设备，采
 6. 进入 Bootloader 下载模式：按下并松开 **RST** 键，等待 1 秒，再次按下并松开 **RST** 键，电脑出现新盘符即表示进入下载模式
 7. 点击 **→** 上传
 
+### 开发平台
+
+1. [Visual Studio Code](https://code.visualstudio.com/)
+2. [Arduino IDE](https://www.arduino.cc/en/software)
+3. [PlatformIO](https://platformio.org/)
+
 ### JLINK 烧录
 
 1. 安装 [nRF Connect for Desktop](https://www.nordicsemi.com/Products/Development-tools/nRF-Connect-for-Desktop) 和 [JLINK](https://www.segger.com/downloads/jlink/)
@@ -70,13 +81,10 @@ T-Impulse Plus 是一款基于 **nRF52840** 芯片的低功耗腕带设备，采
 3. 打开 nRF Connect → **Programmer** 工具
 4. 同时添加 Bootloader 和固件文件，点击 **Erase & Write** 完成烧录
 
-### 开发平台
 
-1. [Visual Studio Code](https://code.visualstudio.com/)
-2. [Arduino IDE](https://www.arduino.cc/en/software)
-3. [PlatformIO](https://platformio.org/)
+## 相关视频
 
-## 视频
+- [T-Impulse Plus 超低功耗便携开发板介绍](https://www.youtube.com/watch?v=1MDTfxwB4cw)
 
 ## 主要特性
 
@@ -112,15 +120,88 @@ T-Impulse Plus 是一款基于 **nRF52840** 芯片的低功耗腕带设备，采
 
 <img src="/products/t-impulse-series/t-impulse-plus/index/image/t-impulse-plus-pinout.jpg" alt="T-Impulse Plus 引脚图" width=100%>
 
-<!-- GPIO 映射关系表。完整定义请参考仓库中的 pin_config.h。 -->
+### 引脚映射
+
+#### LoRa
+
+| SX1262   | CS    | RST   | SCLK  | MOSI  | MISO  | BUSY  | NT / DIO1 | DIO2  | RF_VC1 | RF_VC2 |
+| :------: | :---: | :---: | :---: | :---: | :---: | :---: | :-------: | :---: | :----: | :----: |
+| nRF52840 | P1.14 | P0.02 | P0.03 | P0.28 | P0.30 | P0.31 | P0.29     | P1.15 | P1.13  | P1.07  |
+
+#### Flash（32 Mbit）
+
+| Flash    | CS    | SCLK  | MOSI  | MISO  | GPIO0_PIN | GPIO1_PIN | GPIO2_PIN | GPIO3_PIN |
+| :------: | :---: | :---: | :---: | :---: | :-------: | :-------: | :-------: | :-------: |
+| nRF52840 | P0.12 | P0.04 | P0.06 | P1.09 | P0.06     | P1.09     | P0.08     | P0.26     |
+
+#### 电源管理
+
+| SGM41562 | SDA   | SCL   | INT   |
+| :------: | :---: | :---: | :---: |
+| nRF52840 | P1.08 | P0.11 | P0.16 |
+
+#### IMU
+
+| ICM20948 | SDA   | SCL   | INT   |
+| :------: | :---: | :---: | :---: |
+| nRF52840 | P1.08 | P0.11 | P0.07 |
+
+SGM41562（`0x03`）和 ICM20948（`0x69`）共用 I2C 总线。
+
+#### OLED 显示屏
+
+| SSD1315  | SDA   | SCL   |
+| :------: | :---: | :---: |
+| nRF52840 | P0.20 | P0.15 |
+
+#### GNSS
+
+| MIA-M10Q | EN    | UART_RX | UART_TX |
+| :------: | :---: | :-----: | :-----: |
+| nRF52840 | P1.10 | P1.11   | P1.12   |
+
+#### LDO
+
+| RT9080   | EN    |
+| :------: | :---: |
+| nRF52840 | P0.14 |
+
+#### 电池检测
+
+| Battery  | ADC   | Measurement Control |
+| :------: | :---: | :-----------------: |
+| nRF52840 | P0.05 | P0.25               |
+
+#### 按键
+
+| Button   | BOOT  |
+| :------: | :---: |
+| nRF52840 | P0.24 |
+
+#### 触摸按键
+
+| TTP223   | KEY   |
+| :------: | :---: |
+| nRF52840 | P1.04 |
+
+#### 振动马达
+
+| Motor    | VIBRATION_MOTOR_PIN |
+| :------: | :-----------------: |
+| nRF52840 | P0.22               |
 
 ## 尺寸图
 
 <img src="/products/t-impulse-series/t-impulse-plus/index/image/t-impulse-plus-3.jpg" alt="T-Impulse Plus 尺寸图" width=100%>
 
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
+
 ## 原理图
 
-* [T-Impulse-Plus_V1.0](https://github.com/Xinyuan-LilyGO/T-Impulse-Plus/blob/main/project/T-Impulse-Plus_V1.0.pdf)
+* [T-Impulse-Plus_V1.0](/products/t-impulse-series/t-impulse-plus/index/hardware/T-Impulse-Plus_V1.0.pdf)
 
 ## 数据手册
 

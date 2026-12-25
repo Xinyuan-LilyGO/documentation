@@ -4,7 +4,11 @@ show_source: false
 tags: ESP32-S3, LoRa, CAN, Ethernet, Industrial
 ---
 
-# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-connect-pro" />
+# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-connect-pro?variant=45141487517877" />
+<SkuBadge sku="H761" />
+<SkuBadge sku="H761-01" />
+<SkuBadge sku="H761-03" />
+<SkuBadge sku="H761-02" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-connect-series/t-connect-pro/index/image/t-connect-pro-1.jpg', alt: 'T-Connect Pro 正面图' },
@@ -15,6 +19,17 @@ tags: ESP32-S3, LoRa, CAN, Ethernet, Industrial
 
 T-Connect-Pro 是一款基于 ESP32-S3 的多功能工业级控制与通信模块，集成 LoRa（SX1262 芯片）、ST7796 LCD 显示屏、CAN总线、以太网接口及双串口（RS232/RS485），支持 12~24V 宽电压输入与 10A 继电器输出，适用于复杂工业自动化与物联网场景。
 
+带屏版本的 PCB 和外壳保持一致，H761 系列 SKU 仅按 LoRa 射频频段区分。
+
+无屏的 H788 系列属于不同硬件配置，请查看 [T-Connect Pro Lite](../t-connect-pro-lite/) 文档。
+
+| 射频版本 | SKU |
+| :-- | :-- |
+| 915 MHz | `H761` |
+| 868 MHz | `H761-01` |
+| 920 MHz | `H761-03` |
+| 433 MHz | `H761-02` |
+
 **核心特性**
 - 多协议通信：集成LoRa远距离传输、CAN总线控制、以太网、RS232/RS485串口
 - 工业级设计：支持12~24V宽电压输入，10A继电器输出
@@ -23,7 +38,10 @@ T-Connect-Pro 是一款基于 ESP32-S3 的多功能工业级控制与通信模�
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | 描述 |
 | :--: | :----------------: | :--: |
@@ -81,9 +99,12 @@ T-Connect-Pro 是一款基于 ESP32-S3 的多功能工业级控制与通信模�
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [Platform IO](https://platformio.org/)
 
-## 视频
 
-## 主要特点
+## 相关视频
+
+- [T-Connect Pro 的 MicroPython 环境配置与演示](https://www.youtube.com/watch?v=5VYlltTAFGA)
+
+## 主要特性
 
 - ESP32-S3-R8 双核 LX7 @ 240 MHz，16 MB Flash，8 MB PSRAM，Wi-Fi + 蓝牙 5.0
 - SX1262 LoRa 433~920 MHz（HPD16A 模块）
@@ -124,64 +145,66 @@ T-Connect-Pro 是一款基于 ESP32-S3 的多功能工业级控制与通信模�
 
 ### 引脚映射
 
-| 屏幕引脚 | ESP32S3 引脚 |
-| :------: | :----------: |
-| MOSI | IO11 |
-| MISO | IO13 |
-| DC | IO41 |
-| SCLK | IO12 |
-| CS | IO21 |
-| BL | IO46 |
+#### 屏幕
 
-| 触摸引脚 | ESP32S3 引脚 |
-| :------: | :----------: |
-| SDA | IO39 |
-| SCL | IO40 |
-| RST | IO47 |
-| INT | IO3 |
+| ST7796   | MOSI   | MISO   | DC     | SCLK   | CS     | BL     |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO11 | GPIO13 | GPIO41 | GPIO12 | GPIO21 | GPIO46 |
 
-| 以太网引脚 | ESP32S3 引脚 |
-| :--------: | :----------: |
-| MOSI | IO11 |
-| MISO | IO13 |
-| RST | IO48 |
-| SCLK | IO12 |
-| CS | IO10 |
-| INT | IO9 |
+#### 触摸
 
-| LoRa 引脚 | ESP32S3 引脚 |
-| :-------: | :----------: |
-| MOSI | IO11 |
-| MISO | IO13 |
-| RST | IO42 |
-| SCLK | IO12 |
-| CS | IO14 |
-| INT/DIO1 | IO45 |
-| BUSY | IO38 |
+| CST226SE | SDA    | SCL    | RST    | INT   |
+| :------: | :----: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO39 | GPIO40 | GPIO47 | GPIO3 |
 
-| RS485 引脚 | ESP32S3 引脚 |
-| :--------: | :----------: |
-| UART_TX | IO17 |
-| UART_RX | IO18 |
+#### 以太网
 
-| RS232 引脚 | ESP32S3 引脚 |
-| :--------: | :----------: |
-| UART_TX | IO4 |
-| UART_RX | IO5 |
+| W5500    | MOSI   | MISO   | RST    | SCLK   | CS     | INT   |
+| :------: | :----: | :----: | :----: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO11 | GPIO13 | GPIO48 | GPIO12 | GPIO10 | GPIO9 |
 
-| CAN 引脚 | ESP32S3 引脚 |
-| :------: | :----------: |
-| TWAI_TX | IO6 |
-| TWAI_RX | IO7 |
+#### LoRa
+
+| SX1262   | MOSI   | MISO   | RST    | SCLK   | CS     | INT/DIO1 | BUSY   |
+| :------: | :----: | :----: | :----: | :----: | :----: | :------: | :----: |
+| ESP32-S3 | GPIO11 | GPIO13 | GPIO42 | GPIO12 | GPIO14 | GPIO45   | GPIO38 |
+
+ST7796、W5500 和 SX1262 共用 SPI 总线，各有独立的 CS 引脚。
+
+#### RS485
+
+| TD501D485H-A | UART_TX | UART_RX |
+| :----------: | :-----: | :-----: |
+| ESP32-S3     | GPIO17  | GPIO18  |
+
+#### RS232
+
+| TD501D232H | UART_TX | UART_RX |
+| :--------: | :-----: | :-----: |
+| ESP32-S3   | GPIO4   | GPIO5   |
+
+#### CAN
+
+| TD501MCANFD | TWAI_TX | TWAI_RX |
+| :---------: | :-----: | :-----: |
+| ESP32-S3    | GPIO6   | GPIO7   |
 
 ## 尺寸图
 
 <img src="/products/t-connect-series/t-connect-pro/index/image/t-connect-pro-3.jpg" alt="T-Connect Pro 尺寸图" width=100%>
 
+## 包装清单
+
+- 1 × T-Connect Pro
+- 1 × 天线
+
+
+![包装清单图片 1](/products/t-connect-series/t-connect-pro/index/image/package-contents-1.jpg)
+
 ## 原理图
 
-* [T-Connect-Pro_V1.0](https://github.com/Xinyuan-LilyGO/T-Connect-Pro/blob/main/project/T-Connect-Pro_V1.0.pdf)
-* [T-Connect-Pro_V1.1](https://github.com/Xinyuan-LilyGO/T-Connect-Pro/blob/main/project/T-Connect-Pro_v1.1.pdf)
+* [T-Connect-Pro_V1.0](/products/t-connect-series/t-connect-pro/index/hardware/T-Connect-Pro_V1.0.pdf)
+* [T-Connect-Pro_V1.1](/products/t-connect-series/t-connect-pro/index/hardware/T-Connect-Pro_v1.1.pdf)
 
 ## 数据手册
 
@@ -205,25 +228,25 @@ T-Connect-Pro 是一款基于 ESP32-S3 的多功能工业级控制与通信模�
 
 ## 常见问题
 
-* **Q. 看了以上教程还是不会搭建编程环境怎么办？**  
+* **Q. 看了以上教程还是不会搭建编程环境怎么办？**<br>
   A. 可以参考 [LilyGo-Document](https://github.com/Xinyuan-LilyGO/LilyGo-Document) 文档说明来搭建。
 
-* **Q. 为什么打开Arduino IDE时会提醒升级库文件？**  
+* **Q. 为什么打开Arduino IDE时会提醒升级库文件？**<br>
   A. 选择不升级，不同版本的库可能不兼容，建议保持当前版本。
 
-* **Q. LoRa 模块支持哪些频段？**  
+* **Q. LoRa 模块支持哪些频段？**<br>
   A. LoRa 模块支持 433~920 MHz，具体版本可根据需求选择。
 
-* **Q. 为什么我的板子一直烧录失败？**  
+* **Q. 为什么我的板子一直烧录失败？**<br>
   A. 请按住 BOOT 按键重新下载程序。
 
-* **Q. T-Connect Pro 是否有可用于外部扩展的 GPIO？**  
+* **Q. T-Connect Pro 是否有可用于外部扩展的 GPIO？**<br>
   A. T-Connect Pro 的大部分 GPIO 已被使用，可通过 I²C I/O 扩展器扩展外部 I/O。
 
-* **Q. 从主板为外部低功耗模块供电是否安全？**  
+* **Q. 从主板为外部低功耗模块供电是否安全？**<br>
   A. 安全，主板可为传感器或小电流扩展设备直接供电，但大功耗设备建议使用外部电源。
 
-## 版本历史
+## 版本迭代
 
 | Version | Update date | Update description |
 | :-----: | :---------: | :----------------: |

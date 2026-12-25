@@ -5,6 +5,7 @@ tags: ESP32-S3, SI4732, Radio, TFT, AM/FM
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-embed" />
+<SkuBadge sku="K262" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-embed-series/t-embed-si4732/index/image/t-embed-si4732-1.jpg', alt: 'T-Embed SI4732 正面图' },
@@ -20,7 +21,10 @@ LILYGO T-Embed SI4732 这是基于基础款T-Embed 增加SI4732扩展模块的�
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :------ | :----------------: | :-----: | :---------- |
@@ -68,9 +72,12 @@ LILYGO T-Embed SI4732 这是基于基础款T-Embed 增加SI4732扩展模块的�
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [Platform IO](https://platformio.org/)
 
-## 视频
 
-## 主要特点
+## 相关视频
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 主要特性
 
 - ESP32-S3 双核 LX7 @ 240 MHz，16 MB Flash，8 MB PSRAM，Wi-Fi + 蓝牙 5.0
 - SI4732-A10 收音机模块，支持 AM/FM/SW/LW/RDS
@@ -103,13 +110,84 @@ LILYGO T-Embed SI4732 这是基于基础款T-Embed 增加SI4732扩展模块的�
 
 <img src="/products/t-embed-series/t-embed-si4732/index/image/t-embed-si4732.jpg" alt="T-Embed SI4732 引脚图" width=100%>
 
-<img src="/products/t-embed-series/t-embed-si4732/index/image/t-embed-si4732-3.jpg" alt="T-Embed SI4732 概述图" width=80%>
+### 引脚映射
+
+#### 屏幕
+
+| ST7789V  | BL     | DC     | CS     | CLK    | MOSI   | RES   |
+| :------: | :----: | :----: | :----: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO15 | GPIO13 | GPIO10 | GPIO12 | GPIO11 | GPIO9 |
+
+#### 麦克风
+
+| ES7210   | BCLK   | LRCK   | DIN    | MCLK   |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO47 | GPIO21 | GPIO14 | GPIO48 |
+
+#### 扬声器
+
+| I2S      | BCLK  | WCLK  | DOUT  |
+| :------: | :---: | :---: | :---: |
+| ESP32-S3 | GPIO7 | GPIO5 | GPIO6 |
+
+#### RGB LED
+
+| APA102   | CLK    | DI     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO45 | GPIO42 |
+
+#### 旋转编码器
+
+| Encoder  | A     | B     | Button |
+| :------: | :---: | :---: | :----: |
+| ESP32-S3 | GPIO2 | GPIO1 | GPIO0  |
+
+编码器按键兼作 BOOT 键。
+
+#### TF 卡
+
+| TF       | CS     | SCLK   | MOSI   | MISO   |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO39 | GPIO40 | GPIO41 | GPIO38 |
+
+#### 收音机
+
+| SI4732   | AUDIO  | SDA    | SCL   |
+| :------: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO17 | GPIO18 | GPIO8 |
+
+#### I2C（扩展接口）
+
+| I2C      | SDA    | SCL    |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO16 | GPIO17 |
+
+扩展接口还引出 GPIO40、GPIO38、GPIO41，与 TF 卡共用。GPIO17 同时标为 SI4732 的 AUDIO 和扩展接口的 SCL。
+
+#### Grove（UART）
+
+| Grove    | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+#### 电源控制
+
+| Power    | Power_On |
+| :------: | :------: |
+| ESP32-S3 | GPIO46   |
 
 ## 尺寸图
 
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
+
 ## 原理图
 
-* [T-Embed-SI4732_V1.0](https://github.com/Xinyuan-LilyGO/T-Embed/blob/main/schematic/T-Embed-SI4732.pdf)
+* [T-Embed-SI4732_V1.0](/products/t-embed-series/t-embed-si4732/index/hardware/T-Embed-SI4732.pdf)
 
 ## 数据手册
 
@@ -133,19 +211,19 @@ LILYGO T-Embed SI4732 这是基于基础款T-Embed 增加SI4732扩展模块的�
 
 ## 常见问题
 
-* **Q. 看了以上教程我还是不会搭建编程环境怎么办？**  
+* **Q. 看了以上教程我还是不会搭建编程环境怎么办？**<br>
   A. 可以参考 [LilyGo-Document](https://github.com/Xinyuan-LilyGO/LilyGo-Document) 文档说明来搭建。
 
-* **Q. 为什么打开Arduino IDE时会提醒升级库文件？**  
+* **Q. 为什么打开Arduino IDE时会提醒升级库文件？**<br>
   A. 选择不升级，不同版本的库可能不兼容，建议保持当前版本。
 
-* **Q. 为什么我的板子一直烧录失败？**  
+* **Q. 为什么我的板子一直烧录失败？**<br>
   A. 请按住 BOOT 按键同时按 RST 按键，然后释放 RST，进入下载模式后重新下载程序。
 
-* **Q. SI4732收音机模块支持哪些频段？**  
+* **Q. SI4732收音机模块支持哪些频段？**<br>
   A. SI4732支持AM/FM/SW/LW等多个广播频段，并具备RDS功能。
 
-## 版本历史
+## 版本迭代
 
 | Version | Update date | Update description |
 | :-----: | :---------: | :----------------- |

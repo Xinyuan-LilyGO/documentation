@@ -5,6 +5,7 @@ tags: ESP32-P4, ESP32-C6, WiFi-HaLow, 802.11ah, MIPI, Camera, IoT, LongRange
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-halow-p4" />
+<SkuBadge sku="H777" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-halow-series/t-halow-p4/index/image/t-halow-p4-1.jpg', alt: 'T-Halow-P4 正面图' },
@@ -19,6 +20,9 @@ LILYGO T-Halow-P4 是 T-Halow 系列的高性能升级版本，基于 ESP32-P4 �
 > T-Halow-P4 与 T-Halow 使用相同的 [AT 指令集](https://github.com/Xinyuan-LilyGO/T-Halow/blob/master/docs/AT_cmd.md)。
 
 ## 快速开始
+
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
 
 ### 开发环境搭建
 
@@ -39,11 +43,25 @@ idf.py -p PORT flash
 
 **进入下载模式：** 插入 USB 后，按住 BOOT 键不松手，按下 RST 键后立即松开，串口输出 "wait for download" 即表示进入下载模式，松开 BOOT 键后关闭串口。
 
+### 示例应用
+
+<!-- 待核对：请补充该产品的权威示例链接，或标记为不适用。 -->
+
 ### PlatformIO
 
 1. 安装 [Visual Studio Code](https://code.visualstudio.com/) 并安装 "PlatformIO IDE" 扩展，安装后重启。
 2. 从 GitHub 下载 [T-Halow-P4 项目代码](https://github.com/Xinyuan-LilyGO/T-Halow-P4)，在 VS Code 中打开。
 3. 在 `platformio.ini` 中取消注释选择所需示例，点击 (✔) 编译，连接设备后点击 (→) 烧录。
+
+### Arduino
+
+<!-- 待核对：请补充 Arduino 配置，或标记为不适用。 -->
+
+### 开发平台
+
+1. [ESP-IDF v5.4.1+](https://docs.espressif.com/projects/esp-idf/en/latest/)（主要开发平台）
+2. [Platform IO](https://platformio.org/)
+3. [VS Code](https://code.visualstudio.com/)
 
 ### Halow 模块使用
 
@@ -55,15 +73,12 @@ Halow 模块通过 SPI + UART 与 ESP32-P4 连接：
 
 TX-AH 模块非 OS 驱动：[T-Halow SDK](https://github.com/Xinyuan-LilyGO/T-Halow/tree/master/SDK)
 
-### 开发平台
 
-1. [ESP-IDF v5.4.1+](https://docs.espressif.com/projects/esp-idf/en/latest/)（主要开发平台）
-2. [Platform IO](https://platformio.org/)
-3. [VS Code](https://code.visualstudio.com/)
+## 相关视频
 
-## 视频
+<!-- 待核对：请补充权威产品信息。 -->
 
-## 主要特点
+## 主要特性
 
 - ESP32-P4：32MB PSRAM，MIPI-DSI + MIPI-CSI，JPEG 解码 1080P@30fps，H264 编码
 - ESP32-C6-MINI：16MB Flash，Wi-Fi 6 (802.11ax) + 蓝牙 5.3，通过 SDIO 与 P4 通信
@@ -103,25 +118,63 @@ TX-AH 模块非 OS 驱动：[T-Halow SDK](https://github.com/Xinyuan-LilyGO/T-Ha
 
 ### 引脚映射
 
-| 功能 | GPIO |
-| :-- | :--: |
-| I2C SCL | IO8 |
-| I2C SDA | IO7 |
-| HaLow AH_CMD | IO44 |
-| HaLow AH_CLK | IO43 |
-| HaLow AH_D3/D2/D1/D0 | IO42/IO41/IO40/IO39 |
-| HaLow AH_TX / AH_RX | IO12 / IO13 |
-| ESP32-C6 CMD/CLK | IO19 / IO18 |
-| ESP32-C6 D3/D2/D1/D0 | IO17/IO16/IO15/IO14 |
-| ESP32-C6 WAKEUP | IO6 |
-| 触摸 INT / RST | IO11 / IO10 |
-| MIPI-DSI RST | IO9 |
+#### HaLow 模块
+
+| HaLow    | AH_CMD | AH_CLK | AH_D3  | AH_D2  | AH_D1  | AH_D0  | AH_TX  | AH_RX  |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-P4 | GPIO44 | GPIO43 | GPIO42 | GPIO41 | GPIO40 | GPIO39 | GPIO12 | GPIO13 |
+
+#### ESP32-C6 协处理器（SDIO）
+
+| ESP32-C6 | CMD    | CLK    | D3     | D2     | D1     | D0     | WAKEUP |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-P4 | GPIO19 | GPIO18 | GPIO17 | GPIO16 | GPIO15 | GPIO14 | GPIO6  |
+
+表中为 ESP32-P4 侧引脚。GPIO14 在引脚图中标为 C6_SD2_D6，在官方 SDIO 配置中为 D0。
+
+#### I2C
+
+| I2C      | SDA   | SCL   |
+| :------: | :---: | :---: |
+| ESP32-P4 | GPIO7 | GPIO8 |
+
+#### 触摸屏
+
+| Touch    | SDA   | SCL   | INT    | RST    |
+| :------: | :---: | :---: | :----: | :----: |
+| ESP32-P4 | GPIO7 | GPIO8 | GPIO11 | GPIO10 |
+
+#### 显示屏（MIPI-DSI）
+
+| MIPI-DSI | RST   |
+| :------: | :---: |
+| ESP32-P4 | GPIO9 |
+
+#### 摄像头（MIPI-CSI）
+
+| OV2710   | SDA    | SCL    |
+| :------: | :----: | :----: |
+| ESP32-P4 | GPIO20 | GPIO21 |
+
+选配触摸屏共用主 I2C 总线。摄像头使用另一组 SDA、SCL 引脚。
 
 ## 尺寸图
 
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+- 1 × T-Halow-P4
+- 1 × 天线
+- 1 × 排针
+- 1 × FPC 2.4G 天线
+
+
+![包装清单图片 1](/products/t-halow-series/t-halow-p4/index/image/package-contents-1.jpg)
+
 ## 原理图
 
-* [T-Halow-P4 GitHub 仓库](https://github.com/Xinyuan-LilyGO/T-Halow-P4)
+* [T-Halow P4 V0.2 原理图](/products/t-halow-series/t-halow-p4/index/hardware/T-Halow-P4-V0.2.pdf)
 
 ## 数据手册
 
@@ -147,16 +200,16 @@ TX-AH 模块非 OS 驱动：[T-Halow SDK](https://github.com/Xinyuan-LilyGO/T-Ha
 
 ## 常见问题
 
-* **Q. T-Halow-P4 与 T-Halow 有什么区别？**  
+* **Q. T-Halow-P4 与 T-Halow 有什么区别？**<br>
   A. T-Halow-P4 使用 ESP32-P4 主控（支持 MIPI 摄像头/显示、H264 视频编码），而 T-Halow 使用 ESP32-S3。两者使用相同的 TX-AH HaLow 模块和 AT 指令集。
 
-* **Q. 如何进入下载模式？**  
+* **Q. 如何进入下载模式？**<br>
   A. 按住 BOOT 键后按下 RST 键并立即松开，串口输出 "wait for download" 后松开 BOOT 键。
 
-* **Q. Wi-Fi HaLow 频段如何选择？**  
+* **Q. Wi-Fi HaLow 频段如何选择？**<br>
   A. 请根据所在地区的无线电法规选择 868MHz 或 915MHz 频段，不同频段天线设计可能不同。
 
-## 版本历史
+## 版本迭代
 
 | Version | Update date | Update description |
 | :-----: | :---------: | :---------------- |

@@ -5,6 +5,7 @@ tags: ESP32-S3, AMOLED, LoRa, LR1121
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/" />
+<SkuBadge sku="K252-01" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-display-series/t-display-s3-pro-lr1121/index/image/t-display-s3-pro-lr1121-1.jpg', alt: 'T-Display S3 Pro LR1121 正面图' },
@@ -18,7 +19,10 @@ T-Display S3 Pro LR1121 是一款基于 ESP32-S3 微控制器的高集成度开�
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :------ | :----------------: | :-----: | :---------- |
@@ -61,9 +65,12 @@ T-Display S3 Pro LR1121 是一款基于 ESP32-S3 微控制器的高集成度开�
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [Micropython](https://micropython.org/)
 
-## 视频
 
-## 主要特点
+## 相关视频
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 主要特性
 
 - ESP32-S3R8：16MB Flash，8MB OPI PSRAM，Wi-Fi + 蓝牙 5.0
 - 1.91 英寸 RM67162 IPS AMOLED，可选电容触摸
@@ -96,33 +103,51 @@ T-Display S3 Pro LR1121 是一款基于 ESP32-S3 微控制器的高集成度开�
 
 <img src="/products/t-display-series/t-display-s3-pro-lr1121/index/image/t-display-s3-pro-lr1121-3.jpg" alt="T-Display S3 Pro LR1121 引脚图" width=100%>
 
-### LR1121 Shield 引脚对应表
+### 引脚映射
 
-以下 GPIO 对应上图所示的 LR1121 Shield，编号为 ESP32-S3 的 GPIO 编号。
+以下引脚适用于图中的 LR1121 Shield。
 
-| 外设 | 信号 | GPIO |
-| :-- | :-- | :-- |
-| LR1121 | BUSY | GPIO46 |
-| LR1121 | INT | GPIO40 |
-| LR1121 | SCLK | GPIO18 |
-| LR1121 | MOSI | GPIO17 |
-| LR1121 | MISO | GPIO8 |
-| LR1121 | CS / NSS | GPIO7 |
-| LR1121 | RST | GPIO10 |
-| MAX98357A 功放 | BCLK | GPIO4 |
-| MAX98357A 功放 | LRCLK | GPIO15 |
-| MAX98357A 功放 | DATA | GPIO11 |
-| MAX98357A 功放 | SD_MODE | GPIO41 |
-| 麦克风 | LRCLK | GPIO1 |
-| 麦克风 | DATA | GPIO2 |
-| 麦克风 | EN | GPIO3 |
-| RTC | SDA | GPIO5 |
-| RTC | SCL | GPIO6 |
-| RTC | INT | GPIO21 |
-| RT9080 电源 | EN | GPIO42 |
-| 振动马达 | DATA | GPIO45 |
-| 按键 | 图中右侧上方按键 | GPIO12 |
-| 按键 | 图中右侧下方按键 | GPIO16 |
+#### LoRa
+
+| LR1121   | BUSY   | INT    | SCLK   | MOSI   | MISO  | CS / NSS | RST    |
+| :------: | :----: | :----: | :----: | :----: | :---: | :------: | :----: |
+| ESP32-S3 | GPIO46 | GPIO40 | GPIO18 | GPIO17 | GPIO8 | GPIO7    | GPIO10 |
+
+#### 音频功放
+
+| MAX98357A | BCLK  | LRCLK  | DATA   | SD_MODE |
+| :-------: | :---: | :----: | :----: | :-----: |
+| ESP32-S3  | GPIO4 | GPIO15 | GPIO11 | GPIO41  |
+
+#### 麦克风
+
+| Microphone | LRCLK | DATA  | EN    |
+| :--------: | :---: | :---: | :---: |
+| ESP32-S3   | GPIO1 | GPIO2 | GPIO3 |
+
+#### 实时时钟
+
+| PCF85063ATL | SDA   | SCL   | INT    |
+| :---------: | :---: | :---: | :----: |
+| ESP32-S3    | GPIO5 | GPIO6 | GPIO21 |
+
+#### 电源使能
+
+| RT9080   | EN     |
+| :------: | :----: |
+| ESP32-S3 | GPIO42 |
+
+#### 振动马达
+
+| Motor    | DATA   |
+| :------: | :----: |
+| ESP32-S3 | GPIO45 |
+
+#### 按键
+
+| Button   | 右上   | 右下   |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO12 | GPIO16 |
 
 图中左侧按键为 RESET 和 BOOT。排针从图示左至右依次为：**3V3、GPIO1、GPIO2、GPIO46、GPIO45、GPIO42、BAT、VBUS、GND**。两个 QWIIC 接口位于 USB-C 接口两侧。
 
@@ -132,14 +157,21 @@ T-Display S3 Pro LR1121 是一款基于 ESP32-S3 微控制器的高集成度开�
 
 ## 尺寸图
 
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
+
 ## 原理图
 
-* [T-Display S3 AMOLED Plus 原理图](https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series/blob/master/schematic/T-Display-S3-AMOLED-Plus.pdf)
+* [T-Display S3 AMOLED Plus 原理图](/products/t-display-series/t-display-s3-amoled-plus/index/hardware/T-Display-S3-AMOLED-Plus.pdf)
 
 ## 数据手册
 
-* [ESP32-S3 Datasheet](/datasheet/esp32-s3_datasheet_en.pdf)
-* [LR1121 Datasheet](https://www.semtech.com/products/wireless-rf/lora-connect/lr1121)
+* [ESP32-S3 数据手册](/datasheet/esp32-s3_datasheet_en.pdf)
+* [LR1121 数据手册](/datasheet/LR1121_V2_1_data_sheet.pdf)
 
 ## 软件开发
 
@@ -160,19 +192,19 @@ T-Display S3 Pro LR1121 是一款基于 ESP32-S3 微控制器的高集成度开�
 
 ## 常见问题
 
-* **Q. 看了教程还是不会搭建编程环境怎么办？**  
+* **Q. 看了教程还是不会搭建编程环境怎么办？**<br>
   A. 参考 [LilyGo-Document](https://github.com/Xinyuan-LilyGO/LilyGo-Document) 文档说明来搭建。
 
-* **Q. 为什么板子一直烧录失败？**  
+* **Q. 为什么板子一直烧录失败？**<br>
   A. 请按住 "BOOT" 按键，再按 "RST" 按键，然后点击烧录进入下载模式。
 
-* **Q. LR1121 LoRa 模块支持哪些频段？**  
+* **Q. LR1121 LoRa 模块支持哪些频段？**<br>
   A. LR1121 模块支持 1276MHz、868MHz 和 915MHz 等多个频段，请根据所在地区的法规选择合适频段。
 
-* **Q. 如何连接外部传感器？**  
+* **Q. 如何连接外部传感器？**<br>
   A. 可通过板载 STEMMA QT/QWIIC 接口连接兼容传感器；使用排针时请按上方引脚表接线，并注意与板载外设共用的 GPIO。
 
-## 版本历史
+## 版本迭代
 
 | Version | Update date | Update description |
 | :-----: | :---------: | :---------------- |

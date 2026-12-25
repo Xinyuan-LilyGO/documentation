@@ -5,6 +5,7 @@ tags: Solar, Low Power, Charging, Outdoor, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-solar-kit" />
+<SkuBadge sku="K267" />
 <ImageGallery :columns="3" :images="[
   { src: '/products/other/t-solar/index/image/t-solar-1.jpg', alt: 'T-Solar Kit front view' },
   { src: '/products/other/t-solar/index/image/t-solar-board-info.jpg', alt: 'T-Solar panel specifications' },
@@ -13,14 +14,27 @@ tags: Solar, Low Power, Charging, Outdoor, IoT
 
 ## Overview
 
-The **T-Solar Kit** is a solar charging expansion solution designed for outdoor IoT devices. Provides stable off-grid power for low-power devices (environmental sensors, agricultural monitoring stations, field positioning terminals, etc.) via a **5.4 W peak solar panel** with a wide input range of 4.4–6 V. Uses a standard JST2.0 interface for quick installation. Includes all mounting screws and hardware (SUS304 stainless steel). Compatible with T3, T-Beam, T-Echo Lite, and other mainstream LILYGO mainboards.
+The **T-Solar Kit** is a solar charging expansion solution designed for outdoor IoT devices. Provides stable off-grid power for low-power devices (environmental sensors, agricultural monitoring stations, field positioning terminals, etc.) via a **5.4 W peak solar panel** with a wide input range of 4.4–6 V. Uses a standard JST2.0 interface for quick installation. Includes all mounting screws and hardware (SUS304 stainless steel). Compatible with T3, T-Beam, T-Echo Lite, and other mainstream LILYGO mainboards. It is a power expansion kit without a host controller and requires a compatible mainboard to operate.
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
+
+### PlatformIO
+
+<!-- Pending verification: add the PlatformIO configuration or mark this platform not applicable. -->
+
+### Arduino
+
+<!-- Pending verification: add the Arduino configuration or mark this platform not applicable. -->
+
+### Development Platforms
 
 ### Installation
 
@@ -31,9 +45,21 @@ The **T-Solar Kit** is a solar charging expansion solution designed for outdoor 
 3. Connect the expansion board's output to a compatible mainboard
 4. Position the solar panel facing sunlight and verify charging status
 
-### Development Platforms
 
-## Video
+### Antenna Installation Options
+
+**M12 Interface:**
+
+<img src="/products/other/t-solar/index/image/t-solar-m12.jpg" alt="M12 adapter" width=100%>
+
+**M16 Interface:**
+
+<img src="/products/other/t-solar/index/image/t-solar-m16.jpg" alt="M16 adapter" width=100%>
+
+
+## Related Videos
+
+- [How to set up T-Solar with T3, T-Beam, T-Echo Lite or T-SIM](https://www.youtube.com/watch?v=XsTiWup02gw)
 
 ## Key Features
 
@@ -43,8 +69,9 @@ The **T-Solar Kit** is a solar charging expansion solution designed for outdoor 
 - SUS304 stainless steel accessories for outdoor environments
 - M12/M16 IPEX antenna adapter options
 - Compatible with T3, T-Beam, T-Echo Lite, and more
+- Power expansion kit that requires a compatible mainboard and does not run applications independently
 
-## Product Parameters
+## Specifications
 
 | Parameter | Value |
 | :-------: | :---: |
@@ -66,25 +93,38 @@ The **T-Solar Kit** is a solar charging expansion solution designed for outdoor 
 - SUS304 Stainless Steel Washers × 2
 - IPEX Adapter (M12/M16 optional) × 1
 
-## Pin Diagram
+## Pinout
 
-### Antenna Installation Options
+### Interface Description
 
-**M12 Interface:**
+> **Pending verification:** The current information image shows solar-panel specifications and compatible mainboards, but no JST2.0 pin definition or host GPIO mapping. Connector polarity and GPIO assignments are therefore not inferred.
 
-<img src="/products/other/t-solar/index/image/t-solar-m12.jpg" alt="M12 adapter" width=400px>
+## Dimensions
 
-**M16 Interface:**
+<!-- Pending verification. Add authoritative product information here. -->
 
-<img src="/products/other/t-solar/index/image/t-solar-m16.jpg" alt="M16 adapter" width=400px>
+## Package Contents
 
-## Dimension Diagram
+- 2 × brackets (200 mm)
+- 2 × holding rings (0–300 mm)
+- 4 × screws
+
+
+![Packaging contents image 1](/products/other/t-solar/index/image/package-contents-1.jpg)
+
+![Packaging contents image 2](/products/other/t-solar/index/image/package-contents-2.png)
 
 ## Schematic
 
-## Datasheet
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Datasheets
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Software Development
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## FAQ
 
@@ -100,7 +140,7 @@ The **T-Solar Kit** is a solar charging expansion solution designed for outdoor 
 * **Q. Are special tools required for installation?**
   A. Only a Phillips screwdriver is needed — all hardware is included in the kit.
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |

@@ -40,9 +40,9 @@ The keyboard expansion module adds a physical keyboard, positioning, and environ
 
 ## Schematic
 
-* [T-SF32-Keyboard V1.0 Schematic](https://github.com/Xinyuan-LilyGO/T-Display-SF32/blob/master/hardware/T-SF32-Keyboard%20V1.0.PDF)
+* [T-SF32-Keyboard V1.0 Schematic](/products/t-display-series/t-display-sf32/index/hardware/T-SF32-Keyboard-V1.0.pdf)
 
-## Datasheet
+## Datasheets
 
-* [L76K GNSS Datasheet](https://github.com/Xinyuan-LilyGO/T-Display-SF32/blob/master/doc/C2916234_卫星定位模块_L76KB-A58_规格书_WJ417768.PDF)
-* [AW21009 LED Driver Datasheet](https://github.com/Xinyuan-LilyGO/T-Display-SF32/blob/master/doc/AW21009QNR.pdf)
+* [L76K GNSS Datasheet](/datasheet/L76KB-A58.pdf)
+* [AW21009 LED Driver Datasheet](/datasheet/AW21009QNR.pdf)

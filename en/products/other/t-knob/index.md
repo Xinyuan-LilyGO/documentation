@@ -1,107 +1,130 @@
 ---
-title: T-Knob
+title: LILYGO T-Knob
 show_source: false
-tags: ESP32-C6, BLDC, Haptic, Motor, Rotary, IoT
+tags: ESP32-C6, BLDC, Knob, MT6701, TMC6300, HMI
 ---
 
-# {{ $frontmatter.title }}
+# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-knob" />
+<SkuBadge sku="H718" />
+<SkuBadge sku="H718-01" />
 
 <ImageGallery :columns="3" :images="[
-  { src: '/products/other/t-knob/index/image/t-knob-1.jpg', alt: 'T-Knob front view' },
-  { src: '/products/other/t-knob/index/image/t-knob-2.jpg', alt: 'T-Knob appearance' },
-  { src: '/products/other/t-knob/index/image/t-knob-info-en.jpg', alt: 'T-Knob component overview' }
+  { src: '/products/other/t-knob/index/image/t-knob-1.jpg', alt: 'T-Knob with and without the expansion board' },
+  { src: '/products/other/t-knob/index/image/t-knob-2.jpg', alt: 'Angled view of both T-Knob configurations and their USB Type-C ports' },
+  { src: '/products/other/t-knob/index/image/t-knob-pin-en.jpg', alt: 'T-Knob pin diagram' }
 ]" />
 
 ## Overview
 
-LILYGO T-Knob is a smart rotary controller based on the **ESP32-C6-MINI-1U** wireless module. It integrates a **BLDC (Brushless DC Motor)** driven by the **TMC6300** chip and an **MT6701 Hall sensor** for high-precision rotation detection, delivering a haptic rotary interaction experience. Supports USB Type-C for power and data. Suitable for smart home control (volume adjustment, lighting), industrial HMI, and haptic feedback applications.
+LILYGO T-Knob is a rotary controller built around the ESP32-C6-MINI-1U wireless module. An MT6701 Hall sensor measures the knob’s angle, while a TMC6300 driver controls the torque of a brushless DC (BLDC) motor to provide haptic feedback. The USB Type-C port supplies power and carries data. You can use T-Knob to build responsive, low-power interfaces for adjusting volume and lighting in smart homes or operating industrial equipment.
 
 ## Quick Start
 
-### Example Support
+> See the [Quick Start Guide](quick-start.md) for step-by-step instructions.
 
-| Example | PlatformIO/Arduino | ESP-IDF | Description |
-| :-----: | :----------------: | :-----: | :---------: |
-| [T-Knob](https://github.com/Xinyuan-LilyGO/T-Knob) | ✓ | | Motor control, Hall sensor, BLDC examples |
+### Example Applications
+
+For more examples, see the [T-Knob GitHub repository](https://github.com/Xinyuan-LilyGO/T-Knob).
 
 ### PlatformIO
 
-1. Install [Visual Studio Code](https://code.visualstudio.com/) and [Python](https://www.python.org/)
-2. Search for and install the **PlatformIO IDE** extension in VS Code
-3. Open the `T-Knob` project folder
-4. Open `platformio.ini`, uncomment the example under `[platformio]`
-5. Click **✓** to compile, connect via USB-C, click **→** to upload
+<!-- Pending verification. Add the PlatformIO configuration or mark it as not applicable. -->
 
 ### Arduino
 
-1. Install [Arduino IDE](https://www.arduino.cc/en/software)
-2. Install [Arduino ESP32](https://docs.espressif.com/projects/arduino-esp32/en/latest/)
-3. Open the example `.ino` file
-4. In **Tools** → **Board**, configure:
+1. Install [Arduino IDE](https://www.arduino.cc/en/software) for your operating system.
+2. Open **Tools** → **Board** → **Boards Manager**, search for `esp32`, and install the package by Espressif Systems.
+3. In the **Tools** menu, select the settings shown below.
 
 | Arduino IDE Setting | Value |
-| :-----------------: | :---: |
-| Board | **ESP32C6 Dev Module** |
-| Port | Your port |
-| CPU Frequency | 160 MHz |
-| Core Debug Level | None |
-| USB DFU On Boot | Disable |
-| Flash Mode | QIO |
-| Flash Size | **4MB (32Mb)** |
-| Partition Scheme | **Huge APP (3MB No OTA/1MB SPIFFS)** |
+| :-----: | :---: |
+| Board | ESP32C6 Dev Module |
 | Upload Speed | 921600 |
+| CPU Frequency | 160 MHz |
+| Flash Mode | QIO |
+| Flash Size | 4MB (32Mb) |
+| Partition Scheme | Huge APP (3MB No OTA/1MB SPIFFS) |
+| Core Debug Level | None |
+| USB DFU On Boot | Disabled |
 
-5. Click **Upload**
+4. Select the correct port and click **Upload** (<kbd>→</kbd>) to flash the board.
 
 ### Development Platforms
 
-1. [Visual Studio Code](https://code.visualstudio.com/)
+1. [VS Code](https://code.visualstudio.com/)
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [ESP-IDF](https://www.espressif.com/en/products/sdks/esp-idf)
 
-## Video
+## Related Videos
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Key Features
 
-- ESP32-C6-MINI-1U: Wi-Fi 6 (2.4 GHz), Bluetooth 5 (LE), 802.15.4
-- TMC6300 BLDC motor driver with torque feedback
-- MT6701 Hall sensor for high-precision rotation detection
-- 4 × onboard LEDs (GPIO20, 21, 22, 23)
-- 1 × buzzer, 1 × QWIIC interface
-- USB Type-C power and data
-- Compact form factor: 32 × 32 × 34 mm
+- ESP32-C6-MINI-1U with 4 MB flash, Wi-Fi 6, Bluetooth 5 LE, and IEEE 802.15.4
+- BLDC motor and MT6701 Hall sensor for precise rotary input
+- TMC6300 motor driver for torque control and haptic feedback
+- 4 programmable LEDs, 1 buzzer, and a QWIIC expansion port
+- USB Type-C port for power and data
 
-## Product Parameters
+## Specifications
 
-| Feature | Specification |
-| :------------------------------: | :------------------------------: |
+<img src="/products/other/t-knob/index/image/t-knob-info-en.jpg" alt="T-Knob specifications for the controller, motor driver, and Hall sensor" width=100%>
+
+| Component | Description |
+| :--: | :--: |
 | MCU | ESP32-C6-MINI-1U |
 | Flash | 4 MB |
-| Wi-Fi | Wi-Fi 6 (2.4 GHz 802.11ax) |
-| Bluetooth | Bluetooth 5.0 LE |
-| 802.15.4 | Thread / Zigbee |
-| Motor Driver | TMC6300 |
-| Hall Sensor | MT6701 |
-| LEDs | 4 × (GPIO20–23) |
+| Wireless | Wi-Fi 6, Bluetooth 5 (LE), IEEE 802.15.4 |
+| Motor | BLDC motor driven by the TMC6300 |
+| Hall sensor | MT6701 |
+| LEDs | 4 × programmable LEDs |
 | Buzzer | 1 × |
-| USB | 1 × Type-C |
-| Expansion | 1 × QWIIC |
+| USB | USB Type-C |
+| Expansion port | 1 × QWIIC |
+| Buttons | RST + BOOT |
 | Power | 5 V / 500 mA |
-| Buttons | RESET + BOOT |
-| Mounting Holes | 1 × M2 |
+| Locating hole | 1 × 2 mm |
 | Dimensions | 32 × 32 × 34 mm |
 
-## Pin Diagram
+## Pinout
 
 <img src="/products/other/t-knob/index/image/t-knob-pin-en.jpg" alt="T-Knob pin diagram" width=100%>
 
-## Dimension Diagram
+### Pin Mapping
+
+#### Buzzer
+
+| Buzzer | OUT |
+| :------: | :----: |
+| ESP32-C6 | GPIO18 |
+
+#### Hall Sensor
+
+| MT6701 | MAG_CS | MAG_CLK | MAG_DIO |
+| :------: | :----: | :----: | :----: |
+| ESP32-C6 | GPIO7 | GPIO14 | GPIO15 |
+
+#### Brushless DC Motor
+
+| TMC6300 | UH_PIN | UL_PIN | VH_PIN | VL_PIN | WH_PIN | WL_PIN |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-C6 | GPIO6 | GPIO5 | GPIO1 | GPIO3 | GPIO0 | GPIO4 |
+
+## Dimensions
+
+<img src="/products/other/t-knob/index/image/t-knob-dimensions.jpg" alt="T-Knob dimensions, 34 mm wide and 32 mm high" width=100%>
+
+## Package Contents
+
+- **H718** includes an expansion board.
+- **H718-01** comes without an expansion board.
 
 ## Schematic
 
-* [T-Knob V1.0 Schematic](https://github.com/Xinyuan-LilyGO/T-Knob/blob/master/hardware/T-MotorDriver-C6%20V1.0.pdf)
+* [T-Knob V1.0 Schematic](/products/other/t-knob/index/hardware/T-MotorDriver-C6-V1.0.pdf)
 
-## Datasheet
+## Datasheets
 
 * [TMC6300 Datasheet](/datasheet/TMC6300_datasheet_rev1.08.pdf)
 * [MT6701 Datasheet](/datasheet/MT6701_Rev.1.0.pdf)
@@ -112,7 +135,13 @@ LILYGO T-Knob is a smart rotary controller based on the **ESP32-C6-MINI-1U** wir
 
 ## FAQ
 
-## Version History
+* **Q. Which operating modes does T-Knob support?**<br>
+  A. T-Knob supports continuous rotation, position control, and torque feedback. See the examples in the GitHub repository for implementation details.
+
+* **Q. Why do uploads keep failing?**<br>
+  A. Hold down the **BOOT** button and try uploading again.
+
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |

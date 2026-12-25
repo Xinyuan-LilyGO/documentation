@@ -5,6 +5,7 @@ tags: ESP32, ST7789V, TFT, Wi-Fi, Bluetooth, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-display" />
+<SkuBadge sku="Q224-A" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-display-series/t-display/index/image/t-display-1.jpg', alt: 'T-Display front view' },
@@ -16,7 +17,10 @@ LILYGO T-Display is a compact ESP32 development board with a built-in **1.14-inc
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -53,6 +57,7 @@ LILYGO T-Display is a compact ESP32 development board with a built-in **1.14-inc
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [PlatformIO](https://platformio.org/)
 
+
 ## Related Videos
 
 <!-- Product promo videos and tutorial videos. -->
@@ -85,36 +90,49 @@ LILYGO T-Display is a compact ESP32 development board with a built-in **1.14-inc
 
 ![T-Display Specifications](/products/t-display-series/t-display/index/image/t-display-info.jpg)
 
-## Pin Diagram
-
+## Pinout
 ![T-Display Pinout](/products/t-display-series/t-display/index/image/t-display-pinout.jpg)
 
-### Display (ST7789V)
+
+
+
+### Pin Mapping
+
+
+#### Display (ST7789V)
+
 
 | ST7789V  | MOSI   | SCK    | CS     | DC     | RST    | BL     |
 | :------: | :----: | :----: | :----: | :----: | :----: | :----: |
 | ESP32    | GPIO19 | GPIO18 | GPIO5  | GPIO16 | GPIO23 | GPIO4  |
 
-### Buttons
+#### Buttons
 
-| Function  | GPIO   |
-| :-------: | :----: |
-| Button 1  | GPIO0  |
-| Button 2  | GPIO35 |
 
+| Buttons | Button 1 | Button 2 |
+| :------: | :----: | :----: |
+| ESP32 | GPIO0 | GPIO35 |
+
+
+<!-- Pending verification: explain shared buses, power-enable pins, and reserved pins. -->
 ## Dimensions
 
 <!-- PCB and enclosure dimension diagrams. -->
 
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
+
 ## Schematic
 
-* [T-Display V1.0 Schematic](https://github.com/Xinyuan-LilyGO/TTGO-T-Display/blob/master/schematic/ESP32-TFT(6-26).pdf)
+* [T-Display V1.0 Schematic](/products/t-display-series/t-display/index/hardware/ESP32-TFT-6-26.pdf)
 
-## Datasheet
+## Datasheets
 
 <!-- Links to SOC and peripheral datasheets. -->
 
-## Software Libraries
+## Software Development
 
 * [TTGO-T-Display GitHub Repository](https://github.com/Xinyuan-LilyGO/TTGO-T-Display)
 
@@ -123,9 +141,7 @@ LILYGO T-Display is a compact ESP32 development board with a built-in **1.14-inc
 
 ## FAQ
 
-<!-- Errata and common issues. -->
-
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |

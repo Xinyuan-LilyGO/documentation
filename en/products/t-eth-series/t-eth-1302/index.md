@@ -4,7 +4,8 @@ show_source: false
 tags: LoRa, SX1302, Gateway, T-ETH-Elite
 ---
 
-# {{ $frontmatter.title }}
+# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-eth-elite-1?variant=44525092765877" />
+<SkuBadge sku="H453-01" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-eth-series/t-eth-1302/index/image/t-eth-1302-1.jpg', alt: 'T-SX1302 front view' },
@@ -14,11 +15,15 @@ tags: LoRa, SX1302, Gateway, T-ETH-Elite
 
 ## Overview
 
-T-SX1302 is a LoRa gateway expansion board designed to work with the **T-ETH-Elite** mainboard. Built around the **SX1302** chip, it offers low power consumption, high data rate, high sensitivity, high reliability, ultra-low noise, and long-distance communication. Supports LoRa gateway, LoRa end node, LTE cellular network, and multi-protocol integration operating modes when combined with the T-ETH-Elite mainboard.
+T-SX1302 is a LoRa gateway expansion board designed to work with the **T-ETH-Elite** mainboard. Built around the **SX1302** chip, it offers low power consumption, high data rate, high sensitivity, high reliability, ultra-low noise, and long-distance communication. Supports LoRa gateway, LoRa end node, LTE cellular network, and multi-protocol integration operating modes when combined with the T-ETH-Elite mainboard. It cannot run independently and must be installed on T-ETH-Elite, which provides the host controller, power, and software environment.
+
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -41,7 +46,10 @@ Refer to the [T-ETH-Elite](../t-eth-elite/index.md) Quick Start guide for Arduin
 1. [PlatformIO](https://platformio.org/)
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 
-## Video
+
+## Related Videos
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Key Features
 
@@ -49,7 +57,7 @@ Refer to the [T-ETH-Elite](../t-eth-elite/index.md) Quick Start guide for Arduin
 - Designed as expansion board for T-ETH-Elite mainboard
 - Supports LoRa gateway and LoRa end node operating modes
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -57,13 +65,28 @@ Refer to the [T-ETH-Elite](../t-eth-elite/index.md) Quick Start guide for Arduin
 | Communication | LoRa (gateway/end node) |
 | Compatible Mainboard | T-ETH-Elite |
 
-## Pin Diagram
+## Pinout
 
-## Dimension Diagram
+### Interface Description
+
+> **Pending verification:** This repository has no independent pinout image for the expansion board or pin mapping to T-ETH-Elite. No inferred values are recorded.
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
 
 ## Schematic
 
-## Datasheet
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Datasheets
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Software Development
 
@@ -85,7 +108,7 @@ Refer to the [T-ETH-Elite](../t-eth-elite/index.md) Quick Start guide for Arduin
 * **Q. Which mainboard is required to use T-SX1302?**
   A. T-SX1302 is designed as an expansion module for the **T-ETH-Elite** mainboard. It does not function standalone.
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |

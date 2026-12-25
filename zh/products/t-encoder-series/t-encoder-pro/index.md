@@ -5,6 +5,7 @@ tags: ESP32-S3, Encoder, AMOLED, Rotary, HMI
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-encoder-plus" />
+<SkuBadge sku="K249" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-encoder-series/t-encoder-pro/index/image/t-encoder-pro-1.jpg', alt: 'T-Encoder Pro 正面图' },
@@ -18,7 +19,10 @@ LILYGO T-Encoder-Pro 是一款配备 AMOLED 触摸屏的智能控制旋钮开发
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | 支持的 IDE 和版本 | 描述 |
 | ------  | ------  | ------ |
@@ -66,9 +70,12 @@ LILYGO T-Encoder-Pro 是一款配备 AMOLED 触摸屏的智能控制旋钮开发
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [Platform IO](https://platformio.org/)
 
-## 视频
 
-## 主要特点
+## 相关视频
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 主要特性
 
 - ESP32-S3R8 双核 LX7 @ 240 MHz，16 MB Flash，8 MB PSRAM，Wi-Fi + 蓝牙 5.0
 - 2.04 英寸 SH8601A AMOLED 显示屏（390×390），CHSC5816 触摸
@@ -98,45 +105,61 @@ LILYGO T-Encoder-Pro 是一款配备 AMOLED 触摸屏的智能控制旋钮开发
 ## 引脚图
 
 <img src="/products/t-encoder-series/t-encoder-pro/index/image/t-encoder-pro-pin-zh.jpg" alt="T-Encoder Pro 引脚图" width=100%>
-
-<img src="/products/t-encoder-series/t-encoder-pro/index/image/t-encoder-pro-info-zh.jpg" alt="T-Encoder Pro 概述图" width=80%>
+<img src="/products/t-encoder-series/t-encoder-pro/index/image/t-encoder-pro-info-zh.jpg" alt="T-Encoder Pro 概述图" width=100%>
 
 ### 引脚映射
 
-| 屏幕引脚 | ESP32S3 引脚 |
-| :----: | :----: |
-| SDIO0 | IO11 |
-| SDIO1 | IO13 |
-| SDIO2 | IO7 |
-| SDIO3 | IO14 |
-| SCLK | IO12 |
-| RST | IO4 |
-| VCI EN | IO3 |
-| CS | IO10 |
+#### 屏幕
 
-| 触摸引脚 | ESP32S3 引脚 |
-| :----: | :----: |
-| RST | IO8 |
-| INT | IO9 |
-| SDA | IO5 |
-| SCL | IO6 |
+| SH8601A  | SDIO0  | SDIO1  | SDIO2 | SDIO3  | SCLK   | RST   | VCI EN | CS     |
+| :------: | :----: | :----: | :---: | :----: | :----: | :---: | :----: | :----: |
+| ESP32-S3 | GPIO11 | GPIO13 | GPIO7 | GPIO14 | GPIO12 | GPIO4 | GPIO3  | GPIO10 |
 
-| 旋转编码器引脚 | ESP32S3 引脚 |
-| :----: | :----: |
-| KNOB DATA A | IO1 |
-| KNOB DATA B | IO2 |
-| KNOB KEY | IO0 |
+#### 触摸屏
 
-| 蜂鸣器引脚 | ESP32S3 引脚 |
-| :----: | :----: |
-| BUZZER DATA | IO17 |
+| CHSC5816 | RST   | INT   | SDA   | SCL   |
+| :------: | :---: | :---: | :---: | :---: |
+| ESP32-S3 | GPIO8 | GPIO9 | GPIO5 | GPIO6 |
+
+#### 旋转编码器
+
+| Encoder  | A     | B     | Button |
+| :------: | :---: | :---: | :----: |
+| ESP32-S3 | GPIO1 | GPIO2 | GPIO0  |
+
+#### 蜂鸣器
+
+| Buzzer   | DATA   |
+| :------: | :----: |
+| ESP32-S3 | GPIO17 |
+
+#### QWIIC（I2C）
+
+| QWIIC    | SDA    | SCL    |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO16 | GPIO15 |
+
+#### QWIIC（UART）
+
+| QWIIC    | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+I2C 接口提供 3.3 V，UART 接口提供 5 V。
 
 ## 尺寸图
 
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
+
 ## 原理图
 
-* [SCH_T-Encoder-Pro_V1.0](https://github.com/Xinyuan-LilyGO/T-Encoder-Pro/blob/arduino-esp32-libs_V3.0.7/project/%5BSCH%5D%5BT-Encoder-Pro_V1.0%5D.pdf)
-* [SCH_T-Encoder-Pro_V1.0_TFT_FPC](https://github.com/Xinyuan-LilyGO/T-Encoder-Pro/blob/arduino-esp32-libs_V3.0.7/project/%5BSCH%5D%5BT-Encoder-Pro_V1.0%5D%5BTFT_FPC%5D.pdf)
+* [SCH_T-Encoder-Pro_V1.0](/products/t-encoder-series/t-encoder-pro/index/hardware/T-Encoder-Pro_V1.0.pdf)
+* [SCH_T-Encoder-Pro_V1.0_TFT_FPC](/products/t-encoder-series/t-encoder-pro/index/hardware/T-Encoder-Pro_V1.0_TFT_FPC.pdf)
 
 ## 数据手册
 
@@ -157,22 +180,22 @@ LILYGO T-Encoder-Pro 是一款配备 AMOLED 触摸屏的智能控制旋钮开发
 
 ## 常见问题
 
-* **Q. T-Encoder Pro 的主要应用场景是什么？**  
+* **Q. T-Encoder Pro 的主要应用场景是什么？**<br>
   A. 适用于智能家居控制面板、音频设备调音台、工业 HMI 界面、多媒体控制器等需要精确旋钮控制和图形显示的场景。
 
-* **Q. 编码器支持哪些操作？**  
+* **Q. 编码器支持哪些操作？**<br>
   A. 编码器支持左右旋转（用于数值调节、菜单选择等）和按压操作（用于确认、选择等功能）。
 
-* **Q. 如何连接外部传感器？**  
+* **Q. 如何连接外部传感器？**<br>
   A. 可以通过板载的 2 个 QWIIC 4pin 接口快速连接兼容的传感器模块，支持即插即用。
 
-* **Q. 触觉反馈如何实现？**  
+* **Q. 触觉反馈如何实现？**<br>
   A. 通过振动电机提供触觉反馈，可以在旋转编码器操作或特定事件时提供物理反馈，增强用户体验。
 
-* **Q. 屏幕显示效果如何？**  
+* **Q. 屏幕显示效果如何？**<br>
   A. 采用 2.04 英寸 AMOLED 屏幕，分辨率 390×390，显示效果清晰鲜艳，支持触摸操作。
 
-## 版本历史
+## 版本迭代
 
 | Version | Update date | Update description |
 | :-----: | :---------: | :----------------: |

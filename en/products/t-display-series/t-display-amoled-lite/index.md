@@ -5,6 +5,7 @@ tags: ESP32-S3, AMOLED, SH8501B0, Touch, AXP2101, Display, Low Power, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-display-amoled-lite" />
+<SkuBadge sku="H593" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-display-series/t-display-amoled-lite/index/image/t-display-amoled-lite-1.jpg', alt: 'T-Display-AMOLED-Lite front view' },
@@ -21,7 +22,10 @@ LILYGO T-Display-AMOLED-Lite is a compact development board based on **ESP32-S3R
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -51,6 +55,11 @@ LILYGO T-Display-AMOLED-Lite is a compact development board based on **ESP32-S3R
 | USB Mode | **CDC and JTAG** |
 
 3. Open an example from the `examples/` folder, select the correct port and click **Upload**
+
+### Development Platforms
+
+<!-- Pending verification: list supported development platforms or mark them not applicable. -->
+
 
 ## Related Videos
 
@@ -88,43 +97,49 @@ LILYGO T-Display-AMOLED-Lite is a compact development board based on **ESP32-S3R
 
 ![T-Display-AMOLED-Lite Specifications](/products/t-display-series/t-display-amoled-lite/index/image/t-display-amoled-lite-info.jpg)
 
-## Pin Diagram
+## Pinout
 
-### Display
+<img src="/products/t-display-series/t-display-amoled-lite/index/image/t-display-amoled-lite-pinout.jpg" alt="T-Display-AMOLED-Lite pinout diagram" width=100%>
+
+### Pin Mapping
+
+#### Display
 
 | SH8501B0 | D0    | D1     | D2     | D3     | SCK   | CS    | RST    | TE    |
 | :------: | :---: | :----: | :----: | :----: | :---: | :---: | :----: | :---: |
 | ESP32-S3 | GPIO7 | GPIO10 | GPIO11 | GPIO12 | GPIO5 | GPIO4 | GPIO40 | GPIO6 |
 
-### Touch
+#### Touch
 
 | CHSC5816 | SDA   | SCL   | IRQ    | RST    |
 | :------: | :---: | :---: | :----: | :----: |
 | ESP32-S3 | GPIO1 | GPIO2 | GPIO13 | GPIO14 |
 
-### PMU
+#### Power Management
 
 | AXP2101  | SDA   | SCL   | IRQ   |
 | :------: | :---: | :---: | :---: |
 | ESP32-S3 | GPIO1 | GPIO2 | GPIO3 |
 
-### Light Sensor
+#### Ambient Light Sensor
 
 | CM32181A3OP | SDA   | SCL   | IRQ   |
 | :---------: | :---: | :---: | :---: |
 | ESP32-S3    | GPIO1 | GPIO2 | GPIO8 |
 
-### Button
+The touch controller, AXP2101, and ambient light sensor share the I2C bus on GPIO1 (SDA) and GPIO2 (SCL).
 
-| ESP32-S3 | BOOT  | USER   |
+#### Buttons
+
+| Button   | BOOT  | User   |
 | :------: | :---: | :----: |
-|          | GPIO0 | GPIO21 |
+| ESP32-S3 | GPIO0 | GPIO21 |
 
-### RGB LED
+#### RGB LED
 
-| ESP32-S3 | DATA   |
+| RGB LED  | DATA   |
 | :------: | :----: |
-|          | GPIO18 |
+| ESP32-S3 | GPIO18 |
 
 ## Dimensions
 
@@ -133,11 +148,16 @@ LILYGO T-Display-AMOLED-Lite is a compact development board based on **ESP32-S3R
 * [T-Display-AMOLED-Lite PCB Drawing (DWG)](https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series/blob/master/dimensions/T-Display-AMOLED-Lite.DWG)
 * [T-Display-AMOLED-Lite 3D PCB Model (STP)](https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series/blob/master/dimensions/T-Display-AMOLED-Lite-PCB-3D.7z)
 
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
+
 ## Schematic
 
-* [T-Display-AMOLED-Lite Schematic (PDF)](https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series/blob/master/schematic/T-Display_AMOLED-Lite.pdf)
+* [T-Display-AMOLED-Lite Schematic (PDF)](/products/t-display-series/t-display-amoled-lite/index/hardware/T-Display_AMOLED-Lite.pdf)
 
-## Datasheet
+## Datasheets
 
 * [ESP32-S3 Datasheet](/datasheet/esp32-s3_datasheet_en.pdf)
 * [SH8501B0 Datasheet](/datasheet/SH8501B0%20DataSheet.pdf)
@@ -145,7 +165,7 @@ LILYGO T-Display-AMOLED-Lite is a compact development board based on **ESP32-S3R
 * CHSC5816 Touch Controller
 * CM32181A3OP Ambient Light Sensor
 
-## Software Libraries
+## Software Development
 
 * [LilyGo-AMOLED-Series GitHub Repository](https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series)
 

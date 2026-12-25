@@ -76,7 +76,7 @@ If upload fails: hold **BOOT**, press and release **RST**, then release **BOOT**
 
 ---
 
-## Examples
+## Example Applications
 
 | Example | Description |
 | :-----: | :---------- |
@@ -121,7 +121,7 @@ void loop() {}
 
 #### LR1121 LoRa Transmit
 
-These assignments match the LR1121 Shield in the [product pin diagram](./index.md#pin-diagram).
+These assignments match the LR1121 Shield in the [product pin diagram](./index.md#pinout).
 
 ```cpp
 #include <SPI.h>

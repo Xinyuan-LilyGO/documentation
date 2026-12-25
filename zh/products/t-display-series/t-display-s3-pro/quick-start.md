@@ -46,7 +46,7 @@ show_source: false
 > 使用电池供电时，将 **USB CDC On Boot** 设为 **Disabled**。
 ---
 
-## 示例程序
+## 示例应用
 
 | 示例 | 说明 |
 | :--: | :--- |

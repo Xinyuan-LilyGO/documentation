@@ -5,6 +5,7 @@ tags: ESP32, E-Paper, 2.7inch, ePaper, Wi-Fi, Bluetooth, IoT, Low Power
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t5s-2-7inch-e-paper" />
+<SkuBadge sku="Q305" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t5-series/t5-epaper-2.7inch/index/image/t5-epaper-2.7inch-1.jpg', alt: 'T5 E-Paper 2.7 inch front view' },
@@ -16,7 +17,10 @@ LILYGO T5 E-Paper 2.7 inch is an ESP32-based e-paper development board featuring
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -52,6 +56,7 @@ LILYGO T5 E-Paper 2.7 inch is an ESP32-based e-paper development board featuring
 1. [Arduino IDE](https://www.arduino.cc/en/software)
 2. [PlatformIO](https://platformio.org/)
 
+
 ## Related Videos
 
 <!-- Product promo videos and tutorial videos. -->
@@ -81,51 +86,71 @@ LILYGO T5 E-Paper 2.7 inch is an ESP32-based e-paper development board featuring
 | Storage | MicroSD card slot |
 | Battery | JST connector for Li-Ion/Li-Po |
 
-## Pin Diagram
+## Pinout
 
-### E-Paper Display (SPI)
+<img src="/products/t5-series/t5-epaper-2.7inch/index/image/t5-epaper-2.7inch-pinout.png" alt="TTGO T5s V2.8 e-paper display, microSD card and button pinout" width=100%>
 
-| Signal | GPIO |
-| :----: | :--: |
-| MOSI | 23 |
-| MISO | 19 |
-| CLK  | 18 |
-| CS   | 5  |
-| DC   | 17 |
-| RST  | 16 |
-| BUSY | 4  |
+### Pin Mapping
 
-### MicroSD Card (SPI)
+#### E-Paper Display (SPI)
 
-| Signal | GPIO |
-| :----: | :--: |
-| MOSI | 23 |
-| MISO | 19 |
-| CLK  | 18 |
-| CS   | 13 |
+| EPD   | MOSI   | SCLK   | CS    | DC     | RST    | BUSY  |
+| :---: | :----: | :----: | :---: | :----: | :----: | :---: |
+| ESP32 | GPIO23 | GPIO18 | GPIO5 | GPIO17 | GPIO16 | GPIO4 |
 
-### I2S Audio (MAX98357A)
+The V2.8 diagram and the 2.7-inch display example leave display MISO unassigned.
 
-| Signal | GPIO |
-| :----: | :--: |
-| BCLK | 26 |
-| LRC  | 25 |
-| DIN  | 22 |
+#### microSD Card (SPI)
+
+| microSD | MOSI   | MISO  | SCK    | CS     |
+| :-----: | :----: | :---: | :----: | :----: |
+| ESP32   | GPIO15 | GPIO2 | GPIO14 | GPIO13 |
+
+The microSD card and display use separate SPI pins.
+
+#### Buttons (V2.8)
+
+| Button | Button1 | Button2 | Button3 |
+| :----: | :-----: | :-----: | :-----: |
+| ESP32  | GPIO37  | GPIO38  | GPIO39  |
+
+The earlier TTGO T5S diagram lists Button1 on GPIO38 and Button2 on GPIO37, reversing their V2.8 order.
+
+#### I2S Amplifier (V2.1)
+
+| MAX98357A | BCLK   | LRCLK  | DIN    |
+| :-------: | :----: | :----: | :----: |
+| ESP32     | GPIO26 | GPIO25 | GPIO19 |
+
+These amplifier pins are printed on the back of V2.1 boards. The V2.8 diagram leaves them unassigned. Check the board revision before wiring.
+
+#### I2S Microphone (Example Configuration)
+
+| ICS-43434 | BCK    | WS     | DIN    |
+| :-------: | :----: | :----: | :----: |
+| ESP32     | GPIO32 | GPIO33 | GPIO27 |
+
+DIN in the microphone table is the ESP32 data input. These pins follow the ESP32_MEMSMic example for the 2.7-inch board.
 
 ## Dimensions
 
 <!-- PCB and enclosure dimension diagrams. -->
 
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
+
 ## Schematic
 
-- [LilyGo-T5-Epaper-Series GitHub Repository (hardware)](https://github.com/Xinyuan-LilyGO/LilyGo-T5-Epaper-Series/tree/master/schematic)
+- [T5 2.7-inch schematic (file T5V2.8, drawing revision V2.1)](/products/t5-series/t5-epaper-2.7inch/index/hardware/T5-2.7-inch-Rev-V2.1.pdf)
 
-## Datasheet
+## Datasheets
 
 - [ESP32 Datasheet](/datasheet/esp32_datasheet_en.pdf)
 - [CP2102 Datasheet](/datasheet/CP2102-9.pdf)
 
-## Software Libraries
+## Software Development
 
 - [LilyGo-T5-Epaper-Series GitHub Repository](https://github.com/Xinyuan-LilyGO/LilyGo-T5-Epaper-Series)
 

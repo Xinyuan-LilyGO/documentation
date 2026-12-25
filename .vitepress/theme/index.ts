@@ -11,6 +11,7 @@ import HomeLayout from './components/HomeLayout.vue'
 import ImageGallery from './components/ImageGallery.vue'
 import GiscusComment from './components/GiscusComment.vue'
 import SparkWidget from './components/SparkWidget.vue'
+import SkuBadge from './components/SkuBadge.vue'
 
 export default {
   extends: DefaultTheme,
@@ -31,5 +32,6 @@ export default {
     app.component('HomeLayout', HomeLayout)
     app.component('ImageGallery', ImageGallery)
     app.component('SparkWidget', SparkWidget)
+    app.component('SkuBadge', SkuBadge)
   },
 }

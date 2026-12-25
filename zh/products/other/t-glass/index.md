@@ -5,6 +5,7 @@ tags: ESP32-S3, AMOLED, Wearable, BHI260AP, Smart Glasses
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-glass" />
+<SkuBadge sku="H715" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/other/t-glass/index/image/t-glass-1.jpg', alt: 'T-Glass 正面图' },
@@ -20,7 +21,10 @@ LILYGO T-Glass 是一款基于 ESP32-S3 FN4R2 的智能可穿戴开发板，集�
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | 描述 |
 | :------ | :----------------: | :---------- |
@@ -71,9 +75,13 @@ LILYGO T-Glass 是一款基于 ESP32-S3 FN4R2 的智能可穿戴开发板，集�
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [Micropython](https://micropython.org/)
 
-## 视频
 
-## 主要特点
+## 相关视频
+
+- [T-Glass 快速上手](https://www.youtube.com/watch?v=rgEPRtPb2PQ)
+- [T-Glass 探索版棱镜显示眼镜介绍](https://www.youtube.com/watch?v=7bza881G9mA)
+
+## 主要特性
 
 - ESP32-S3 FN4R2：4MB Flash，2MB QSPI PSRAM，Wi-Fi + 蓝牙 5.0
 - 1.1 英寸 JD9613 LTPS AMOLED（294×126px，可见区域 126×126px）
@@ -83,7 +91,7 @@ LILYGO T-Glass 是一款基于 ESP32-S3 FN4R2 的智能可穿戴开发板，集�
 
 ## 产品参数
 
-<img src="/products/other/t-glass/index/image/t-glass-point-zh.jpg" alt="T-Glass 概述图" width=80%>
+<img src="/products/other/t-glass/index/image/t-glass-point-zh.jpg" alt="T-Glass 概述图" width=100%>
 
 | 组件 | 描述 |
 | :--: | :--: |
@@ -108,11 +116,63 @@ LILYGO T-Glass 是一款基于 ESP32-S3 FN4R2 的智能可穿戴开发板，集�
 
 <img src="/products/other/t-glass/index/image/t-glass-pin-zh.jpg" alt="T-Glass 引脚图" width=100%>
 
+### 引脚映射
+
+#### 惯性传感器
+
+| BHI260AP | IRQ    | CS     | SCK    | MISO   | MOSI   | RST    | EN     |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO37 | GPIO36 | GPIO35 | GPIO34 | GPIO33 | GPIO47 | GPIO48 |
+
+上图重复标注了 BHI_MOSI。驱动文件 `LilyGo_Wristband.h` 将 GPIO33 定义为 MOSI，将 GPIO48 定义为 **BHI_EN**。
+
+#### RTC
+
+| PCF85063A | SDA   | SCL   | IRQ   |
+| :-------: | :---: | :---: | :---: |
+| ESP32-S3  | GPIO9 | GPIO8 | GPIO7 |
+
+#### 按键
+
+| Button   | Touch  | BOOT  |
+| :------: | :----: | :---: |
+| ESP32-S3 | GPIO14 | GPIO0 |
+
+#### 振动电机
+
+| 电机     | EN     |
+| :------: | :----: |
+| ESP32-S3 | GPIO38 |
+
+#### 电池检测
+
+| Battery  | ADC    |
+| :------: | :----: |
+| ESP32-S3 | GPIO13 |
+
+#### 屏幕
+
+| AMOLED   | DC     | CS     | SCK    | RST    | MOSI   |
+| :------: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO21 | GPIO17 | GPIO15 | GPIO18 | GPIO16 |
+
+#### 麦克风
+
+| 麦克风   | CLOCK | DATA  |
+| :------: | :---: | :---: |
+| ESP32-S3 | GPIO6 | GPIO5 |
+
 ## 尺寸图
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+![包装清单图片 1](/products/other/t-glass/index/image/package-contents-1.jpg)
 
 ## 原理图
 
-* [T-Glass / T-Wristband 原理图](https://github.com/Xinyuan-LilyGO/LilyGO-T-Wristband-and-T-Glass/blob/master/schematic/LilyGO-T-Wristband-and-T-Glass.pdf)
+* [T-Glass / T-Wristband 原理图](/products/other/t-glass/index/hardware/LilyGO-T-Wristband-and-T-Glass.pdf)
 
 ## 数据手册
 
@@ -133,19 +193,19 @@ LILYGO T-Glass 是一款基于 ESP32-S3 FN4R2 的智能可穿戴开发板，集�
 
 ## 常见问题
 
-* **Q. 找不到上传端口或 USB 持续闪烁怎么办？**  
+* **Q. 找不到上传端口或 USB 持续闪烁怎么办？**<br>
   A. 手动进入下载模式：连接 USB 后，长按 BOOT 键同时按下 RST 键，先松开 RST，再松开 BOOT，然后上传程序。
 
-* **Q. 使用外部电源（非 USB-C）供电时设备阻塞？**  
+* **Q. 使用外部电源（非 USB-C）供电时设备阻塞？**<br>
   A. 关闭 USB_CDC_ON_BOOT 选项（Arduino IDE 工具菜单 → USB CDC On Boot → Disabled；PlatformIO 在 build_flags 中将 `-DARDUINO_USB_CDC_ON_BOOT=1` 改为 `-UARDUINO_USB_CDC_ON_BOOT`）。关闭后串口信息从 GPIO43/GPIO44 输出。
 
-* **Q. JD9613 屏幕旋转有哪些限制？**  
+* **Q. JD9613 屏幕旋转有哪些限制？**<br>
   A. JD9613 RAM 仅为屏幕尺寸的 1/2，不支持任意旋转。方向 0/2 为两个相反的竖屏方向；方向 1/3 为同一横屏方向，无法区分。
 
-* **Q. 如何验证硬件是否正常？**  
+* **Q. 如何验证硬件是否正常？**<br>
   A. 烧录 firmware 目录中的二进制文件，运行出厂自检程序。
 
-## 版本历史
+## 版本迭代
 
 | Version | Update date | Update description |
 | :-----: | :---------: | :---------------- |

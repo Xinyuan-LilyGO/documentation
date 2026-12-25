@@ -4,7 +4,8 @@ show_source: false
 tags: ESP32, Ethernet, RS485, Industrial, LAN8671
 ---
 
-# {{ $frontmatter.title }} <ShopLink href="" />
+# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-spe?_pos=1&_psq=spe&_psid=7e38b701d&_ss=e" />
+<SkuBadge sku="H813" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/industrial-series/t-spe/index/image/t-spe-1.jpg', alt: 'T-Spe 正面' },
@@ -22,7 +23,10 @@ T-Spe 是一款专为工业多网络通信设计的紧凑型控制器板。它�
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | ESP-IDF v5.5.3 | 说明 |
 | :--: | :------------: | :--: |
@@ -31,6 +35,18 @@ T-Spe 是一款专为工业多网络通信设计的紧凑型控制器板。它�
 | [rs485](https://github.com/Xinyuan-LilyGO/T-Spe/tree/main/main/examples/rs485) | ✅ | RS485 通信示例 |
 | [wifi](https://github.com/Xinyuan-LilyGO/T-Spe/tree/main/main/examples/wifi) | ✅ | Wi-Fi 示例 |
 | [wifi_http_download_file](https://github.com/Xinyuan-LilyGO/T-Spe/tree/main/main/examples/wifi_http_download_file) | ✅ | HTTP 文件下载 |
+
+### PlatformIO
+
+<!-- 待核对：请补充 PlatformIO 配置，或标记为不适用。 -->
+
+### Arduino
+
+<!-- 待核对：请补充 Arduino 配置，或标记为不适用。 -->
+
+### 开发平台
+
+<!-- 待核对：请补充支持的开发平台，或标记为不适用。 -->
 
 ### ESP-IDF (Visual Studio Code)
 
@@ -91,30 +107,48 @@ git clone --recursive https://github.com/Xinyuan-LilyGO/T-Spe.git
 
 ## 引脚图
 
-<img src="/products/industrial-series/t-spe/index/image/t-spe-pin.jpg" alt="T-Spe 引脚图" width="100%" />
+<img src="/products/industrial-series/t-spe/index/image/t-spe-pin.jpg" alt="T-Spe 引脚图" width=100%>
 
-Pin definitions 请参考配置文件：  
-[t_spe_config.h](https://github.com/Xinyuan-LilyGO/lilygo_device_driver/blob/main/src/device/t_spe/t_spe_config.h)
+### 引脚映射
 
-> 具体 GPIO mapping 与外设对应关系详见上述 header file。
+右侧排针从上到下依次为 5V、VBUS、GPIO15、GPIO2、GPIO0、GPIO12、GPIO5、GPIO35、GPIO34、GPIO39、GPIO36、U0RX、U0TX、3.3V、GND。GPIO15 和 GPIO5 也用于 RS485。
 
-### 主要接口说明
+左侧端子从上到下依次为 P、N、VIN、VIN、GND、GND、EGND、AGND、A、B。
 
-| 接口 | 说明 |
-| :--: | :--: |
-| Ethernet | LAN8671 通过 RMII 连接 ESP32 |
-| RS485 | 通过 UART 连接 ESP32 |
-| 电源输入 | 5–75V 宽压输入，经 SY8513 降压 |
-| BOOT 按键 | 用于下载模式及自定义功能 |
-| RST 按键 | 复位 |
+#### 以太网
+
+| LAN8671 | WAKE_UP | INT   | RECEIVE_ERROR |
+| :-----: | :-----: | :---: | :-----------: |
+| ESP32   | GPIO13  | GPIO4 | GPIO18        |
+
+#### RS485
+
+| TD301D485H-A | TX     | RX    |
+| :----------: | :----: | :---: |
+| ESP32        | GPIO15 | GPIO5 |
+
+#### USB 旁的串口
+
+| UART  | TX    | RX    |
+| :---: | :---: | :---: |
+| ESP32 | GPIO1 | GPIO3 |
+
+串口的 RX 和 TX 在图中分别标为 03 和 01，另两脚为 3V3 和 GND。
 
 ## 尺寸图
 
-<img src="/products/industrial-series/t-spe/index/image/t-spe-3.jpg" alt="T-Spe 尺寸图" width="100%" />
+<img src="/products/industrial-series/t-spe/index/image/t-spe-3.jpg" alt="T-Spe 尺寸图" width=100% />
+
+## 包装清单
+
+- 1 × T-SPE
+- 1 × 天线
+
+![包装清单图片](/products/industrial-series/t-spe/index/image/t-spe-package.jpg)
 
 ## 原理图
 
-- [T-Spe V1.0 Schematic PDF](https://github.com/Xinyuan-LilyGO/T-Spe/tree/main/project/T-Spe_V1.0_202603131624.pdf)
+- [T-Spe V1.0 Schematic PDF](/products/industrial-series/t-spe/index/hardware/T-Spe_V1.0_202603131624.pdf)
 
 ## 数据手册
 
@@ -129,16 +163,16 @@ Pin definitions 请参考配置文件：
 - [Driver Library (lilygo_device_driver)](https://github.com/Xinyuan-LilyGO/lilygo_device_driver)
 - [cpp_bus_driver (RS485 dependency)](https://github.com/Llgok/cpp_bus_driver)
 
-## FAQ
+## 常见问题
 
-**Q：看了以上教程还是不会搭建编程环境怎么办？**  
-A：可参考 [LilyGo-Document](https://github.com/Xinyuan-LilyGO/LilyGo-Document) 获取更详细的入门指导。
+**Q.看了以上教程还是不会搭建编程环境怎么办？**<br>
+A.可参考 [LilyGo-Document](https://github.com/Xinyuan-LilyGO/LilyGo-Document) 获取更详细的入门指导。
 
-**Q：为什么板子一直烧录失败？**  
-A：请按住 **BOOT** 按键同时重新下载 program，确保进入 download mode。
+**Q.为什么板子一直烧录失败？**<br>
+A.请按住 **BOOT** 按键同时重新下载 program，确保进入 download mode。
 
-**Q：板子支持哪些开发框架？**  
-A：目前官方支持 **ESP-IDF v5.5.3**，暂未提供 Arduino 或 PlatformIO examples，欢迎社区贡献。
+**Q.板子支持哪些开发框架？**<br>
+A.目前官方支持 **ESP-IDF v5.5.3**，暂未提供 Arduino 或 PlatformIO examples，欢迎社区贡献。
 
 ## 版本迭代
 

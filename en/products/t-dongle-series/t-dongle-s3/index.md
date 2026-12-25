@@ -5,6 +5,7 @@ tags: ESP32-S3, USB Dongle, TFT, Wi-Fi, Bluetooth, APA102, TF Card
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-dongle-s3" />
+<SkuBadge sku="K193" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-dongle-series/t-dongle-s3/index/image/t-dongle-s3-1.jpg', alt: 'T-Dongle-S3 front view' },
@@ -18,7 +19,10 @@ LILYGO T-Dongle-S3 is an ESP32-S3 USB dongle development board in a USB Type-A p
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -61,9 +65,14 @@ LILYGO T-Dongle-S3 is an ESP32-S3 USB dongle development board in a USB Type-A p
 
 > **Note:** For examples with USB in the name, set USB Mode to **USB-OTG (TinyUSB)**. If upload fails, hold the BOOT button while plugging the T-Dongle-S3 into the computer USB port to enter download mode.
 
+### Development Platforms
+
+<!-- Pending verification: list supported development platforms or mark them not applicable. -->
+
+
 ## Related Videos
 
-<!-- Product promo videos and tutorial videos. -->
+- [Connecting T-Dongle-S3 to an iPhone with a USB-A to USB-C adapter](https://www.youtube.com/watch?v=0wTquUF2lCU)
 
 ## Key Features
 
@@ -95,51 +104,84 @@ LILYGO T-Dongle-S3 is an ESP32-S3 USB dongle development board in a USB Type-A p
 
 ![T-Dongle-S3 Specifications](/products/t-dongle-series/t-dongle-s3/index/image/t-dongle-s3-info.jpg)
 
-## Pin Diagram
+## Pinout
 
-| Name | GPIO |
-| --- | --- |
-| RGB DIN | GPIO40 |
-| RGB CLK | GPIO39 |
-| SDMMC D0 | GPIO14 |
-| SDMMC D1 | GPIO17 |
-| SDMMC D2 | GPIO21 |
-| SDMMC D3 | GPIO18 |
-| SDMMC CLK | GPIO12 |
-| SDMMC CMD | GPIO16 |
-| Button | GPIO0 |
-| QWIIC TX | GPIO43 |
-| QWIIC RX | GPIO44 |
+<img src="/products/t-dongle-series/t-dongle-s3/index/image/t-dongle-s3-pinout.jpg" alt="T-Dongle-S3 Pinout" width=100%>
 
-![T-Dongle-S3 Pinout](/products/t-dongle-series/t-dongle-s3/index/image/t-dongle-s3-pinout.jpg)
+### Pin Mapping
 
-## QWIIC Connector
+#### RGB LED
 
-The QWIIC connector is configured for serial port function by default. To use it for I2C, add pull-up resistors to the external sensor.
+| APA102   | DIN    | CLK    |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO40 | GPIO39 |
+
+#### TF Card (SDMMC)
+
+| SDMMC    | D0     | D1     | D2     | D3     | CLK    | CMD    |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO14 | GPIO17 | GPIO21 | GPIO18 | GPIO12 | GPIO16 |
+
+#### Button
+
+| Button   | BOOT  |
+| :------: | :---: |
+| ESP32-S3 | GPIO0 |
+
+#### QWIIC (UART)
+
+| QWIIC    | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+#### USB
+
+| USB      | DN     | DP     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO19 | GPIO20 |
+
+#### Display (Display Version Only)
+
+| ST7735   | CS    | SDA   | SCL   | DC    | RST   | LED    |
+| :------: | :---: | :---: | :---: | :---: | :---: | :----: |
+| ESP32-S3 | GPIO4 | GPIO3 | GPIO5 | GPIO2 | GPIO1 | GPIO38 |
 
 ## Dimensions
 
 ![T-Dongle-S3 Dimensions Diagram](/products/t-dongle-series/t-dongle-s3/index/image/t-dongle-s3-3.jpg)
 
+## Package Contents
+
+
+![Packaging contents image 1](/products/t-dongle-series/t-dongle-s3/index/image/package-contents-1.jpg)
+
+![Packaging contents image 2](/products/t-dongle-series/t-dongle-s3/index/image/package-contents-2.jpg)
+
+![Packaging contents image 3](/products/t-dongle-series/t-dongle-s3/index/image/package-contents-3.jpg)
+
+![Packaging contents image 4](/products/t-dongle-series/t-dongle-s3/index/image/package-contents-4.jpg)
+
+
 ## Schematic
 
-- [T-Dongle-S3 GitHub Repository (hardware)](https://github.com/Xinyuan-LilyGO/T-Dongle-S3/tree/main/schematic)
+- [T-Dongle S3 Schematic](/products/t-dongle-series/t-dongle-s3/index/hardware/T-Dongle-S3.pdf)
+- [T-Dongle S3 QWIIC Schematic](/products/t-dongle-series/t-dongle-s3/index/hardware/T-Dongle-S3-QWIIC.pdf)
 
-## Datasheet
+## Datasheets
 
-- [ST7735 Display Datasheet](https://github.com/Xinyuan-LilyGO/T-Dongle-S3/blob/main/datasheet/ST773_datasheet.pdf)
-- [APA102 Datasheet](https://github.com/Xinyuan-LilyGO/T-Dongle-S3/blob/main/datasheet/APA102%202020%20256%206A.pdf)
+- [ST7735 Display Datasheet](/datasheet/ST7735_Datasheet.pdf)
+- [APA102 Datasheet](/datasheet/APA102-2020-256-6A.pdf)
 
-## Software Libraries
+## Software Development
 
 - [T-Dongle-S3 GitHub Repository](https://github.com/Xinyuan-LilyGO/T-Dongle-S3)
 
 ## FAQ
 
-* **Q. Upload keeps failing?**  
+* **Q. Upload keeps failing?**<br>
   A. Hold the BOOT button while plugging the T-Dongle-S3 into the computer USB port to enter download mode. After flashing, unplug and power it again. Do not hold BOOT while powering on for normal startup.
 
-* **Q. Can QWIIC be used as I2C directly?**  
+* **Q. Can QWIIC be used as I2C directly?**<br>
   A. QWIIC is configured for serial port function by default. To use I2C, add pull-up resistors to the external sensor.
 
 ## Changelog
@@ -147,3 +189,8 @@ The QWIIC connector is configured for serial port function by default. To use it
 | Version | Date | Notes |
 | --- | --- | --- |
 | V1.0 | | Initial release |
+
+
+## QWIIC Connector
+
+The QWIIC connector is configured for serial port function by default. To use it for I2C, add pull-up resistors to the external sensor.

@@ -107,7 +107,7 @@ default_envs = Factory
 
 ---
 
-## Examples
+## Example Applications
 
 | Example | Description |
 | :-----: | :---------- |

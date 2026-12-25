@@ -89,7 +89,7 @@ If upload fails, hold **BOOT** and press **RST**, release RST first, then start 
 
 ---
 
-## Examples
+## Example Applications
 
 | Example | Description |
 | :-----: | :---------- |
@@ -158,7 +158,7 @@ void loop() {}
 ```cpp
 #include <Wire.h>
 
-// From the pin table: CST816D uses SDA=IO11, SCL=IO14, INT=IO12
+// From the pin table: CST816D uses SDA=GPIO11, SCL=GPIO14, INT=GPIO12
 #define TOUCH_SDA   11
 #define TOUCH_SCL   14
 #define TOUCH_INT   12
@@ -319,7 +319,7 @@ A: Hold **BOOT**, press and release **RST**, then start the upload while still h
 A: Set **USB CDC On Boot** to **Enabled** in Arduino IDE Tools.
 
 **Q: T-Circle vs T-Circle S3?**  
-A: T-Circle S3 uses ESP32-S3 with USB-OTG, OPI PSRAM, and more GPIO. Use this version for new projects.
+A: T-Circle S3 is the complete ESP32-S3 board with USB-OTG, OPI PSRAM, and more GPIO. T-Circle is a display driver board without a host controller and requires an external ESP32 or other MCU.
 
 **Q: The screen does not light up. What should I check?**
 A: `LilyGo_LovyanGFX` controls the backlight through LovyanGFX `Light_PWM`. Confirm the T-Circle S3 profile matches your board version, and make sure USB or battery power is stable.

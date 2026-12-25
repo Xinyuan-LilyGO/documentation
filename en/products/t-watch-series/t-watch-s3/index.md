@@ -5,6 +5,18 @@ tags: T-Watch, ESP32-S3, Smart Watch, LoRa
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-watch-s3" />
+<SkuBadge sku="K214" />
+<SkuBadge sku="K215" />
+<SkuBadge sku="K216" />
+<SkuBadge sku="K217" />
+<SkuBadge sku="K221" />
+<SkuBadge sku="K222" />
+<SkuBadge sku="K264" />
+<SkuBadge sku="L914" />
+<SkuBadge sku="K250" />
+<SkuBadge sku="K251" />
+<SkuBadge sku="DEK215" />
+<SkuBadge sku="USK222" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-watch-series/t-watch-s3/index/image/t-watch-s3-1.jpg', alt: 'T-Watch S3 front view' },
@@ -18,7 +30,10 @@ T-Watch S3 is a multifunctional smart wearable device integrating high-performan
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -64,7 +79,10 @@ T-Watch S3 is a multifunctional smart wearable device integrating high-performan
 3. [ESP-IDF](https://www.espressif.com/en/products/sdks/esp-idf)
 4. [MicroPython](https://micropython.org/)
 
-## Video
+
+## Related Videos
+
+- [Getting started with T-Watch S3](https://www.youtube.com/watch?v=RCYUN5yAnUk)
 
 ## Key Features
 
@@ -73,7 +91,7 @@ T-Watch S3 is a multifunctional smart wearable device integrating high-performan
 - SX1262/SX1280 LoRa (433–923 MHz), Max98357A audio + PDM mic
 - DRV2605 haptic motor, AXP2101 PMU, 51.5 × 42 × 20 mm (without strap)
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -95,35 +113,94 @@ T-Watch S3 is a multifunctional smart wearable device integrating high-performan
 | Power Input | 5 V / 500 mA |
 | Dimensions | 51.5 × 42 × 20 mm (without strap) |
 
-## Electrical Parameters
 
-| Feature | Details |
-| :-- | :-- |
-| MicroUSB Input Voltage | 3.9 V - 6 V |
-| Charge Current | 0 - 1024 mA (programmable) |
-| Battery Voltage | 3.8 V |
-| Battery Capacity | 470 mAh |
-
-> Recommended charging current: **< 130 mA**. Excessive charging current may damage the battery. If the watch will not be used for an extended period, turn the battery switch to OFF.
-
-## Product Comparison
-
-<img src="/products/t-watch-series/t-watch-s3/index/image/t-watch-s3-compare.jpg" alt="T-Watch S3 product comparison" width=100%>
-
-## Pin Diagram
+## Pinout
 
 <img src="/products/t-watch-series/t-watch-s3/index/image/t-watch-s3-pinout.jpg" alt="T-Watch S3 pin diagram" width=100%>
 
-## Dimension Diagram
+### Pin Mapping
+
+The touch panel uses a dedicated I2C bus. The RTC, accelerometer, PMU and haptic driver share GPIO10 and GPIO11.
+
+#### Display
+
+| ST7789V3 | MOSI   | SCLK   | CS     | DC     | BL     |
+| :------: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO13 | GPIO18 | GPIO12 | GPIO38 | GPIO45 |
+
+The display MISO and RESET signals and the touch panel RESET are unconnected.
+
+#### Touch Panel
+
+| FT6336U  | SDA    | SCL    | INT    |
+| :------: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO39 | GPIO40 | GPIO16 |
+
+#### Real-Time Clock
+
+| PCF8563  | SDA    | SCL    | INT    |
+| :------: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO10 | GPIO11 | GPIO17 |
+
+#### Accelerometer
+
+| BMA423   | SDA    | SCL    | INT    |
+| :------: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO10 | GPIO11 | GPIO14 |
+
+#### Power Management
+
+| AXP2101  | SDA    | SCL    | INT    |
+| :------: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO10 | GPIO11 | GPIO21 |
+
+#### Haptic Driver
+
+| DRV2605  | SDA    | SCL    |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO10 | GPIO11 |
+
+#### LoRa
+
+| SX1262 / SX1280 | SCK   | MISO  | MOSI  | CS    | DIO1  | RST   | BUSY  |
+| :-------------: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| ESP32-S3        | GPIO3 | GPIO4 | GPIO1 | GPIO5 | GPIO9 | GPIO8 | GPIO7 |
+
+#### Audio Amplifier
+
+| MAX98357A | BCLK   | WCLK   | DOUT   |
+| :-------: | :----: | :----: | :----: |
+| ESP32-S3  | GPIO48 | GPIO15 | GPIO46 |
+
+#### PDM Microphone
+
+| SPM1423HM4H | SCK    | DATA   |
+| :---------: | :----: | :----: |
+| ESP32-S3    | GPIO44 | GPIO47 |
+
+#### Infrared Transmitter
+
+| IR       | TX    |
+| :------: | :---: |
+| ESP32-S3 | GPIO2 |
+
+No host GPIO has been confirmed for a buzzer.
+
+## Dimensions
 
 <img src="/products/t-watch-series/t-watch-s3/index/image/t-watch-s3-info.jpg" alt="T-Watch S3 Dimension" width=100%>
 
 
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
+
 ## Schematic
 
-* [T-Watch S3 Schematic](https://github.com/Xinyuan-LilyGO/TTGO_TWatch_Library/blob/t-watch-s3/schematic/T_WATCH_S3.pdf)
+* [T-Watch S3 Schematic](/products/t-watch-series/t-watch-s3/index/hardware/T_WATCH_S3.pdf)
 
-## Datasheet
+## Datasheets
 
 * [ESP32-S3 Datasheet](/datasheet/esp32-s3_datasheet_en.pdf)
 
@@ -146,6 +223,32 @@ T-Watch S3 is a multifunctional smart wearable device integrating high-performan
 * **Q. Which LoRa versions are available?**
   A. SX1262 (Sub-GHz, 433–923 MHz) and SX1280 (2.4 GHz). Choose according to regional regulations.
 
+
+## Changelog
+
+| Version | Release Date | Update Description |
+| :-----: | :----------: | :----------------: |
+| T-Watch-S3 V1.0 | — | Initial version |
+
+
+## Electrical Parameters
+
+| Feature | Details |
+| :-- | :-- |
+| MicroUSB Input Voltage | 3.9 V - 6 V |
+| Charge Current | 0 - 1024 mA (programmable) |
+| Battery Voltage | 3.8 V |
+| Battery Capacity | 470 mAh |
+
+> Recommended charging current: **< 130 mA**. Excessive charging current may damage the battery. If the watch will not be used for an extended period, turn the battery switch to OFF.
+
+
+
+## Product Comparison
+
+<img src="/products/t-watch-series/t-watch-s3/index/image/t-watch-s3-compare.jpg" alt="T-Watch S3 product comparison" width=100%>
+
+
 ## Power Consumption Reference
 
 | Mode | Wake-Up Source | Current |
@@ -160,9 +263,3 @@ T-Watch S3 is a multifunctional smart wearable device integrating high-performan
 | Power off | Backup power only | 50 µA |
 
 > Reference measurements from the [official T-Watch S3 hardware documentation](https://github.com/Xinyuan-LilyGO/LilyGoLib/blob/master/docs/hardware/lilygo-t-watch-s3.md#-power-consumption-reference). Actual current depends on firmware and enabled peripherals. The touch reset pin is not connected; putting the touch controller to sleep disables touch wake-up.
-
-## Version History
-
-| Version | Release Date | Update Description |
-| :-----: | :----------: | :----------------: |
-| T-Watch-S3 V1.0 | — | Initial version |

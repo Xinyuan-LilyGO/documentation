@@ -5,6 +5,7 @@ tags: ESP32, USB Dongle, TFT, Wi-Fi, Bluetooth, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-dongle-esp32-s2-1-14-inch-lcd-board" />
+<SkuBadge sku="H557" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-dongle-series/t-dongle/index/image/t-dongle-1.jpg', alt: 'T-Dongle front view' },
@@ -18,7 +19,10 @@ LILYGO T-Dongle is a compact ESP32-based USB dongle development board. Built aro
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -55,6 +59,7 @@ LILYGO T-Dongle is a compact ESP32-based USB dongle development board. Built aro
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [MicroPython](https://micropython.org/)
 
+
 ## Related Videos
 
 <!-- Product promo videos and tutorial videos. -->
@@ -87,29 +92,50 @@ LILYGO T-Dongle is a compact ESP32-based USB dongle development board. Built aro
 
 ![T-Dongle Specifications](/products/t-dongle-series/t-dongle/index/image/t-dongle-info.jpg)
 
-## Pin Diagram
+## Pinout
 
-![T-Dongle Pinout](/products/t-dongle-series/t-dongle/index/image/t-dongle-pinout.jpg)
+<img src="/products/t-dongle-series/t-dongle/index/image/t-dongle-pinout.jpg" alt="T-Dongle pin diagram" width=100%>
+
+### Pin Mapping
+
+#### TF Card
+
+| TF       | CS     | SCLK   | MISO   | MOSI   |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S2 | GPIO10 | GPIO12 | GPIO13 | GPIO11 |
+
+#### Display
+
+| LCD      | BL     | MISO  | MOSI   | SCLK   | CS     | DC     | RST    |
+| :------: | :----: | :---: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S2 | GPIO33 | GPIO4 | GPIO35 | GPIO36 | GPIO34 | GPIO37 | GPIO38 |
+
+The pin diagram lists ST7789V and the specifications list ST7735. Check the display controller before initializing the screen.
+
+The four connector pins are VDD, GPIO43, GPIO44 and GND, in that order. The BOOT and Reset buttons are labeled without GPIO numbers and remain pending verification.
 
 ## Dimensions
 
 ![T-Dongle Dimensions Diagram](/products/t-dongle-series/t-dongle/index/image/t-dongle-3.jpg)
 
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
+
 ## Schematic
 
-- [LilyGO T-Dongle GitHub Repository](https://github.com/Xinyuan-LilyGO/T-Dongle-ESP32S2)
+- [T-Dongle ESP32-S2 Schematic](/products/t-dongle-series/t-dongle/index/hardware/T-Dongle-ESP32S2.pdf)
 
-## Datasheet
+## Datasheets
 
 <!-- Links to SOC and peripheral datasheets. -->
 
-## Software Libraries
+## Software Development
 
 - [LilyGO T-Dongle GitHub Repository](https://github.com/Xinyuan-LilyGO/T-Dongle-ESP32S2)
 
 ## FAQ
-
-<!-- Errata and common issues. -->
 
 ## Changelog
 

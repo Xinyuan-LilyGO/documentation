@@ -5,6 +5,11 @@ tags: Sim系列, 扩展板, LoRa, 电流检测, RS485, INA3221
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-sim-shield" />
+<SkuBadge sku="H783-01" />
+<SkuBadge sku="H783" />
+<SkuBadge sku="H783-04" />
+<SkuBadge sku="H783-02" />
+<SkuBadge sku="H783-03" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-sim-series/t-sim-shield/index/image/t-sim-shield-1.jpg', alt: 'T-Sim Shield 正面图' },
@@ -24,9 +29,14 @@ T-Sim Shield 是专为 **LilyGo T-Sim 系列** 开发的多功能扩展板，集
 4. **RS485 接口**：硬件自动收发控制，支持工业通信
 5. **I2C/SPI 扩展**：提供标准接口连接外设
 
+该扩展板不是独立主控板，必须与兼容的 T-Sim 主板叠装使用。具体 GPIO 和跳线配置取决于所连接的主板型号。
+
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :------ | :----------------: | :-----: | :---------- |
@@ -37,14 +47,25 @@ T-Sim Shield 是专为 **LilyGo T-Sim 系列** 开发的多功能扩展板，集
 | [SimShieldFactory](https://github.com/Xinyuan-LilyGO/LilyGo-Modem-Series/tree/main/examples/SimShieldFactory/) | ✓ | | 出厂测试程序 |
 | [SerialRS485](https://github.com/Xinyuan-LilyGO/LilyGo-Modem-Series/tree/main/examples/SerialRS485/) | ✓ | | RS485 通信 |
 
+### PlatformIO
+
+<!-- 待核对：请补充 PlatformIO 配置，或标记为不适用。 -->
+
+### Arduino
+
+<!-- 待核对：请补充 Arduino 配置，或标记为不适用。 -->
+
 ### 开发平台
 1. [Platform IO](https://platformio.org/)
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [VS Code](https://code.visualstudio.com/)
 
-## 视频
 
-## 主要特点
+## 相关视频
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 主要特性
 
 - INA3221 三路独立电流检测
 - SX1262 LoRa 模块（远距离无线通信）
@@ -68,9 +89,18 @@ T-Sim Shield 是专为 **LilyGo T-Sim 系列** 开发的多功能扩展板，集
 
 ## 引脚图
 
+
+<img src="/products/t-sim-series/t-sim-shield/index/image/t-sim-shield-pin.jpg" alt="T-Sim Shield 引脚图" width=100%>
+
+
+<!-- 待核对：请补充权威引脚图。 -->
+
+### 引脚映射
+
+
 T-Sim Shield 引脚映射根据主板型号不同而不同，请按对应表格配置。
 
-### SIM7000G / A7670X / A7608X（ESP32 版）
+#### SIM7000G / A7670X / A7608X（ESP32 版）
 
 ![配置图](/products/t-sim-series/t-sim-shield/index/image/sim7000_a7608_a7670_esp32.png)
 
@@ -85,22 +115,12 @@ T-Sim Shield 引脚映射根据主板型号不同而不同，请按对应表格�
 
 > **注意：** A7670X/A7608X 需移除电阻才能使用 T-Sim Shield，详情见[此链接](https://github.com/Xinyuan-LilyGO/LilyGo-Modem-Series/issues/160#issuecomment-2409860411)。
 
-| 信号 | GPIO |
-| :--- | :---: |
-| SIMSHIELD_MOSI | 23 |
-| SIMSHIELD_MISO | 19 |
-| SIMSHIELD_SCK | 18 |
-| SIMSHIELD_SD_CS | 32 |
-| SIMSHIELD_RADIO_BUSY | 39 |
-| SIMSHIELD_RADIO_CS | 5 |
-| SIMSHIELD_RADIO_IRQ | 34 |
-| SIMSHIELD_RADIO_RST | 15 |
-| SIMSHIELD_RS_RX | 13 |
-| SIMSHIELD_RS_TX | 14 |
-| SIMSHIELD_SDA | 21 |
-| SIMSHIELD_SCL | 22 |
 
-### SIM7600X（ESP32 版）
+| SIM7000G / A7670X / A7608X（ESP32 版） | SIMSHIELD_MOSI | SIMSHIELD_MISO | SIMSHIELD_SCK | SIMSHIELD_SD_CS | SIMSHIELD_RADIO_BUSY | SIMSHIELD_RADIO_CS | SIMSHIELD_RADIO_IRQ | SIMSHIELD_RADIO_RST | SIMSHIELD_RS_RX | SIMSHIELD_RS_TX | SIMSHIELD_SDA | SIMSHIELD_SCL |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32 | 23 | 19 | 18 | 32 | 39 | 5 | 34 | 15 | 13 | 14 | 21 | 22 |
+
+#### SIM7600X（ESP32 版）
 
 ![配置图](/products/t-sim-series/t-sim-shield/index/image/sim7600_esp32.png)
 
@@ -115,7 +135,7 @@ T-Sim Shield 引脚映射根据主板型号不同而不同，请按对应表格�
 
 > **注意：** GPIO32（SD CS）、GPIO34（RADIO IRQ）、GPIO12（RS RX）已被 T-Sim Shield 占用，分别复用为 SIM7600 DTR / STATUS / LED 引脚，请勿用于其他用途。
 
-### SIM7670G（ESP32-S3 版）
+#### SIM7670G（ESP32-S3 版）
 
 ![配置图](/products/t-sim-series/t-sim-shield/index/image/sim7670g_esp32s3.png)
 
@@ -128,22 +148,12 @@ T-Sim Shield 引脚映射根据主板型号不同而不同，请按对应表格�
 
 适用型号：[SIM7670G-ESP32S3](https://lilygo.cc/products/t-sim-7670g-s3)
 
-| 信号 | GPIO |
-| :--- | :---: |
-| SIMSHIELD_MOSI | 15 |
-| SIMSHIELD_MISO | 7 |
-| SIMSHIELD_SCK | 16 |
-| SIMSHIELD_SD_CS | 46 |
-| SIMSHIELD_RADIO_BUSY | 38 |
-| SIMSHIELD_RADIO_CS | 39 |
-| SIMSHIELD_RADIO_IRQ | 6 |
-| SIMSHIELD_RADIO_RST | 40 |
-| SIMSHIELD_RS_RX | 41 |
-| SIMSHIELD_RS_TX | 42 |
-| SIMSHIELD_SDA | 2 |
-| SIMSHIELD_SCL | 1 |
 
-### A7608X（ESP32-S3 版）
+| SIM7670G（ESP32-S3 版） | SIMSHIELD_MOSI | SIMSHIELD_MISO | SIMSHIELD_SCK | SIMSHIELD_SD_CS | SIMSHIELD_RADIO_BUSY | SIMSHIELD_RADIO_CS | SIMSHIELD_RADIO_IRQ | SIMSHIELD_RADIO_RST | SIMSHIELD_RS_RX | SIMSHIELD_RS_TX | SIMSHIELD_SDA | SIMSHIELD_SCL |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | 15 | 7 | 16 | 46 | 38 | 39 | 6 | 40 | 41 | 42 | 2 | 1 |
+
+#### A7608X（ESP32-S3 版）
 
 ![配置图](/products/t-sim-series/t-sim-shield/index/image/a7608_esp32s3.png)
 
@@ -156,22 +166,12 @@ T-Sim Shield 引脚映射根据主板型号不同而不同，请按对应表格�
 
 适用型号：[A7608X-ESP32S3](https://lilygo.cc/products/t-a7608e-h)
 
-| 信号 | GPIO |
-| :--- | :---: |
-| SIMSHIELD_MOSI | 11 |
-| SIMSHIELD_MISO | 10 |
-| SIMSHIELD_SCK | 12 |
-| SIMSHIELD_SD_CS | 45 |
-| SIMSHIELD_RADIO_BUSY | 38 |
-| SIMSHIELD_RADIO_CS | 39 |
-| SIMSHIELD_RADIO_IRQ | 9 |
-| SIMSHIELD_RADIO_RST | 40 |
-| SIMSHIELD_RS_RX | 41 |
-| SIMSHIELD_RS_TX | 42 |
-| SIMSHIELD_SDA | 2 |
-| SIMSHIELD_SCL | 1 |
 
-### SIM7080G（ESP32-S3 PMU 版）
+| A7608X（ESP32-S3 版） | SIMSHIELD_MOSI | SIMSHIELD_MISO | SIMSHIELD_SCK | SIMSHIELD_SD_CS | SIMSHIELD_RADIO_BUSY | SIMSHIELD_RADIO_CS | SIMSHIELD_RADIO_IRQ | SIMSHIELD_RADIO_RST | SIMSHIELD_RS_RX | SIMSHIELD_RS_TX | SIMSHIELD_SDA | SIMSHIELD_SCL |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | 11 | 10 | 12 | 45 | 38 | 39 | 9 | 40 | 41 | 42 | 2 | 1 |
+
+#### SIM7080G（ESP32-S3 PMU 版）
 
 ![配置图](/products/t-sim-series/t-sim-shield/index/image/sim7080g_esp32s3.png)
 
@@ -188,22 +188,12 @@ T-Sim Shield 引脚映射根据主板型号不同而不同，请按对应表格�
 
 适用型号：[SIM7080G-ESP32S3](https://lilygo.cc/products/t-sim7080-s3)
 
-| 信号 | GPIO |
-| :--- | :---: |
-| SIMSHIELD_MOSI | 11 |
-| SIMSHIELD_MISO | 13 |
-| SIMSHIELD_SCK | 12 |
-| SIMSHIELD_SD_CS | 21 |
-| SIMSHIELD_RADIO_BUSY | 48 |
-| SIMSHIELD_RADIO_CS | 45 |
-| SIMSHIELD_RADIO_IRQ | 8 |
-| SIMSHIELD_RADIO_RST | 47 |
-| SIMSHIELD_RS_RX | 2 |
-| SIMSHIELD_RS_TX | 1 |
-| SIMSHIELD_SDA | 44 |
-| SIMSHIELD_SCL | 43 |
 
-### 标准系列（SIM7000G / A7670X / SIM7670G / SIM7080G）
+| SIM7080G（ESP32-S3 PMU 版） | SIMSHIELD_MOSI | SIMSHIELD_MISO | SIMSHIELD_SCK | SIMSHIELD_SD_CS | SIMSHIELD_RADIO_BUSY | SIMSHIELD_RADIO_CS | SIMSHIELD_RADIO_IRQ | SIMSHIELD_RADIO_RST | SIMSHIELD_RS_RX | SIMSHIELD_RS_TX | SIMSHIELD_SDA | SIMSHIELD_SCL |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | 11 | 13 | 12 | 21 | 48 | 45 | 8 | 47 | 2 | 1 | 44 | 43 |
+
+#### 标准系列（SIM7000G / A7670X / SIM7670G / SIM7080G）
 
 ![配置图](/products/t-sim-series/t-sim-shield/index/image/standard%20series.png)
 
@@ -214,22 +204,12 @@ T-Sim Shield 引脚映射根据主板型号不同而不同，请按对应表格�
 | SW1 | ON | 启用此配置 |
 | SW2/SW3/SW4 | OFF | 必须关闭 |
 
-| 信号 | GPIO |
-| :--- | :---: |
-| SIMSHIELD_MOSI | 11 |
-| SIMSHIELD_MISO | 13 |
-| SIMSHIELD_SCK | 12 |
-| SIMSHIELD_SD_CS | 37 |
-| SIMSHIELD_RADIO_BUSY | 15 |
-| SIMSHIELD_RADIO_CS | 38 |
-| SIMSHIELD_RADIO_IRQ | 14 |
-| SIMSHIELD_RADIO_RST | 39 |
-| SIMSHIELD_RS_RX | 40 |
-| SIMSHIELD_RS_TX | 41 |
-| SIMSHIELD_SDA | 3 |
-| SIMSHIELD_SCL | 2 |
 
-### 接口说明
+| 标准系列（SIM7000G / A7670X / SIM7670G / SIM7080G） | SIMSHIELD_MOSI | SIMSHIELD_MISO | SIMSHIELD_SCK | SIMSHIELD_SD_CS | SIMSHIELD_RADIO_BUSY | SIMSHIELD_RADIO_CS | SIMSHIELD_RADIO_IRQ | SIMSHIELD_RADIO_RST | SIMSHIELD_RS_RX | SIMSHIELD_RS_TX | SIMSHIELD_SDA | SIMSHIELD_SCL |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | 11 | 13 | 12 | 37 | 15 | 38 | 14 | 39 | 40 | 41 | 3 | 2 |
+
+#### 接口说明
 
 **电池连接**
 
@@ -249,6 +229,7 @@ T-Sim Shield 引脚映射根据主板型号不同而不同，请按对应表格�
 
 ![电流检测接口](/products/t-sim-series/t-sim-shield/index/image/intervface.png)
 
+
 | 通道 | 可用性 | 说明 |
 | :--- | :---: | :--- |
 | CH1 | 条件可用 | 如果电池通过跳线连接则不可用 |
@@ -256,12 +237,23 @@ T-Sim Shield 引脚映射根据主板型号不同而不同，请按对应表格�
 | CH3 | 始终可用 | 自由使用 |
 
 端子定义：**IN+** 电流流入 / **G** 负载 GND / **IN-** 电流流出
-
 ## 尺寸图
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+- 1 × T-SimShield
+- 4 × 跳线帽
+- 1 × 4G 天线
+- 1 × LoRa 天线
+
+
+![包装清单图片 1](/products/t-sim-series/t-sim-shield/index/image/package-contents-1.jpg)
 
 ## 原理图
 
-* [T-SimShield-Rev1.0 原理图](https://github.com/Xinyuan-LilyGO/LilyGo-Modem-Series/tree/main/schematic/shield/T-SimShield-Rev1.0.pdf)
+* [T-SimShield-Rev1.0 原理图](/products/t-sim-series/t-sim-shield/index/hardware/T-SimShield-Rev1.0.pdf)
 
 ## 数据手册
 
@@ -279,22 +271,22 @@ T-Sim Shield 引脚映射根据主板型号不同而不同，请按对应表格�
 
 ## 常见问题
 
-* **Q. 使用前最重要的注意事项是什么？**  
+* **Q. 使用前最重要的注意事项是什么？**<br>
   A. 通电前务必检查跳线帽和 DIP 开关设置，不同主板型号对应不同的配置，错误配置可能导致硬件损坏。
 
-* **Q. SD 卡应该插在哪里？**  
+* **Q. SD 卡应该插在哪里？**<br>
   A. 使用 T-Sim Shield 后，SD 卡必须插入扩展板，而非主板。T-Sim Shield 重新映射了 SPI 接口。
 
-* **Q. 如何选择正确的主板配置？**  
+* **Q. 如何选择正确的主板配置？**<br>
   A. 根据主板型号参考对应的跳线/开关配置表，确保只开启与所用主板对应的 SW 开关，其余保持 OFF。
 
-* **Q. RS485 通信有什么限制？**  
+* **Q. RS485 通信有什么限制？**<br>
   A. 建议通信波特率 ≤115200，硬件已自动处理收发控制，无需软件干预。
 
-* **Q. A7670X / A7608X 使用时有特殊要求吗？**  
+* **Q. A7670X / A7608X 使用时有特殊要求吗？**<br>
   A. 需移除主板上的相关电阻才能使用 T-Sim Shield，详情见[此 GitHub Issue](https://github.com/Xinyuan-LilyGO/LilyGo-Modem-Series/issues/160#issuecomment-2409860411)。
 
-## 版本历史
+## 版本迭代
 
 | Version | Update date | Update description |
 | :-----: | :---------: | :---------------- |

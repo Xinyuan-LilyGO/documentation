@@ -5,6 +5,9 @@ tags: ESP32-S3, WiFi-HaLow, 802.11ah, Camera, IoT, Long Range
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-halow" />
+<SkuBadge sku="H766" />
+<SkuBadge sku="H765-01" />
+<SkuBadge sku="H765" />
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-halow-series/t-halow/index/image/t-halow-1.jpg', alt: 'T-Halow front view' },
   { src: '/products/t-halow-series/t-halow/index/image/t-halow-2.jpg', alt: 'T-Halow physical image' },
@@ -19,7 +22,10 @@ T-Halow is a long-range IoT development board based on **ESP32-S3** (16 MB Flash
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -65,7 +71,12 @@ T-Halow is a long-range IoT development board based on **ESP32-S3** (16 MB Flash
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [ESP-IDF](https://www.espressif.com/en/products/sdks/esp-idf)
 
-## Video
+
+## Related Videos
+
+- [T-Halow setup guide](https://www.youtube.com/watch?v=vBQ7ZstuEPk)
+- [How to set up bridge mode on T-Halow](https://www.youtube.com/watch?v=NAkRoxhzuro)
+- [Communication between multiple T-Halow devices](https://www.youtube.com/watch?v=nM2GE8Imshc)
 
 ## Key Features
 
@@ -75,7 +86,7 @@ T-Halow is a long-range IoT development board based on **ESP32-S3** (16 MB Flash
 - RJ45 Ethernet, TF card, 18650 battery support with ADC monitoring
 - 113 × 33 mm
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -92,21 +103,53 @@ T-Halow is a long-range IoT development board based on **ESP32-S3** (16 MB Flash
 | Battery | 18650 (with ADC monitoring) |
 | Dimensions | 113 × 33 mm |
 
-## Pin Diagram
+## Pinout
 
 <img src="/products/t-halow-series/t-halow/index/image/t-halow-pin.jpg" alt="T-Halow pin diagram" width=100%>
 
 ### Pin Mapping
 
-| Camera | IO4 (SIOC), IO5 (SIOD), IO17 (HREF), IO12 (PCLK), IO8 (MCLK), IO16 (VSYNC), IO18 (RST), IO9–IO21/IO47–IO48 (D0–D9) |
-| :--: | :-- |
-| SPI | IO39 (CS), IO41 (SCK), IO40 (MOSI), IO42 (MISO) |
+#### Camera
 
-## Dimension Diagram
+| OV2640 / OV5640 | SIOC  | SIOD  | HREF   | PCLK   | MCLK  | VSYNC  | RESET  | Data2  | Data3  | Data4  | Data5  | Data6  | Data7  | Data8  | Data9 |
+| :-------------: | :---: | :---: | :----: | :----: | :---: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :---: |
+| ESP32-S3        | GPIO4 | GPIO5 | GPIO17 | GPIO12 | GPIO8 | GPIO16 | GPIO18 | GPIO14 | GPIO47 | GPIO48 | GPIO21 | GPIO13 | GPIO11 | GPIO10 | GPIO9 |
+
+The camera data lines are labeled Data2 through Data9. Data0 and Data1 remain unassigned pending verification.
+
+#### TF Card (SPI)
+
+| TF       | CS     | SCK    | MOSI   | MISO   |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO39 | GPIO41 | GPIO40 | GPIO42 |
+
+#### Battery
+
+| Battery  | ADC   |
+| :------: | :---: |
+| ESP32-S3 | GPIO3 |
+
+#### UART
+
+| UART     | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
 
 ## Schematic
 
-## Datasheet
+* [T-Halow V1.0 (Version 1) Schematic](/products/t-halow-series/t-halow/index/hardware/T-Halow-V1.0-24-08-23-Version1.pdf)
+* [T-Halow V1.0 (Version 2) Schematic](/products/t-halow-series/t-halow/index/hardware/T-Halow-V1.0-24-04-16-Version2.pdf)
+
+## Datasheets
 
 * [ESP32-S3 Datasheet](/datasheet/esp32-s3_datasheet_en.pdf)
 * [TX-AH Module Resources](/datasheet/泰芯802.11ah%20TX-AH-Rx00P系列模组技术规格书_V6.9.pdf)
@@ -130,7 +173,7 @@ T-Halow is a long-range IoT development board based on **ESP32-S3** (16 MB Flash
 * **Q. How do I flash TX-AH module firmware?**
   A. Use the downloader tool or ESP32 flash_download_tool — see [firmware flashing documentation](https://github.com/Xinyuan-LilyGO/T-Halow/blob/master/docs).
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |

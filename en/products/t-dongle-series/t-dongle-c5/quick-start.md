@@ -62,7 +62,7 @@ If upload fails: hold **BOOT**, press and release **RST**, then release **BOOT**
 
 ---
 
-## Examples
+## Example Applications
 
 | Example | Description |
 | :-----: | :---------- |

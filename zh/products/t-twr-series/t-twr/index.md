@@ -5,6 +5,8 @@ tags: ESP32-S3, GNSS, Walkie-Talkie, OLED
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-twr-rev2-1?variant=44505308528821" />
+<SkuBadge sku="H709" />
+<SkuBadge sku="H710" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-twr-series/t-twr/index/image/t-twr-1.jpg', alt: 'T-TWR 正面图' },
@@ -20,7 +22,10 @@ LILYGO T-TWR REV2.1 是一款基于 ESP32-S3-WROOM-1-N16R8 的对讲机开发板
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | 描述 |
 | :------ | :----------------: | :---------- |
@@ -69,9 +74,12 @@ LILYGO T-TWR REV2.1 是一款基于 ESP32-S3-WROOM-1-N16R8 的对讲机开发板
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [VS Code](https://code.visualstudio.com/)
 
-## 视频
 
-## 主要特点
+## 相关视频
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 主要特性
 
 - ESP32-S3-WROOM-1-N16R8：16MB Flash，8MB OPI PSRAM，Wi-Fi + 蓝牙 5.0
 - SA868 UHF/VHF 对讲机模块（可选频段）
@@ -106,23 +114,109 @@ LILYGO T-TWR REV2.1 是一款基于 ESP32-S3-WROOM-1-N16R8 的对讲机开发板
 | 安装孔 | 2 × 2mm 定位孔 |
 | 尺寸 | 126 × 39 × 29mm（天线约 200mm） |
 
-## 功耗参考
-
-| 硬件版本 | 模式 / 测试固件 | 电流 |
-| :-- | :-- | :-- |
-| T-TWR Rev2.1 | 深度睡眠 / `Factory` 示例 | 约 680 µA |
-
-> 数据来自[官方 T-TWR 仓库](https://github.com/Xinyuan-LilyGO/T-TWR#faq)。无线电发射电流明显更高，并随发射功率档位变化；请使用能够满足峰值电流需求的电池。
 
 ## 引脚图
 
 <img src="/products/t-twr-series/t-twr/index/image/t-twr-3.jpg" alt="T-TWR 引脚图" width=100%>
 
+### 引脚映射
+
+#### PTT 按键
+
+| Button   | PTT   |
+| :------: | :---: |
+| ESP32-S3 | GPIO3 |
+
+#### 对讲机模块
+
+| SA868    | TX     | RX     | PTT    | PD     | RF     | AU    |
+| :------: | :----: | :----: | :----: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO39 | GPIO48 | GPIO41 | GPIO40 | GPIO38 | GPIO1 |
+
+上图主板视图将 RF 标为 **GPIO38**，右上角模块视图标为 **GPIO39**，后者还标为 TX。使用前请核对相应版本的原理图。
+
+#### 麦克风
+
+| Microphone | MIC    |
+| :--------: | :----: |
+| ESP32-S3   | GPIO18 |
+
+#### SPI
+
+| SPI      | MOSI   | MISO   | SCK    | CS     |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO11 | GPIO13 | GPIO12 | GPIO10 |
+
+#### OLED 显示屏
+
+| SH1106   | SDA   | SCL   |
+| :------: | :---: | :---: |
+| ESP32-S3 | GPIO8 | GPIO9 |
+
+#### 电源管理
+
+| AXP2102  | SDA   | SCL   | IRQ   |
+| :------: | :---: | :---: | :---: |
+| ESP32-S3 | GPIO8 | GPIO9 | GPIO4 |
+
+#### QWIIC（I2C）
+
+| QWIIC    | SDA   | SCL   |
+| :------: | :---: | :---: |
+| ESP32-S3 | GPIO8 | GPIO9 |
+
+OLED、电源管理芯片和 QWIIC 共用 I2C 总线。LDO1、LDO2、LDO3、DC1、DC5 是电源输出。
+
+#### GNSS
+
+| L76K     | TX    | RX    | PPS   |
+| :------: | :---: | :---: | :---: |
+| ESP32-S3 | GPIO6 | GPIO5 | GPIO7 |
+
+#### 电池检测
+
+| Battery  | ADC    |
+| :------: | :----: |
+| ESP32-S3 | GPIO15 |
+
+#### 旋转编码器
+
+| Encoder  | A      | B      | OK     |
+| :------: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO47 | GPIO46 | GPIO21 |
+
+#### RGB LED
+
+| WS2812   | DATA   |
+| :------: | :----: |
+| ESP32-S3 | GPIO42 |
+
+#### 时钟输出
+
+| Clock    | CLK_OUT1 | CLK_OUT2 |
+| :------: | :------: | :------: |
+| ESP32-S3 | GPIO43   | GPIO44   |
+
+#### UART
+
+| UART     | U0CTS  | U0RTS  |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO16 | GPIO15 |
+
+GPIO15 同时标为 BAT ADC 和 U0RTS，使用 UART 硬件流控时请注意引脚复用。
+
 ## 尺寸图
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
 
 ## 原理图
 
-* [T-TWR-Plus Rev2.1 原理图](https://github.com/Xinyuan-LilyGO/T-TWR/blob/master/schematic/T-TWR-Plus_Rev2.1.pdf)
+* [T-TWR-Plus Rev2.1 原理图](/products/t-twr-series/t-twr-plus/index/hardware/T-TWR-Plus_Rev2.1.pdf)
 
 ## 数据手册
 
@@ -151,24 +245,33 @@ LILYGO T-TWR REV2.1 是一款基于 ESP32-S3-WROOM-1-N16R8 的对讲机开发板
 
 ## 常见问题
 
-* **Q. 使用时有哪些注意事项？**  
+* **Q. 使用时有哪些注意事项？**<br>
   A. 请注意以下几点：
   1. **胶带式射频天线必须连接好**，未连接可能损坏射频模块，PMU 将自动关闭电源输出；
   2. **Rev2.1 版本必须使用电池**为射频单元供电，不能仅通过 USB 单独工作（射频电流较大，电池供电可降低噪音）；
   3. 高功率传输时，确保电池有足够的放电容量，否则 PMU 会自动关闭；
   4. TWR Rev2.1 内置 NiceRF 固件可升级为 OpenRTX 固件，**升级后 NiceRF 固件无法恢复**。
 
-* **Q. Arduino IDE 提示升级库文件，应该升级吗？**  
+* **Q. Arduino IDE 提示升级库文件，应该升级吗？**<br>
   A. 建议不升级，不同版本的库文件可能不兼容。
 
-* **Q. UHF 和 VHF 版本有什么区别？**  
+* **Q. UHF 和 VHF 版本有什么区别？**<br>
   A. UHF 版本频段为 400~480MHz，VHF 版本为 134~174MHz，请根据所在地区的法规和使用环境选择。
 
-* **Q. 板子一直烧录失败？**  
+* **Q. 板子一直烧录失败？**<br>
   A. 请按住 "BOOT" 按键重新下载程序。
 
-## 版本历史
+## 版本迭代
 
 | Version | Update date | Update description |
 | :-----: | :---------: | :---------------- |
 | T-TWR REV2.1 | — | 当前版本 |
+
+
+## 功耗参考
+
+| 硬件版本 | 模式 / 测试固件 | 电流 |
+| :-- | :-- | :-- |
+| T-TWR Rev2.1 | 深度睡眠 / `Factory` 示例 | 约 680 µA |
+
+> 数据来自[官方 T-TWR 仓库](https://github.com/Xinyuan-LilyGO/T-TWR#faq)。无线电发射电流明显更高，并随发射功率档位变化；请使用能够满足峰值电流需求的电池。

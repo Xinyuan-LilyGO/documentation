@@ -5,6 +5,7 @@ tags: ESP32-S3, Relay, Wi-Fi, Bluetooth, IoT, Smart Home, ESPHome, Tasmota
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/en-us/products/t-relay-s3" />
+<SkuBadge sku="H629" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-relay-series/t-relay-s3/index/image/t-relay-s3-1.jpg', alt: 'T-Relay-S3 front view' },
@@ -19,11 +20,18 @@ LILYGO T-Relay-S3 is an upgraded relay control board powered by the **ESP32-S3-W
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
 | [LilyGo-T-Relay](https://github.com/Xinyuan-LilyGO/LilyGo-T-Relay) | ✓ | | Relay control, ESPHome, Tasmota |
+
+### PlatformIO
+
+<!-- Pending verification: add the PlatformIO configuration or mark this platform not applicable. -->
 
 ### Arduino
 
@@ -39,6 +47,15 @@ LILYGO T-Relay-S3 is an upgraded relay control board powered by the **ESP32-S3-W
 | PSRAM | **OPI PSRAM** |
 | Upload Speed | 921600 |
 | USB Mode | **CDC and JTAG** |
+
+### Development Platforms
+
+<!-- Pending verification: list supported development platforms or mark them not applicable. -->
+
+
+## Related Videos
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Key Features
 
@@ -65,15 +82,53 @@ LILYGO T-Relay-S3 is an upgraded relay control board powered by the **ESP32-S3-W
 
 ![T-Relay-S3 Specifications](/products/t-relay-series/t-relay-s3/index/image/t-relay-s3-info.jpg)
 
-## Pin Diagram
+## Pinout
 
-![T-Relay-S3 Pinout](/products/t-relay-series/t-relay-s3/index/image/t-relay-s3-pinout.jpg)
+<img src="/products/t-relay-series/t-relay-s3/index/image/t-relay-s3-pinout.jpg" alt="T-Relay-S3 Pinout" width=100%>
+
+### Pin Mapping
+
+#### I2C
+
+| I2C      | SDA    | SCL    |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO16 | GPIO17 |
+
+The diagram identifies the STEMMA QT/Qwiic connector without assigning its pins to specific GPIOs.
+
+#### RTC
+
+| RTC      | IRQ    |
+| :------: | :----: |
+| ESP32-S3 | GPIO15 |
+
+#### Relay Control
+
+| SN74HC595 | DATA  | Clock | Latch |
+| :-------: | :---: | :---: | :---: |
+| ESP32-S3  | GPIO7 | GPIO5 | GPIO6 |
+
+The shift register controls Relay1 through Relay6. Input_Range denotes the 7–24 V DC power input.
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
 
 ## Schematic
 
-* [LilyGo-T-Relay GitHub Repository (hardware)](https://github.com/Xinyuan-LilyGO/LilyGo-T-Relay/blob/main/docs/RELAY_ESP32S3.MD)
+* [T-Relay6 ESP32-S3 Rev1.0 Schematic](/products/t-relay-series/t-relay-s3/index/hardware/T_Relay6_ESP32S3-Rev1.0.pdf)
+* [T-Relay6 ESP32-S3 Rev1.1 Schematic](/products/t-relay-series/t-relay-s3/index/hardware/T-Relay6-ESP32S3-Rev1.1.pdf)
 
-## Software Libraries
+## Datasheets
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Software Development
 
 * [LilyGo-T-Relay GitHub Repository](https://github.com/Xinyuan-LilyGO/LilyGo-T-Relay)
 * [T-Relay S3 Tasmota Template](https://templates.blakadder.com/lilygo_T-Relay-S3.html)

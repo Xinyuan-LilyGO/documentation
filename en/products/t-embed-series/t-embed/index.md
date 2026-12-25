@@ -5,6 +5,7 @@ tags: ESP32-S3, TFT, Rotary Encoder, APA102, Speaker, MicroSD, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-embed" />
+<SkuBadge sku="K167" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-embed-series/t-embed/index/image/t-embed-1.jpg', alt: 'T-Embed front view' },
@@ -19,7 +20,10 @@ LILYGO T-Embed is a multi-functional ESP32-S3 development platform featuring a *
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -60,9 +64,10 @@ LILYGO T-Embed is a multi-functional ESP32-S3 development platform featuring a *
 1. [ESP-IDF](https://www.espressif.com/en/products/sdks/esp-idf)
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 
+
 ## Related Videos
 
-<!-- Product promo videos and tutorial videos. -->
+- [Introducing the T-Embed programmable IoT panel](https://www.youtube.com/watch?v=yQoFaGVZFDw)
 
 ## Key Features
 
@@ -97,25 +102,90 @@ LILYGO T-Embed is a multi-functional ESP32-S3 development platform featuring a *
 
 ![T-Embed Specifications](/products/t-embed-series/t-embed/index/image/t-embed-info.jpg)
 
-## Pin Diagram
+## Pinout
 
-![T-Embed Pinout](/products/t-embed-series/t-embed/index/image/t-embed-pinout.jpg)
+<img src="/products/t-embed-series/t-embed/index/image/t-embed-pinout.jpg" alt="T-Embed pin diagram" width=100%>
+
+### Pin Mapping
+
+#### Display
+
+| ST7789V  | BL     | DC     | CS     | CLK    | MOSI   | RES   |
+| :------: | :----: | :----: | :----: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO15 | GPIO13 | GPIO10 | GPIO12 | GPIO11 | GPIO9 |
+
+#### Microphone
+
+| ES7210   | BCLK   | LRCK   | DIN    | MCLK   |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO47 | GPIO21 | GPIO14 | GPIO48 |
+
+#### Speaker
+
+| MAX98357A | BCLK  | WCLK  | DOUT  |
+| :-------: | :---: | :---: | :---: |
+| ESP32-S3  | GPIO7 | GPIO5 | GPIO6 |
+
+#### RGB LED
+
+| APA102   | CLK    | DI     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO45 | GPIO42 |
+
+#### Rotary Encoder
+
+| Encoder  | A     | B     | Button |
+| :------: | :---: | :---: | :----: |
+| ESP32-S3 | GPIO2 | GPIO1 | BOOT   |
+
+Pressing the encoder operates the BOOT button.
+
+#### TF Card
+
+| TF       | CS     | SCLK   | MOSI   | MISO   |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO39 | GPIO40 | GPIO41 | GPIO38 |
+
+#### I2C (IDC Header)
+
+| I2C      | SDA    | SCL    |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO16 | GPIO17 |
+
+#### UART (JST-GH Connector)
+
+| UART     | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+The TF card has a dedicated SPI bus. The 3V3 and GND pins on the expansion connectors provide power and ground.
+
+#### Power Control
+
+| Power    | Power_On |
+| :------: | :------: |
+| ESP32-S3 | GPIO46   |
 
 ## Dimensions
 
 <!-- PCB and enclosure dimension diagrams. -->
 
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
+
 ## Schematic
 
-- [T-Embed GitHub Repository (hardware)](https://github.com/Xinyuan-LilyGO/T-Embed/tree/main/schematic)
+- [T-Embed Schematic](/products/t-embed-series/t-embed/index/hardware/T-Embed.pdf)
 
-## Datasheet
+## Datasheets
 
 - [ESP32-S3 Datasheet](/datasheet/esp32-s3_datasheet_en.pdf)
 - [ST7789V Datasheet](/datasheet/ST7789V.pdf)
 - [MAX98357A Datasheet](/datasheet/max98357a-max98357b.pdf)
 
-## Software Libraries
+## Software Development
 
 - [T-Embed GitHub Repository](https://github.com/Xinyuan-LilyGO/T-Embed)
 

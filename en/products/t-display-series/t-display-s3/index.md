@@ -5,6 +5,7 @@ tags: ESP32-S3R8, WIFI, BLE, LCD
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-display-s3" />
+<SkuBadge sku="H569" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-display-series/t-display-s3/index/image/t-display-s3-1.jpg', alt: 'T-Display-S3 front view' },
@@ -18,7 +19,10 @@ T-Display-S3 is a development board whose main control chip is ESP32-S3. It is e
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -73,6 +77,12 @@ Install Arduino IDE
 
 8. Click `upload` , Wait for compilation and writing to complete
 
+### Development Platforms
+
+1. [Arduino IDE](https://www.arduino.cc/en/software)
+2. [PlatformIO](https://platformio.org/)
+3. [MicroPython](https://micropython.org/)
+
 ###  ESP-IDF
 
 * `T-Display-S3` esp-idf version example, please jump to this [LilyGo-Display-IDF](https://github.com/Xinyuan-LilyGO/LilyGo-Display-IDF)
@@ -82,15 +92,14 @@ Install Arduino IDE
 * [russhughes/st7789s3_mpy](https://github.com/russhughes/st7789s3_mpy)
 * [Micropython](https://github.com/Xinyuan-LilyGO/lilygo-micropython)
 
-### Development Platforms
 
-1. [Arduino IDE](https://www.arduino.cc/en/software)
-2. [PlatformIO](https://platformio.org/)
-3. [MicroPython](https://micropython.org/)
+## Related Videos
 
-## Video
-
-* [T-Display-S3 Arduino IDE Record](https://www.youtube.com/watch?v=PgtxisFvMcc)
+- [T-Display-S3 Arduino IDE Record](https://www.youtube.com/watch?v=PgtxisFvMcc)
+- [How to quickly get started with T-Display S3](https://www.youtube.com/watch?v=bbcZ23tlHmA)
+- [T-Display-S3 demo with the 1.9-inch ST7789 display](https://www.youtube.com/watch?v=2hlW0LzaUwY)
+- [T-Display-S3 factory firmware demo](https://www.youtube.com/watch?v=8uFAKa5bIyg)
+- [How to install the T-Display-S3 enclosure](https://www.youtube.com/watch?v=wC3h8hyogwg)
 
 ## Key Features
 
@@ -98,10 +107,10 @@ Install Arduino IDE
 - Wi-Fi 802.11, BLE 5 + BT mesh
 - 1.9" diagonal, Full-color TFT Display
 - 170(H)RGB x320(V) 8-Bit Parallel Interface
-- STEMMA QT / Qwiic 
+- STEMMA QT / Qwiic
 - JST-GH 1.25mm 2PIN
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -110,8 +119,8 @@ Install Arduino IDE
 | Programming Platform |	Arduino-ide、 Micropython |
 | Flash	| 16MB |
 | PSRAM	| 8MB |
-| Bat voltage detection |	IO04 |
-| Onboard functions	| Boot + Reset + IO14 Button |
+| Bat voltage detection |	GPIO4 |
+| Onboard functions	| Boot + Reset + GPIO14 Button |
 | LCD |	1.9" diagonal, Full-color TFT Display |
 | Drive Chip	| ST7789V |
 | Resolution |	170(H)RGB x320(V) 8-Bit Parallel Interface |
@@ -119,49 +128,84 @@ Install Arduino IDE
 | Support	| STEMMA QT / Qwiic JST-SH 1.0mm 4-PIN |
 |Connector |	JST-GH 1.25mm 2PIN |
 
-## Pin Diagram
-
+## Pinout
 <img src="/products/t-display-series/t-display-s3/index/image/t-display-s3-pin.jpg" alt="T-Display-S3 pin diagram" width=100%>
 
-### Display
+
+
+
+### Pin Mapping
+
+
+#### Display
+
 
 | ST7789V  | BL     | Power EN | RST    | CS     | DC     | WR     | RD     | D0     | D1     | D2     | D3     | D4     | D5     | D6     | D7     |
 | :------: | :----: | :------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
 | ESP32-S3 | GPIO38 | GPIO15   | GPIO5  | GPIO6  | GPIO7  | GPIO8  | GPIO9  | GPIO39 | GPIO40 | GPIO41 | GPIO42 | GPIO45 | GPIO46 | GPIO47 | GPIO48 |
 
-### Button
+#### Button
 
 | Button   | BOOT  | User   |
 | :------: | :---: | :----: |
 | ESP32-S3 | GPIO0 | GPIO14 |
 
-### Battery
+#### Battery
 
 | Battery  | ADC   |
 | :------: | :---: |
 | ESP32-S3 | GPIO4 |
 
-### I2C (QWIIC / STEMMA QT)
+#### I2C (QWIIC / STEMMA QT)
 
 | I2C      | SDA    | SCL    |
 | :------: | :----: | :----: |
 | ESP32-S3 | GPIO18 | GPIO17 |
 
-### UART
+#### UART
 
 | UART     | TX     | RX     |
 | :------: | :----: | :----: |
 | ESP32-S3 | GPIO43 | GPIO44 |
 
-## Dimension Diagram
+## Dimensions
 
 * [DWG File](https://github.com/Xinyuan-LilyGO/T-Display-S3/blob/main/dimensions/PCB.dwg)
 
+## Package Contents
+
+- **Standard configuration**
+  - 1 × T-Display-S3
+  - 2 × PH2.54 pins (1 × 12P)
+  - 1 × JST 1.25 mm 2P cable
+- **Reduced configuration**
+  - 1 × T-Display-S3
+  - 1 × JST 1.25 mm 2P cable
+- **Touch configuration**
+  - 1 × T-Display-S3 Touch Version
+  - 2 × PH2.54 pins (1 × 12P)
+  - 1 × JST 1.25 mm 2P cable
+- **MIDI configuration**
+  - 1 × T-Display-S3 MIDI
+  - 1 × PH2.54 mm pin header (1 × 16P)
+  - 2 × PH2.54 mm pin headers (1 × 12P)
+  - 3 × 2.54 mm pin headers (1 × 3P)
+  - 1 × USB Type-C to USB Type-C cable
+
+
+![Packaging contents image 1](/products/t-display-series/t-display-s3/index/image/package-contents-1.jpg)
+
+![Packaging contents image 2](/products/t-display-series/t-display-s3/index/image/package-contents-2.jpg)
+
+![Packaging contents image 3](/products/t-display-series/t-display-s3/index/image/package-contents-3.jpg)
+
+![Packaging contents image 4](/products/t-display-series/t-display-s3/index/image/package-contents-4.jpg)
+
 ## Schematic
 
-* [T-Display-S3 Schematic](https://github.com/Xinyuan-LilyGO/T-Display-S3/blob/main/schematic/T_Display_S3.pdf)
+* [T-Display-S3 Schematic](/products/t-display-series/t-display-s3/index/hardware/T_Display_S3.pdf)
 
-## Datasheet
+## Datasheets
 
 * [ESP32-S3 Datasheet](/datasheet/esp32-s3_datasheet_en.pdf)
 
@@ -180,61 +224,46 @@ Install Arduino IDE
 
 ## FAQ
 
-1. **The screen does not light up when using battery?**
-   * When T-Display-S3 is powered by battery, GPIO15 must be set to HIGH to turn on the backlight.
-   * Please add the following two lines at the beginning of the setup
-   ```C++
-   void setup(){
-      //Turn on display power
-      pinMode(15, OUTPUT);
-      digitalWrite(15, HIGH);
-   }
-   
-   ```
-2.  **The program can be written normally, but there is still no display after writing**
-   * If you are using **TFT_eSPI**, then you can try running `Arduino_GFXDemo` first. If nothing is displayed after writing, you can determine that there is a problem with the hardware.
-   * If `Arduino_GFXDemo` is written normally, but **TFT_eSPI** is not displayed, then it can be judged that `User_Setup_Select` has been overwritten, then please read the third article of **FAQ** to reconfigure **TFT_eSPI**.
-3. **How to update **TFT_eSPI**, or confirm whether the **TFT_eSPI** pin configuration is correct?**
-   * Search for **TFT_eSPI** in the ArduinoIDE library manager and click Update.
-   * Enter the default library manager installation location and open the **TFT_eSPI** folder. The default installation location is: (e.g. C:\Users\YourName\Documents\Arduino\libraries)
-   * Open User_Setup_Select.h, comment out #include <User_Setup.h> which is enabled by default, or delete it.
-   * Search **Setup206_LilyGo_T_Display_S3**, find it, cancel the previous comment, then save it, and finally close it, so that TFT_eSPI uses the pin definition of T-Display-S3 by default.
-   ```c++
-   #include <User_Setups/Setup206_LilyGo_T_Display_S3.h>     // For the LilyGo T-Display S3 based ESP32S3 with ST7789 170 x 320 TFT
-   ```
-4. **Can't upload any sketch，Please enter the upload mode manually.**
-   * Connect the board via the USB cable
-   * Press and hold the **BOOT** button , While still pressing the **BOOT** button
-   * Press **RST** button
-   * Release the **RST** button
-   * Release the **BOOT** button (If there is no **BOOT** button, disconnect IO0 from GND.)
-   * Upload sketch
-   * Press the **RST** button to exit download mode
+* **Q. Why does the screen stay off when the board runs from the battery?**<br>
+  A. Set GPIO15 HIGH to enable the backlight. Add this at the start of `setup`:
+  ```cpp
+  void setup(){
+    // Turn on display power
+    pinMode(15, OUTPUT);
+    digitalWrite(15, HIGH);
+  }
+  ```
 
-5. **If you use external power supply instead of USB-C, please turn off the CDC option. This is because the board will wait for USB access when it starts.**
+* **Q. The program flashes successfully, but the screen stays blank. What should I check?**<br>
+  A. If using **TFT_eSPI**, run `Arduino_GFXDemo` first. If the example works but **TFT_eSPI** does not, `User_Setup_Select` may have been overwritten. Reconfigure it as described below.
 
-   * For Arduino IDE users, it can be turned off in the options , Please note that turning off USB CDC will turn off Serial redirection to USBC. At this time, you will not see any Serial message output when opening the port from USB-C, but output from GPIO43 and GPIO44.
+* **Q. How do I update **TFT_eSPI** or verify its pin configuration?**<br>
+  A. Search for **TFT_eSPI** in the Arduino IDE library manager and update it. Open `User_Setup_Select.h` in the default `TFT_eSPI` library folder, disable the default `#include <User_Setup.h>`, and enable `Setup206_LilyGo_T_Display_S3` so TFT_eSPI uses the T-Display-S3 pin definition.
+  ```cpp
+  #include <User_Setups/Setup206_LilyGo_T_Display_S3.h> // For the LilyGo T-Display S3 based ESP32S3 with ST7789 170 x 320 TFT
+  ```
 
-   ```c
-   Tools -> USB CDC On Boot -> Disable
-   ```
+* **Q. How do I enter upload mode when flashing is not possible?**<br>
+  A. Connect USB, hold **BOOT**, press and release **RST**, release **BOOT**, and upload. Press **RST** afterward to exit download mode. If there is no **BOOT** button, disconnect GPIO0 from GND.
 
-   * For platformio users, you can add the following compilation flags in the ini file
+* **Q. What should I configure when using an external power supply instead of USB-C?**<br>
+  A. Set `USB CDC On Boot` to **Disable** in Arduino IDE. USB-C will then stop redirecting serial messages, which are output through GPIO43 and GPIO44. In PlatformIO, add:
+  ```ini
+  build_flags =
+      ; -DARDUINO_USB_CDC_ON_BOOT=1
+      -UARDUINO_USB_CDC_ON_BOOT
+  ```
 
-   ```c
-   build_flags =
-       ; Enable -DARDUINO_USB_CDC_ON_BOOT will start printing and wait for terminal access during startup
-       ; -DARDUINO_USB_CDC_ON_BOOT=1
+* **Q. How can I verify the hardware if the previous steps fail?**<br>
+  A. Flash the [factory firmware](https://github.com/Xinyuan-LILYGO/T-Display-S3/blob/main/firmware/README.MD) for a quick check.
 
-       ; Enable -UARDUINO_USB_CDC_ON_BOOT will turn off printing and will not block when using the battery
-       -UARDUINO_USB_CDC_ON_BOOT
-   ```
+* **Q. Can I power the board through the external 5V pin?**<br>
+  A. See [issue 205](https://github.com/Xinyuan-LILYGO/T-Display-S3/issues/205).
 
-6. **If all the above are invalid, please flash the factory firmware for quick verification, please check [here](https://github.com/Xinyuan-LilyGO/T-Display-S3/blob/main/firmware/README.MD)**
-7. **Can I use an external 5V pin for power? Please see here [issues/205](https://github.com/Xinyuan-LilyGO/T-Display-S3/issues/205)**
-8. The default charging current is set at 500mA per hour. If you need to adjust the charging current, please see this [issue](https://github.com/Xinyuan-LilyGO/T-Display-S3/issues/230)
+* **Q. What is the default charging current?**<br>
+  A. It is set to 500 mA per hour. See [issue 230](https://github.com/Xinyuan-LILYGO/T-Display-S3/issues/230) if you need to adjust it.
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |

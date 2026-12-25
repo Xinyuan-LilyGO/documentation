@@ -5,6 +5,7 @@ tags: ESP32, Relay, Wi-Fi, Bluetooth, IoT, Smart Home
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-relay" />
+<SkuBadge sku="H516" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-relay-series/t-relay/index/image/t-relay-1.jpg', alt: 'T-Relay 正面图' },
@@ -19,11 +20,18 @@ LILYGO T-Relay 是一款基于 **ESP32-WROVER-E** 的继电器控制开发板（
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :-----: | :----------------: | :-----: | :---------: |
 | [LilyGo-T-Relay](https://github.com/Xinyuan-LilyGO/LilyGo-T-Relay) | ✓ | | 继电器控制、ESPHome、Tasmota 示例 |
+
+### PlatformIO
+
+<!-- 待核对：请补充 PlatformIO 配置，或标记为不适用。 -->
 
 ### Arduino
 
@@ -33,6 +41,15 @@ LILYGO T-Relay 是一款基于 **ESP32-WROVER-E** 的继电器控制开发板（
 4. 点击 **上传**
 
 > **注意：** 该板需使用 LilyGO T-U2T 或其他 CP210x/CH340 USB 转串口适配器进行烧录。
+
+### 开发平台
+
+<!-- 待核对：请补充支持的开发平台，或标记为不适用。 -->
+
+
+## 相关视频
+
+<!-- 待核对：请补充权威产品信息。 -->
 
 ## 主要特性
 
@@ -59,26 +76,44 @@ LILYGO T-Relay 是一款基于 **ESP32-WROVER-E** 的继电器控制开发板（
 ![T-Relay 规格参数](/products/t-relay-series/t-relay/index/image/t-relay-info.jpg)
 
 ## 引脚图
-
 ![T-Relay 引脚图](/products/t-relay-series/t-relay/index/image/t-relay-pinout.jpg)
 
-### 继电器输出
-| :---: | :--: |
-| K1 | GPIO21 |
-| K2 | GPIO19 |
-| K3 | GPIO18 |
-| K4 | GPIO5 |
+### 引脚映射
+
+#### 继电器输出
+
+
+| 继电器 | K1 | K2 | K3 | K4 |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32 | GPIO21 | GPIO19 | GPIO18 | GPIO5 |
+
+<!-- 待核对：请说明共享总线、电源使能和预留引脚。 -->
+
+## 尺寸图
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
 
 ## 原理图
 
-- [LilyGo-T-Relay 硬件文件](https://github.com/Xinyuan-LilyGO/LilyGo-T-Relay/tree/main/Schematic)
+- [T-Relay 四路 ESP32 原理图](/products/t-relay-series/t-relay/index/hardware/T_Relay4_ESP32.pdf)
+
+## 数据手册
+
+<!-- 待核对：请补充权威产品信息。 -->
 
 ## 软件开发
 
 - [LilyGo-T-Relay GitHub 仓库](https://github.com/Xinyuan-LilyGO/LilyGo-T-Relay)
 - [T-Relay Tasmota 模板](https://templates.blakadder.com/lilygo_T-Relay.html)
 
-## 版本历史
+## 常见问题
+
+## 版本迭代
 
 | 版本 | 日期 | 说明 |
 | --- | --- | --- |

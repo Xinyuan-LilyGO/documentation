@@ -5,6 +5,7 @@ tags: ESP32-S3R8, WIFI, BLE, LCD
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-display-s3" />
+<SkuBadge sku="H569" />
 
 
 
@@ -15,16 +16,32 @@ tags: ESP32-S3R8, WIFI, BLE, LCD
 ]" />
 
 
-##  概述
+## 概述
 T-Display-S3 是一款主控芯片为 ESP32-S3 的开发板。它配备了一块 1.9 英寸的 LCD 彩色屏幕和两个可编程按钮。通信采用 I8080 接口，保留了与 T-Display 相同的布局设计。你可以直接使用 ESP32S3 进行 USB 通信或编程。
 
 
-##  快速开始
+## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
+
 | 示例名称 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :---: | :---: | :---: | :---: |
 | [T-Display-S3](https://github.com/Xinyuan-LilyGO/T-Display-S3) | ✓ | ✓ | 包含 BLE, WIFI, SPIFFS, FFat 示例 |
+
+### PlatformIO
+
+<!-- 待核对：请补充 PlatformIO 配置，或标记为不适用。 -->
+
+### Arduino
+
+<!-- 待核对：请补充 Arduino 配置，或标记为不适用。 -->
+
+### 开发平台
+
+<!-- 待核对：请补充支持的开发平台，或标记为不适用。 -->
 
 ### PlatformIO 配置步骤
 1.  安装 Visual Studio Code 和 Python。
@@ -87,12 +104,15 @@ T-Display-S3 是一款主控芯片为 ESP32-S3 的开发板。它配备了一块
 2.  [PlatformIO](https://platformio.org/)
 3.  [MicroPython](https://micropython.org/)
 
+## 相关视频
 
-##  视频教程
-*   [T-Display-S3 Arduino IDE 演示记录](https://www.youtube.com/watch?v=PgtxisFvMcc)
+- [T-Display-S3 Arduino IDE 演示记录](https://www.youtube.com/watch?v=PgtxisFvMcc)
+- [T-Display S3 快速上手](https://www.youtube.com/watch?v=bbcZ23tlHmA)
+- [T-Display-S3 的 1.9 英寸 ST7789 显示屏演示](https://www.youtube.com/watch?v=2hlW0LzaUwY)
+- [T-Display-S3 出厂程序演示](https://www.youtube.com/watch?v=8uFAKa5bIyg)
+- [安装 T-Display-S3 外壳](https://www.youtube.com/watch?v=wC3h8hyogwg)
 
-
-## 关键特性
+## 主要特性
 *   **主控芯片**：ESP32-S3R8 双核 LX7 微处理器
 *   **无线连接**：Wi-Fi 802.11, BLE 5 + BT mesh
 *   **显示屏**：1.9 英寸对角线，全彩 TFT 显示屏
@@ -108,8 +128,8 @@ T-Display-S3 是一款主控芯片为 ESP32-S3 的开发板。它配备了一块
 | **编程平台** | Arduino-ide, Micropython |
 | **Flash** | 16MB |
 | **PSRAM** | 8MB |
-| **电池电压检测** | IO04 |
-| **板载功能** | Boot + Reset + IO14 按钮 |
+| **电池电压检测** | GPIO4 |
+| **板载功能** | Boot + Reset + GPIO14 按钮 |
 | **LCD** | 1.9" 对角线，全彩 TFT 显示屏 |
 | **驱动芯片** | ST7789V |
 | **分辨率** | 170(H)RGB x320(V) 8位并行接口 |
@@ -118,50 +138,88 @@ T-Display-S3 是一款主控芯片为 ESP32-S3 的开发板。它配备了一块
 | **连接器** | JST-GH 1.25mm 2PIN |
 
 ## 引脚图
-
 <img src="/products/t-display-series/t-display-s3/index/image/t-display-s3-pin.jpg" alt="T-Display-S3 pin diagram" width=100%>
 
-### Display
+
+
+
+### 引脚映射
+
+
+#### Display
+
 
 | ST7789V  | BL     | Power EN | RST    | CS     | DC     | WR     | RD     | D0     | D1     | D2     | D3     | D4     | D5     | D6     | D7     |
 | :------: | :----: | :------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
 | ESP32-S3 | GPIO38 | GPIO15   | GPIO5  | GPIO6  | GPIO7  | GPIO8  | GPIO9  | GPIO39 | GPIO40 | GPIO41 | GPIO42 | GPIO45 | GPIO46 | GPIO47 | GPIO48 |
 
-### Button
+#### Button
 
 | Button   | BOOT  | User   |
 | :------: | :---: | :----: |
 | ESP32-S3 | GPIO0 | GPIO14 |
 
-### Battery
+#### Battery
 
 | Battery  | ADC   |
 | :------: | :---: |
 | ESP32-S3 | GPIO4 |
 
-### I2C (QWIIC / STEMMA QT)
+#### I2C (QWIIC / STEMMA QT)
 
 | I2C      | SDA    | SCL    |
 | :------: | :----: | :----: |
 | ESP32-S3 | GPIO18 | GPIO17 |
 
-### UART
+#### UART
 
 | UART     | TX     | RX     |
 | :------: | :----: | :----: |
 | ESP32-S3 | GPIO43 | GPIO44 |
 
+
+<!-- 待核对：请说明共享总线、电源使能和预留引脚。 -->
 ## 尺寸图
 *   [DWG 文件下载](https://github.com/Xinyuan-LilyGO/T-Display-S3/blob/main/dimensions/PCB.dwg)
 
-##  原理图
-*   [T-Display-S3 原理图 (PDF)](https://github.com/Xinyuan-LilyGO/T-Display-S3/blob/main/schematic/T_Display_S3.pdf)
+## 包装清单
 
-##  数据手册
+- **标准配置**
+  - 1 × T-Display-S3
+  - 2 × PH2.54 排针（1 × 12P）
+  - 1 × JST 1.25 mm 2P 连接线
+- **精简配置**
+  - 1 × T-Display-S3
+  - 1 × JST 1.25 mm 2P 连接线
+- **触摸屏配置**
+  - 1 × T-Display-S3 Touch Version
+  - 2 × PH2.54 排针（1 × 12P）
+  - 1 × JST 1.25 mm 2P 连接线
+- **MIDI 配置**
+  - 1 × T-Display-S3 MIDI
+  - 1 × PH2.54 mm 排针（1 × 16P）
+  - 2 × PH2.54 mm 排针（1 × 12P）
+  - 3 × 2.54 mm 排针（1 × 3P）
+  - 1 × USB Type-C 转 USB Type-C 数据线
+
+
+![包装清单图片 1](/products/t-display-series/t-display-s3/index/image/package-contents-1.jpg)
+
+![包装清单图片 2](/products/t-display-series/t-display-s3/index/image/package-contents-2.jpg)
+
+![包装清单图片 3](/products/t-display-series/t-display-s3/index/image/package-contents-3.jpg)
+
+![包装清单图片 4](/products/t-display-series/t-display-s3/index/image/package-contents-4.jpg)
+
+## 原理图
+
+*   [T-Display-S3 原理图 (PDF)](/products/t-display-series/t-display-s3/index/hardware/T_Display_S3.pdf)
+
+## 数据手册
 *   [ESP32-S3 数据手册](/datasheet/esp32-s3_datasheet_en.pdf)
 
 
-##  软件开发
+## 软件开发
 *   **GitHub 仓库**：[T-Display-S3 GitHub Repository](https://github.com/Xinyuan-LilyGO/T-Display-S3/tree/main)
 
 ### 依赖库
@@ -174,62 +232,50 @@ T-Display-S3 是一款主控芯片为 ESP32-S3 的开发板。它配备了一块
 
 ---
 
-## 常见问题 (FAQ)
+## 常见问题
 
-**1. 使用电池供电时屏幕不亮？**
-*   当 T-Display-S3 使用电池供电时，必须将 GPIO15 设置为 HIGH 以打开背光。
-*   请在 `setup` 函数的开头添加以下两行代码：
-    ```cpp
-    void setup(){
-      // 开启显示电源
-      pinMode(15, OUTPUT);
-      digitalWrite(15, HIGH);
-    }
-    ```
+* **Q. 使用电池供电时屏幕不亮怎么办？**<br>
+  A. 当 T-Display-S3 使用电池供电时，必须将 GPIO15 设置为 HIGH 以打开背光。在 `setup` 函数开头添加：
+  ```cpp
+  void setup(){
+    // 开启显示电源
+    pinMode(15, OUTPUT);
+    digitalWrite(15, HIGH);
+  }
+  ```
 
-**2. 程序可以正常烧录，但烧录后仍然无显示？**
-*   如果你使用的是 **TFT_eSPI**，请尝试先运行 `Arduino_GFXDemo`。如果烧录后仍无显示，可判定为硬件问题。
-*   如果 `Arduino_GFXDemo` 烧录正常，但 **TFT_eSPI** 无显示，则可能是 `User_Setup_Select` 被覆盖。请阅读 FAQ 第 3 条以重新配置 **TFT_eSPI**。
+* **Q. 程序可以正常烧录，但烧录后仍然无显示怎么办？**<br>
+  A. 如果使用 **TFT_eSPI**，先运行 `Arduino_GFXDemo`。如果示例正常而 **TFT_eSPI** 无显示，可能是 `User_Setup_Select` 被覆盖，请按下一问重新配置 **TFT_eSPI**。
 
-**3. 如何更新 **TFT_eSPI**，或确认 **TFT_eSPI** 的引脚配置是否正确？**
-*   在 Arduino IDE 库管理器中搜索 **TFT_eSPI** 并点击更新。
-*   进入默认库管理器安装位置并打开 **TFT_eSPI** 文件夹（默认路径例如：`C:\Users\YourName\Documents\Arduino\libraries`）。
-*   打开 `User_Setup_Select.h`，注释掉默认启用的 `#include <User_Setup.h>` 或将其删除。
-*   搜索 **Setup206_LilyGo_T_Display_S3**，找到后取消注释，保存并关闭。这样 TFT_eSPI 就会默认使用 T-Display-S3 的引脚定义。
-    ```cpp
-    #include <User_Setups/Setup206_LilyGo_T_Display_S3.h> // For the LilyGo T-Display S3 based ESP32S3 with ST7789 170 x 320 TFT
-    ```
+* **Q. 如何更新 **TFT_eSPI** 或确认引脚配置？**<br>
+  A. 在 Arduino IDE 库管理器中搜索并更新 **TFT_eSPI**。打开默认库目录中的 `TFT_eSPI` 文件夹和 `User_Setup_Select.h`，停用默认的 `#include <User_Setup.h>`，启用 `Setup206_LilyGo_T_Display_S3`。这样 TFT_eSPI 会使用 T-Display-S3 的引脚定义。
+  ```cpp
+  #include <User_Setups/Setup206_LilyGo_T_Display_S3.h> // For the LilyGo T-Display S3 based ESP32S3 with ST7789 170 x 320 TFT
+  ```
 
-**4. 无法上传任何程序，提示“请手动进入上传模式”。**
-*   通过 USB 线连接开发板。
-*   按住 **BOOT** 按钮，同时按下 **RST** 按钮。
-*   松开 **RST** 按钮。
-*   松开 **BOOT** 按钮（如果没有 **BOOT** 按钮，请断开 IO0 与 GND 的连接）。
-*   上传程序。
-*   按下 **RST** 按钮退出下载模式。
+* **Q. 无法上传程序并提示手动进入上传模式怎么办？**<br>
+  A. 通过 USB 连接开发板，按住 **BOOT**，按下并释放 **RST**，再释放 **BOOT**，然后上传程序。完成后按 **RST** 退出下载模式。没有 **BOOT** 按钮时，断开 GPIO0 与 GND 的连接。
 
-**5. 如果使用外部电源而非 USB-C 供电，请关闭 CDC 选项。**
-*   **Arduino IDE 用户**：在工具选项中，`USB CDC On Boot` 设置为 `Disable`。注意：关闭 USB CDC 将关闭串口重定向，此时通过 USB-C 打开端口将看不到任何串口消息输出，而是从 GPIO43 和 GPIO44 输出。
-*   **PlatformIO 用户**：在 ini 文件中添加以下编译标志：
-    ```ini
-    build_flags = 
-      ; 启用 -DARDUINO_USB_CDC_ON_BOOT 会在启动时开始打印并等待终端访问
-      ; -DARDUINO_USB_CDC_ON_BOOT=1 
-      ; 启用 -UARDUINO_USB_CDC_ON_BOOT 将关闭打印且在使用电池时不会阻塞
-      -UARDUINO_USB_CDC_ON_BOOT
-    ```
+* **Q. 使用外部电源而不是 USB-C 时需要设置什么？**<br>
+  A. Arduino IDE 中将 `USB CDC On Boot` 设为 **Disable**。关闭 USB CDC 后，USB-C 不再重定向串口消息，串口会从 GPIO43 和 GPIO44 输出。PlatformIO 可在 `ini` 文件中添加：
+  ```ini
+  build_flags =
+    ; -DARDUINO_USB_CDC_ON_BOOT=1
+    -UARDUINO_USB_CDC_ON_BOOT
+  ```
 
-**6. 如果以上方法均无效，请烧录出厂固件进行快速验证。**
-*   请查看 [这里](https://github.com/Xinyuan-LilyGO/T-Display-S3/blob/main/firmware/README.MD)
+* **Q. 以上方法都无效时如何快速验证硬件？**<br>
+  A. 请烧录[出厂固件](https://github.com/Xinyuan-LilyGO/T-Display-S3/blob/main/firmware/README.MD)进行验证。
 
-**7. 我可以使用外部 5V 引脚供电吗？**
-*   请参阅 [issues/205](https://github.com/Xinyuan-LilyGO/T-Display-S3/issues/205)
+* **Q. 可以使用外部 5V 引脚供电吗？**<br>
+  A. 请参阅 [issues/205](https://github.com/Xinyuan-LilyGO/T-Display-S3/issues/205)。
 
-**8. 默认充电电流设置为每小时 500mA。**
-*   如果需要调整充电电流，请参阅此 [issue](https://github.com/Xinyuan-LilyGO/T-Display-S3/issues/230)
+* **Q. 默认充电电流是多少？**<br>
+  A. 默认充电电流设置为每小时 500 mA。如需调整，请参阅 [issue 230](https://github.com/Xinyuan-LilyGO/T-Display-S3/issues/230)。
 
----
+## 版本迭代
 
-###  版本历史
-| 版本 | 发布日期 | 更新描述 |
-| :--- | :--- | :--- |
+<!-- 待核对：请补充权威产品信息。 -->
+| 版本 | 发布日期 | 更新说明 |
+| :--: | :------: | :------: |
+| — | — | 待补充，等待权威资料核对。 |

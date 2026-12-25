@@ -4,7 +4,9 @@ show_source: false
 tags: CAN FD, ESP32-S3, MCP2518
 ---
 
-# {{ $frontmatter.title }} <ShopLink href="" />
+# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-2can?variant=52597538259125" />
+
+<SkuBadge sku="H784-A" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/industrial-series/t-2can-fd/index/image/t-2can-fd-1.jpg', alt: 'T-2Can-Fd 正面' },
@@ -22,7 +24,10 @@ T-2Can-Fd 是一款基于 ESP32-S3 的双 CAN 总线开发板。提供两路独�
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | 说明 |
 | :--: | :----------------: | :--: |
@@ -38,6 +43,14 @@ T-2Can-Fd 是一款基于 ESP32-S3 的双 CAN 总线开发板。提供两路独�
 5. 打开 `platformio.ini`，在 `[platformio]` 目录下取消注释需要烧录的示例（`default_envs = xxx`，选择 T-2Can-Fd 对应配置）
 6. 点击左下角 **✓** 编译
 7. 连接开发板，点击 **→** 上传
+
+### Arduino
+
+<!-- 待核对：请补充 Arduino 配置，或标记为不适用。 -->
+
+### 开发平台
+
+<!-- 待核对：请补充支持的开发平台，或标记为不适用。 -->
 
 ### Arduino IDE
 
@@ -105,29 +118,49 @@ T-2Can-Fd 是一款基于 ESP32-S3 的双 CAN 总线开发板。提供两路独�
 
 ## 引脚图
 
-引脚定义请参考配置文件：  
-[pin_config.h](https://github.com/Xinyuan-LilyGO/T-2Can/blob/main/libraries/private_library/pin_config.h)
+<img src="/products/industrial-series/t-2can-fd/index/image/t-2can-fd-pin.jpg" alt="T-2Can-FD 引脚图" width=100% />
 
-> 具体 GPIO 映射与 SPI 片选、中断引脚等详见上述头文件。
+### 引脚映射
 
-### 主要接口说明
+#### QWIIC (UART)
 
-| 接口 | 说明 |
-| :--: | :--: |
-| CAN1 | MCP2518FD CAN-FD 控制器，SPI 片选 CS1 |
-| CAN2 | ESP32-S3 内置 TWAI 控制器 |
-| USB | 默认作为 UART0 调试输出 |
-| Uart 接口 | 外部 UART0（需配置 CDC 禁用） |
-| BOOT-0 | 下载模式按键 |
-| RST | 复位按键 |
+| QWIIC    | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+#### QWIIC (I2C)
+
+| QWIIC    | SDA   | SCL   |
+| :------: | :---: | :---: |
+| ESP32-S3 | GPIO1 | GPIO2 |
+
+#### CAN FD 控制器（SPI）
+
+| MCP2518FD | CS     | SCLK   | MOSI   | MISO   | INT   | INT0  | INT1  |
+| :-------: | :----: | :----: | :----: | :----: | :---: | :---: | :---: |
+| ESP32-S3  | GPIO10 | GPIO12 | GPIO11 | GPIO13 | GPIO8 | GPIO9 | GPIO3 |
+
+图中 GPIO9 的 RST 标注适用于 MCP2515。安装 MCP2518FD 时，`pin_config.h` 将 GPIO9 定义为 **INT0**。
+
+#### 按键
+
+| Button   | BOOT  |
+| :------: | :---: |
+| ESP32-S3 | GPIO0 |
 
 ## 尺寸图
 
-<img src="/products/industrial-series/t-2can-fd/index/image/t-2can-fd-3.jpg" alt="T-2Can-Fd 尺寸图" width="100%" />
+<img src="/products/industrial-series/t-2can-fd/index/image/t-2can-fd-3.jpg" alt="T-2Can-Fd 尺寸图" width=100% />
+
+## 包装清单
+- 1 × T-2CAN-FD
+- 1 × 天线
+
+![包装清单图片 2](/products/industrial-series/t-2can-fd/index/image/package-contents-2.jpg)
 
 ## 原理图
 
-- [T-2Can-Fd V1.0 原理图 PDF](https://github.com/Xinyuan-LilyGO/T-2Can/blob/main/project/T-2Can-Fd_V1.0.pdf)
+- [T-2Can-Fd V1.0 原理图 PDF](/products/industrial-series/t-2can-fd/index/hardware/T-2Can-Fd_V1.0.pdf)
 
 ## 数据手册
 
@@ -141,22 +174,22 @@ T-2Can-Fd 是一款基于 ESP32-S3 的双 CAN 总线开发板。提供两路独�
 
 ## 常见问题
 
-**Q：看了以上教程还是不会搭建编程环境怎么办？**  
-A：可参考 [LilyGo-Document](https://github.com/Xinyuan-LilyGO/LilyGo-Document) 获取更详细的入门指导。
+**Q.看了以上教程还是不会搭建编程环境怎么办？**<br>
+A.可参考 [LilyGo-Document](https://github.com/Xinyuan-LilyGO/LilyGo-Document) 获取更详细的入门指导。
 
-**Q：打开 Arduino IDE 时提醒是否升级库文件，应该升级吗？**  
-A：选择不升级。不同版本的库可能不兼容，建议使用项目自带的库版本。
+**Q.打开 Arduino IDE 时提醒是否升级库文件，应该升级吗？**<br>
+A.选择不升级。不同版本的库可能不兼容，建议使用项目自带的库版本。
 
-**Q：为什么板上的 Uart 接口没有串口数据输出？**  
-A：项目默认将 USB 作为 UART0 输出。若要使用外部 Uart 接口：
+**Q.为什么板上的 Uart 接口没有串口数据输出？**<br>
+A.项目默认将 USB 作为 UART0 输出。若要使用外部 Uart 接口：
 - PlatformIO 用户：修改 `platformio.ini`，将 `build_flags = -DARDUINO_USB_CDC_ON_BOOT=true` 改为 `false`。
 - Arduino 用户：工具菜单中将 USB CDC On Boot 设为 **Disabled**。
 
-**Q：为什么板子一直烧录失败？**  
-A：请按住 **BOOT-0** 按键同时重新下载程序。
+**Q.为什么板子一直烧录失败？**<br>
+A.请按住 **BOOT-0** 按键同时重新下载程序。
 
-**Q：T-2Can-Fd 与 T-2Can 程序是否兼容？**  
-A：不兼容。T-2Can-Fd 的 CAN 总线 1 使用 MCP2518FD 库，CAN 总线 2 使用 ESP32-S3 内置 TWAI，需使用对应的示例程序。
+**Q.T-2Can-Fd 与 T-2Can 程序是否兼容？**<br>
+A.不兼容。T-2Can-Fd 的 CAN 总线 1 使用 MCP2518FD 库，CAN 总线 2 使用 ESP32-S3 内置 TWAI，需使用对应的示例程序。
 
 ## 版本迭代
 

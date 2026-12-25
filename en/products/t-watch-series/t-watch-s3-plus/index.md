@@ -5,6 +5,12 @@ tags: T-Watch, ESP32-S3, Smart Watch, GPS, LoRa
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-watch-s3-plus" />
+<SkuBadge sku="K254-02" />
+<SkuBadge sku="K254-01" />
+<SkuBadge sku="K254" />
+<SkuBadge sku="K254-04" />
+<SkuBadge sku="K254-03" />
+<SkuBadge sku="DEK254-01" />
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-watch-series/t-watch-s3-plus/index/image/t-watch-s3-plus1.jpg', alt: 'T-Watch S3 Plus front view' },
   { src: '/products/t-watch-series/t-watch-s3-plus/index/image/t-watch-s3-plus2.jpg', alt: 'T-Watch S3 Plus physical image' },
@@ -17,7 +23,10 @@ T-Watch S3 Plus is an enhanced version of T-Watch S3, adding GPS functionality t
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -69,7 +78,10 @@ T-Watch S3 Plus is an enhanced version of T-Watch S3, adding GPS functionality t
 3. [ESP-IDF](https://www.espressif.com/en/products/sdks/esp-idf)
 4. [MicroPython](https://micropython.org/)
 
-## Video
+
+## Related Videos
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Key Features
 
@@ -78,7 +90,7 @@ T-Watch S3 Plus is an enhanced version of T-Watch S3, adding GPS functionality t
 - SX1262/SX1280 LoRa, MIA-M10Q or LS550G GNSS, BMA423 accelerometer, DRV2605 haptic
 - MAX98357A audio + PDM mic, PCF8563 RTC, AXP2101 PMU, 940 mAh, 51.5 × 42 × 20 mm
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -104,61 +116,113 @@ T-Watch S3 Plus is an enhanced version of T-Watch S3, adding GPS functionality t
 | Buttons | POWER (hold 2 s on / 6 s off) + BOOT (built-in) |
 | Dimensions | 51.5 × 42 × 20 mm (without strap) |
 
-## Electrical Parameters
 
-| Feature | Details |
-| :-- | :-- |
-| Micro-USB Input Voltage | 3.9 V - 6 V |
-| Charge Current | 0 - 1024 mA (programmable) |
-| Battery Voltage | 3.7 V |
-| Battery Capacity | 940 mAh |
-
-> Prefer a charging current of **300 mA or less**, and do not exceed **400 mA**. Excessive charging current may damage the battery. If the watch will not be used for an extended period, turn the battery switch to OFF.
-
-## Pin Diagram
+## Pinout
 
 <img src="/products/t-watch-series/t-watch-s3-plus/index/image/t-watch-s3-plus3.jpg" alt="T-Watch S3 Plus pin diagram" width=100%>
 
 ### Pin Mapping
 
-| Name | GPIO |
-| :--: | :--: |
-| I2C SDA | 10 |
-| I2C SCL | 11 |
-| Touch (FT6336U) SDA | 39 |
-| Touch (FT6336U) SCL | 40 |
-| Touch (FT6336U) Interrupt | 16 |
-| RTC (PCF8563) Interrupt | 17 |
-| BMA423 Interrupt | 14 |
-| MAX98357A BCLK | 48 |
-| MAX98357A WCLK | 15 |
-| MAX98357A DOUT | 46 |
-| GNSS (MIA-M10Q) TX | 42 |
-| GNSS (MIA-M10Q) RX | 41 |
-| LoRa SCK | 3 |
-| LoRa MISO | 4 |
-| LoRa MOSI | 1 |
-| LoRa Reset | 8 |
-| LoRa BUSY | 7 |
-| LoRa CS | 5 |
-| LoRa Interrupt | 9 |
-| Display CS | 12 |
-| Display MOSI | 13 |
-| Display SCK | 18 |
-| Display DC | 38 |
-| Display Backlight | 45 |
-| AXP2101 Interrupt | 21 |
-| PDM Mic SCK | 44 |
-| PDM Mic DATA | 47 |
-| IR Emitter | 2 |
+The touch panel uses a dedicated I2C bus. The RTC, accelerometer, PMU and haptic driver share GPIO10 and GPIO11.
 
-## Dimension Diagram
+#### Display
+
+| ST7789V3 | MOSI   | SCLK   | CS     | DC     | BL     |
+| :------: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO13 | GPIO18 | GPIO12 | GPIO38 | GPIO45 |
+
+The display MISO and RESET signals and the touch panel RESET are unconnected.
+
+#### Touch Panel
+
+| FT6336U  | SDA    | SCL    | INT    |
+| :------: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO39 | GPIO40 | GPIO16 |
+
+#### Real-Time Clock
+
+| PCF8563  | SDA    | SCL    | INT    |
+| :------: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO10 | GPIO11 | GPIO17 |
+
+#### Accelerometer
+
+| BMA423   | SDA    | SCL    | INT    |
+| :------: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO10 | GPIO11 | GPIO14 |
+
+#### Power Management
+
+| AXP2101  | SDA    | SCL    | INT    |
+| :------: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO10 | GPIO11 | GPIO21 |
+
+#### Haptic Driver
+
+| DRV2605  | SDA    | SCL    |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO10 | GPIO11 |
+
+#### LoRa
+
+| SX1262 / SX1280 | SCK   | MISO  | MOSI  | CS    | DIO1  | RST   | BUSY  |
+| :-------------: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| ESP32-S3        | GPIO3 | GPIO4 | GPIO1 | GPIO5 | GPIO9 | GPIO8 | GPIO7 |
+
+#### Audio Amplifier
+
+| MAX98357A | BCLK   | WCLK   | DOUT   |
+| :-------: | :----: | :----: | :----: |
+| ESP32-S3  | GPIO48 | GPIO15 | GPIO46 |
+
+#### PDM Microphone
+
+| SPM1423HM4H | SCK    | DATA   |
+| :---------: | :----: | :----: |
+| ESP32-S3    | GPIO44 | GPIO47 |
+
+#### Infrared Transmitter
+
+| IR       | TX    |
+| :------: | :---: |
+| ESP32-S3 | GPIO2 |
+
+#### GNSS
+
+| MIA-M10Q / LS550G | TX     | RX     |
+| :---------------: | :----: | :----: |
+| ESP32-S3          | GPIO42 | GPIO41 |
+
+TX and RX in this table are on the ESP32-S3 side. The diagram labels the GNSS module pins, with TX connected to GPIO41 and RX to GPIO42.
+
+All of these pins are assigned to onboard peripherals.
+
+#### I2C Device Addresses
+
+| Device                   | 7-Bit Address | Bus             |
+| :----------------------: | :-----------: | :-------------: |
+| FT6336U touch panel      | 0x38          | Dedicated Wire1 |
+| BMA423 accelerometer     | 0x19          | Shared          |
+| AXP2101 power management | 0x34          | Shared          |
+| PCF8563 real-time clock  | 0x51          | Shared          |
+| DRV2605 haptic driver    | 0x5A          | Shared          |
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+
+![Packaging contents image 1](/products/t-watch-series/t-watch-s3-plus/index/image/package-contents-1.jpg)
+
 
 ## Schematic
 
-* [T-Watch S3 Schematic](https://github.com/Xinyuan-LilyGO/TTGO_TWatch_Library/blob/t-watch-s3/schematic/T_WATCH_S3.pdf)
+* [T-Watch S3 Plus Mainboard Schematic](/products/t-watch-series/t-watch-s3-plus/index/hardware/T_WATCH-S3-25-03-24.pdf)
+* [T-Watch S3 Plus GPS Schematic](/products/t-watch-series/t-watch-s3-plus/index/hardware/T-Watch-S3-Plus-GPS-V1.0-2025-04-29.pdf)
 
-## Datasheet
+## Datasheets
 
 * [ESP32-S3 Datasheet](/datasheet/esp32-s3_datasheet_en.pdf)
 * [BMA423 Datasheet](/datasheet/BMA423.PDF)
@@ -191,6 +255,26 @@ T-Watch S3 Plus is an enhanced version of T-Watch S3, adding GPS functionality t
 * **Q. No serial output?**
   A. Ensure **USB CDC On Boot** is set to **Enabled**.
 
+
+## Changelog
+
+| Version | Release Date | Update Description |
+| :-----: | :----------: | :----------------: |
+| T-Watch-S3-Plus V1.0 | 2024-01-01 | Initial version with GPS functionality |
+
+
+## Electrical Parameters
+
+| Feature | Details |
+| :-- | :-- |
+| Micro-USB Input Voltage | 3.9 V - 6 V |
+| Charge Current | 0 - 1024 mA (programmable) |
+| Battery Voltage | 3.7 V |
+| Battery Capacity | 940 mAh |
+
+> Prefer a charging current of **300 mA or less**, and do not exceed **400 mA**. Excessive charging current may damage the battery. If the watch will not be used for an extended period, turn the battery switch to OFF.
+
+
 ## Power Consumption Reference
 
 | Mode | Wake-Up Source | Current |
@@ -205,9 +289,3 @@ T-Watch S3 Plus is an enhanced version of T-Watch S3, adding GPS functionality t
 | Power off | Backup power only | 50 µA |
 
 > Reference measurements from the [official T-Watch S3 Plus hardware documentation](https://github.com/Xinyuan-LilyGO/LilyGoLib/blob/master/docs/hardware/lilygo-t-watch-s3-plus.md#-power-consumption-reference). Actual current depends on firmware and enabled peripherals. The touch reset pin is not connected; putting the touch controller to sleep disables touch wake-up.
-
-## Version History
-
-| Version | Release Date | Update Description |
-| :-----: | :----------: | :----------------: |
-| T-Watch-S3-Plus V1.0 | 2024-01-01 | Initial version with GPS functionality |

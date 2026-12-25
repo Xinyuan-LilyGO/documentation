@@ -5,7 +5,12 @@ tags: Sim Series, Expansion Board, LoRa, Current Sensing, RS485, INA3221
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-sim-shield" />
-<ImageGallery :columns="1" :images="[
+<SkuBadge sku="H783-01" />
+<SkuBadge sku="H783" />
+<SkuBadge sku="H783-04" />
+<SkuBadge sku="H783-02" />
+<SkuBadge sku="H783-03" />
+<ImageGallery :columns="3" :images="[
   { src: '/products/t-sim-series/t-sim-shield/index/image/t-sim-shield-1.jpg', alt: 'T-Sim Shield front view' }
 ]" />
 
@@ -13,11 +18,16 @@ tags: Sim Series, Expansion Board, LoRa, Current Sensing, RS485, INA3221
 
 T-Sim Shield is a multifunction expansion board designed for the **LilyGo T-Sim Series**. Integrates **INA3221** triple-channel current sensing, **SX1262 LoRa** long-range transceiver, **RS485** (hardware auto direction control), **7–36 V DC** wide-voltage input (with 5 V/2 A regulated output), I2C/SPI expansion interfaces, and SD card slot (remapped SPI). Compatible with all LilyGo T-Sim series mainboards via a stackable connector.
 
+This expansion board is not a standalone host board and must be stacked with a compatible T-Sim mainboard. GPIO and jumper settings depend on the connected mainboard model.
+
 > **Important:** Always verify jumper cap and DIP switch settings before powering on. Incorrect configuration may cause hardware damage.
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -45,7 +55,10 @@ Refer to the mainboard-specific Quick Start guide. Use the same libraries and Ar
 1. [PlatformIO](https://platformio.org/)
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 
-## Video
+
+## Related Videos
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Key Features
 
@@ -55,7 +68,7 @@ Refer to the mainboard-specific Quick Start guide. Use the same libraries and Ar
 - RS485 (hardware auto direction control, ≤115200 baud)
 - SD card slot (SPI remapped from mainboard), I2C/SPI expansion
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -67,53 +80,164 @@ Refer to the mainboard-specific Quick Start guide. Use the same libraries and Ar
 | 5 V Output | Max 2 A |
 | Compatibility | All LilyGo T-Sim series mainboards |
 
-## Pin Diagram
+## Pinout
 
-Pin mappings vary by mainboard. Configure DIP switches and jumpers before use.
+<img src="/products/t-sim-series/t-sim-shield/index/image/t-sim-shield-pin.jpg" alt="T-Sim Shield pinout diagram" width=100%>
 
-**SIM7000G / A7670X / A7608X (ESP32):**
+### Pin Mapping
 
-| Signal | GPIO |
-| :--- | :---: |
-| SIMSHIELD_MOSI | 23 |
-| SIMSHIELD_MISO | 19 |
-| SIMSHIELD_SCK | 18 |
-| SIMSHIELD_SD_CS | 32 |
-| SIMSHIELD_RADIO_BUSY | 39 |
-| SIMSHIELD_RADIO_CS | 5 |
-| SIMSHIELD_RADIO_IRQ | 34 |
-| SIMSHIELD_RADIO_RST | 15 |
-| SIMSHIELD_RS_RX | 13 |
-| SIMSHIELD_RS_TX | 14 |
-| SIMSHIELD_SDA | 21 |
-| SIMSHIELD_SCL | 22 |
 
-**SIM7670G (ESP32-S3):**
+#### SIM7000G / A7670X / A7608X (ESP32)
 
-| Signal | GPIO |
-| :--- | :---: |
-| SIMSHIELD_MOSI | 15 |
-| SIMSHIELD_MISO | 7 |
-| SIMSHIELD_SCK | 16 |
-| SIMSHIELD_SD_CS | 46 |
-| SIMSHIELD_RADIO_BUSY | 38 |
-| SIMSHIELD_RADIO_CS | 39 |
-| SIMSHIELD_RADIO_IRQ | 6 |
-| SIMSHIELD_RADIO_RST | 40 |
-| SIMSHIELD_RS_RX | 41 |
-| SIMSHIELD_RS_TX | 42 |
-| SIMSHIELD_SDA | 2 |
-| SIMSHIELD_SCL | 1 |
+![SIM7000G, A7608X, and A7670X ESP32 configuration](/products/t-sim-series/t-sim-shield/index/image/sim7000_a7608_a7670_esp32.png)
 
-For other mainboard pin mappings and jumper configurations, refer to the [GitHub README](https://github.com/Xinyuan-LilyGO/LilyGo-Modem-Series).
+| Jumper or switch | Setting | Description |
+| :--- | :---: | :--- |
+| J25 | IO → LP2 | Select logic level |
+| J21 | RP1 → 5V | Select 5 V power |
+| SW3 | ON | Enable this configuration |
+| SW1/SW2/SW4 | OFF | Must be off |
 
-## Dimension Diagram
+Applicable models [SIM7000G-ESP32](https://lilygo.cc/products/t-sim7000g), [A7608X-ESP32](https://lilygo.cc/products/t-a7608e-h), and [A7670X-ESP32](https://lilygo.cc/products/t-sim-a7670e).
+
+> **Note:** A7670X/A7608X requires resistor removal before using the T-Sim Shield. See [this issue](https://github.com/Xinyuan-LilyGO/LilyGo-Modem-Series/issues/160#issuecomment-2409860411).
+
+| SIM7000G / A7670X / A7608X (ESP32) | SIMSHIELD_MOSI | SIMSHIELD_MISO | SIMSHIELD_SCK | SIMSHIELD_SD_CS | SIMSHIELD_RADIO_BUSY | SIMSHIELD_RADIO_CS | SIMSHIELD_RADIO_IRQ | SIMSHIELD_RADIO_RST | SIMSHIELD_RS_RX | SIMSHIELD_RS_TX | SIMSHIELD_SDA | SIMSHIELD_SCL |
+| :------: | :------: | :------: | :------: | :------: | :------: | :------: | :------: | :------: | :------: | :------: | :------: | :------: |
+| ESP32 | 23 | 19 | 18 | 32 | 39 | 5 | 34 | 15 | 13 | 14 | 21 | 22 |
+
+#### SIM7600X (ESP32)
+
+![SIM7600X ESP32 configuration](/products/t-sim-series/t-sim-shield/index/image/sim7600_esp32.png)
+
+| Jumper or switch | Setting | Description |
+| :--- | :---: | :--- |
+| J25 | IO → BAT | Select battery power |
+| J21 | RP2 → 5V | Select 5 V power |
+| SW3 | ON | Enable this configuration |
+| SW1/SW2/SW4 | OFF | Must be off |
+
+Applicable model [SIM7600X-ESP32](https://lilygo.cc/products/t-sim7600).
+
+> **Note:** GPIO32 (SD CS), GPIO34 (RADIO IRQ), and GPIO12 (RS RX) are occupied by the T-Sim Shield and are reused as SIM7600 DTR, STATUS, and LED signals. Do not use them for another purpose.
+
+#### SIM7670G (ESP32-S3)
+
+![SIM7670G ESP32-S3 configuration](/products/t-sim-series/t-sim-shield/index/image/sim7670g_esp32s3.png)
+
+| Jumper or switch | Setting | Description |
+| :--- | :---: | :--- |
+| J25 | IO → LP2 | Select logic level |
+| J21 | RP1 → 5V | Select 5 V power |
+| SW2 | ON | Enable this configuration |
+| SW1/SW3/SW4 | OFF | Must be off |
+
+Applicable model [SIM7670G-ESP32S3](https://lilygo.cc/products/t-sim-7670g-s3).
+
+| SIM7670G (ESP32-S3) | SIMSHIELD_MOSI | SIMSHIELD_MISO | SIMSHIELD_SCK | SIMSHIELD_SD_CS | SIMSHIELD_RADIO_BUSY | SIMSHIELD_RADIO_CS | SIMSHIELD_RADIO_IRQ | SIMSHIELD_RADIO_RST | SIMSHIELD_RS_RX | SIMSHIELD_RS_TX | SIMSHIELD_SDA | SIMSHIELD_SCL |
+| :------: | :------: | :------: | :------: | :------: | :------: | :------: | :------: | :------: | :------: | :------: | :------: | :------: |
+| ESP32-S3 | 15 | 7 | 16 | 46 | 38 | 39 | 6 | 40 | 41 | 42 | 2 | 1 |
+
+#### A7608X (ESP32-S3)
+
+![A7608X ESP32-S3 configuration](/products/t-sim-series/t-sim-shield/index/image/a7608_esp32s3.png)
+
+| Jumper or switch | Setting | Description |
+| :--- | :---: | :--- |
+| J25 | IO → LP2 | Select logic level |
+| J21 | Not connected | — |
+| SW2 | ON | Enable this configuration |
+| SW1/SW3/SW4 | OFF | Must be off |
+
+Applicable model [A7608X-ESP32S3](https://lilygo.cc/products/t-a7608e-h).
+
+| A7608X (ESP32-S3) | SIMSHIELD_MOSI | SIMSHIELD_MISO | SIMSHIELD_SCK | SIMSHIELD_SD_CS | SIMSHIELD_RADIO_BUSY | SIMSHIELD_RADIO_CS | SIMSHIELD_RADIO_IRQ | SIMSHIELD_RADIO_RST | SIMSHIELD_RS_RX | SIMSHIELD_RS_TX | SIMSHIELD_SDA | SIMSHIELD_SCL |
+| :------: | :------: | :------: | :------: | :------: | :------: | :------: | :------: | :------: | :------: | :------: | :------: | :------: |
+| ESP32-S3 | 11 | 10 | 12 | 45 | 38 | 39 | 9 | 40 | 41 | 42 | 2 | 1 |
+
+#### SIM7080G (ESP32-S3 PMU)
+
+![SIM7080G ESP32-S3 configuration](/products/t-sim-series/t-sim-shield/index/image/sim7080g_esp32s3.png)
+
+| Jumper or switch | Setting | Description |
+| :--- | :---: | :--- |
+| J25 | Not connected | — |
+| J21 | Not connected | — |
+| SW4 | ON | Enable this configuration |
+| SW1/SW2/SW3 | OFF | Must be off |
+
+> **Important:** For SIM7080G, solder the positive terminal of the 18650 holder to the specified position and remove the mainboard 18650 battery holder. Leave the `DC5` and `VSYS` pins unconnected.
+
+![SIM7080G soldering diagram](/products/t-sim-series/t-sim-shield/index/image/h606-sim7080.png)
+
+Applicable model [SIM7080G-ESP32S3](https://lilygo.cc/products/t-sim7080-s3).
+
+| SIM7080G (ESP32-S3 PMU) | SIMSHIELD_MOSI | SIMSHIELD_MISO | SIMSHIELD_SCK | SIMSHIELD_SD_CS | SIMSHIELD_RADIO_BUSY | SIMSHIELD_RADIO_CS | SIMSHIELD_RADIO_IRQ | SIMSHIELD_RADIO_RST | SIMSHIELD_RS_RX | SIMSHIELD_RS_TX | SIMSHIELD_SDA | SIMSHIELD_SCL |
+| :------: | :------: | :------: | :------: | :------: | :------: | :------: | :------: | :------: | :------: | :------: | :------: | :------: |
+| ESP32-S3 | 11 | 13 | 12 | 21 | 48 | 45 | 8 | 47 | 2 | 1 | 44 | 43 |
+
+#### Standard series (SIM7000G / A7670X / SIM7670G / SIM7080G)
+
+![Standard series configuration](/products/t-sim-series/t-sim-shield/index/image/standard%20series.png)
+
+| Jumper or switch | Setting | Description |
+| :--- | :---: | :--- |
+| J25 | IO → LP2 | Select logic level |
+| J21 | RP1 → 5V | Select 5 V power |
+| SW1 | ON | Enable this configuration |
+| SW2/SW3/SW4 | OFF | Must be off |
+
+| Standard series (SIM7000G / A7670X / SIM7670G / SIM7080G) | SIMSHIELD_MOSI | SIMSHIELD_MISO | SIMSHIELD_SCK | SIMSHIELD_SD_CS | SIMSHIELD_RADIO_BUSY | SIMSHIELD_RADIO_CS | SIMSHIELD_RADIO_IRQ | SIMSHIELD_RADIO_RST | SIMSHIELD_RS_RX | SIMSHIELD_RS_TX | SIMSHIELD_SDA | SIMSHIELD_SCL |
+| :------: | :------: | :------: | :------: | :------: | :------: | :------: | :------: | :------: | :------: | :------: | :------: | :------: |
+| ESP32-S3 | 11 | 13 | 12 | 37 | 15 | 38 | 14 | 39 | 40 | 41 | 3 | 2 |
+
+#### Interface notes
+
+**Battery connection**
+
+![Battery connection](/products/t-sim-series/t-sim-shield/index/image/battery_sokect.png)
+
+Use the jumper cap to connect the external battery interface to the mainboard battery interface. When an external battery is connected, do not install a battery in the mainboard 18650 socket.
+
+**Current monitoring setup**
+
+![Current monitoring](/products/t-sim-series/t-sim-shield/index/image/battery_current_detection_mode.png)
+
+- **Vertical jumper cap:** routes battery current to INA3221 channel 2 for charge and discharge monitoring.
+- **No jumper cap:** monitors the terminal-block current.
+- Do not connect the terminal block when battery monitoring is selected.
+
+**Current-sense channels**
+
+![Current-sense interface](/products/t-sim-series/t-sim-shield/index/image/intervface.png)
+
+| Channel | Availability | Description |
+| :--- | :---: | :--- |
+| CH1 | Conditional | Unavailable when the battery is connected through the jumper. |
+| CH2 | Conditional | The terminal block is unavailable when this channel monitors the battery. |
+| CH3 | Always available | Free to use. |
+
+Terminal definitions are **IN+** current in, **G** load ground, and **IN−** current out.
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+- 1 × T-SimShield
+- 4 × jumper caps
+- 1 × 4G antenna
+- 1 × LoRa antenna
+
+
+![Packaging contents image 1](/products/t-sim-series/t-sim-shield/index/image/package-contents-1.jpg)
 
 ## Schematic
 
-* [T-SimShield-Rev1.0 Schematic](https://github.com/Xinyuan-LilyGO/LilyGo-Modem-Series/tree/main/schematic/shield/T-SimShield-Rev1.0.pdf)
+* [T-SimShield-Rev1.0 Schematic](/products/t-sim-series/t-sim-shield/index/hardware/T-SimShield-Rev1.0.pdf)
 
-## Datasheet
+## Datasheets
 
 * [INA3221 Datasheet](/datasheet/ina3221.pdf)
 
@@ -136,7 +260,7 @@ For other mainboard pin mappings and jumper configurations, refer to the [GitHub
 * **Q. What RS485 baud rate is recommended?**
   A. ≤115200 baud is recommended for reliable communication.
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |

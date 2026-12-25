@@ -5,6 +5,7 @@ tags: ESP32-S3, AMOLED, RM67162, Touch, Wi-Fi, Bluetooth, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/en-us/products/t-display-s3-amoled" />
+<SkuBadge sku="H717" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-display-series/t-display-s3-amoled/index/image/t-display-s3-amoled-1.jpg', alt: 'T-Display-S3-AMOLED front view' },
@@ -18,7 +19,10 @@ LILYGO T-Display-S3-AMOLED is an upgraded version of the T-Display-S3, featuring
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -61,9 +65,10 @@ LILYGO T-Display-S3-AMOLED is an upgraded version of the T-Display-S3, featuring
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [PlatformIO](https://platformio.org/)
 
+
 ## Related Videos
 
-<!-- Product promo videos and tutorial videos. -->
+- [T-Display AMOLED with enclosure](https://www.youtube.com/watch?v=DvLjJZNfrDo)
 
 ## Key Features
 
@@ -93,39 +98,73 @@ LILYGO T-Display-S3-AMOLED is an upgraded version of the T-Display-S3, featuring
 
 ![T-Display-S3-AMOLED Specifications](/products/t-display-series/t-display-s3-amoled/index/image/t-display-s3-amoled-info.jpg)
 
-## Power Consumption Reference
 
-| Operating Condition | Current | Wake-Up Source |
-| :-- | :-- | :-- |
-| CPU at 240 MHz, Wi-Fi on | 90-230+ mA | - |
-| Sleep | About 230 µA | External GPIO0 |
+## Pinout
 
-> Values published in the [official LilyGo AMOLED Series repository](https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series#current-consumption). Actual current depends on display brightness, wireless activity, enabled peripherals, and firmware.
+<img src="/products/t-display-series/t-display-s3-amoled/index/image/t-display-s3-amoled-pinout.jpg" alt="T-Display-S3 AMOLED pinout diagram" width=100%>
 
-## Pin Diagram
+### Pin Mapping
 
-![T-Display-S3-AMOLED Pinout](/products/t-display-series/t-display-s3-amoled/index/image/t-display-s3-amoled-pinout.jpg)
+#### AMOLED Display
 
-### Display (RM67162)
+| RM67162  | D0     | D1    | D2     | D3    | CS    | CLK    | RES    | TE    | SDO   |
+| :------: | :----: | :---: | :----: | :---: | :---: | :----: | :----: | :---: | :---: |
+| ESP32-S3 | GPIO18 | GPIO7 | GPIO48 | GPIO5 | GPIO6 | GPIO47 | GPIO17 | GPIO9 | GPIO8 |
 
-| RM67162  | D0     | D1     | D2     | D3     | CS     | SCK    | RESET  | TE     |
-| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
-| ESP32-S3 | GPIO47 | GPIO41 | GPIO0  | GPIO42 | GPIO6  | GPIO5  | GPIO17 | GPIO18 |
+#### QWIIC (UART)
+
+| QWIIC    | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+Connector P4 carries U0TXD and U0RXD. GPIO6 and GPIO7 connect to display CS and D1, respectively.
+
+#### Battery Voltage
+
+| Battery  | ADC   |
+| :------: | :---: |
+| ESP32-S3 | GPIO4 |
+
+#### Green LED
+
+| LED      | Green  |
+| :------: | :----: |
+| ESP32-S3 | GPIO38 |
+
+#### Buttons
+
+| Button   | BOOT  | User   |
+| :------: | :---: | :----: |
+| ESP32-S3 | GPIO0 | GPIO21 |
 
 ## Dimensions
 
 <!-- PCB and enclosure dimension diagrams. -->
 
+## Package Contents
+
+- **T-Display-S3 AMOLED configuration**
+  - 1 × T-Display-S3 AMOLED
+  - 2 × 14-pin pins
+  - 1 × power cable
+- **T-Display-S3-Camera configuration**
+  - 2 × 14-pin female pins
+
+
+![Packaging contents image 1](/products/t-display-series/t-display-s3-amoled/index/image/package-contents-1.jpg)
+
+![Packaging contents image 2](/products/t-display-series/t-display-s3-amoled/index/image/package-contents-2.jpg)
+
 ## Schematic
 
-* [T-Display-S3-AMOLED Schematic (PDF)](https://github.com/Xinyuan-LilyGO/T-Display-S3-AMOLED/blob/main/schematic/T-DISPLAY-S3-AMOLED.pdf)
+* [T-Display-S3-AMOLED Schematic (PDF)](/products/t-display-series/t-display-s3-amoled/index/hardware/T-DISPLAY-S3-AMOLED.pdf)
 
-## Datasheet
+## Datasheets
 
 * [RM67162 Datasheet](/datasheet/RM67162%20DataSheet_V0.0.pdf)
 * [ESP32-S3 Datasheet](/datasheet/esp32-s3_datasheet_en-b8ebdddf.pdf)
 
-## Software Libraries
+## Software Development
 
 * [T-Display-S3-AMOLED GitHub Repository](https://github.com/Xinyuan-LilyGO/T-Display-S3-AMOLED)
 * [LilyGo-AMOLED-Series GitHub Repository](https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series)
@@ -137,10 +176,18 @@ LILYGO T-Display-S3-AMOLED is an upgraded version of the T-Display-S3, featuring
 
 ## FAQ
 
-<!-- Errata and common issues. -->
-
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |
 | V1.0 | | Initial release |
+
+
+## Power Consumption Reference
+
+| Operating Condition | Current | Wake-Up Source |
+| :-- | :-- | :-- |
+| CPU at 240 MHz, Wi-Fi on | 90-230+ mA | - |
+| Sleep | About 230 µA | External GPIO0 |
+
+> Values published in the [official LilyGo AMOLED Series repository](https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series#current-consumption). Actual current depends on display brightness, wireless activity, enabled peripherals, and firmware.

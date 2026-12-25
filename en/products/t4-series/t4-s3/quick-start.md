@@ -209,7 +209,7 @@ void loop()
 
 ### Peripheral Examples
 
-#### Examples
+#### Example Applications
 
 | Example | Description |
 | :-----: | :---------- |

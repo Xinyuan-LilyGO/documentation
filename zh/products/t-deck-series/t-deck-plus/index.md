@@ -5,6 +5,7 @@ tags: ESP32-S3, LoRa, GPS, Trackball, Keyboard, Touch
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-deck" />
+<SkuBadge sku="H737-A" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-deck-series/t-deck-plus/index/image/t-deck-plus-1.jpg', alt: 'T-Deck Plus 正面图' },
@@ -23,7 +24,10 @@ LILYGO T-Deck Plus 是 T-Deck 的升级版本，基于 ESP32-S3 主控，搭载 
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | 描述 |
 | :------ | :----------------: | :---------- |
@@ -75,9 +79,12 @@ LILYGO T-Deck Plus 是 T-Deck 的升级版本，基于 ESP32-S3 主控，搭载 
 3. [VS Code](https://code.visualstudio.com/)
 4. [Micropython](https://micropython.org/)
 
-## 视频
 
-## 主要特点
+## 相关视频
+
+- [T-Deck Plus 开箱与使用 Meshtastic 发送第一条消息](https://www.youtube.com/watch?v=0YDCKUdCwJI)
+
+## 主要特性
 
 - ESP32-S3FN16R8：16MB Flash，8MB OPI PSRAM，Wi-Fi + 蓝牙 5.0
 - 2.8 英寸 ST7789 LCD（320×240），GT911 电容触摸，轨迹球导航
@@ -118,51 +125,165 @@ LILYGO T-Deck Plus 是 T-Deck 的升级版本，基于 ESP32-S3 主控，搭载 
 
 ### 引脚映射
 
-```c
-#define BOARD_POWERON       10  // 外设电源控制，使用外设时需置 HIGH
+#### 外设供电
 
-#define BOARD_I2S_WS        5
-#define BOARD_I2S_BCK       7
-#define BOARD_I2S_DOUT      6
+| Power    | POWER_ON   |
+| :------: | :--------: |
+| ESP32-S3 | **GPIO10** |
 
-#define BOARD_I2C_SDA       18
-#define BOARD_I2C_SCL       8
+使用电池供电时，须将 **GPIO10 置为高电平**，开启外设电源。
 
-#define BOARD_BAT_ADC       4
+#### 扬声器
 
-#define BOARD_TOUCH_INT     16
-#define BOARD_KEYBOARD_INT  46
+| I2S      | WS    | BCK   | DOUT  |
+| :------: | :---: | :---: | :---: |
+| ESP32-S3 | GPIO5 | GPIO7 | GPIO6 |
 
-#define BOARD_SDCARD_CS     39
-#define BOARD_TFT_CS        12
-#define RADIO_CS_PIN        9
+#### 电池检测
 
-#define BOARD_TFT_DC        11
-#define BOARD_TFT_BACKLIGHT 42
+| Battery  | ADC   |
+| :------: | :---: |
+| ESP32-S3 | GPIO4 |
 
-#define BOARD_SPI_MOSI      41
-#define BOARD_SPI_MISO      38
-#define BOARD_SPI_SCK       40
+#### 触摸屏
 
-#define BOARD_TBOX_G02      2
-#define BOARD_TBOX_G01      3
-#define BOARD_TBOX_G04      1
-#define BOARD_TBOX_G03      15
+| GT911    | INT    |
+| :------: | :----: |
+| ESP32-S3 | GPIO16 |
 
-#define BOARD_ES7210_MCLK   48
-#define BOARD_ES7210_LRCK   21
-#define BOARD_ES7210_SCK    47
-#define BOARD_ES7210_DIN    14
+#### 键盘
 
-#define RADIO_BUSY_PIN      13
-#define RADIO_RST_PIN       17
-#define RADIO_DIO1_PIN      45
+| Keyboard | SDA    | SCL    | INT    | BL    |
+| :------: | :----: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO18 | GPIO8  | GPIO46 |       |
+| ESP32-C3 | GPIO2  | GPIO10 |        | GPIO9 |
 
-#define BOARD_BOOT_PIN      0
+键盘的 ESP32-C3 作为 I2C 从机（`0x55`）控制背光。GPIO46 是 ESP32-S3 的键盘中断输入。
 
-#define BOARD_GPS_TX_PIN    43
-#define BOARD_GPS_RX_PIN    44
-```
+#### TF 卡
+
+| TF       | CS     | SCK    | MOSI   | MISO   |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO39 | GPIO40 | GPIO41 | GPIO38 |
+
+#### 屏幕
+
+| ST7789   | CS     | DC     | BL     | SCK    | MOSI   | MISO   |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO12 | GPIO11 | GPIO42 | GPIO40 | GPIO41 | GPIO38 |
+
+#### LoRa
+
+| SX1262   | CS    | BUSY   | RST    | DIO1   | SCK    | MOSI   | MISO   |
+| :------: | :---: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO9 | GPIO13 | GPIO17 | GPIO45 | GPIO40 | GPIO41 | GPIO38 |
+
+屏幕、TF 卡和 LoRa 共用 SPI 总线，片选引脚分别为 GPIO12、GPIO39 和 GPIO9。
+
+#### 轨迹球
+
+| Trackball | G01 (Down) | G02 (Up) | G03 (Right) | G04 (Left) | Center / BOOT |
+| :-------: | :--------: | :------: | :---------: | :--------: | :-----------: |
+| ESP32-S3  | GPIO3      | GPIO2    | GPIO15      | GPIO1      | GPIO0         |
+
+启用麦克风后，GPIO0 上的轨迹球中键（BOOT）不可用。
+
+#### 麦克风
+
+| ES7210   | MCLK   | LRCK   | SCK    | DIN    |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO48 | GPIO21 | GPIO47 | GPIO14 |
+
+#### GNSS
+
+| MIA-M10Q | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+## 尺寸图
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+- **868 MHz 配置**
+  - 1 × T-Deck
+  - 1 × 电源线
+  - 1 × 6 针排针
+  - 1 × 868 MHz FPC 天线
+- **T-Keyboard 配置**
+  - 1 × T-Deck
+  - 1 × 电源线
+  - 1 × 6 针排针
+- **433 MHz 配置**
+  - 1 × T-Deck
+  - 1 × 电源线
+  - 1 × 6 针排针
+  - 1 × 433 MHz FPC 天线
+
+
+![包装清单图片 1](/products/t-deck-series/t-deck-plus/index/image/package-contents-1.jpg)
+
+![包装清单图片 2](/products/t-deck-series/t-deck-plus/index/image/package-contents-2.jpg)
+
+![包装清单图片 3](/products/t-deck-series/t-deck-plus/index/image/package-contents-3.jpg)
+
+![包装清单图片 4](/products/t-deck-series/t-deck-plus/index/image/package-contents-4.jpg)
+
+## 原理图
+
+* [T-Deck 原理图](/products/t-deck-series/t-deck/index/hardware/T-Deck.pdf)
+
+## 数据手册
+
+* [ESP32-S3 Datasheet](/datasheet/esp32-s3_datasheet_en.pdf)
+* [T-Deck ANT 868-915MHz](/datasheet/T-Deck%20ANT%20868-915MHZ.pdf)
+* [T-Deck ANT 433MHz](/datasheet/T-Deck%20ANT%20433MHZ.pdf)
+
+## 软件开发
+
+* [T-Deck GitHub 仓库](https://github.com/Xinyuan-LilyGO/T-Deck)
+
+### 依赖库
+
+* [AceButton](https://github.com/bxparks/AceButton)
+* [Arduino_GFX](https://github.com/moononournation/Arduino_GFX)
+* [ESP32-audioI2S](https://github.com/schreibfaul1/ESP32-audioI2S)
+* [RadioLib](https://github.com/jgromes/RadioLib)
+* [SensorLib](https://github.com/lewisxhe/SensorsLib)
+* [TFT_eSPI](https://github.com/Bodmer/TFT_eSPI)
+* [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus)
+* [TouchLib](https://github.com/mmMicky/TouchLib)
+* [LVGL 8.4.0](https://github.com/lvgl/lvgl/tree/v8.4.0)
+
+## 常见问题
+
+* **Q. T-Deck Plus 是否有触摸屏功能？**
+  A. 有。T-Deck Plus 配备 GT911 电容触摸屏，同时保留轨迹球导航模块。标准 T-Deck 版本没有触摸屏。
+
+* **Q. Grove 接口可以使用吗？**
+  A. T-Deck-Plus 的 Grove 接口引脚已分配给 GPS 模块，Grove 接口不可使用。
+
+* **Q. 为什么板子一直烧录失败？**
+  A. 按住轨迹球中间按键（BOOT），然后插入 USB，此时芯片进入下载模式，再点击上传。上传完成后按 RST 键退出下载模式。
+
+* **Q. LoRa 初始化出现 `Radio init failed: -2` 怎么办？**
+  A. 该错误通常表示程序没有检测到 SX1262。请确认初始化 LoRa 前已将 GPIO10 设为 HIGH，并将其他 SPI 设备的 CS 脚拉高，例如 TFT_CS=12、SD_CS=39。还需要确认代码使用 T-Deck Plus 的 LoRa 引脚：CS=9、DIO1=45、RST=17、BUSY=13。
+
+* **Q. 如何判断 T-Deck Plus 是否正在充电或已经充满？**
+  A. 连接 USB 后，可以从设备底部观察蓝色充电指示灯。蓝灯亮起表示正在充电；蓝灯熄灭表示电池已充满。通过这种方式可以确认设备是否能够正常充满。
+
+  ![T-Deck Plus 底部蓝色充电指示灯位置](/products/t-deck-series/t-deck-plus/index/image/t-deck-plus-charging-led.jpg)
+
+* **Q. 为什么 Arduino IDE 提示升级库文件？**
+  A. 建议不升级，不同版本的库文件可能不兼容。
+
+## 版本迭代
+
+| Version | Update date | Update description |
+| :-----: | :---------: | :---------------- |
+| T-Deck-Plus V1.0 | — | 初始版本 |
+
 
 ## 外设初始化代码
 
@@ -353,59 +474,3 @@ void setup() {
     }
 }
 ```
-
-## 尺寸图
-
-## 原理图
-
-* [T-Deck 原理图](https://github.com/Xinyuan-LilyGO/T-Deck/blob/master/schematic/schematic.pdf)
-
-## 数据手册
-
-* [ESP32-S3 Datasheet](/datasheet/esp32-s3_datasheet_en.pdf)
-* [T-Deck ANT 868-915MHz](/datasheet/T-Deck%20ANT%20868-915MHZ.pdf)
-* [T-Deck ANT 433MHz](/datasheet/T-Deck%20ANT%20433MHZ.pdf)
-
-## 软件开发
-
-* [T-Deck GitHub 仓库](https://github.com/Xinyuan-LilyGO/T-Deck)
-
-### 依赖库
-
-* [AceButton](https://github.com/bxparks/AceButton)
-* [Arduino_GFX](https://github.com/moononournation/Arduino_GFX)
-* [ESP32-audioI2S](https://github.com/schreibfaul1/ESP32-audioI2S)
-* [RadioLib](https://github.com/jgromes/RadioLib)
-* [SensorLib](https://github.com/lewisxhe/SensorsLib)
-* [TFT_eSPI](https://github.com/Bodmer/TFT_eSPI)
-* [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus)
-* [TouchLib](https://github.com/mmMicky/TouchLib)
-* [LVGL 8.4.0](https://github.com/lvgl/lvgl/tree/v8.4.0)
-
-## 常见问题
-
-* **Q. T-Deck Plus 是否有触摸屏功能？**  
-  A. 有。T-Deck Plus 配备 GT911 电容触摸屏，同时保留轨迹球导航模块。标准 T-Deck 版本没有触摸屏。
-
-* **Q. Grove 接口可以使用吗？**  
-  A. T-Deck-Plus 的 Grove 接口引脚已分配给 GPS 模块，Grove 接口不可使用。
-
-* **Q. 为什么板子一直烧录失败？**  
-  A. 按住轨迹球中间按键（BOOT），然后插入 USB，此时芯片进入下载模式，再点击上传。上传完成后按 RST 键退出下载模式。
-
-* **Q. LoRa 初始化出现 `Radio init failed: -2` 怎么办？**  
-  A. 该错误通常表示程序没有检测到 SX1262。请确认初始化 LoRa 前已将 GPIO10 设为 HIGH，并将其他 SPI 设备的 CS 脚拉高，例如 TFT_CS=12、SD_CS=39。还需要确认代码使用 T-Deck Plus 的 LoRa 引脚：CS=9、DIO1=45、RST=17、BUSY=13。
-
-* **Q. 如何判断 T-Deck Plus 是否正在充电或已经充满？**  
-  A. 连接 USB 后，可以从设备底部观察蓝色充电指示灯。蓝灯亮起表示正在充电；蓝灯熄灭表示电池已充满。通过这种方式可以确认设备是否能够正常充满。
-
-  ![T-Deck Plus 底部蓝色充电指示灯位置](/products/t-deck-series/t-deck-plus/index/image/t-deck-plus-charging-led.jpg)
-
-* **Q. 为什么 Arduino IDE 提示升级库文件？**  
-  A. 建议不升级，不同版本的库文件可能不兼容。
-
-## 版本历史
-
-| Version | Update date | Update description |
-| :-----: | :---------: | :---------------- |
-| T-Deck-Plus V1.0 | — | 初始版本 |

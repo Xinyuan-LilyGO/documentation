@@ -5,6 +5,7 @@ tags: ESP32-S3, LoRa, Audio, Voice, Vibration, RTC
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t3-s3-mvsr" />
+<SkuBadge sku="H594-01" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t3-series/t3-s3-mvsr/index/image/t3-s3_mvsrboard01.jpg', alt: 'T3-S3 MVSR Board 正面图' },
@@ -18,7 +19,10 @@ T3-S3 MVSR 版本是基于 T3-S3 主板设计了带有震动马达、麦克风�
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :------ | :----------------: | :-----: | :---------- |
@@ -68,9 +72,12 @@ T3-S3 MVSR 版本是基于 T3-S3 主板设计了带有震动马达、麦克风�
 3. [VS Code](https://code.visualstudio.com/)
 4. [Micropython](https://micropython.org/)
 
-## 视频
 
-## 主要特点
+## 相关视频
+
+- [T3-S3 MVSR 硬件连接与软件配置](https://www.youtube.com/watch?v=cMuTLZzbknk)
+
+## 主要特性
 
 - ESP32-S3FH4R2：4 MB Flash，2 MB PSRAM，Wi-Fi + 蓝牙 5.0
 - MAX98357A I2S 音频功放 + MP34DT05-A PDM 麦克风（V1.1）
@@ -103,93 +110,74 @@ T3-S3 MVSR 版本是基于 T3-S3 主板设计了带有震动马达、麦克风�
 
 <img src="/products/t3-series/t3-s3-mvsr/index/image/t3-s3_mvsrboard.jpg" alt="T3-S3 MVSR Board 引脚图" width=100%>
 
-### 扬声器引脚映射
+### 引脚映射
 
-| 名称 | GPIO |
-| :--: | :--: |
-| BCLK | IO40 |
-| LRCLK | IO41 |
-| DATA | IO39 |
-| SD_MODE | IO38 |
+#### 扬声器
 
-### 振动马达引脚映射
+| MAX98357A | BCLK   | LRCLK  | DATA   | SD_MODE |
+| :-------: | :----: | :----: | :----: | :-----: |
+| ESP32-S3  | GPIO40 | GPIO41 | GPIO39 | GPIO38  |
 
-| 名称 | GPIO |
-| :--: | :--: |
-| DATA | IO46 |
+#### 麦克风（V1.0，I2S）
 
-### RTC 引脚映射
+| MSM261S4030H0R | BCLK   | WS     | DATA   | EN     |
+| :------------: | :----: | :----: | :----: | :----: |
+| ESP32-S3       | GPIO47 | GPIO15 | GPIO48 | GPIO35 |
 
-| 名称 | GPIO |
-| :--: | :--: |
-| SDA | IO42 |
-| SCL | IO45 |
-| INT | IO16 |
+#### 麦克风（V1.1，PDM）
 
-### LoRa 引脚映射（SX126x）
+| MP34DT05-A | LRCLK  | DATA   | EN     |
+| :--------: | :----: | :----: | :----: |
+| ESP32-S3   | GPIO15 | GPIO48 | GPIO35 |
 
-| 名称 | GPIO |
-| :--: | :--: |
-| CS | IO7 |
-| RST | IO8 |
-| SCLK | IO5 |
-| MOSI | IO6 |
-| MISO | IO3 |
-| DIO1 | IO33 |
-| BUSY | IO34 |
+#### 振动马达
 
-### LoRa 引脚映射（SX127x）
+| Motor    | DATA   |
+| :------: | :----: |
+| ESP32-S3 | GPIO46 |
 
-| 名称 | GPIO |
-| :--: | :--: |
-| CS | IO7 |
-| RST | IO8 |
-| SCLK | IO5 |
-| MOSI | IO6 |
-| MISO | IO3 |
-| DIO0 | IO9 |
-| DIO1 | IO33 |
-| DIO2 | IO34 |
-| DIO3 | IO21 |
-| DIO4 | IO10 |
-| DIO5 | IO36 |
+#### RTC
 
-### LoRa 引脚映射（SX128x）
+| PCF85063ATL | SDA    | SCL    | INT    |
+| :---------: | :----: | :----: | :----: |
+| ESP32-S3    | GPIO42 | GPIO45 | GPIO16 |
 
-| 名称 | GPIO |
-| :--: | :--: |
-| CS | IO7 |
-| RST | IO8 |
-| SCLK | IO5 |
-| MOSI | IO6 |
-| MISO | IO3 |
-| DIO1 | IO9 |
-| BUSY | IO36 |
-| TX | IO10 |
-| RX | IO21 |
+#### LoRa（SX126x）
 
-### 麦克风引脚映射（V1.0 MSM261S4030H0R）
+| SX1262   | CS    | RST   | SCLK  | MOSI  | MISO  | DIO1   | BUSY   |
+| :------: | :---: | :---: | :---: | :---: | :---: | :----: | :----: |
+| ESP32-S3 | GPIO7 | GPIO8 | GPIO5 | GPIO6 | GPIO3 | GPIO33 | GPIO34 |
 
-| 名称 | GPIO |
-| :--: | :--: |
-| BCLK | IO47 |
-| WS | IO15 |
-| DATA | IO48 |
-| EN | IO35 |
+#### LoRa（SX127x）
 
-### 麦克风引脚映射（V1.1 MP34DT05-A）
+| SX127x   | CS    | RST   | SCLK  | MOSI  | MISO  | DIO0  | DIO1   | DIO2   | DIO3   | DIO4   | DIO5   |
+| :------: | :---: | :---: | :---: | :---: | :---: | :---: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO7 | GPIO8 | GPIO5 | GPIO6 | GPIO3 | GPIO9 | GPIO33 | GPIO34 | GPIO21 | GPIO10 | GPIO36 |
 
-| 名称 | GPIO |
-| :--: | :--: |
-| LRCLK | IO15 |
-| DATA | IO48 |
-| EN | IO35 |
+#### LoRa（SX128x）
+
+| SX1280   | CS    | RST   | SCLK  | MOSI  | MISO  | DIO1  | BUSY   | TX     | RX     |
+| :------: | :---: | :---: | :---: | :---: | :---: | :---: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO7 | GPIO8 | GPIO5 | GPIO6 | GPIO3 | GPIO9 | GPIO36 | GPIO10 | GPIO21 |
+
+按所装射频模块选择对应表格。TX 和 RX 用于带功放的 SX1280 版本。
 
 ## 尺寸图
 
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+- 1 × T3-S3 V1.2
+- 1 × 天线
+- 1 × 数据线
+
+
+![包装清单图片 1](/products/t3-series/t3-s3-mvsr/index/image/package-contents-1.jpg)
+
 ## 原理图
 
-* [T3-S3-MVSRBoard V1.0 原理图](https://github.com/Xinyuan-LilyGO/T3-S3-MVSRBoard/blob/main/project/T3-S3-MVSRBoard_V1.0.pdf)
+* [T3-S3-MVSRBoard V1.0 原理图](/products/t3-series/t3-s3-mvsr/index/hardware/T3-S3-MVSRBoard_V1.0.pdf)
 
 ## 数据手册
 
@@ -211,29 +199,31 @@ T3-S3 MVSR 版本是基于 T3-S3 主板设计了带有震动马达、麦克风�
 
 ## 常见问题
 
-* **Q. 如何调节外接天线电阻？**  
+* **Q. 如何调节外接天线电阻？**<br>
   A. 参考下图箭头指向处可更换电阻实现调整外接天线的电阻：
-  <img src="/products/t3-series/t3-s3-mvsr/index/image/t3-s3_mvsrboard04.jpg" alt="天线电阻调节" width=60%>
+  <img src="/products/t3-series/t3-s3-mvsr/index/image/t3-s3_mvsrboard04.jpg" alt="天线电阻调节" width=100%>
 
-* **Q. SX1262 和 SX1280 版本有什么区别？**  
+* **Q. SX1262 和 SX1280 版本有什么区别？**<br>
   A. SX1262 支持 868/915MHz 频段，使用 FSK 调制；SX1280 支持 2.4GHz 频段，使用 LoRa 调制。
 
-* **Q. V1.0 和 V1.1 的麦克风有何不同？**  
+* **Q. V1.0 和 V1.1 的麦克风有何不同？**<br>
   A. V1.0 使用 MSM261S4030H0R（I2S 接口），V1.1 更换为 MP34DT05-A（PDM 接口），音频性能更优。
 
-* **Q. 支持哪些音频格式？**  
+* **Q. 支持哪些音频格式？**<br>
   A. 支持 WAV、MP3 等常见音频格式，可通过软件解码库扩展支持。
 
-* **Q. LoRa 语音通信距离是多少？**  
+* **Q. LoRa 语音通信距离是多少？**<br>
   A. 在理想条件下，语音通信距离可达数公里，具体取决于环境因素和天线配置。
 
-## 功耗测试
 
-深度睡眠模式静态电流：**2.77µA**（[详细测试日志](https://github.com/Xinyuan-LilyGO/T3-S3-MVSRBoard/blob/main/relevant_test/PowerConsumptionTestLog_%5BT3-S3-MVSRBoard_V1.0%5D_20241104.pdf)）
-
-## 版本历史
+## 版本迭代
 
 | Version | Update date | Update description |
 | :-----: | :---------: | :---------------- |
 | T3-S3-MVSRBoard_V1.0 | 2024-11-06 | 初始版本 |
 | T3-S3-MVSRBoard_V1.1 | 2025-03-18 | 更换麦克风型号（MSM261→MP34DT05-A） |
+
+
+## 功耗测试
+
+深度睡眠模式静态电流：**2.77µA**（[详细测试日志](https://github.com/Xinyuan-LilyGO/T3-S3-MVSRBoard/blob/main/relevant_test/PowerConsumptionTestLog_%5BT3-S3-MVSRBoard_V1.0%5D_20241104.pdf)）

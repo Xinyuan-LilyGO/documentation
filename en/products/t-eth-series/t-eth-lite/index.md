@@ -4,7 +4,8 @@ show_source: false
 tags: ESP32, Ethernet, PoE, RTL8201, IoT
 ---
 
-# {{ $frontmatter.title }}
+# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-eth-lite?variant=43120880746677" />
+<SkuBadge sku="H673" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-eth-series/t-eth-lite/index/image/t-eth-lite-1.jpg', alt: 'T-ETH Lite front view' },
@@ -14,13 +15,16 @@ tags: ESP32, Ethernet, PoE, RTL8201, IoT
 
 ## Overview
 
-T-ETH Lite is an Ethernet-enabled development board based on **ESP32** (16 MB Flash, 8 MB PSRAM). Features **RTL8201 Ethernet** controller, PoE expansion interface, TF card slot (SD_CS: IO5), and extensive GPIO resources (GPIO02–GPIO39) including ADC, DAC, and capacitive touch pins. Suitable for intelligent control, remote monitoring, and automation systems requiring high reliability, low latency, and multi-peripheral collaboration.
+T-ETH Lite is an Ethernet-enabled development board based on **ESP32** (16 MB Flash, 8 MB PSRAM). Features **RTL8201 Ethernet** controller, PoE expansion interface, TF card slot (SD_CS: GPIO5), and extensive GPIO resources (GPIO02–GPIO39) including ADC, DAC, and capacitive touch pins. Suitable for intelligent control, remote monitoring, and automation systems requiring high reliability, low latency, and multi-peripheral collaboration.
 
 > T-ETH Lite is the ESP32 version. For the ESP32-S3 version see [T-ETH Lite S3](../t-eth-lite-s3/index.md).
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -61,7 +65,10 @@ T-ETH Lite is an Ethernet-enabled development board based on **ESP32** (16 MB Fl
 3. [ESP-IDF](https://www.espressif.com/en/products/sdks/esp-idf)
 4. [MicroPython](https://micropython.org/)
 
-## Video
+
+## Related Videos
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Key Features
 
@@ -70,7 +77,7 @@ T-ETH Lite is an Ethernet-enabled development board based on **ESP32** (16 MB Fl
 - TF card slot, 2 × 15-pin IO expansion, 4 × 2 mm mounting holes
 - Extensive GPIO: ADC, DAC, capacitive touch (TOUCH02–TOUCH09)
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -81,24 +88,59 @@ T-ETH Lite is an Ethernet-enabled development board based on **ESP32** (16 MB Fl
 | Bluetooth | Bluetooth 5.0 LE |
 | Ethernet | RTL8201 |
 | PoE | Expansion interface |
-| Storage | TF card (SD_CS: IO5) |
+| Storage | TF card (SD_CS: GPIO5) |
 | USB | 1 × Type-C |
 | Expansion | 2 × 15-pin IO, QWIIC |
 | Buttons | BOOT + RESET |
 | LED | Power/Link/ACT indicators |
 | Mounting Holes | 4 × 2 mm |
 
-## Pin Diagram
+## Pinout
 
-<img src="/products/t-eth-series/t-eth-lite/index/image/t-eth-lite-pin-en.jpg" alt="T-ETH Lite pin diagram" width=100%>
+<img src="/products/t-eth-series/t-eth-lite/index/image/t-eth-lite-pin-en.jpg" alt="T-ETH-Lite pinout diagram" width=100%>
 
-## Dimension Diagram
+### Pin Mapping
+
+#### TF Card
+
+| TF    | MISO   | SCLK   | MOSI   | CS    |
+| :---: | :----: | :----: | :----: | :---: |
+| ESP32 | GPIO34 | GPIO14 | GPIO13 | GPIO5 |
+
+#### UART
+
+| UART  | TXD   | RXD   |
+| :---: | :---: | :---: |
+| ESP32 | GPIO1 | GPIO3 |
+
+#### Button
+
+| Button | BOOT  |
+| :----: | :---: |
+| ESP32  | GPIO0 |
+
+#### Ethernet
+
+| RTL8201 | RESET | MDC    | Power EN | MDIO   |
+| :-----: | :---: | :----: | :------: | :----: |
+| ESP32   | -1    | GPIO23 | GPIO12   | GPIO18 |
+
+ETH_RESET_PIN is marked -1 in the diagram and has no assigned GPIO.
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
 
 ## Schematic
 
-* [T-ETH-Lite (ESP32) Schematic](https://github.com/Xinyuan-LilyGO/LilyGO-T-ETH-Series/blob/master/schematic/T-ETH-Lite-ESP32.pdf)
+* [T-ETH-Lite (ESP32) Schematic](/products/t-eth-series/t-eth-lite/index/hardware/T-ETH-Lite-ESP32.pdf)
 
-## Datasheet
+## Datasheets
 
 * [DP9900M PoE](/datasheet/ETH-POE-DP9900M-5V.pdf)
 * [DP5300 PoE](/datasheet/ETH-PRO-POE-DP5300-12V.pdf)
@@ -124,7 +166,7 @@ T-ETH Lite is an Ethernet-enabled development board based on **ESP32** (16 MB Fl
 * **Q. Why does my board keep failing to upload programs?**
   A. Hold down the **BOOT** button and try uploading again.
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |

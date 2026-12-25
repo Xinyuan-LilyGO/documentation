@@ -632,9 +632,9 @@ T-Deck Pro 仓库暂无官方 ESP-IDF 工程模板。如需 IDF 开发：
 
 | 变更项 | V1.0 | V1.1 |
 | :---- | :--- | :--- |
-| IO16（LCD RST 释放） | 用于 LCD RST | 改用作 ALS INT |
-| IO38（T-RST 释放） | 用于 T-RST | 改用作 1V8 EN |
-| 屏幕背光控制 | 无独立控制 | IO45 控制 EPD 背光 |
+| GPIO16（LCD RST 释放） | 用于 LCD RST | 改用作 ALS INT |
+| GPIO38（T-RST 释放） | 用于 T-RST | 改用作 1V8 EN |
+| 屏幕背光控制 | 无独立控制 | GPIO45 控制 EPD 背光 |
 | 震动马达驱动 | ERM 驱动 | DRV2605（I2C） |
 | PSRAM 供电电压 | 1.8 V | 3.3 V |
 

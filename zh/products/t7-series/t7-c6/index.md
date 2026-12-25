@@ -5,6 +5,8 @@ tags: ESP32-C6, Wi-Fi 6, Bluetooth 5, Thread, Zigbee
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t7-c6" />
+<SkuBadge sku="H723" />
+<SkuBadge sku="H723-01" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t7-series/t7-c6/index/image/t7_c6_1.jpg', alt: 'T7 C6 正面图' },
@@ -20,7 +22,10 @@ LILYGO T7-C6 是一款基于 ESP32-C6 芯片的开发板，集成了 Wi-Fi 6、�
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | 支持的 IDE 和版本 | 描述 |
 | ------  | ------  | ------ |
@@ -59,9 +64,12 @@ LILYGO T7-C6 是一款基于 ESP32-C6 芯片的开发板，集成了 Wi-Fi 6、�
 3. [ESP-IDF](https://www.espressif.com/en/products/sdks/esp-idf)
 4. [VS Code](https://code.visualstudio.com/)
 
-## 视频
 
-## 主要特点
+## 相关视频
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 主要特性
 
 - ESP32-C6-MINI-1：RISC-V 32位单核 @ 160 MHz，4 MB Flash
 - Wi-Fi 6（802.11ax）+ 蓝牙 5 LE + IEEE 802.15.4（Thread/Zigbee）
@@ -90,21 +98,76 @@ LILYGO T7-C6 是一款基于 ESP32-C6 芯片的开发板，集成了 Wi-Fi 6、�
 
 ### 引脚映射
 
-| 功能模块 | ESP32-C6 引脚 | 描述 |
-| :------: | :----------: | :--- |
-| UART0 | GPIO20(TX), GPIO21(RX) | 默认串口 |
-| UART1 | GPIO8(TX), GPIO9(RX) | 备用串口 |
-| SPI | GPIO10-13 | SPI接口 |
-| I2C | GPIO4(SDA), GPIO5(SCL) | I2C接口 |
-| ADC | GPIO0-3 | 模拟输入 |
-| PWM | 多个GPIO | PWM输出 |
-| QWIIC | GPIO4(SDA), GPIO5(SCL) | I2C扩展 |
+#### QWIIC（UART）
+
+| QWIIC    | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-C6 | GPIO16 | GPIO17 |
+
+上图 V1.1 的四针接口标为 GND、3V、TX、RX。V1.0 原理图也将该接口连接至 TXD0 和 RXD0，未标注 SDA 和 SCL。
+
+#### SDIO
+
+| SDIO     | CMD    | CLK    | D0     | D1     | D2     | D3     |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-C6 | GPIO18 | GPIO19 | GPIO20 | GPIO21 | GPIO22 | GPIO23 |
+
+#### FSPI
+
+| FSPI     | CS2    | CS3    | CS4    | CS5    |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-C6 | GPIO18 | GPIO19 | GPIO20 | GPIO21 |
+
+GPIO18 至 GPIO21 可复用为 SDIO 或 FSPI 信号。
+
+#### ADC（V1.1 排针）
+
+| ADC1     | CH0   | CH1   | CH3   | CH4   | CH5   | CH6   |
+| :------: | :---: | :---: | :---: | :---: | :---: | :---: |
+| ESP32-C6 | GPIO0 | GPIO1 | GPIO3 | GPIO4 | GPIO5 | GPIO6 |
+
+#### JTAG
+
+| JTAG     | MTMS  | MTDI  | MTCK  | MTDO  |
+| :------: | :---: | :---: | :---: | :---: |
+| ESP32-C6 | GPIO4 | GPIO5 | GPIO6 | GPIO7 |
+
+#### 电池检测（V1.0）
+
+| Battery  | ADC   |
+| :------: | :---: |
+| ESP32-C6 | GPIO2 |
+
+#### USB（V1.0）
+
+| USB      | D−     | D+     |
+| :------: | :----: | :----: |
+| ESP32-C6 | GPIO12 | GPIO13 |
+
+V1.1 排针还引出 GPIO8、GPIO14、GPIO15、RST、3V3、5V 和 GND。图中未指定 PWM 输出引脚。
 
 ## 尺寸图
 
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+- **H723 配置**
+  - 1 × T7-C6
+  - 1 × 天线
+  - 2 × 排针
+  - 1 × 电源线
+- **H723-01 配置**
+  - 1 × T7-C6
+  - 2 × 排针
+  - 1 × 电源线
+
+![包装清单图片 1](/products/t7-series/t7-c6/index/image/package-contents-1.jpg)
+
+![包装清单图片 2](/products/t7-series/t7-c6/index/image/package-contents-2.jpg)
+
 ## 原理图
 
-* [T7-C6_V1.0](https://github.com/Xinyuan-LilyGO/T7-C6/blob/main/project/T7-C6_V1.0.pdf)
+* [T7-C6_V1.0](/products/t7-series/t7-c6/index/hardware/T7-C6_V1.0.pdf)
 
 ## 数据手册
 
@@ -124,22 +187,22 @@ LILYGO T7-C6 是一款基于 ESP32-C6 芯片的开发板，集成了 Wi-Fi 6、�
 
 ## 常见问题
 
-* **Q. ESP32-C6 相比 ESP32 有什么优势？**  
+* **Q. ESP32-C6 相比 ESP32 有什么优势？**<br>
   A. ESP32-C6 支持 Wi-Fi 6，提供更好的网络性能和能效，同时集成了 Thread/Zigbee 协议支持。
 
-* **Q. 如何为开发板供电？**  
+* **Q. 如何为开发板供电？**<br>
   A. 通过 Type-C 接口提供 5V 电源，或者通过电池接口连接锂电池。
 
-* **Q. 支持哪些无线协议？**  
+* **Q. 支持哪些无线协议？**<br>
   A. 支持 Wi-Fi 6、Bluetooth 5 LE 和 IEEE 802.15.4（Thread/Zigbee）。
 
-* **Q. 程序烧录失败怎么办？**  
+* **Q. 程序烧录失败怎么办？**<br>
   A. 确保驱动安装正确，按住 BOOT 按键再点击 RESET 进入下载模式。
 
-* **Q. 如何连接外部传感器？**  
+* **Q. 如何连接外部传感器？**<br>
   A. 可以通过 GPIO 引脚直接连接，或者使用 QWIIC 接口连接兼容的 I2C 设备。
 
-## 版本历史
+## 版本迭代
 
 | Version | Update date | Update description |
 | :-----: | :---------: | :---------------- |

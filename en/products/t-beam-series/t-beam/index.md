@@ -5,6 +5,17 @@ tags: ESP32, LoRa, SX1276, SX1278, GPS, OLED, AXP192, Meshtastic, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-beam" />
+<SkuBadge sku="Q395+L206" />
+<SkuBadge sku="Q408" />
+<SkuBadge sku="Q401+L206" />
+<SkuBadge sku="Q410" />
+<SkuBadge sku="Q398+L206" />
+<SkuBadge sku="Q407" />
+<SkuBadge sku="Q399+L206" />
+<SkuBadge sku="Q409" />
+<SkuBadge sku="Q435+L206" />
+<SkuBadge sku="USQ407" />
+<SkuBadge sku="DEQ410" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-beam-series/t-beam/index/image/t-beam-1.jpg', alt: 'T-Beam front view' },
@@ -18,7 +29,10 @@ LILYGO T-Beam is a feature-rich ESP32-based development board combining LoRa lon
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -58,9 +72,14 @@ LILYGO T-Beam is a feature-rich ESP32-based development board combining LoRa lon
 3. [ESP-IDF](https://www.espressif.com/en/products/sdks/esp-idf)
 4. [MicroPython](https://micropython.org/)
 
+
 ## Related Videos
 
-<!-- Product promo videos and tutorial videos. -->
+- [Connecting T-Beam to the Helium network](https://www.youtube.com/watch?v=3lfPhitbWgI)
+- [Installing Meshtastic 2.0 on T-Beam](https://www.youtube.com/watch?v=8fH5VAM0KaI)
+- [How to install Meshtastic on T-Beam](https://www.youtube.com/watch?v=uqYUobcShoE)
+- [Troubleshooting common T-Beam issues](https://www.youtube.com/watch?v=Xf1Wf-aTSmc)
+- [Connecting T-Beam to a Meshtastic network](https://www.youtube.com/watch?v=NvFH3ri3R5o)
 
 ## Key Features
 
@@ -86,28 +105,83 @@ LILYGO T-Beam is a feature-rich ESP32-based development board combining LoRa lon
 | Battery | 18650 Li-Ion holder |
 | USB | 1 × Micro USB |
 
-![](/products/t-beam-series/t-beam/index/image/t-beam-info.jpg)
+![T-Beam specifications](/products/t-beam-series/t-beam/index/image/t-beam-info.jpg)
 
-## Pin Diagram
+## Pinout
 
-![](/products/t-beam-series/t-beam/index/image/t-beam-pinout.jpg)
-<!-- PCB pin diagram image. -->
+<img src="/products/t-beam-series/t-beam/index/image/t-beam-pinout.jpg" alt="T-Beam pin diagram" width=100%>
+
+### Pin Mapping
+
+#### UART
+
+| UART  | TXD   | RXD   |
+| :---: | :---: | :---: |
+| ESP32 | GPIO1 | GPIO3 |
+
+#### VSPI
+
+| VSPI  | MOSI   |
+| :---: | :----: |
+| ESP32 | GPIO23 |
+
+#### LoRa
+
+| SX1276 / SX1278 | SCK   | CS     | DIO0   | DIO1   | DIO2   | RST    | MOSI   | MISO   |
+| :-------------: | :---: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32           | GPIO5 | GPIO18 | GPIO26 | GPIO33 | GPIO32 | GPIO23 | GPIO27 | GPIO19 |
+
+GPIO23 is labeled both VSPI_MOSI and LoRa RST. LoRa MOSI uses GPIO27. The diagram leaves the Lora_GPIO1 and Lora_GPIO2 header pins unassigned. Their connections remain pending verification.
+
+#### Touch
+
+| Touch | TOUCH0 | TOUCH1 |
+| :---: | :----: | :----: |
+| ESP32 | GPIO4  | GPIO0  |
+
+#### I2C (QWIIC)
+
+| I2C   | SDA    | SCL    |
+| :---: | :----: | :----: |
+| ESP32 | GPIO21 | GPIO22 |
+
+#### Power Management (V1.1)
+
+| AXP192 | SDA    | SCL    | IRQ    |
+| :----: | :----: | :----: | :----: |
+| ESP32  | GPIO21 | GPIO22 | GPIO35 |
+
+DCDC1 is a power output on the AXP192.
+
+#### GNSS
+
+| NEO GPS | TX     | RX     |
+| :-----: | :----: | :----: |
+| ESP32   | GPIO34 | GPIO12 |
+
+GNSS TX and RX refer to the module and connect to ESP32 RX and TX, respectively.
 
 ## Dimensions
 
-![](/products/t-beam-series/t-beam/index/image/t-beam-3.jpg)
+![T-Beam pin diagram](/products/t-beam-series/t-beam/index/image/t-beam-3.jpg)
 <!-- PCB and enclosure dimension diagrams. -->
+
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
 
 ## Schematic
 
-* [LilyGo-LoRa-Series Hardware](https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/tree/master/schematic)
+* [T-Beam V1.0 Schematic](/products/t-beam-series/t-beam/index/hardware/LilyGo_TBeam_V1.0.pdf)
+* [T-Beam V1.1 Schematic](/products/t-beam-series/t-beam/index/hardware/LilyGo_TBeam_V1.1.pdf)
 
-## Datasheet
+## Datasheets
 
 * [ESP32 Datasheet](/datasheet/esp32_datasheet_en.pdf)
 * [SX1276 Datasheet](/datasheet/SX1276-7-8-9_Datasheet.pdf)
 
-## Software Libraries
+## Software Development
 
 * [LilyGo-LoRa-Series GitHub Repository](https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series)
 

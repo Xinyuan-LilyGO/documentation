@@ -4,7 +4,8 @@ show_source: false
 tags: ESP32, LTE, A7670, 4G, Cat1, IoT
 ---
 
-# {{ $frontmatter.title }}
+# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-sim-a7670e?variant=42534734495925" />
+<SkuBadge sku="Q334" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-sim-series/t-a7670/index/image/t-a7670e-1.jpg', alt: 'T-A7670E front view' },
@@ -18,17 +19,13 @@ T-A7670X R2 is a 4G LTE Cat1 IoT development board based on **ESP32-WROVER-E** (
 
 > The differences between T-A76xx series variants are described in the [SIM comparison table](../sim.md).
 
-## Variant Comparison
-
-| Variant | Modem | Region | LTE-FDD | LTE-TDD | GSM |
-| :-----: | :---: | :----- | :------ | :------ | :-- |
-| T-A7670E | A7670E | Europe / Middle East / Africa / South Korea / Thailand | B1/B3/B5/B8/B20 | — | 900/1800 MHz |
-| T-A7670G | A7670G | Global | B1/B2/B3/B4/B5/B7/B8/B12/B13/B18/B19/B20/B25/B26/B28/B66 | B34/B38/B39/B40/B41 | 850/900/1800/1900 MHz |
-| T-A7670SA | A7670SA | South America / New Zealand / Australia | B1/B2/B3/B4/B5/B7/B8/B28/B66 | — | 850/900/1800/1900 MHz |
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -68,7 +65,10 @@ T-A7670X R2 is a 4G LTE Cat1 IoT development board based on **ESP32-WROVER-E** (
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [ESP-IDF](https://www.espressif.com/en/products/sdks/esp-idf)
 
+
 ## Related Videos
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Key Features
 
@@ -77,7 +77,7 @@ T-A7670X R2 is a 4G LTE Cat1 IoT development board based on **ESP32-WROVER-E** (
 - Nano SIM, 12 GPIO, 8 ADC, 2 DAC, capacitive touch, SPI, I2C, UART
 - TF card, 18650 battery, 2 × 16-pin 2.54 mm expansion, 111 × 34 × 19 mm
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :-----: | :-----------: |
@@ -94,7 +94,7 @@ T-A7670X R2 is a 4G LTE Cat1 IoT development board based on **ESP32-WROVER-E** (
 | Mounting Holes | 4 × 2 mm |
 | Dimensions | 111 × 34 × 19 mm |
 
-## Pin Diagram
+## Pinout
 
 **T-A7670E**
 
@@ -108,13 +108,68 @@ T-A7670X R2 is a 4G LTE Cat1 IoT development board based on **ESP32-WROVER-E** (
 
 <img src="/products/t-sim-series/t-a7670/index/image/a7670sa.jpg" alt="T-A7670SA pin diagram" width=100%>
 
-## Dimension Diagram
+### Pin Mapping
+
+#### Cellular Modem
+
+| A7670E / A7670G / A7670SA | TX     | RX     | DTR    | RI     | POWER | EN     |
+| :-----------------------: | :----: | :----: | :----: | :----: | :---: | :----: |
+| ESP32                     | GPIO26 | GPIO27 | GPIO25 | GPIO33 | GPIO4 | GPIO12 |
+
+Drive **GPIO12 high** to supply power to the modem. GPIO4 controls PWRKEY.
+
+#### UART
+
+| UART  | TXD   | RXD   |
+| :---: | :---: | :---: |
+| ESP32 | GPIO1 | GPIO3 |
+
+#### I2C
+
+| I2C   | SCL    | SDA    |
+| :---: | :----: | :----: |
+| ESP32 | GPIO22 | GPIO21 |
+
+#### VSPI
+
+| VSPI  | MOSI   | MISO   | SCK    | CS    |
+| :---: | :----: | :----: | :----: | :---: |
+| ESP32 | GPIO23 | GPIO19 | GPIO18 | GPIO5 |
+
+#### TF Card
+
+| TF    | MISO  | MOSI   | SCLK   | CS     |
+| :---: | :---: | :----: | :----: | :----: |
+| ESP32 | GPIO2 | GPIO15 | GPIO14 | GPIO13 |
+
+#### Analog Inputs
+
+| ADC   | S_VN   | S_VP   | ADC    |
+| :---: | :----: | :----: | :----: |
+| ESP32 | GPIO39 | GPIO36 | GPIO35 |
+
+#### Capacitive Touch Channels
+
+| Touch | TOUCH0 | TOUCH1 | TOUCH2 | TOUCH3 | TOUCH4 | TOUCH5 | TOUCH6 | TOUCH7 | TOUCH8 | TOUCH9 |
+| :---: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32 | GPIO4  | GPIO0  | GPIO2  | GPIO15 | GPIO13 | GPIO12 | GPIO14 | GPIO27 | GPIO33 | GPIO32 |
+
+TOUCH0, TOUCH5, TOUCH7 and TOUCH8 share pins with the modem. TOUCH2, TOUCH3, TOUCH4 and TOUCH6 share pins with the TF card.
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
 
 ## Schematic
 
-* [T-A7670X V1.4 Schematic](https://github.com/Xinyuan-LilyGO/LilyGO-T-A76XX/blob/main/schematic/esp32/T-A7670X-V1.4.pdf)
+* [T-A7670X V1.4 Schematic](/products/t-sim-series/t-a7670/index/hardware/T-A7670X-V1.4.pdf)
 
-## Datasheet
+## Datasheets
 
 * [ESP32 Datasheet](/datasheet/esp32_datasheet_en.pdf)
 
@@ -147,8 +202,17 @@ T-A7670X R2 is a 4G LTE Cat1 IoT development board based on **ESP32-WROVER-E** (
 * **Q. Does the 4G version support voice calls?**
   A. No — the 4G version supports data transmission only. Voice calls and SMS over circuit-switched networks are not supported.
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |
 | T-A7670X R2 | — | Current version |
+
+
+## Variant Comparison
+
+| Variant | Modem | Region | LTE-FDD | LTE-TDD | GSM |
+| :-----: | :---: | :----- | :------ | :------ | :-- |
+| T-A7670E | A7670E | Europe / Middle East / Africa / South Korea / Thailand | B1/B3/B5/B8/B20 | — | 900/1800 MHz |
+| T-A7670G | A7670G | Global | B1/B2/B3/B4/B5/B7/B8/B12/B13/B18/B19/B20/B25/B26/B28/B66 | B34/B38/B39/B40/B41 | 850/900/1800/1900 MHz |
+| T-A7670SA | A7670SA | South America / New Zealand / Australia | B1/B2/B3/B4/B5/B7/B8/B28/B66 | — | 850/900/1800/1900 MHz |

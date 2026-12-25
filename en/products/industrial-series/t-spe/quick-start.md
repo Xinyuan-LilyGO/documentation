@@ -55,7 +55,7 @@ If flashing fails, hold the **BOOT** button and retry.
 
 ---
 
-## Examples
+## Example Applications
 
 | Example | Description |
 | :-----: | :---------- |
@@ -136,7 +136,7 @@ void app_main(void) {
 ```
 
 > For exact RMII GPIO assignments (MDC, MDIO, REF_CLK, TXD0/1, RXD0/1, CRS_DV) refer to the pin header:  
-> [t_spe_config.h](https://github.com/Xinyuan-LilyGO/lilygo_device_driver/blob/main/src/device/t_spe/t_spe_config.h)
+> [t_spe_config.h](https://github.com/Xinyuan-LilyGO/lilygo_device_driver/blob/main/src/device/t_spe/config.h)
 
 #### RS485 Communication
 
@@ -226,4 +226,4 @@ A: T-SPE accepts **5–75 V DC**. Do not exceed 75 V to avoid damage.
 A: 10BASE-T1S is an IEEE 802.3cg Single Pair Ethernet standard operating at 10 Mbps over a single twisted pair, designed for short-range industrial and automotive networks (up to 25 m point-to-point, up to 15 nodes in multidrop mode).
 
 **Q: Where are the GPIO pin assignments?**  
-A: Refer to [t_spe_config.h](https://github.com/Xinyuan-LilyGO/lilygo_device_driver/blob/main/src/device/t_spe/t_spe_config.h) for all GPIO mappings.
+A: Refer to [t_spe_config.h](https://github.com/Xinyuan-LilyGO/lilygo_device_driver/blob/main/src/device/t_spe/config.h) for all GPIO mappings.

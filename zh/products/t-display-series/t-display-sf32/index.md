@@ -4,7 +4,8 @@ show_source: false
 tags: SF32LB52X, AMOLED, LoRa, BLE 5.3, IMU, AIoT
 ---
 
-# {{ $frontmatter.title }} <ShopLink href="" />
+# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-display-sf32?variant=52831565643957" />
+<SkuBadge sku="H782" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-display-series/t-display-sf32/index/image/t-display-sf32-1.jpg', alt: 'T-Display SF32 正面' },
@@ -19,6 +20,9 @@ T-Display SF32 是一款基于 SiFli **SF32LB52X** 超低功耗 AIoT MCU 的开�
 <a href="/zh/products/t-display-series/t-display-sf32/expansion-version.html">拓展版本说明</a>
 
 ## 快速开始
+
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
 
 ### SDK 安装
 
@@ -41,10 +45,29 @@ build_t-display-sf32_hcpu\uart_download.bat
 编译完成后运行 `uart_download.bat`，输入设备 COM 口编号即可烧录。
 
 > **注意：** 若设备未被识别，请从 `tools/VisualCppRedist_54_Setup.7z` 安装 C++ 驱动。
+### 示例应用
+
+<!-- 待核对：请补充该产品的权威示例链接，或标记为不适用。 -->
+
+### PlatformIO
+
+<!-- 待核对：请补充 PlatformIO 配置，或标记为不适用。 -->
+
+### Arduino
+
+<!-- 待核对：请补充 Arduino 配置，或标记为不适用。 -->
+
+### 开发平台
+
+<!-- 待核对：请补充支持的开发平台，或标记为不适用。 -->
+
 
 ## 相关视频
 
-<!-- 产品宣传视频和使用教程视频。 -->
+- [T-Display SF32 固件烧录教程](https://www.youtube.com/watch?v=0LFTMI4kLlg)
+- [T-Display SF32 开发板介绍](https://www.youtube.com/watch?v=0uM5Ps6N97k)
+- [T-Display SF32 套件展示](https://www.youtube.com/watch?v=UxLO6M-syEQ)
+- [T-Display SF32 天线选项](https://www.youtube.com/watch?v=gE6ysDnEvYY)
 
 ## 主要特性
 
@@ -93,17 +116,65 @@ build_t-display-sf32_hcpu\uart_download.bat
 
 <img src="/products/t-display-series/t-display-sf32/index/image/t-display-sf32-pinout.jpg" alt="T-Display SF32 引脚图" width=100%>
 
-<!-- GPIO 映射关系表 — 详见硬件原理图。 -->
+### 引脚映射
+
+#### AMOLED 显示屏
+
+| CO5300    | D0    | D1    | D2    | D3    | CLK   | CS    | TE    | RST   | VCI_EN |
+| :-------: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :----: |
+| SF32LB52X | PA5   | PA6   | PA7   | PA8   | PA4   | PA3   | PA2   | PA9   | PA44   |
+
+#### 触摸
+
+| CST9220   | SDA   | SCL   | IRQ   | RST   |
+| :-------: | :---: | :---: | :---: | :---: |
+| SF32LB52X | PA37  | PA38  | PA01  | PA00  |
+
+#### 惯性传感器
+
+| BHI260AP  | SDA   | SCL   | IRQ   |
+| :-------: | :---: | :---: | :---: |
+| SF32LB52X | PA37  | PA38  | PA27  |
+
+触摸控制器与 BHI260AP 共用 I2C 总线，SDA 为 PA37，SCL 为 PA38。
+
+#### LoRa
+
+| SX1262    | RST   | BUSY  | IRQ   | CS    | SCK   | MISO  | MOSI  |
+| :-------: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| SF32LB52X | PA32  | PA31  | PA30  | PA29  | PA28  | PA25  | PA24  |
+
+#### TF 卡
+
+| TF        | MISO  | MOSI  | SCK   | CS    |
+| :-------: | :---: | :---: | :---: | :---: |
+| SF32LB52X | PA25  | PA24  | PA28  | PA43  |
+
+SX1262 和 TF 卡共用 SPI 总线，片选引脚分别为 PA29 和 PA43。
+
+#### QWIIC（P3）
+
+| QWIIC     | SDA   | SCL   |
+| :-------: | :---: | :---: |
+| SF32LB52X | PA37  | PA38  |
+
+P3 与触摸控制器和 BHI260AP 共用 I2C 总线。相邻的 P5 接口在图中从左到右依次为 PA40、PA39、3V3 和 GND。
 
 ## 尺寸图
 
 <img src="/products/t-display-series/t-display-sf32/index/image/t-display-sf32-3.jpg" alt="T-Display SF32 尺寸图" width=100%>
 
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
+
 ## 原理图
 
-* [T-Display SF32 V1.0 原理图（2026-04-02）](https://github.com/Xinyuan-LilyGO/T-Display-SF32/blob/master/hardware/T-Display%20SF32%20V1.0.PDF)
-* [T-Display SF32 V1.0 原理图（2026-05-11）](https://github.com/Xinyuan-LilyGO/T-Display-SF32/blob/master/hardware/T-Display%20SF32%20V1.0.PDF)
-* [T-SF32-Keyboard V1.0 原理图](https://github.com/Xinyuan-LilyGO/T-Display-SF32/blob/master/hardware/T-SF32-Keyboard%20V1.0.PDF)
+* [T-Display SF32 V1.0 原理图（2026-04-02）](/products/t-display-series/t-display-sf32/index/hardware/T-Display-SF32-V1.0-2026-04-02.pdf)
+* [T-Display SF32 V1.0 原理图（2026-05-11）](/products/t-display-series/t-display-sf32/index/hardware/T-Display-SF32-V1.0-2026-05-11.pdf)
+* [T-Display SF32 V1.0 原理图](/products/t-display-series/t-display-sf32/index/hardware/T-Display-SF32-V1.0.pdf)
+* [T-SF32-Keyboard V1.0 原理图](/products/t-display-series/t-display-sf32/index/hardware/T-SF32-Keyboard-V1.0.pdf)
 
 ## 数据手册
 

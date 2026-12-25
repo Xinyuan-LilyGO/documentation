@@ -55,7 +55,7 @@ If upload fails: double-tap the reset button to enter bootloader mode (LED blink
 
 ---
 
-## Examples
+## Example Applications
 
 | Example | Description |
 | :-----: | :---------- |

@@ -5,6 +5,7 @@ tags: ESP32-S3, Relay, Wi-Fi, Bluetooth, IoT, Smart Home, ESPHome, Tasmota
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/en-us/products/t-relay-s3" />
+<SkuBadge sku="H629" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-relay-series/t-relay-s3/index/image/t-relay-s3-1.jpg', alt: 'T-Relay-S3 正面图' },
@@ -19,11 +20,18 @@ LILYGO T-Relay-S3 是继电器控制开发板的升级版，采用 **ESP32-S3-WR
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :-----: | :----------------: | :-----: | :---------: |
 | [LilyGo-T-Relay](https://github.com/Xinyuan-LilyGO/LilyGo-T-Relay) | ✓ | | 继电器控制、ESPHome、Tasmota |
+
+### PlatformIO
+
+<!-- 待核对：请补充 PlatformIO 配置，或标记为不适用。 -->
 
 ### Arduino
 
@@ -36,6 +44,15 @@ LILYGO T-Relay-S3 是继电器控制开发板的升级版，采用 **ESP32-S3-WR
 | Flash Size | **16MB (128Mb)** |
 | PSRAM | **OPI PSRAM** |
 | USB Mode | **CDC and JTAG** |
+
+### 开发平台
+
+<!-- 待核对：请补充支持的开发平台，或标记为不适用。 -->
+
+
+## 相关视频
+
+<!-- 待核对：请补充权威产品信息。 -->
 
 ## 主要特性
 
@@ -62,14 +79,58 @@ LILYGO T-Relay-S3 是继电器控制开发板的升级版，采用 **ESP32-S3-WR
 
 ## 引脚图
 
-![T-Relay-S3 引脚图](/products/t-relay-series/t-relay-s3/index/image/t-relay-s3-pinout.jpg)
+<img src="/products/t-relay-series/t-relay-s3/index/image/t-relay-s3-pinout.jpg" alt="T-Relay-S3 引脚图" width=100%>
+
+### 引脚映射
+
+#### I2C
+
+| I2C      | SDA    | SCL    |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO16 | GPIO17 |
+
+图中标有 STEMMA QT/Qwiic 接口，未单独标出该连接器的 GPIO。
+
+#### RTC
+
+| RTC      | IRQ    |
+| :------: | :----: |
+| ESP32-S3 | GPIO15 |
+
+#### 继电器控制
+
+| SN74HC595 | DATA  | Clock | Latch |
+| :-------: | :---: | :---: | :---: |
+| ESP32-S3  | GPIO7 | GPIO5 | GPIO6 |
+
+Relay1 至 Relay6 由移位寄存器控制。Input_Range 表示 7–24 V 直流电源输入范围。
+
+## 尺寸图
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
+
+## 原理图
+
+* [T-Relay6 ESP32-S3 Rev1.0 原理图](/products/t-relay-series/t-relay-s3/index/hardware/T_Relay6_ESP32S3-Rev1.0.pdf)
+* [T-Relay6 ESP32-S3 Rev1.1 原理图](/products/t-relay-series/t-relay-s3/index/hardware/T-Relay6-ESP32S3-Rev1.1.pdf)
+
+## 数据手册
+
+<!-- 待核对：请补充权威产品信息。 -->
 
 ## 软件开发
 
 * [LilyGo-T-Relay GitHub 仓库](https://github.com/Xinyuan-LilyGO/LilyGo-T-Relay)
 * [T-Relay S3 Tasmota 模板](https://templates.blakadder.com/lilygo_T-Relay-S3.html)
 
-## 版本历史
+## 常见问题
+
+## 版本迭代
 
 | 版本 | 日期 | 说明 |
 | --- | --- | --- |

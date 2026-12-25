@@ -4,7 +4,8 @@ show_source: false
 tags: E-Paper, ESP32-S3, Touch, E-Ink
 ---
 
-# {{ $frontmatter.title }}
+# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t5-4-7-inch-e-paper-v2-3?variant=43808049365173" />
+<SkuBadge sku="H716" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t5-series/t5-e-paper/index/image/t5-e-paper-1.jpg', alt: 'T5 E-Paper 正面图' },
@@ -18,7 +19,10 @@ LILYGO T5-4.7-S3 电容触摸屏开发板是一款基于 ESP32-S3-WROOM-1-N16R8 
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 ```txt
 examples/
@@ -73,9 +77,12 @@ examples/
 3. [VS Code](https://code.visualstudio.com/)
 4. [Micropython](https://micropython.org/)
 
-## 视频
 
-## 主要特点
+## 相关视频
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 主要特性
 
 - ESP32-S3-WROOM-1-N16R8：16 MB Flash，8 MB PSRAM，Wi-Fi + 蓝牙 5.0
 - 4.7 英寸 EDO47TC1 电子墨水屏（540×960），低功耗
@@ -108,30 +115,76 @@ examples/
 
 ### 引脚映射
 
-| GPIO | 连接至 | 可用 |
-| :--: | :----: | :--: |
-| 13 | 74HCT4094D CFG_DATA | ❌ |
-| 12 | 74HCT4094D CFG_CLK | ❌ |
-| 0 | 74HCT4094D CFG_STR | ❌ |
-| 38 | E-paper CKV | ❌ |
-| 40 | E-paper STH | ❌ |
-| 41 | E-paper CKH | ❌ |
-| 8–7 | E-paper D0–D7 | ❌ |
-| 21 | Button | ❌ |
-| 14 | Battery ADC | ❌ |
-| 16/15/11/42 | SD MISO/MOSI/SCK/CS | ❌* |
-| 18 | SDA | ❌ |
-| 17 | SCL | ❌ |
-| 47 | Touch IRQ | ❌ |
-| 45/10/48/39 | — | ✅ |
+#### 移位寄存器
 
-> *SD 引脚（16、15、11、42）在不使用 SD 卡时可以自由使用。GPIO10 可连接到 GPIO47 以实现触摸唤醒功能（参见 [issue #93](https://github.com/Xinyuan-LilyGO/LilyGo-EPD47/issues/93)）。
+| 74HCT4094D | CFG_DATA | CFG_CLK | CFG_STR |
+| :--------: | :------: | :-----: | :-----: |
+| ESP32-S3   | GPIO13   | GPIO12  | GPIO0   |
+
+#### 4.7 英寸电子墨水屏
+
+| ED047TC1 | D0    | D1    | D2    | D3    | D4    | D5    | D6    | D7    | CKV    | STH    | CKH    |
+| :------: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO8 | GPIO1 | GPIO2 | GPIO3 | GPIO4 | GPIO5 | GPIO6 | GPIO7 | GPIO38 | GPIO40 | GPIO41 |
+
+上图将 STV 和 LE 分别标为 GPIO45 和 GPIO48。V2.4（2024-12-03）原理图中，STV 和 LE 由 74HCT4094D 输出。
+
+#### 按键
+
+| Button   | User   | BOOT  |
+| :------: | :----: | :---: |
+| ESP32-S3 | GPIO21 | GPIO0 |
+
+BOOT 与移位寄存器的 CFG_STR 共用 GPIO0。
+
+#### 电池
+
+| Battery  | ADC    |
+| :------: | :----: |
+| ESP32-S3 | GPIO14 |
+
+#### TF 卡
+
+| TF       | MISO   | MOSI   | SCK    | CS     |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO16 | GPIO15 | GPIO11 | GPIO42 |
+
+不使用 TF 卡时，GPIO16、GPIO15、GPIO11 和 GPIO42 可供其他外设使用。
+
+#### 触摸屏
+
+| GT911    | SDA    | SCL    | INT    |
+| :------: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO18 | GPIO17 | GPIO47 |
+
+#### 实时时钟
+
+| PCF8563  | SDA    | SCL    | INT   |
+| :------: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO18 | GPIO17 | GPIO9 |
+
+触摸屏和 RTC 共用 I2C。需要触摸唤醒时，可将 GPIO10 接至 GPIO47，详见 [issue #93](https://github.com/Xinyuan-LilyGO/LilyGo-EPD47/issues/93)。
+
+#### 扩展 SPI（V2.4）
+
+| SPI      | MISO   | MOSI   | SCLK   | CS     |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO45 | GPIO10 | GPIO48 | GPIO39 |
+
+表中为 V2.4 示例的引脚定义。上图将 MISO 与 SCLK 分别标为 GPIO48 和 GPIO45。接线前请确认硬件版本，已用于显示或触摸唤醒的引脚不能再作为空闲 GPIO 使用。
 
 ## 尺寸图
 
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
+
 ## 原理图
 
-* [T5-ePaper-S3-V2.4](https://github.com/Xinyuan-LilyGO/LilyGo-EPD47/blob/esp32s3/schematic/Screen-4.7-S3-V2.4%2024-12-03.pdf)
+* [T5-ePaper-S3-V2.4](/products/t5-series/t5-e-paper/index/hardware/Screen-4.7-S3-V2.4-24-12-03.pdf)
 
 ## 数据手册
 
@@ -151,19 +204,19 @@ examples/
 
 ## 常见问题
 
-* **Q. 看了以上教程我还是不会搭建编程环境怎么办？**  
+* **Q. 看了以上教程我还是不会搭建编程环境怎么办？**<br>
   A. 可以参考 [LilyGo-Document](https://github.com/Xinyuan-LilyGO/LilyGo-Document) 文档说明来搭建。
 
-* **Q. 为什么打开Arduino IDE时会提醒升级库文件？**  
+* **Q. 为什么打开Arduino IDE时会提醒升级库文件？**<br>
   A. 选择不升级，不同版本的库可能不兼容，建议保持当前测试通过的版本。
 
-* **Q. 电子墨水屏的刷新率如何？**  
+* **Q. 电子墨水屏的刷新率如何？**<br>
   A. 电子墨水屏刷新率较低，适合显示静态或更新不频繁的内容，具有极低的功耗。
 
-* **Q. 为什么我的板子一直烧录失败？**  
+* **Q. 为什么我的板子一直烧录失败？**<br>
   A. 请按住 BOOT 按键重新下载程序。
 
-## 版本历史
+## 版本迭代
 
 | Version | Update date | Update description |
 | :-----: | :---------: | :----------------: |

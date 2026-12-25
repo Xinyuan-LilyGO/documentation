@@ -5,6 +5,7 @@ tags: ESP32-S3, LR1121, LoRa, Dual-Band, OLED, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t3-s3-lr1121" />
+<SkuBadge sku="H750" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t3-series/t3-s3-lr1121/index/image/t3-s3-lr1121-1.jpg', alt: 'T3-S3 LR1121 正面图' },
@@ -18,7 +19,10 @@ LILYGO T3-S3 LR1121 是一款基于 ESP32-S3 的高集成物联网开发板，�
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :------ | :----------------: | :-----: | :---------- |
@@ -65,9 +69,12 @@ LILYGO T3-S3 LR1121 是一款基于 ESP32-S3 的高集成物联网开发板，�
 3. [VS Code](https://code.visualstudio.com/)
 4. [Micropython](https://micropython.org/)
 
-## 视频
 
-## 主要特点
+## 相关视频
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 主要特性
 
 - ESP32-S3FH4R2：4MB Flash，2MB QSPI PSRAM，Wi-Fi + 蓝牙 5.0
 - LR1121 双频段 LoRa（400~945MHz + 2.4GHz），通信距离 10km+
@@ -113,38 +120,66 @@ LILYGO T3-S3 LR1121 是一款基于 ESP32-S3 的高集成物联网开发板，�
 
 ### 引脚映射
 
-| 名称 | GPIO | 可用 |
-| :-- | :--: | :--: |
-| (QWIIC) UART1 TX | 43 | ✅ |
-| (QWIIC) UART1 RX | 44 | ✅ |
-| QWIIC IO10 | 10 | ✅ |
-| QWIIC IO21 | 21 | ✅ |
-| I2C SDA | 18 | ❌ |
-| I2C SCL | 17 | ❌ |
-| SD CS | 13 | ❌ |
-| SD MOSI | 11 | ❌ |
-| SD MISO | 2 | ❌ |
-| SD SCK | 14 | ❌ |
-| LoRa (LR1121) SCK | 5 | ❌ |
-| LoRa (LR1121) MISO | 3 | ❌ |
-| LoRa (LR1121) MOSI | 6 | ❌ |
-| LoRa (LR1121) RESET | 8 | ❌ |
-| LoRa (LR1121) DIO9 | 36 | ❌ |
-| LoRa (LR1121) BUSY | 34 | ❌ |
-| LoRa (LR1121) CS | 7 | ❌ |
-| BOOT 按键 | 0 | ❌ |
-| Battery ADC | 1 | ❌ |
-| 板载 LED | 37 | ❌ |
+#### OLED 显示屏
+
+| SSD1306  | SDA    | SCL    |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO18 | GPIO17 |
+
+#### TF 卡
+
+| TF       | CS     | MOSI   | MISO  | SCK    |
+| :------: | :----: | :----: | :---: | :----: |
+| ESP32-S3 | GPIO13 | GPIO11 | GPIO2 | GPIO14 |
+
+#### QWIIC（UART）
+
+| QWIIC    | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+另一个 QWIIC 接口引出 GPIO10 和 GPIO21。两个接口都提供 3V3 和 GND。
+
+#### LoRa
+
+| LR1121   | SCK   | MISO  | MOSI  | RST   | DIO9   | BUSY   | CS    |
+| :------: | :---: | :---: | :---: | :---: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO5 | GPIO3 | GPIO6 | GPIO8 | GPIO36 | GPIO34 | GPIO7 |
+
+#### 按键
+
+| Button   | BOOT  |
+| :------: | :---: |
+| ESP32-S3 | GPIO0 |
+
+#### 电池检测
+
+| Battery  | ADC   |
+| :------: | :---: |
+| ESP32-S3 | GPIO1 |
+
+#### 板载 LED
+
+| LED      | LED    |
+| :------: | :----: |
+| ESP32-S3 | GPIO37 |
 
 ## 尺寸图
 
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
+
 ## 原理图
 
-* [T3-S3-LR1121 V1.3 原理图](https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/schematic/T3_S3_V1.3.pdf)
+* [T3-S3-LR1121 V1.3 原理图](/products/t3-series/t3-s3-v1.3/index/hardware/T3_S3_V1.3.pdf)
 
 ## 数据手册
 
-* [LR1121 Datasheet](https://www.semtech.com/products/wireless-rf/lora-connect/lr1121)
+* [LR1121 Datasheet](/datasheet/LR1121_V2_1_data_sheet.pdf)
 * [ESP32-S3 Datasheet](/datasheet/esp32-s3_datasheet_en.pdf)
 * [PCF85063ATL Datasheet](/datasheet/PCF85063A.pdf)
 
@@ -161,20 +196,20 @@ LILYGO T3-S3 LR1121 是一款基于 ESP32-S3 的高集成物联网开发板，�
 
 ## 常见问题
 
-* **Q. 如何调节外接天线电阻？**  
-  A. 参考下图调整电阻方向：  
-  <img src="/products/t3-series/t3-s3-lr1121/index/image/t3-s3-lr1121-4.jpg" alt="天线电阻调节" width=60%>
+* **Q. 如何调节外接天线电阻？**<br>
+  A. 参考下图调整电阻方向：<br>
+  <img src="/products/t3-series/t3-s3-lr1121/index/image/t3-s3-lr1121-4.jpg" alt="天线电阻调节" width=100%>
 
-* **Q. LR1121 相比传统 LoRa 芯片有什么优势？**  
+* **Q. LR1121 相比传统 LoRa 芯片有什么优势？**<br>
   A. LR1121 支持双频段（Sub-GHz + 2.4GHz），提供更大的部署灵活性和更好的抗干扰能力。
 
-* **Q. 双频段可以同时工作吗？**  
+* **Q. 双频段可以同时工作吗？**<br>
   A. LR1121 支持频段切换，但不能同时在不同频段收发数据。
 
-* **Q. 为什么板子烧录失败？**  
+* **Q. 为什么板子烧录失败？**<br>
   A. 请按住 "BOOT" 按键同时按 "RST" 按键，释放 "RST" 后进入下载模式重新烧录。
 
-## 版本历史
+## 版本迭代
 
 | Version | Update date | Update description |
 | :-----: | :---------: | :---------------- |

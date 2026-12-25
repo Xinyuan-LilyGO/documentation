@@ -4,7 +4,8 @@ show_source: false
 tags: CAN FD, ESP32-S3, MCP2518
 ---
 
-# {{ $frontmatter.title }} <ShopLink href="" />
+# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-2can?variant=52597538259125" />
+<SkuBadge sku="H784-A" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/industrial-series/t-2can-fd/index/image/t-2can-fd-1.jpg', alt: 'T-2Can-Fd front view' },
@@ -22,7 +23,10 @@ T-2Can-FD is an ESP32-S3-based development board with dual CAN FD bus interfaces
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO / Arduino | Description |
 | :--: | :----------------: | :--: |
@@ -38,6 +42,14 @@ T-2Can-FD is an ESP32-S3-based development board with dual CAN FD bus interfaces
 5. Open `platformio.ini`, and uncomment the desired example under `[platformio]` (`default_envs = xxx`) for the T-2Can-Fd configuration.
 6. Click the lower-left **✓** to build.
 7. Connect the board and click **→** to upload.
+
+### Arduino
+
+<!-- Pending verification: add the Arduino configuration or mark this platform not applicable. -->
+
+### Development Platforms
+
+<!-- Pending verification: list supported development platforms or mark them not applicable. -->
 
 ### Arduino IDE
 
@@ -88,7 +100,7 @@ T-2Can-FD is an ESP32-S3-based development board with dual CAN FD bus interfaces
 - External UART expansion interface (CDC can be switched by configuration)
 - Compact design suitable for automotive and industrial fieldbus applications
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :--: | :--: |
@@ -102,33 +114,54 @@ T-2Can-FD is an ESP32-S3-based development board with dual CAN FD bus interfaces
 | Power | USB 5V |
 | Dimensions | TBD |
 
-## Pinout Diagram
+## Pinout
 
-Pin definitions refer to the configuration file:  
-[pin_config.h](https://github.com/Xinyuan-LilyGO/T-2Can/blob/main/libraries/private_library/pin_config.h)
+<img src="/products/industrial-series/t-2can-fd/index/image/t-2can-fd-pin.jpg" alt="T-2Can-FD pinout diagram" width=100% />
 
-> See the header file above for GPIO mapping, SPI chip select, interrupt pins, and other details.
+### Pin Mapping
 
-### Main Interface Description
+#### QWIIC (UART)
 
-| Interface | Description |
-| :--: | :--: |
-| CAN1 | MCP2518FD CAN-FD controller, SPI chip select CS1 |
-| CAN2 | ESP32-S3 built-in TWAI controller |
-| USB | Default UART0 debug output |
-| UART Interface | External UART0 (requires CDC disabled) |
-| BOOT-0 | Download mode button |
-| RST | Reset button |
+| QWIIC    | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
 
-## Dimension Diagram
+#### QWIIC (I2C)
 
-<img src="/products/industrial-series/t-2can-fd/index/image/t-2can-fd-3.jpg" alt="T-2Can-Fd dimension diagram" width="100%" />
+| QWIIC    | SDA   | SCL   |
+| :------: | :---: | :---: |
+| ESP32-S3 | GPIO1 | GPIO2 |
+
+#### CAN FD Controller (SPI)
+
+| MCP2518FD | CS     | SCLK   | MOSI   | MISO   | INT   | INT0  | INT1  |
+| :-------: | :----: | :----: | :----: | :----: | :---: | :---: | :---: |
+| ESP32-S3  | GPIO10 | GPIO12 | GPIO11 | GPIO13 | GPIO8 | GPIO9 | GPIO3 |
+
+The RST label on GPIO9 applies to the MCP2515. For the MCP2518FD, `pin_config.h` assigns GPIO9 to **INT0**.
+
+#### Buttons
+
+| Button   | BOOT  |
+| :------: | :---: |
+| ESP32-S3 | GPIO0 |
+
+## Dimensions
+
+<img src="/products/industrial-series/t-2can-fd/index/image/t-2can-fd-3.jpg" alt="T-2Can-Fd dimension diagram" width=100% />
+
+## Package Contents
+
+- 1 × T-2CAN-FD
+- 1 × antenna
+
+![Packaging contents image 2](/products/industrial-series/t-2can-fd/index/image/package-contents-2.jpg)
 
 ## Schematic
 
-- [T-2Can-Fd V1.0 Schematic PDF](https://github.com/Xinyuan-LilyGO/T-2Can/blob/main/project/T-2Can-Fd_V1.0.pdf)
+- [T-2Can-Fd V1.0 Schematic PDF](/products/industrial-series/t-2can-fd/index/hardware/T-2Can-Fd_V1.0.pdf)
 
-## Datasheet
+## Datasheets
 
 - [MCP2518 Datasheet](/datasheet/MCP2518FDT-E-SL.pdf)
 - [ESP32-S3-WROOM-1U Datasheet](/datasheet/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf)
@@ -140,24 +173,24 @@ Pin definitions refer to the configuration file:
 
 ## FAQ
 
-**Q: I still can't set up the development environment after reading the guide. What should I do?**  
-A: Refer to [LilyGo-Document](https://github.com/Xinyuan-LilyGO/LilyGo-Document) for more detailed setup guidance.
+**Q. I still can't set up the development environment after reading the guide. What should I do?**<br>
+A. Refer to [LilyGo-Document](https://github.com/Xinyuan-LilyGO/LilyGo-Document) for more detailed setup guidance.
 
-**Q: When Arduino IDE prompts me to update libraries, should I update them?**  
-A: Choose not to update. Different library versions may be incompatible; it is recommended to use the project-provided library versions.
+**Q. When Arduino IDE prompts me to update libraries, should I update them?**<br>
+A. Choose not to update. Different library versions may be incompatible; it is recommended to use the project-provided library versions.
 
-**Q: Why is there no serial output on the board's UART interface?**  
-A: The project uses USB as UART0 output by default. To use the external UART interface:  
-- PlatformIO users: modify `platformio.ini` and set `build_flags = -DARDUINO_USB_CDC_ON_BOOT=true` to `false`.  
+**Q. Why is there no serial output on the board's UART interface?**<br>
+A. The project uses USB as UART0 output by default. To use the external UART interface:<br>
+- PlatformIO users: modify `platformio.ini` and set `build_flags = -DARDUINO_USB_CDC_ON_BOOT=true` to `false`.<br>
 - Arduino users: set USB CDC On Boot to **Disabled** in the Tools menu.
 
-**Q: Why does flashing keep failing?**  
-A: Press and hold the **BOOT-0** button while retrying the download.
+**Q. Why does flashing keep failing?**<br>
+A. Press and hold the **BOOT-0** button while retrying the download.
 
-**Q: Is T-2Can-Fd compatible with T-2Can firmware?**  
-A: No. T-2Can-Fd uses MCP2518FD for CAN bus 1 and ESP32-S3 TWAI for CAN bus 2, requiring corresponding libraries and examples.
+**Q. Is T-2Can-Fd compatible with T-2Can firmware?**<br>
+A. No. T-2Can-Fd uses MCP2518FD for CAN bus 1 and ESP32-S3 TWAI for CAN bus 2, requiring corresponding libraries and examples.
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Notes |
 | :--: | :------: | :--: |

@@ -40,9 +40,9 @@ T-Display SF32 的 GNSS 功能位于键盘拓展模块上，不是 T-Display SF3
 
 ## 原理图
 
-* [T-SF32-Keyboard V1.0 原理图](https://github.com/Xinyuan-LilyGO/T-Display-SF32/blob/master/hardware/T-SF32-Keyboard%20V1.0.PDF)
+* [T-SF32-Keyboard V1.0 原理图](/products/t-display-series/t-display-sf32/index/hardware/T-SF32-Keyboard-V1.0.pdf)
 
 ## 数据手册
 
-* [L76K GNSS 规格书](https://github.com/Xinyuan-LilyGO/T-Display-SF32/blob/master/doc/C2916234_卫星定位模块_L76KB-A58_规格书_WJ417768.PDF)
-* [AW21009 LED 驱动数据手册](https://github.com/Xinyuan-LilyGO/T-Display-SF32/blob/master/doc/AW21009QNR.pdf)
+* [L76K GNSS 规格书](/datasheet/L76KB-A58.pdf)
+* [AW21009 LED 驱动数据手册](/datasheet/AW21009QNR.pdf)

@@ -5,6 +5,7 @@ tags: ESP32-S3, Display, IPS, BHI260AP, Touch Screen
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-display-bar" />
+<SkuBadge sku="H764" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-display-series/t-display-bar/index/image/t-display-bar-1.jpg', alt: 'T-Display Bar 正面图' },
@@ -18,7 +19,10 @@ LILYGO T-Display Bar 是一款基于 ESP32-S3R8 的高集成嵌入式智能显�
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | 描述 |
 | :------ | :----------------: | :---------- |
@@ -72,9 +76,12 @@ LILYGO T-Display Bar 是一款基于 ESP32-S3R8 的高集成嵌入式智能显�
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [Micropython](https://micropython.org/)
 
-## 视频
 
-## 主要特点
+## 相关视频
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 主要特性
 
 - ESP32-S3R8：16MB Flash，8MB OPI PSRAM，Wi-Fi + 蓝牙 5.0
 - 2.25 英寸 ST7789 IPS LCD（76×284px），CST816 电容触摸
@@ -84,7 +91,7 @@ LILYGO T-Display Bar 是一款基于 ESP32-S3R8 的高集成嵌入式智能显�
 
 ## 产品参数
 
-<img src="/products/t-display-series/t-display-bar/index/image/t-display-bar-info.jpg" alt="T-Display Bar 概述图" width=80%>
+<img src="/products/t-display-series/t-display-bar/index/image/t-display-bar-info.jpg" alt="T-Display Bar 概述图" width=100%>
 
 | 组件 | 描述 |
 | :--: | :--: |
@@ -100,7 +107,7 @@ LILYGO T-Display Bar 是一款基于 ESP32-S3R8 的高集成嵌入式智能显�
 | USB | 1 × USB Type-C (OTG) |
 | IO 接口 | 2.54mm 间距 13pin 接口 |
 | 扩展接口 | 2 × QWIIC + 1 × 电池座 |
-| 按键 | RESET + BOOT + IO38 + Sleep |
+| 按键 | RESET + BOOT + GPIO38 + Sleep |
 | 尺寸 | 69×23×15mm |
 
 ## 引脚图
@@ -109,25 +116,77 @@ LILYGO T-Display Bar 是一款基于 ESP32-S3R8 的高集成嵌入式智能显�
 
 ### 引脚映射
 
-| GPIO | 功能 |
-| :--: | :-- |
-| IO2 / IO3 | I2C SDA |
-| IO12 / IO13 / IO14 | SPI MOSI / MISO / SCK |
-| IO6 / IO7 | TFT MOSI / SCLK |
-| IO8 / IO5 / IO40 / IO15 | TFT CS / DC / RST / BL |
-| IO16 / IO17 / IO18 | BHI260AP EN / RST / IRQ |
-| IO11 | SD CS |
-| IO9 | 蜂鸣器 |
-| IO21 / IO1 | 触摸 IRQ / RST |
-| IO38 / IO0 | 按键 1 / 按键 2 (BOOT) |
-| IO19 / IO20 | USB D- / D+ |
-| IO43 / IO44 | UART TX / RX |
+#### 显示屏
+
+| ST7789   | MOSI  | SCLK  | CS    | DC    | RST    | BL     |
+| :------: | :---: | :---: | :---: | :---: | :----: | :----: |
+| ESP32-S3 | GPIO6 | GPIO7 | GPIO8 | GPIO5 | GPIO40 | GPIO15 |
+
+#### 触摸
+
+| CST816   | IRQ    | RST   |
+| :------: | :----: | :---: |
+| ESP32-S3 | GPIO21 | GPIO1 |
+
+#### 惯性传感器
+
+| BHI260AP | SDA   | SCL   | EN     | RST    | IRQ    |
+| :------: | :---: | :---: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO2 | GPIO3 | GPIO16 | GPIO17 | GPIO18 |
+
+引脚图中 BHI260AP 的 SDA、SCL 分别为 GPIO2、GPIO3。V1.1 原理图中两者相反，SDA 为 GPIO3，SCL 为 GPIO2。配置 I2C 前请核对板卡版本。
+
+#### TF 卡
+
+| TF       | MOSI   | MISO   | SCK    | CS     |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO12 | GPIO13 | GPIO14 | GPIO11 |
+
+#### 蜂鸣器
+
+| Buzzer   | BUZZER_PIN |
+| :------: | :--------: |
+| ESP32-S3 | GPIO9      |
+
+#### 电量计
+
+| BQ27220  | GPOUT  |
+| :------: | :----: |
+| ESP32-S3 | GPIO10 |
+
+#### 按键
+
+| Button   | Button 1 | Button 2 (BOOT) |
+| :------: | :------: | :-------------: |
+| ESP32-S3 | GPIO38   | GPIO0           |
+
+#### USB
+
+| USB      | D-     | D+     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO19 | GPIO20 |
+
+#### QWIIC（UART）
+
+| QWIIC    | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
 
 ## 尺寸图
 
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+- 1 × T-Display Bar
+- 1 × 排针
+
+
+![包装清单图片 1](/products/t-display-series/t-display-bar/index/image/package-contents-1.jpg)
+
 ## 原理图
 
-* [T-Display-Bar V1.1 原理图](https://github.com/Xinyuan-LilyGO/T-Display-Bar/blob/master/hardware/H764%20T-Display%20Bar_V1.1.pdf)
+* [T-Display-Bar V1.1 原理图](/products/t-display-series/t-display-bar/index/hardware/H764-T-Display-Bar_V1.1.pdf)
 
 ## 数据手册
 
@@ -149,16 +208,16 @@ LILYGO T-Display Bar 是一款基于 ESP32-S3R8 的高集成嵌入式智能显�
 
 ## 常见问题
 
-* **Q. 如何进入下载模式？**  
+* **Q. 如何进入下载模式？**<br>
   A. 按住 "BOOT" 按键重新连接 USB 即可进入下载模式。
 
-* **Q. 外部 UART 接口没有输出怎么办？**  
+* **Q. 外部 UART 接口没有输出怎么办？**<br>
   A. 项目默认将 USB 接口作为 UART0 调试输出。PlatformIO 用户在 `platformio.ini` 中将 `-DARDUINO_USB_CDC_ON_BOOT=true` 改为 `false`；Arduino 用户在"工具"菜单中将 USB CDC On Boot 设为 Disabled。
 
-* **Q. 为什么 Arduino IDE 提示升级库文件？**  
+* **Q. 为什么 Arduino IDE 提示升级库文件？**<br>
   A. 建议不升级，不同版本的库文件可能不兼容。
 
-## 版本历史
+## 版本迭代
 
 | Version | Update date | Update description |
 | :-----: | :---------: | :---------------- |

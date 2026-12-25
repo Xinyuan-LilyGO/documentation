@@ -5,6 +5,7 @@ tags: ESP32, ST7789V, TFT, Keyboard, Wi-Fi, Bluetooth, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-display-keyboard" />
+<SkuBadge sku="K140" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-display-series/t-display-keyboard/index/image/t-display-keyboard-1.jpg', alt: 'T-Display-Keyboard front view' },
@@ -18,7 +19,10 @@ LILYGO T-Display-Keyboard is a handheld ESP32 development kit that combines the 
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -55,6 +59,7 @@ LILYGO T-Display-Keyboard is a handheld ESP32 development kit that combines the 
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [PlatformIO](https://platformio.org/)
 
+
 ## Related Videos
 
 <!-- Product promo videos and tutorial videos. -->
@@ -85,29 +90,43 @@ LILYGO T-Display-Keyboard is a handheld ESP32 development kit that combines the 
 | USB | 1 × USB-C |
 | Working Voltage | 2.7 V – 4.2 V |
 
-## Pin Diagram
+## Pinout
+
+<!-- Pending verification: add the authoritative pin diagram. -->
+
+
+### Pin Mapping
+
 
 <!-- GPIO mapping table. -->
 
-### Display (ST7789V)
+
+#### Display (ST7789V)
 
 | ST7789V  | MOSI   | SCK    | CS     | DC     | RST    | BL     |
 | :------: | :----: | :----: | :----: | :----: | :----: | :----: |
 | ESP32    | GPIO19 | GPIO18 | GPIO5  | GPIO16 | GPIO23 | GPIO4  |
 
+
+<!-- Pending verification: explain shared buses, power-enable pins, and reserved pins. -->
 ## Dimensions
 
 <!-- PCB and enclosure dimension diagrams. -->
 
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
+
 ## Schematic
 
-* [T-Display V1.0 Schematic](https://github.com/Xinyuan-LilyGO/TTGO-T-Display/blob/master/schematic/ESP32-TFT(6-26).pdf)
+* [T-Display V1.0 Schematic](/products/t-display-series/t-display/index/hardware/ESP32-TFT-6-26.pdf)
 
-## Datasheet
+## Datasheets
 
 <!-- Links to SOC and peripheral datasheets. -->
 
-## Software Libraries
+## Software Development
 
 * [TTGO-T-Display GitHub Repository](https://github.com/Xinyuan-LilyGO/TTGO-T-Display)
 
@@ -116,9 +135,7 @@ LILYGO T-Display-Keyboard is a handheld ESP32 development kit that combines the 
 
 ## FAQ
 
-<!-- Errata and common issues. -->
-
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |

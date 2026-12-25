@@ -5,6 +5,7 @@ tags: ESP32-C5, Display, Touch, Wi-Fi 6, BLE, LVGL
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-display-c5" />
+<SkuBadge sku="H815" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-display-series/t-display-c5/index/image/t-display-c5-1.jpg', alt: 'T-Display C5 front' },
@@ -19,9 +20,16 @@ T-Display C5 is a compact development board based on the **ESP32-C5** (RISC-V 32
 
 ## Quick Start
 
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
 ### Hardware Assembly
 
 <!-- Soldering headers, connecting battery, etc. -->
+
+### Example Applications
+
+<!-- Pending verification: add authoritative examples or mark this platform not applicable. -->
 
 ### PlatformIO
 
@@ -39,13 +47,17 @@ T-Display C5 is a compact development board based on the **ESP32-C5** (RISC-V 32
 4. Select **ESP32C5 Dev Module** as the board
 5. Click **Upload**
 
+### Development Platforms
+
+<!-- Pending verification: list supported development platforms or mark them not applicable. -->
+
 ### ESP-IDF
 
 Requires ESP-IDF >= v5.3. Clone the repository and open with VS Code + ESP-IDF extension.
 
 ## Related Videos
 
-<!-- Product promo videos and tutorial videos. -->
+- [T-Display C5 development board demo](https://www.youtube.com/watch?v=Dgyz2YyweCA)
 
 ## Key Features
 
@@ -75,49 +87,59 @@ Requires ESP-IDF >= v5.3. Clone the repository and open with VS Code + ESP-IDF e
 | USB | Type-C, USB-Serial-JTAG, 5 V / 500 mA |
 | Dimensions | 62 × 26 × 10 mm |
 
-## Pin Diagram
-
+## Pinout
 <img src="/products/t-display-series/t-display-c5/index/image/t-display-c5-pinout.jpg" alt="T-Display C5 pin diagram" width=100%>
 
-### Display (ST7789)
+
+
+
+### Pin Mapping
+
+
+#### Display (ST7789)
+
 
 | ST7789 | CS     | SCK    | MOSI   | DC     | RST    | BL     |
 | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
-|        | GPIO26 | GPIO7  | GPIO9  | GPIO8  | GPIO23 | GPIO25 |
+| ESP32-C5 | GPIO26 | GPIO7  | GPIO9  | GPIO8  | GPIO23 | GPIO25 |
 
-### Touch (CST816S)
+#### Touch (CST816S)
 
 | CST816S | SDA    | SCL    | INT    | RST    |
 | :-----: | :----: | :----: | :----: | :----: |
-|         | GPIO2  | GPIO3  | GPIO27 | GPIO24 |
+| ESP32-C5 | GPIO2  | GPIO3  | GPIO27 | GPIO24 |
 
-### Power Management (AXP2602)
+#### Power Management (AXP2602)
 
 | AXP2602 | SDA    | SCL    | INT    |
 | :-----: | :----: | :----: | :----: |
-|         | GPIO2  | GPIO3  | GPIO10 |
+| ESP32-C5 | GPIO2  | GPIO3  | GPIO10 |
 
-### Buttons
+#### Buttons
 
-| Function     | GPIO   |
-| :----------: | :----: |
-| User Button  | GPIO0  |
-| Boot         | GPIO28 |
 
+| Buttons | User Button | Boot |
+| :------: | :----: | :----: |
+| ESP32-C5 | GPIO0 | GPIO28 |
 ## Dimensions
 
 <!-- PCB and enclosure dimension diagrams. -->
 
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
+
 ## Schematic
 
-* [T-Display C5 Schematic](https://github.com/Xinyuan-LilyGO/T-Display-C5/blob/master/hardware/T-Display%20C5_20260519.pdf)
+* [T-Display C5 Schematic](/products/t-display-series/t-display-c5/index/hardware/T-Display-C5_20260519.pdf)
 
-## Datasheet
+## Datasheets
 
 * [ESP32-C5-WROOM-1 Datasheet](/datasheet/ESP32-C5-WROOM-1.pdf)
 * [AXP2602 Datasheet](/datasheet/AXP2602_Datasheet_V1.0_cn%20%281%29.pdf)
 
-## Software Libraries
+## Software Development
 
 * [T-Display-C5 GitHub Repository](https://github.com/Xinyuan-LilyGO/T-Display-C5)
 
@@ -128,8 +150,6 @@ Requires ESP-IDF >= v5.3. Clone the repository and open with VS Code + ESP-IDF e
 * [LVGL v9.2.0](https://github.com/lvgl/lvgl)
 
 ## FAQ
-
-<!-- Errata and common issues. -->
 
 ## Changelog
 

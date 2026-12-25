@@ -5,6 +5,7 @@ tags: ESP32, SIM7000G, NB-IoT, LTE-M, GPRS, GPS, IoT, 蜂窝
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-sim7000g" />
+<SkuBadge sku="Q141" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-sim-series/t-sim7000/index/image/t-sim7000-1.jpg', alt: 'T-SIM7000G 正面' },
@@ -17,7 +18,10 @@ LILYGO T-SIM7000G 将 **ESP32** 微控制器与 **SIMCom SIM7000G** 多频段 LT
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :--: | :----------------: | :-----: | :--: |
@@ -53,9 +57,10 @@ LILYGO T-SIM7000G 将 **ESP32** 微控制器与 **SIMCom SIM7000G** 多频段 LT
 1. [Arduino IDE](https://www.arduino.cc/en/software)
 2. [PlatformIO](https://platformio.org/)
 
+
 ## 相关视频
 
-<!-- 产品宣传视频和教程视频。 -->
+- [测试 T-SIM7000G 的网络注册功能](https://www.youtube.com/watch?v=XlEUWIxdaNU)
 
 ## 主要特性
 
@@ -68,7 +73,7 @@ LILYGO T-SIM7000G 将 **ESP32** 微控制器与 **SIMCom SIM7000G** 多频段 LT
 - 蜂窝 + GPS 天线接口（IPEX/U.FL）
 - 4 MB Flash，8 MB PSRAM
 
-## 规格参数
+## 产品参数
 
 | 参数 | 值 |
 | --- | --- |
@@ -85,38 +90,64 @@ LILYGO T-SIM7000G 将 **ESP32** 微控制器与 **SIMCom SIM7000G** 多频段 LT
 
 ## 引脚图
 
-![T-SIM7000G 引脚图](/products/t-sim-series/t-sim7000/index/image/t-sim7000-pinout.jpg)
+<img src="/products/t-sim-series/t-sim7000/index/image/t-sim7000-pinout.jpg" alt="T-SIM7000G-S3 Standard 引脚图（ESP32-S3）" width=100%>
 
-### SIM7000G UART
+### 引脚映射
 
-| 信号 | GPIO |
-| :--: | :--: |
-| UART TX（发往 SIM7000G） | 27 |
-| UART RX（来自 SIM7000G） | 26 |
-| PWR KEY | 4 |
-| RESET | — （通过 AT 指令控制） |
+上图为 **T-SIM7000G-S3 Standard**。下表适用于本页的 **ESP32-WROVER-B** 版本，两者引脚不同。
 
-### I2C
+#### 蜂窝模块
 
-| 信号 | GPIO |
-| :--: | :--: |
-| SDA | 21 |
-| SCL | 22 |
+| SIM7000G | TX     | RX     | PWRKEY | DTR    |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32    | GPIO27 | GPIO26 | GPIO4  | GPIO25 |
+
+TX、RX 以 ESP32 为准。使用 AT 指令复位模块，RESET 没有分配独立的主控 GPIO。
+
+#### I2C
+
+| I2C   | SDA    | SCL    |
+| :---: | :----: | :----: |
+| ESP32 | GPIO21 | GPIO22 |
+
+#### TF 卡
+
+| TF    | SCK    | MISO  | MOSI   | CS     |
+| :---: | :----: | :---: | :----: | :----: |
+| ESP32 | GPIO14 | GPIO2 | GPIO15 | GPIO13 |
+
+#### 板载 LED
+
+| LED   | LED    |
+| :---: | :----: |
+| ESP32 | GPIO12 |
+
+#### 电压检测
+
+| ADC   | Battery | Solar  |
+| :---: | :-----: | :----: |
+| ESP32 | GPIO35  | GPIO36 |
 
 ## 尺寸图
 
 <!-- PCB 和外壳尺寸图。 -->
 
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
+
 ## 原理图
 
-- [LilyGO-T-SIM7000G GitHub 仓库（硬件）](https://github.com/Xinyuan-LilyGO/LilyGO-T-SIM7000G/tree/master/schematic)
+- [T-SIM7000G (2019-12-27) 原理图](/products/t-sim-series/t-sim7000/index/hardware/SIM7000G_20191227.pdf)
+- [T-SIM7000G (2020-04-15) 原理图](/products/t-sim-series/t-sim7000/index/hardware/SIM7000G_20200415.pdf)
 
 ## 数据手册
 
 - [ESP32 数据手册](/datasheet/esp32_datasheet_en.pdf)
 - [SIM7000G 硬件设计手册](/datasheet/SIM7000_Hardware_Design_V1.05.pdf)
 
-## 软件库
+## 软件开发
 
 - [LilyGO-T-SIM7000G GitHub 仓库](https://github.com/Xinyuan-LilyGO/LilyGO-T-SIM7000G)
 
@@ -138,7 +169,7 @@ LILYGO T-SIM7000G 将 **ESP32** 微控制器与 **SIMCom SIM7000G** 多频段 LT
 * **Q. 需要哪些天线？**
   A. 需要蜂窝 LTE 天线（连接 LTE IPEX 接口）和 GPS 天线（连接 GPS IPEX 接口），模块为两者提供了独立接口。
 
-## 更新日志
+## 版本迭代
 
 | 版本 | 日期 | 说明 |
 | --- | --- | --- |

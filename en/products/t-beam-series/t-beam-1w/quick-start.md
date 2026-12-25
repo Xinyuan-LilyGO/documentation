@@ -66,7 +66,7 @@ In `utilities.h`, uncomment `LILYGO_T_BEAM_S3_1W`, then click **Upload**.
 
 ---
 
-## Examples
+## Example Applications
 
 | Example | Description |
 | :-----: | :---------- |

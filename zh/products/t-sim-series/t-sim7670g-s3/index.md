@@ -5,6 +5,7 @@ tags: ESP32-S3, SIM7670G, 4G, LTE Cat-1, GPS, IoT, 蜂窝
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-sim-7670g-s3" />
+<SkuBadge sku="H707" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-sim-series/t-sim7670g-s3/index/image/t-sim7670g-s3-1.jpg', alt: 'T-SIM7670G-S3 正面' },
@@ -20,7 +21,10 @@ LILYGO T-SIM7670G-S3 将 **ESP32-S3** 双核 LX7 微控制器与 **SIMCom SIM767
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :--: | :----------------: | :-----: | :--: |
@@ -61,6 +65,7 @@ LILYGO T-SIM7670G-S3 将 **ESP32-S3** 双核 LX7 微控制器与 **SIMCom SIM767
 2. [PlatformIO](https://platformio.org/)
 3. [ESP-IDF](https://www.espressif.com/en/products/sdks/esp-idf)
 
+
 ## 相关视频
 
 <!-- 产品宣传视频和教程视频。 -->
@@ -77,7 +82,7 @@ LILYGO T-SIM7670G-S3 将 **ESP32-S3** 双核 LX7 微控制器与 **SIMCom SIM767
 - LTE 和 GPS 天线 IPEX 接口
 - 16 MB Flash，8 MB PSRAM
 
-## 规格参数
+## 产品参数
 
 | 参数 | 值 |
 | --- | --- |
@@ -98,6 +103,99 @@ LILYGO T-SIM7670G-S3 将 **ESP32-S3** 双核 LX7 微控制器与 **SIMCom SIM767
 ![T-SIM7670G-S3 规格参数 1](/products/t-sim-series/t-sim7670g-s3/index/image/t-sim7670g-s3-info-1.jpg)
 
 ![T-SIM7670G-S3 规格参数 2](/products/t-sim-series/t-sim7670g-s3/index/image/t-sim7670g-s3-info-2.jpg)
+
+
+## 引脚图
+
+<img src="/products/t-sim-series/t-sim7670g-s3/index/image/t-sim7670g-s3-pinout.jpg" alt="T-SIM7670G-S3 引脚图" width=100%>
+
+### 引脚映射
+
+#### 主板串口
+
+| UART     | TXD    | RXD    |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+#### 蜂窝模块
+
+| SIM7670G | DTR   | RI    | TX     | RX     | POWER  |
+| :------: | :---: | :---: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO9 | GPIO3 | GPIO11 | GPIO10 | GPIO18 |
+
+#### 板载 LED
+
+| LED      | EN     |
+| :------: | :----: |
+| ESP32-S3 | GPIO12 |
+
+引脚图将 GPIO12 标为 EN。官方 SIM7670G-S3 示例将其用作板载电源指示灯，**低电平点亮**。
+
+#### 电池
+
+| Battery  | ADC   |
+| :------: | :---: |
+| ESP32-S3 | GPIO4 |
+
+#### TF 卡
+
+| TF       | MISO   | MOSI   | SCLK   | CS     |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO47 | GPIO14 | GPIO21 | GPIO13 |
+
+## 尺寸图
+
+<!-- PCB 和外壳尺寸图。 -->
+
+## 包装清单
+
+- 1 × T-SIM7670G-S3
+- 1 × LTE 天线
+- 1 × PH2.0 电池线
+- 2 × 16 针排针
+- 1 × GPS 天线
+
+
+![包装清单图片 1](/products/t-sim-series/t-sim7670g-s3/index/image/package-contents-1.jpg)
+
+## 原理图
+
+- [T-SIM7670G-S3 V1.0 原理图](/products/t-sim-series/t-sim7670g-s3/index/hardware/T-SIM7670G-S3-V1.0.pdf)
+- [T-SIM7670G-S3 V1.1 原理图](/products/t-sim-series/t-sim7670g-s3/index/hardware/T-SIM7670G-S3-V1.1.pdf)
+
+## 数据手册
+
+- [ESP32-S3 数据手册](/datasheet/esp32-s3_datasheet_en.pdf)
+- [SIM7670G 硬件设计手册](/datasheet/SIM7672X_Series_Hardware_Design_V1.02.pdf)
+
+## 软件开发
+
+- [LilyGo-Modem-Series GitHub 仓库](https://github.com/Xinyuan-LilyGO/LilyGo-Modem-Series)
+
+### 依赖库
+
+- [TinyGSM](https://github.com/vshymanskyy/TinyGSM)
+- [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus)
+- [PubSubClient](https://github.com/knolleary/pubsubclient)
+- [ArduinoHttpClient](https://github.com/arduino-libraries/ArduinoHttpClient)
+
+## 常见问题
+
+* **Q. SIM7670G 与 SIM7000G 有何区别？**
+  A. SIM7670G 是 LTE Cat-1 模块，数据速率更高（下行最高 10 Mbps），支持语音通话；SIM7000G 是 NB-IoT/LTE Cat-M 模块，专为低功耗、低数据量应用设计。需要更高吞吐量或语音功能时请选择 SIM7670G。
+
+* **Q. T-SIM7670G-S3 支持语音通话吗？**
+  A. 支持。SIM7670G 具备语音通话能力。实现完整语音方案还需将音频编解码器及扬声器/麦克风连接到模块的音频引脚。
+
+* **Q. 如何开启 SIM7670G？**
+  A. 将 GPIO9（PWR KEY）拉低至少 1 秒后释放，等待模块启动（通常需 5–10 秒）后再发送 AT 指令。
+
+## 版本迭代
+
+| 版本 | 日期 | 说明 |
+| --- | --- | --- |
+| V1.0 | | 初始版本 |
+
 
 ## 电气参数
 
@@ -122,55 +220,3 @@ LILYGO T-SIM7670G-S3 将 **ESP32-S3** 双核 LX7 微控制器与 **SIMCom SIM767
 | 保护芯片 | DW01V |
 
 > USB 与电池供电切换时，开发板可能复位重启；该板没有无缝电源切换方案，属于正常现象。
-
-## 引脚图
-
-### SIM7670G UART
-
-| 信号 | GPIO |
-| :--: | :--: |
-| UART TX（发往 SIM7670G） | 17 |
-| UART RX（来自 SIM7670G） | 18 |
-| PWR KEY | 9 |
-| DTR | 10 |
-
-## 尺寸图
-
-<!-- PCB 和外壳尺寸图。 -->
-
-## 原理图
-
-- [T-SIM7670G-S3-V1.1](https://github.com/Xinyuan-LilyGO/LilyGo-Modem-Series/blob/main/schematic/esp32s3/T-SIM7670G-S3-V1.1.pdf)
-
-## 数据手册
-
-- [ESP32-S3 数据手册](/datasheet/esp32-s3_datasheet_en.pdf)
-- [SIM7670G 硬件设计手册](/datasheet/SIM7672X_Series_Hardware_Design_V1.02.pdf)
-
-## 软件库
-
-- [LilyGo-Modem-Series GitHub 仓库](https://github.com/Xinyuan-LilyGO/LilyGo-Modem-Series)
-
-### 依赖库
-
-- [TinyGSM](https://github.com/vshymanskyy/TinyGSM)
-- [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus)
-- [PubSubClient](https://github.com/knolleary/pubsubclient)
-- [ArduinoHttpClient](https://github.com/arduino-libraries/ArduinoHttpClient)
-
-## 常见问题
-
-* **Q. SIM7670G 与 SIM7000G 有何区别？**
-  A. SIM7670G 是 LTE Cat-1 模块，数据速率更高（下行最高 10 Mbps），支持语音通话；SIM7000G 是 NB-IoT/LTE Cat-M 模块，专为低功耗、低数据量应用设计。需要更高吞吐量或语音功能时请选择 SIM7670G。
-
-* **Q. T-SIM7670G-S3 支持语音通话吗？**
-  A. 支持。SIM7670G 具备语音通话能力。实现完整语音方案还需将音频编解码器及扬声器/麦克风连接到模块的音频引脚。
-
-* **Q. 如何开启 SIM7670G？**
-  A. 将 GPIO9（PWR KEY）拉低至少 1 秒后释放，等待模块启动（通常需 5–10 秒）后再发送 AT 指令。
-
-## 更新日志
-
-| 版本 | 日期 | 说明 |
-| --- | --- | --- |
-| V1.0 | | 初始版本 |

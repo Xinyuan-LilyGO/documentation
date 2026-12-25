@@ -5,6 +5,7 @@ tags: ESP32-S3, AMOLED, Display, Touch
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-display-s3-amoled-1-64?variant=44848332931253" />
+<SkuBadge sku="H741-01" />
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-display-series/t-display-s3-amoled-1.75/index/image/t-display-s3-amoled-1.75-1.jpg', alt: 'T-Display S3 AMOLED 1.75 front view' },
   { src: '/products/t-display-series/t-display-s3-amoled-1.75/index/image/t-display-s3-amoled-1.75-2.jpg', alt: 'T-Display S3 AMOLED 1.75 physical image' },
@@ -19,7 +20,10 @@ T-Display S3 AMOLED 1.75 is a highly integrated development board based on **ESP
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -71,7 +75,10 @@ T-Display S3 AMOLED 1.75 is a highly integrated development board based on **ESP
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [PlatformIO](https://platformio.org/)
 
-## Video
+
+## Related Videos
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Key Features
 
@@ -82,7 +89,7 @@ T-Display S3 AMOLED 1.75 is a highly integrated development board based on **ESP
 - TF card slot, 2 × STEMMA QT/QWIIC, JST-GH battery connector
 - 45 × 45 × 11 mm
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -100,17 +107,74 @@ T-Display S3 AMOLED 1.75 is a highly integrated development board based on **ESP
 | Expansion | 2 × STEMMA QT/QWIIC + JST-GH battery connector |
 | Dimensions | 45 × 45 × 11 mm |
 
-## Pin Diagram
+## Pinout
 
 <img src="/products/t-display-series/t-display-s3-amoled-1.75/index/image/t-display-s3-amoled-1.75-en.jpg" alt="T-Display S3 AMOLED 1.75 pin diagram" width=100%>
 
-## Dimension Diagram
+### Pin Mapping
+
+#### AMOLED Display (QSPI)
+
+| AMOLED   | SDIO0  | SDIO1  | SDIO2  | SDIO3  | SCLK   | CS     | RST    | EN     |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO11 | GPIO13 | GPIO14 | GPIO15 | GPIO12 | GPIO10 | GPIO17 | GPIO16 |
+
+The diagram identifies the display driver as SH8601. In the official `pin_config.h`, the 1.75-inch H0175Y003AM configuration uses CO5300 and CST9217. Match the driver to your panel model.
+
+#### Touch
+
+| Touch    | INT   | SDA   | SCL   |
+| :------: | :---: | :---: | :---: |
+| ESP32-S3 | GPIO9 | GPIO7 | GPIO6 |
+
+#### RTC
+
+| PCF8563  | INT   | SDA   | SCL   |
+| :------: | :---: | :---: | :---: |
+| ESP32-S3 | GPIO9 | GPIO7 | GPIO6 |
+
+#### Power Management
+
+| SY6970   | SDA   | SCL   |
+| :------: | :---: | :---: |
+| ESP32-S3 | GPIO7 | GPIO6 |
+
+The touch controller, PCF8563, and SY6970 share the I2C bus. Touch and RTC interrupts share GPIO9.
+
+#### microSD Card
+
+| microSD  | CS     | MOSI   | MISO   | SCLK   |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO38 | GPIO39 | GPIO40 | GPIO41 |
+
+The V1.0 schematic and `pin_config.h` put SD_CS on GPIO38. The project README lists GPIO4 for CS, but that pin measures battery voltage.
+
+#### Battery Voltage
+
+| Battery  | ADC   |
+| :------: | :---: |
+| ESP32-S3 | GPIO4 |
+
+#### QWIIC (UART)
+
+| QWIIC    | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
 
 ## Schematic
 
-* [T-Display-S3-AMOLED-1.43-1.75 V1.0 Schematic](https://github.com/Xinyuan-LilyGO/T-Display-S3-AMOLED-1.43-1.75/blob/main/project/T-Display-S3-AMOLED-1.43-1.75_V1.0.pdf)
+* [T-Display-S3-AMOLED-1.43-1.75 V1.0 Schematic](/products/t-display-series/t-display-s3-amoled-1.43/index/hardware/T-Display-S3-AMOLED-1.43-1.75_V1.0.pdf)
 
-## Datasheet
+## Datasheets
 
 * [SH8601](/datasheet/SH8601Z.pdf)
 * [PCF8563](/datasheet/PCF8563.pdf)
@@ -130,7 +194,7 @@ T-Display S3 AMOLED 1.75 is a highly integrated development board based on **ESP
 
 ## FAQ
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |

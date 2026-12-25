@@ -74,7 +74,7 @@ If upload fails, hold **BOOT** and press **RST**, release RST first, then start 
 
 ---
 
-## Examples
+## Example Applications
 
 | Example | Description |
 | :-----: | :---------- |

@@ -5,6 +5,7 @@ tags: ESP32-S3, RS485, CAN, Industrial
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-connect" />
+<SkuBadge sku="H732-02" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-connect-series/t-connect/index/image/t-connect-1.jpg', alt: 'T-Connect 正面图' },
@@ -18,7 +19,10 @@ T-Connect 是一款基于 ESP32-S3 芯片的多功能工业通信开发板，搭
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :------ | :----------------: | :-----: | :---------- |
@@ -64,9 +68,12 @@ T-Connect 是一款基于 ESP32-S3 芯片的多功能工业通信开发板，搭
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [VS Code](https://code.visualstudio.com/)
 
-## 视频
 
-## 主要特点
+## 相关视频
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 主要特性
 
 - ESP32-S3-R8：16MB Flash，8MB OPI PSRAM，Wi-Fi + 蓝牙 5.0
 - 最大支持 3 组 RS485（UART）+ 1 组 CAN（TWAI）总线输出
@@ -101,27 +108,37 @@ T-Connect 是一款基于 ESP32-S3 芯片的多功能工业通信开发板，搭
 
 ### 引脚映射
 
-| LED 引脚 | ESP32-S3 GPIO |
-| :--: | :--: |
-| APA102_DATA | IO8 |
-| APA102_CLOCK | IO3 |
+#### QWIIC (UART)
 
-| CAN/RS485 共用引脚 | ESP32-S3 GPIO |
-| :--: | :--: |
-| TX_1 | IO4 |
-| RX_1 | IO5 |
-| TX_2 | IO6 |
-| RX_2 | IO7 |
-| TX_3 | IO17 |
-| RX_3 | IO18 |
-| TX_4 | IO9 |
-| RX_4 | IO10 |
+| QWIIC    | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+#### RGB LED
+
+| APA102   | DATA  | CLOCK |
+| :------: | :---: | :---: |
+| ESP32-S3 | GPIO8 | GPIO3 |
+
+#### CAN / RS485 接口
+
+| CAN / RS485 | TX_1  | RX_1  | TX_2  | RX_2  | TX_3   | RX_3   | TX_4  | RX_4   |
+| :---------: | :---: | :---: | :---: | :---: | :----: | :----: | :---: | :----: |
+| ESP32-S3    | GPIO4 | GPIO5 | GPIO6 | GPIO7 | GPIO17 | GPIO18 | GPIO9 | GPIO10 |
+
+TX 和 RX 的下标对应图中从左到右的模块位置 1 至 4。
 
 ## 尺寸图
 
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+![T-Connect 包装清单](/products/t-connect-series/t-connect/index/image/package-contents-1.jpg)
+
 ## 原理图
 
-* [T-Connect V1.0 原理图](https://github.com/Xinyuan-LilyGO/T-Connect/blob/main/project/T-Connect_V1.0.pdf)
+* [T-Connect V1.0 原理图](/products/t-connect-series/t-connect/index/hardware/T-Connect_V1.0.pdf)
 
 ## 数据手册
 
@@ -140,19 +157,19 @@ T-Connect 是一款基于 ESP32-S3 芯片的多功能工业通信开发板，搭
 
 ## 常见问题
 
-* **Q. 看了教程还是不会搭建编程环境怎么办？**  
+* **Q. 看了教程还是不会搭建编程环境怎么办？**<br>
   A. 参考 [LilyGo-Document](https://github.com/Xinyuan-LilyGO/LilyGo-Document) 文档说明来搭建。
 
-* **Q. Arduino IDE 提示升级库文件，应该升级吗？**  
+* **Q. Arduino IDE 提示升级库文件，应该升级吗？**<br>
   A. 建议不升级，不同版本的库文件可能不兼容。
 
-* **Q. 如何配置 RS485 和 CAN 模块的切换？**  
+* **Q. 如何配置 RS485 和 CAN 模块的切换？**<br>
   A. 通过板载配置跳线或软件设置来切换，具体方法请参考原理图和示例代码。
 
-* **Q. 板子一直烧录失败？**  
+* **Q. 板子一直烧录失败？**<br>
   A. 请按住 "BOOT" 按键重新下载程序。
 
-## 版本历史
+## 版本迭代
 
 | Version | Update date | Update description |
 | :-----: | :---------: | :---------------- |

@@ -1,10 +1,12 @@
 ---
 title: T-Circle
 show_source: false
-tags: T-Circle, LCD, ESP32
+tags: T-Circle, LCD, Touch, SPI, I2C
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-circle-s3?variant=44912874062005" />
+<SkuBadge sku="H735" />
+
 <ImageGallery :columns="3" :images="[
   { src: '/products/other/t-circle/index/image/t-circle-1.jpg', alt: 'T-Circle front view' },
   { src: '/products/other/t-circle/index/image/t-circle-2.jpg', alt: 'T-Circle physical image' },
@@ -13,111 +15,130 @@ tags: T-Circle, LCD, ESP32
 
 ## Overview
 
-LILYGO T-Circle is a circular screen development board based on **ESP32**. It features a **0.75-inch GC9D01N TFT LCD** circular display with 160 × 160 resolution and 262K color support, equipped with **CST816D** capacitive touch chip for precise touch interaction. The hardware connects to external devices through 12 pins (including 3V3 power supply, SPI interface MOSI/SCK/CS, I2C communication SDA/SCL, and BLE enable pin BLEEN), compatible with development frameworks like Arduino. Its compact design integrates high-precision display, touch control, and low-power communication functions, suitable for smart watches, IoT device interfaces, or prototype development of micro embedded systems.
+LILYGO T-Circle is a circular display driver board without a SoC or MCU. It cannot run firmware by itself. The board carries a 0.75-inch GC9D01N TFT LCD and a CST816D capacitive touch controller, and connects to an external ESP32 or other MCU through its 12-pin connector. The external host provides power and handles the SPI display and I2C touch communications.
 
-> **Note**: T-Circle is the ESP32 version. For the ESP32-S3 version, see [T-Circle S3](../t-circle-s3/index.md).
+T-Circle and [T-Circle S3](../t-circle-s3/) are separate products. T-Circle S3 includes an ESP32-S3 and can be programmed directly. T-Circle requires a separate host board.
+
+> **Important:** T-Circle does not include an ESP32, USB interface, Flash, PSRAM, Wi-Fi, or Bluetooth. Do not follow the upload procedure for the MCU-equipped version on this board.
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
-| Example | PlatformIO/Arduino | ESP-IDF | Description |
-| :-----: | :----------------: | :-----: | :---------: |
-| [T-Circle](https://github.com/Xinyuan-LilyGO/T-Circle) | ✓ | | Basic display and touch examples |
+
+1. Prepare an external ESP32 or another MCU with 3.3 V logic levels.
+2. With all power removed, connect the T-Circle 12-pin connector to the external host according to the pin table below. The display uses SPI and the touch controller uses I2C.
+3. Provide 3V3 and GND to T-Circle, and share ground with the external host. Control the display backlight through `BL_EN`.
+4. Use a GC9D01N display driver and CST816D touch driver in the host project. The [T-Circle GitHub repository](https://github.com/Xinyuan-LILYGO/T-Circle) contains a test project that can be adapted to the selected host.
+
+T-Circle has no Arduino board profile or USB upload path of its own. When using an ESP32, complete the build, power, and upload setup for the external ESP32 board.
+### Example Applications
+
+<!-- Pending verification: add authoritative examples or mark this platform not applicable. -->
 
 ### PlatformIO
 
-1. Install [Visual Studio Code](https://code.visualstudio.com/) and [Python](https://www.python.org/)
-2. Search for and install the **PlatformIO IDE** extension in VS Code
-3. Open the `T-Circle` project folder
-4. Open `platformio.ini` and select your example
-5. Click **✓** to compile, connect via USB-C, click **→** to upload
+<!-- Pending verification: add the PlatformIO configuration or mark this platform not applicable. -->
 
 ### Arduino
 
-1. Install [Arduino IDE](https://www.arduino.cc/en/software)
-2. Install [Arduino ESP32](https://docs.espressif.com/projects/arduino-esp32/en/latest/)
-3. In **Tools** → **Board**, configure:
-
-| Arduino IDE Setting | Value |
-| :-----------------: | :---: |
-| Board | **ESP32 Dev Module** |
-| Upload Speed | 921600 |
-| CPU Frequency | 240 MHz (WiFi) |
-| Flash Mode | **QIO 80 MHz** |
-| Flash Size | **16MB (128Mb)** |
-| Core Debug Level | None |
-| Partition Scheme | Default Configuration |
-| PSRAM | Enabled |
-
-4. Click **Upload**
+<!-- Pending verification: add the Arduino configuration or mark this platform not applicable. -->
 
 ### Development Platforms
 
-1. [Arduino IDE](https://www.arduino.cc/en/software)
-2. [PlatformIO](https://platformio.org/)
-3. [MicroPython](https://micropython.org/)
+<!-- Pending verification: list supported development platforms or mark them not applicable. -->
 
-## Video
+
+## Related Videos
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Key Features
 
-- ESP32, 16 MB Flash, 8 MB PSRAM (Octal SPI), Wi-Fi + Bluetooth
-- 0.75-inch GC9D01N TFT LCD (160 × 160), 262K color
-- CST816D capacitive touch, I²C
-- 12-pin expansion interface
-- 2 × M1.6 mounting holes, 32 × 17 mm
+- No SoC or MCU. An external ESP32 or other MCU is required
+- 0.75-inch GC9D01N TFT LCD circular display, 160 × 160 resolution, 262K colors
+- CST816D capacitive touch controller over I2C
+- 12-pin external connector for power, SPI display, and I2C touch signals
+- 2 × M1.6 mounting holes
 
-## Product Parameters
+## Specifications
 
-| Feature | Specification |
-| :------------------------------: | :------------------------------: |
-| MCU | ESP32 |
-| Flash | 16 MB |
-| PSRAM | 8 MB (Octal SPI) |
-| Wi-Fi | 2.4 GHz 802.11 b/g/n |
-| Bluetooth | Bluetooth LE |
-| Display | 0.75-inch GC9D01N TFT LCD, 160 × 160 |
-| Touch | CST816D capacitive, I²C |
-| Expansion | 12-pin header |
-| Power | 5 V / 500 mA |
-| Mounting Holes | 2 × M1.6 |
-| Dimensions | 32 × 17 mm |
+| Parameter | Value |
+| :--: | :-- |
+| SoC / MCU | None. External host required |
+| Display | 0.75-inch GC9D01N TFT LCD |
+| Resolution | 160 × 160 |
+| Colors | 262K |
+| Touch | CST816D capacitive touch, I2C |
+| Display interface | 4-wire SPI |
+| Connector | 12-pin |
+| Logic voltage | 3V3 |
+| Mounting holes | 2 × M1.6 |
+| Dimensions | Approximately 32 × 17 mm |
 
-## Pin Diagram
-
+## Pinout
 <img src="/products/other/t-circle/index/image/t-circle-en.jpg" alt="T-Circle pin diagram" width=100%>
 
-## Dimension Diagram
+### Interface Description
+
+
+| Pin | Signal | Notes |
+| :--: | :--: | :-- |
+| 1 | 3V3 | 3.3 V power input |
+| 2 | GND | Ground |
+| 3 | RS | LCD data/command select (DC) |
+| 4 | MOSI | LCD SPI data |
+| 5 | SCK | LCD SPI clock |
+| 6 | CS | LCD chip select |
+| 7 | BL_EN | LCD backlight enable |
+| 8 | GND | Ground |
+| 9 | INT | Touch interrupt |
+| 10 | SDA | Touch I2C data |
+| 11 | SCL | Touch I2C clock |
+| 12 | RST | Reset signal |
+
+> GPIO numbers are determined by the selected external host. Assign suitable GPIOs for SPI, I2C, backlight, and reset in the host project, and verify logic-level compatibility.
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+![Packaging contents image 1](/products/other/t-circle/index/image/package-contents-1.jpg)
+
+![Packaging contents image 2](/products/other/t-circle/index/image/package-contents-2.jpg)
 
 ## Schematic
 
-* [T-Circle-S3 Schematic (reference)](https://github.com/Xinyuan-LilyGO/T-Circle-S3/blob/arduino-esp32-libs_V2.0.14/project/T-Circle-S3_V1.0.pdf)
+- [T-Circle V1.0 schematic](/products/other/t-circle/index/hardware/T-Circle-V1.0.pdf)
 
-## Datasheet
+## Datasheets
 
-* [GC9D01N](/datasheet/GC9D01N.pdf)
+- [GC9D01N datasheet](/datasheet/GC9D01N.pdf)
+- [CST816D datasheet](/datasheet/CST816D_Datasheet_V1.0.pdf)
+- [CST78XX driver debugging guide V2.3 (includes CST816D)](/datasheet/CST78XX_Driver_Guide_V2.3.pdf)
+- [CST816D driver for the 8910E platform (ZIP)](/products/other/t-circle/index/firmware/CST816D_8910E_Driver.zip)
 
 ## Software Development
 
-* [T-Circle GitHub Repository](https://github.com/Xinyuan-LilyGO/T-Circle)
+- [T-Circle GitHub repository](https://github.com/Xinyuan-LilyGO/T-Circle)
 
-### Dependent Libraries
-
-* [Arduino_DriveBus-1.1.16](https://github.com/Llgok/Arduino_DriveBus)
-* [Arduino_GFX-1.3.7](https://github.com/moononournation/Arduino_GFX)
-* [FastLED-3.6.0](https://github.com/FastLED/FastLED)
+The repository examples are for testing with an external host. Adjust the SPI, I2C, backlight, and reset GPIOs for the selected ESP32 or MCU. T-Circle has no standalone firmware.
 
 ## FAQ
 
-* **Q. Why does my board keep failing to upload programs?**
-  A. Hold down the **BOOT** button, then press the **RST** button once, then click Upload to enter download mode.
+* **Q. Does T-Circle include an ESP32?**
+  A. No. T-Circle contains the display, touch, and interface circuitry only. It requires an external ESP32 or other MCU.
 
-* **Q. What's the difference between T-Circle and T-Circle S3?**
-  A. T-Circle uses ESP32 as the main controller, while T-Circle S3 uses the more powerful ESP32-S3. Choose the appropriate version according to your project requirements.
+* **Q. Which host boards can be used with T-Circle?**
+  A. An ESP32 or other MCU with 3.3 V SPI and I2C can be used. GPIO assignments are defined by the external host.
 
-## Version History
+* **Q. What is the difference between T-Circle and T-Circle S3?**
+  A. T-Circle is a display driver board without a host controller. T-Circle S3 is a complete development board with an integrated ESP32-S3. They are separate products and must be used separately.
 
-| Version | Release Date | Update Description |
-| :-----: | :----------: | :----------------: |
-| T-Circle V1.0 | 2021-03-14 | Initial version |
+## Changelog
+
+| Version | Date | Notes |
+| :--: | :--: | :-- |
+| T-Circle V1.0 | 2021-03-14 | Initial release |

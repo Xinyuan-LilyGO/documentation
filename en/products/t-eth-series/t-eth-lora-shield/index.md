@@ -4,7 +4,8 @@ show_source: false
 tags: LoRa, GPS, L76K, T-ETH-Elite, SX1262
 ---
 
-# {{ $frontmatter.title }}
+# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-eth-elite-1?variant=44498256298165" />
+<SkuBadge sku="H744-04" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-eth-series/t-eth-lora-shield/index/image/t-eth-lora-shield-1.jpg', alt: 'T-ETH Elite LoRa Shield front view' },
@@ -18,7 +19,10 @@ T-ETH Elite LoRa Shield is a LoRa end-node expansion board designed for the **T-
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -41,7 +45,10 @@ Refer to the [T-ETH-Elite](../t-eth-elite/index.md) Quick Start guide for Arduin
 1. [PlatformIO](https://platformio.org/)
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 
-## Video
+
+## Related Videos
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Key Features
 
@@ -50,7 +57,7 @@ Refer to the [T-ETH-Elite](../t-eth-elite/index.md) Quick Start guide for Arduin
 - L76K GPS for real-time location tracking
 - 40-PIN GPIO (Raspberry Pi compatible), 4 × M2.5 mounting holes
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -60,17 +67,49 @@ Refer to the [T-ETH-Elite](../t-eth-elite/index.md) Quick Start guide for Arduin
 | GPIO | 40-PIN (Raspberry Pi compatible) |
 | Compatible Mainboard | T-ETH-Elite |
 
-## Pin Diagram
+## Pinout
 
 <img src="/products/t-eth-series/t-eth-lora-shield/index/image/t-eth-lora-shield-3.jpg" alt="T-ETH Elite LoRa Shield pin diagram" width=100%>
 
-## Dimension Diagram
+### Pin Mapping
+
+#### GPS 和 LoRa
+
+
+| GPS | GPS_RX | GPS_TX |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO39 | GPIO42 |
+
+| LoRa | RADIO_MISO | RADIO_MOSI | RADIO_SCLK | RADIO_CS | RADIO_RST | RADIO_IRQ | RADIO_BUSY |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO9 | GPIO11 | GPIO10 | GPIO12 | GPIO46 | GPIO8 | GPIO16 |
+
+| Button | Button ADC |
+| :------: | :----: |
+| ESP32-S3 | GPIO7 |
+
+#### Expansion interface
+
+
+| Expansion interface | SDA | SCL | TX | RX | 3V3 | 5V | GND |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO17 | GPIO18 | GPIO2 | GPIO1 | 3V3 | 5V | GND |
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
 
 ## Schematic
 
-* [T-ETH-ELite-LoRa-Shield Schematic](https://github.com/Xinyuan-LilyGO/LilyGO-T-ETH-Series/blob/master/schematic/T-ETH-ELite-LoRa-Shield.pdf)
+* [T-ETH-ELite-LoRa-Shield Schematic](/products/t-eth-series/t-eth-lora-shield/index/hardware/T-ETH-ELite-LoRa-Shield.pdf)
 
-## Datasheet
+## Datasheets
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Software Development
 
@@ -92,7 +131,7 @@ Refer to the [T-ETH-Elite](../t-eth-elite/index.md) Quick Start guide for Arduin
 * **Q. Which mainboard is required to use T-ETH Elite LoRa Shield?**
   A. Designed for the **T-ETH-Elite** mainboard. Does not function standalone.
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |

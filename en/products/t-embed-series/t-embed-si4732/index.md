@@ -4,7 +4,8 @@ show_source: false
 tags: ESP32-S3, SI4732, Radio, AM, FM, OLED, IoT
 ---
 
-# {{ $frontmatter.title }}
+# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-embed" />
+<SkuBadge sku="K262" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-embed-series/t-embed-si4732/index/image/t-embed-si4732-1.jpg', alt: 'T-Embed SI4732 front view' },
@@ -18,7 +19,10 @@ LILYGO T-Embed SI4732 is an enhanced T-Embed featuring an integrated **SI4732-A1
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -65,7 +69,10 @@ LILYGO T-Embed SI4732 is an enhanced T-Embed featuring an integrated **SI4732-A1
 1. [ESP-IDF](https://www.espressif.com/en/products/sdks/esp-idf)
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 
-## Video
+
+## Related Videos
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Key Features
 
@@ -77,7 +84,7 @@ LILYGO T-Embed SI4732 is an enhanced T-Embed featuring an integrated **SI4732-A1
 - MIA-M10Q GPS, TF card slot
 - 16 MB Flash + 8 MB PSRAM, 900 mAh battery
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -97,17 +104,90 @@ LILYGO T-Embed SI4732 is an enhanced T-Embed featuring an integrated **SI4732-A1
 | Mounting Holes | 2 × M2 |
 | Dimensions | 98 × 39 × 39 mm |
 
-## Pin Diagram
+## Pinout
 
 <img src="/products/t-embed-series/t-embed-si4732/index/image/t-embed-si4732.jpg" alt="T-Embed SI4732 pin diagram" width=100%>
 
-## Dimension Diagram
+### Pin Mapping
+
+#### Display
+
+| ST7789V  | BL     | DC     | CS     | CLK    | MOSI   | RES   |
+| :------: | :----: | :----: | :----: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO15 | GPIO13 | GPIO10 | GPIO12 | GPIO11 | GPIO9 |
+
+#### Microphone
+
+| ES7210   | BCLK   | LRCK   | DIN    | MCLK   |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO47 | GPIO21 | GPIO14 | GPIO48 |
+
+#### Speaker
+
+| I2S      | BCLK  | WCLK  | DOUT  |
+| :------: | :---: | :---: | :---: |
+| ESP32-S3 | GPIO7 | GPIO5 | GPIO6 |
+
+#### RGB LED
+
+| APA102   | CLK    | DI     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO45 | GPIO42 |
+
+#### Rotary Encoder
+
+| Encoder  | A     | B     | Button |
+| :------: | :---: | :---: | :----: |
+| ESP32-S3 | GPIO2 | GPIO1 | GPIO0  |
+
+Pressing the encoder operates the BOOT button.
+
+#### TF Card
+
+| TF       | CS     | SCLK   | MOSI   | MISO   |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO39 | GPIO40 | GPIO41 | GPIO38 |
+
+#### Radio
+
+| SI4732   | AUDIO  | SDA    | SCL   |
+| :------: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO17 | GPIO18 | GPIO8 |
+
+#### I2C (Expansion Header)
+
+| I2C      | SDA    | SCL    |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO16 | GPIO17 |
+
+The header also exposes GPIO40, GPIO38 and GPIO41, shared with the TF card. GPIO17 is labeled both SI4732 AUDIO and header SCL.
+
+#### Grove (UART)
+
+| Grove    | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+#### Power Control
+
+| Power    | Power_On |
+| :------: | :------: |
+| ESP32-S3 | GPIO46   |
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
 
 ## Schematic
 
-* [T-Embed-SI4732 Schematic](https://github.com/Xinyuan-LilyGO/T-Embed/blob/main/schematic/T-Embed-SI4732.pdf)
+* [T-Embed-SI4732 Schematic](/products/t-embed-series/t-embed-si4732/index/hardware/T-Embed-SI4732.pdf)
 
-## Datasheet
+## Datasheets
 
 * [PN532](/datasheet/PN532_C1.pdf)
 * [BQ25896](/datasheet/bq25896.pdf)
@@ -131,7 +211,7 @@ LILYGO T-Embed SI4732 is an enhanced T-Embed featuring an integrated **SI4732-A1
 
 ## FAQ
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |

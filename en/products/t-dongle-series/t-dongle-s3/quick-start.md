@@ -77,7 +77,7 @@ For examples with `USB` in the name, set **USB Mode** to **USB-OTG (TinyUSB)**.
 
 Plug T-Dongle-S3 into a computer USB port, open an example, and click Upload. If upload fails, hold the **BOOT** button while plugging T-Dongle-S3 into the USB port to enter download mode, then upload again. After flashing, unplug and plug the device again. Do not hold BOOT for normal startup.
 
-## Examples
+## Example Applications
 
 | Example | Description |
 | :-----: | :---------- |

@@ -5,6 +5,9 @@ tags: ESP32-C6, Wearable, TFT, IMU, QWIIC
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-qt-c6" />
+<SkuBadge sku="H714" />
+<SkuBadge sku="H714-01" />
+<SkuBadge sku="H714-02" />
 <ImageGallery :columns="3" :images="[
   { src: '/products/other/t-qt-c6/index/image/t-qt-c6-1.jpg', alt: 'T-QT C6 front view' },
   { src: '/products/other/t-qt-c6/index/image/t-qt-c6-2.jpg', alt: 'T-QT C6 physical image' },
@@ -17,7 +20,10 @@ T-QT C6 is a compact smart wearable development kit based on **ESP32-C6-MINI-1U*
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -64,7 +70,10 @@ T-QT C6 is a compact smart wearable development kit based on **ESP32-C6-MINI-1U*
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [MicroPython](https://micropython.org/)
 
-## Video
+
+## Related Videos
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Key Features
 
@@ -72,7 +81,7 @@ T-QT C6 is a compact smart wearable development kit based on **ESP32-C6-MINI-1U*
 - 0.85-inch GC9107 TFT (128 × 128), CST816T capacitive touch
 - LSM6DSLTR 6-axis IMU, SGM41562 PMU, breathing light, QWIIC, 33 × 24 × 44.5 mm
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -91,48 +100,85 @@ T-QT C6 is a compact smart wearable development kit based on **ESP32-C6-MINI-1U*
 | Buttons | RESET + BOOT |
 | Dimensions | 33 × 24 × 44.5 mm |
 
-## Power Consumption Reference
 
-| Hardware | Mode / Test Firmware | Current |
-| :-- | :-- | :-- |
-| T-QT-C6 V1.2 | Light sleep | 553 µA |
-| T-QT-C6 V1.2 | Deep sleep | 170 µA |
-
-> Measurements were taken at the battery input with the official sleep firmware. See the [T-QT-C6 V1.2 Power Consumption Test Log](https://github.com/Xinyuan-LilyGO/T-QT-C6/blob/arduino-esp32-libs_V3.0.2/relevant_test/PowerConsumptionTestLog_%5BT-QT-C6_V1.2%5D_20241122.pdf). Results for V1.0-V1.1 may differ because they use a different PMU.
-
-## Pin Diagram
+## Pinout
 
 <img src="/products/other/t-qt-c6/index/image/t-qt-c6-pin-en.jpg" alt="T-QT C6 pin diagram" width=100%>
 
 ### Pin Mapping
 
-| Name | GPIO |
-| :--: | :--: |
-| Display MOSI | IO15 |
-| Display SCLK | IO18 |
-| Display RST | IO20 |
-| Display BL | IO2 |
-| Display CS | IO14 |
-| Display DC | IO19 |
-| Touch RST | IO23 |
-| Touch INT | IO7 |
-| Touch / IMU SDA | IO21 |
-| Touch / IMU SCL | IO22 |
-| Battery ADC Control | IO8 |
-| Battery ADC Data | IO6 |
-| Breathing Light | IO9 |
-| IMU INT1 (V1.1–V1.2) | IO0 |
-| IMU INT2 (V1.1–V1.2) | IO1 |
-| IMU I2C Address Mode (V1.1–V1.2) | IO3 |
-| SGM41562 INT (V1.2) | IO4 |
+#### Display
 
-## Dimension Diagram
+| GC9107   | MOSI   | SCLK   | RST    | BL    | CS     | DC     |
+| :------: | :----: | :----: | :----: | :---: | :----: | :----: |
+| ESP32-C6 | GPIO15 | GPIO18 | GPIO20 | GPIO2 | GPIO14 | GPIO19 |
+
+#### Touch
+
+| CST816T  | SDA    | SCL    | RST    | INT   |
+| :------: | :----: | :----: | :----: | :---: |
+| ESP32-C6 | GPIO21 | GPIO22 | GPIO23 | GPIO7 |
+
+The touch controller, charger and IMU on the optional battery backboard share the I2C bus.
+
+#### Battery Measurement
+
+| Battery  | CTRL  | ADC   |
+| :------: | :---: | :---: |
+| ESP32-C6 | GPIO8 | GPIO6 |
+
+#### Breathing LED
+
+| LED      | DATA  |
+| :------: | :---: |
+| ESP32-C6 | GPIO9 |
+
+#### IMU (V1.1–V1.2)
+
+| LSM6DSLTR | SDA    | SCL    | INT1  | INT2  | SA0/EN |
+| :-------: | :----: | :----: | :---: | :---: | :----: |
+| ESP32-C6  | GPIO21 | GPIO22 | GPIO0 | GPIO1 | GPIO3  |
+
+On battery backboard V1.1, GPIO3 selects the I2C address. On V1.2, GPIO3 controls **IMU enable**.
+
+#### Charger (MCU Board V1.0–V1.1)
+
+| ETA4662  | SDA    | SCL    |
+| :------: | :----: | :----: |
+| ESP32-C6 | GPIO21 | GPIO22 |
+
+#### Charger (MCU Board V1.2)
+
+| SGM41562 | SDA    | SCL    | INT   |
+| :------: | :----: | :----: | :---: |
+| ESP32-C6 | GPIO21 | GPIO22 | GPIO4 |
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+### T-QT C6 (H714)
+
+- 1 × T-Qt-C6
+- 1 × power cable (PH1.25)
+- 1 × 4-pin double-row 1.27 mm pin header
+
+[![T-QT C6 package contents](/products/other/t-qt-c6/index/image/package-contents-1.jpg)](https://cdn.shopify.com/s/files/1/0617/7190/7253/files/LILYGO-TQT-C6.jpg?v=1734339048)
+
+### T-QT C6 With Ring (H714-01)
+
+This variant includes a 200 mAh battery. See the [official T-QT C6 With Ring package contents image](https://cdn.shopify.com/s/files/1/0617/7190/7253/files/LILYGO-T-QT-C6_2.jpg?v=1761550240).
+
+[![T-QT C6 With Ring package contents](/products/other/t-qt-c6/index/image/package-contents-2.jpg)](https://cdn.shopify.com/s/files/1/0617/7190/7253/files/LILYGO-T-QT-C6_2.jpg?v=1761550240)
 
 ## Schematic
 
-* [T-QT-C6 V1.2 Schematic](https://github.com/Xinyuan-LilyGO/T-QT-C6/blob/arduino-esp32-libs_V3.0.2/project/T-QT-C6_V1.2)
+* [T-QT-C6 V1.2 MCU schematic](/products/other/t-qt-c6/index/hardware/T-QT-C6_MCU_V1.2.pdf)
+* [T-QT-C6 V1.1 battery schematic](/products/other/t-qt-c6/index/hardware/T-QT-C6_Battery_V1.1.pdf)
 
-## Datasheet
+## Datasheets
 
 * [ESP32-C6-MINI-1U Datasheet](/datasheet/esp32-c6-mini-1_mini-1u_datasheet_en.pdf)
 * [SGM41562 Datasheet](/datasheet/SGMICRO-SGM41562XGTR.pdf)
@@ -159,11 +205,25 @@ T-QT C6 is a compact smart wearable development kit based on **ESP32-C6-MINI-1U*
 * **Q. Which touch gestures are supported?**
   A. CST816T supports swipe up/down/left/right, single-click, double-click, and long-press.
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |
-| T-QT-C6 V1.0 | 2023-12-20 | Initial version |
-| T-QT-C6 V1.1 | 2024-03-27 | Added battery backplane support |
-| T-QT-C6 V1.2 | 2024-06-13 | Changed PMU to SGM41562 |
 | T-QT-C6 Battery V1.2 | 2025-08-11 | Modified backplane pins, 2-pin 1.25 mm pitch battery connector |
+| T-QT-C6 V1.2 | 2024-06-13 | Changed PMU to SGM41562 |
+| T-QT-C6 V1.1 | 2024-03-27 | Added battery backplane support |
+| T-QT-C6 V1.0 | 2023-12-20 | Initial version |
+
+
+## SKU Configuration
+
+The **T-QT C6 With Ring** variant (SKU `H714-01`) includes a 200 mAh battery. See the [T-QT C6 With Ring product listing](https://lilygo.cc/products/t-qt-c6?variant=44907529666741) for details.
+
+## Power Consumption Reference
+
+| Hardware | Mode / Test Firmware | Current |
+| :-- | :-- | :-- |
+| T-QT-C6 V1.2 | Light sleep | 553 µA |
+| T-QT-C6 V1.2 | Deep sleep | 170 µA |
+
+> Measurements were taken at the battery input with the official sleep firmware. See the [T-QT-C6 V1.2 Power Consumption Test Log](https://github.com/Xinyuan-LilyGO/T-QT-C6/blob/main/relevant_test/PowerConsumptionTestLog_%5BT-QT-C6_V1.2%5D_20241122.pdf). Results for V1.0-V1.1 may differ because they use a different PMU.

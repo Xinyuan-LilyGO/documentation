@@ -52,7 +52,36 @@ test('parses CLI options and default paths', () => {
   assert.throws(() => parseArgs(['--concurrency', '0']), /greater than or equal to 1/);
 });
 
-test('checks successful, redirected, GET-only, forbidden, and missing URLs', async t => {
+test('staged checks stop at a rate limit and still reject broken links', async t => {
+  const methods = [];
+  const server = http.createServer((request, response) => {
+    methods.push(request.method);
+    const getOnly = request.url === '/get-only' && request.method === 'HEAD';
+    response.writeHead(getOnly ? 405 : 429).end();
+  });
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  t.after(() => server.close());
+
+  const url = `http://127.0.0.1:${server.address().port}`;
+  const options = { staged: true };
+  const limited = await checkUrl(url, options);
+  assert.deepEqual(methods, ['HEAD']);
+  assert.equal(limited.status, 429);
+  assert.equal(isWarningResult(limited, url, options), true);
+  assert.equal(isWarningResult(limited, url), false);
+
+  methods.length = 0;
+  const getLimited = await checkUrl(`${url}/get-only`, options);
+  assert.deepEqual(methods, ['HEAD', 'GET']);
+  assert.equal(getLimited.status, 429);
+  for (const status of [404, 410, 500]) {
+    assert.equal(isWarningResult({ ok: false, status }, url, options), false);
+  }
+  assert.equal(isWarningResult({ ok: false, error: 'invalid URL' }, url, options), false);
+});
+
+test('checks successful, redirected, GET-only, forbidden, missing, and YouTube-blocked URLs', async t => {
   const server = http.createServer((request, response) => {
     if (request.url === '/redirect') {
       response.writeHead(302, { location: '/ok' }).end();
@@ -85,6 +114,35 @@ test('checks successful, redirected, GET-only, forbidden, and missing URLs', asy
     finalUrl: `${baseUrl}/forbidden`,
   });
   assert.equal(isWarningResult(forbidden), true);
+  assert.equal(
+    isWarningResult(
+      { ok: false, error: 'Client network socket disconnected before secure TLS connection was established' },
+      'https://www.youtube.com/watch?v=jZla6naLzik',
+    ),
+    true,
+  );
+  assert.equal(
+    isWarningResult(
+      { ok: false, status: 429 },
+      'https://www.youtube.com/watch?v=jZla6naLzik',
+    ),
+    true,
+  );
+  assert.equal(
+    isWarningResult(
+      { ok: false, status: 404 },
+      'https://www.youtube.com/watch?v=jZla6naLzik',
+    ),
+    false,
+  );
+  assert.equal(
+    isWarningResult({ ok: false, error: 'request timed out' }, 'https://example.com/video'),
+    false,
+  );
+  assert.equal(
+    isWarningResult({ ok: false, status: 429 }, 'https://example.com/video'),
+    false,
+  );
   assert.equal(isWarningResult({ ok: false, status: 404 }), false);
   assert.deepEqual(await checkUrl(`${baseUrl}/missing`, { retries: 0 }), {
     ok: false,

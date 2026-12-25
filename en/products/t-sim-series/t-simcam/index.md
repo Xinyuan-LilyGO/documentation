@@ -5,6 +5,7 @@ tags: ESP32-S3, Camera, OV2640, SIM, mPCIe, Cellular, 4G, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-simcam" />
+<SkuBadge sku="H574" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-sim-series/t-simcam/index/image/t-simcam-1.jpg', alt: 'T-SIMCam front view' },
@@ -19,7 +20,10 @@ LILYGO T-SIMCam is an all-in-one ESP32-S3 camera and cellular IoT board combinin
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -60,6 +64,7 @@ LILYGO T-SIMCam is an all-in-one ESP32-S3 camera and cellular IoT board combinin
 2. [PlatformIO](https://platformio.org/)
 3. [ESP-IDF](https://www.espressif.com/en/products/sdks/esp-idf)
 
+
 ## Related Videos
 
 <!-- Product promo videos and tutorial videos. -->
@@ -92,44 +97,68 @@ LILYGO T-SIMCam is an all-in-one ESP32-S3 camera and cellular IoT board combinin
 
 ![T-SIMCam Specifications](/products/t-sim-series/t-simcam/index/image/t-simcam-info.jpg)
 
-## Pin Diagram
+## Pinout
 
-### Camera (OV2640, DVP)
+<img src="/products/t-sim-series/t-simcam/index/image/t-simcam-pinout.jpg" alt="T-SIMCam pinout diagram" width=100%>
 
-| Signal | GPIO |
-| :----: | :--: |
-| HREF | 26 |
-| VSYNC | 25 |
-| PCLK | 36 |
-| XCLK | 40 |
-| D0–D7 | 39, 41, 42, 43, 44, 45, 46, 48 |
-| SDA (SCCB) | 4 |
-| SCL (SCCB) | 5 |
-| PWDN | 9 |
-| RESET | 8 |
+### Pin Mapping
 
-### Modem UART
+#### Camera
 
-| Signal | GPIO |
-| :----: | :--: |
-| UART TX (to modem) | 18 |
-| UART RX (from modem) | 17 |
-| PWR KEY | 10 |
+| OV2640 / OV5640 | RESET  | XCLK   | SIOD  | SIOC  | Y9     | Y8     | Y7     | Y6     | Y5     | Y4    | Y3    | Y2     | VSYNC | HREF  | PCLK   | PWDN  |
+| :-------------: | :----: | :----: | :---: | :---: | :----: | :----: | :----: | :----: | :----: | :---: | :---: | :----: | :---: | :---: | :----: | :---: |
+| ESP32-S3        | GPIO18 | GPIO14 | GPIO4 | GPIO5 | GPIO15 | GPIO16 | GPIO17 | GPIO12 | GPIO10 | GPIO8 | GPIO9 | GPIO11 | GPIO6 | GPIO7 | GPIO13 | NC    |
+
+#### TF Card
+
+| TF       | MISO   | MOSI   | SCLK   | CS     |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO40 | GPIO38 | GPIO39 | GPIO47 |
+
+#### Microphone
+
+| Microphone | WS     | SCK    | DATA  |
+| :--------: | :----: | :----: | :---: |
+| ESP32-S3   | GPIO42 | GPIO41 | GPIO2 |
+
+#### Power Control
+
+| Power    | POWER_ON |
+| :------: | :------: |
+| ESP32-S3 | GPIO1    |
+
+#### UART
+
+| UART     | RX     | TX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO44 | GPIO43 |
+
+#### mPCIe
+
+| mPCIe    | PWR    | TX     | RX     | LED    |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO48 | GPIO45 | GPIO46 | GPIO21 |
 
 ## Dimensions
 
 <!-- PCB and enclosure dimension diagrams. -->
 
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
+
 ## Schematic
 
-- [T-SIMCam GitHub Repository (hardware)](https://github.com/Xinyuan-LilyGO/LilyGo-Camera-Series/tree/master/schematic)
+- [T-SIMCam V1.0 Schematic](/products/t-sim-series/t-simcam/index/hardware/T_SIMCAM-V1.0_Schematic.pdf)
+- [T-SIMCam V1.3 Schematic](/products/t-sim-series/t-simcam/index/hardware/T_SIMCAM-V1.3_Schematic.pdf)
 
-## Datasheet
+## Datasheets
 
 - [ESP32-S3 Datasheet](/datasheet/esp32-s3_datasheet_en.pdf)
 - [OV2640 Datasheet](/datasheet/OV2640-DATASHEET.pdf)
 
-## Software Libraries
+## Software Development
 
 - [T-SIMCam GitHub Repository](https://github.com/Xinyuan-LilyGO/LilyGo-Camera-Series)
 

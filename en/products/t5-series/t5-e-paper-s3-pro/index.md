@@ -4,7 +4,11 @@ show_source: false
 tags: E-Paper, ESP32-S3, LoRa, GPS, MagSafe
 ---
 
-# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t5-e-paper-s3-pro" />
+# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t5-e-paper-s3-pro?variant=52458433740981" />
+<SkuBadge sku="H752-02" />
+<SkuBadge sku="H752-01" />
+<SkuBadge sku="H752-04" />
+<SkuBadge sku="H752-03" />
 <ImageGallery :columns="3" :images="[
   { src: '/products/t5-series/t5-e-paper-s3-pro/index/image/t5-e-paper-s3-pro1.jpg', alt: 'T5 E-Paper S3 Pro front view' },
   { src: '/products/t5-series/t5-e-paper-s3-pro/index/image/t5-e-paper-s3-pro2.jpg', alt: 'T5 E-Paper S3 Pro physical image' },
@@ -13,11 +17,23 @@ tags: E-Paper, ESP32-S3, LoRa, GPS, MagSafe
 
 ## Overview
 
-T5-4.7-S3 E-Paper PRO is a multifunctional IoT device based on **ESP32-S3-WROOM-1** (16 MB Flash, 8 MB PSRAM), integrating a **4.7-inch ED047TC1 E-Ink display** (960 × 540, 16-level grayscale) with **TPS65185** power driver, **SX1262 LoRa** (433–915 MHz), **MIA-M10Q GPS**, **GT911 capacitive touchscreen** (two-point), **PCF85063 RTC**, **BQ25896/BQ27220** battery management, **MagSafe magnetic charging**, TF card, and 2 × QWIIC. Version H752-01 adds partial refresh support and adjustable Vcom voltage. Suitable for electronic labels, remote monitoring, and outdoor navigation.
+T5-4.7-S3 E-Paper PRO is the independent hardware version with an **MIA-M10Q GPS** module. It is based on **ESP32-S3-WROOM-1** (16 MB Flash, 8 MB PSRAM), integrating a **4.7-inch ED047TC1 E-Ink display** (960 × 540, 16-level grayscale), **TPS65185**, **SX1262 LoRa**, **GT911 capacitive touchscreen**, **PCF85063 RTC**, battery management, MagSafe charging, TF card, and 2 × QWIIC. See the [without-GPS page](../t5-e-paper-s3-pro-no-gps/) for H752-A/B/C/D.
+
+The GPS sales options share this document because they differ only by LoRa frequency.
+
+| Radio version | SKU |
+| :-- | :-- |
+| 915 MHz | `H752-02` |
+| 868 MHz | `H752-01` |
+| 433 MHz | `H752-04` |
+| 920 MHz | `H752-03` |
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -85,7 +101,12 @@ T5-4.7-S3 E-Paper PRO is a multifunctional IoT device based on **ESP32-S3-WROOM-
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [PlatformIO](https://platformio.org/)
 
-## Video
+
+## Related Videos
+
+- [Getting started with FastEPD on T5 E-Paper S3 Pro](https://www.youtube.com/watch?v=63ZgNKNFXTc)
+- [Designing a T5 E-Paper S3 Pro interface with SquareLine Studio](https://www.youtube.com/watch?v=RpUFOx4JTtY)
+- [FastEPD firmware demo on T5 E-Paper S3 Pro](https://www.youtube.com/watch?v=hT0OE63OYAk)
 
 ## Key Features
 
@@ -98,7 +119,7 @@ T5-4.7-S3 E-Paper PRO is a multifunctional IoT device based on **ESP32-S3-WROOM-
 - MagSafe magnetic charging + USB-C charging
 - PCA9535PW I/O expander, 2 × QWIIC
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -120,46 +141,97 @@ T5-4.7-S3 E-Paper PRO is a multifunctional IoT device based on **ESP32-S3-WROOM-
 | Storage | TF card slot |
 | USB | 1 × Type-C |
 | Expansion | 2 × QWIIC |
-| Buttons | RST + BOOT + IO48 + PWR |
+| Buttons | RST + BOOT + GPIO48 + PWR |
 | Mounting Holes | 2 × M4 |
 | Dimensions | 129 × 69 × 11 mm |
 
-## Pin Diagram
+## Pinout
 
 <img src="/products/t5-series/t5-e-paper-s3-pro/index/image/t5-e-paper-s3-pro-en.jpg" alt="T5 E-Paper S3 Pro pin diagram" width=100%>
 
 ### Pin Mapping
 
-```c
-#define BOARD_GPS_RXD       44
-#define BOARD_GPS_TXD       43
-#define BOARD_SCL           40
-#define BOARD_SDA           39
-#define BOARD_SPI_MISO      21
-#define BOARD_SPI_MOSI      13
-#define BOARD_SPI_SCLK      14
-#define BOARD_TOUCH_INT     3
-#define BOARD_TOUCH_RST     9
-#define BOARD_RTC_IRQ       2
-#define BOARD_SD_CS         12
-#define BOARD_LORA_CS       46
-#define BOARD_LORA_IRQ      10
-#define BOARD_LORA_RST      1
-#define BOARD_LORA_BUSY     47
-#define BOARD_BL_EN         11
-#define BOARD_PCA9535_INT   38
-#define BOARD_BOOT_BTN      0
-// E-Ink data pins: D0-D7 = GPIO5-8, 15-18
-// E-Ink control: CKV=48, STH=41, LEH=42, STV=45, CKH=4
-```
+The **V1.0-241224 (H752-01)** display and LoRa wiring differs from the diagram above. Select the mapping that matches the board revision.
 
-## Dimension Diagram
+#### E-Paper Display (V1.0-241224)
+
+| ED047TC1 | D7    | D6     | D5     | D4     | D3     | D2    | D1    | D0    | BL     | STH    | CKH   | CKV    | STV    | LE     | OE    | MODE  |
+| :------: | :---: | :----: | :----: | :----: | :----: | :---: | :---: | :---: | :----: | :----: | :---: | :----: | :----: | :----: | :---: | :---: |
+| ESP32-S3 | GPIO8 | GPIO18 | GPIO17 | GPIO16 | GPIO15 | GPIO7 | GPIO6 | GPIO5 | GPIO11 | GPIO41 | GPIO4 | GPIO48 | GPIO45 | GPIO42 |       |       |
+| PCA9535  |       |        |        |        |        |       |       |       |        |        |       |        |        |        | P10   | P11   |
+
+#### LoRa (V1.0-241224)
+
+| SX1262   | MISO   | MOSI   | SCLK   | CS     | IRQ    | RST   | BUSY   | Power EN |
+| :------: | :----: | :----: | :----: | :----: | :----: | :---: | :----: | :------: |
+| ESP32-S3 | GPIO21 | GPIO13 | GPIO14 | GPIO46 | GPIO10 | GPIO1 | GPIO47 |          |
+| PCA9535  |        |        |        |        |        |       |        | P00      |
+
+On this revision, LoRa and the TF card share SPI. PCA9535 P00 controls the 3.3 V supply shared by LoRa and GPS.
+
+#### I/O Expander (V1.0-241224)
+
+| PCA9535  | SDA    | SCL    | INT    |
+| :------: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO39 | GPIO40 | GPIO38 |
+
+#### E-Paper Display (Pin Diagram)
+
+| ED047TC1 | D7     | D6     | D5     | D4     | D3     | D2     | D1     | D0     | BL              | STH   | CKH    | CKV    | CFG_CLK | CFG_STR | CFG_DATA |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :-------------: | :---: | :----: | :----: | :-----: | :-----: | :------: |
+| ESP32-S3 | GPIO38 | GPIO45 | GPIO47 | GPIO21 | GPIO14 | GPIO13 | GPIO12 | GPIO11 | GPIO40 / GPIO11 | GPIO9 | GPIO10 | GPIO39 | GPIO42  | GPIO1   | GPIO2    |
+
+The Chinese diagram labels BL as GPIO40 and the English diagram labels it as GPIO11. Several display pins overlap touch, LoRa and TF card signals in the diagram. Check the hardware revision before wiring.
+
+#### LoRa (Pin Diagram)
+
+| SX1262   | MISO  | MOSI   | SCLK   | CS     | IRQ    | RST   | BUSY   |
+| :------: | :---: | :----: | :----: | :----: | :----: | :---: | :----: |
+| ESP32-S3 | GPIO8 | GPIO17 | GPIO18 | GPIO46 | GPIO10 | GPIO1 | GPIO47 |
+
+#### GPS
+
+| MIA-M10Q | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+#### Touch Panel
+
+| GT911    | RST   | INT   | SCL    | SDA    |
+| :------: | :---: | :---: | :----: | :----: |
+| ESP32-S3 | GPIO9 | GPIO3 | GPIO40 | GPIO39 |
+
+#### Real-Time Clock
+
+| PCF85063 | SDA    | SCL    | INT   |
+| :------: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO39 | GPIO40 | GPIO2 |
+
+The touch panel and RTC share I2C.
+
+#### TF Card
+
+| TF       | CS     | SCLK   | MOSI   | MISO   |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO12 | GPIO14 | GPIO13 | GPIO21 |
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+- 1 × T5S3 4.7 E-Paper PRO
+- 2 × screws
+
+
+![Packaging contents image 1](/products/t5-series/t5-e-paper-s3-pro/index/image/package-contents-1.jpg)
 
 ## Schematic
 
-* [T5 E-Paper S3 Pro V1.0 Schematic](https://github.com/Xinyuan-LilyGO/T5S3-4.7-e-paper-PRO/blob/H752-01/hardware/T5%20E-paper%20S3%20Pro%20V1.0%2024-12-24.pdf)
+* [T5 E-Paper S3 Pro V1.0 Schematic](/products/t5-series/t5-e-paper-s3-pro/index/hardware/T5-E-paper-S3-Pro-V1.0-24-12-24.pdf)
 
-## Datasheet
+## Datasheets
 
 * [ESP32-S3 Datasheet](/datasheet/esp32-s3_datasheet_en.pdf)
 * [ED047TC1 Datasheet](/datasheet/ED047TC1.pdf)
@@ -190,7 +262,7 @@ T5-4.7-S3 E-Paper PRO is a multifunctional IoT device based on **ESP32-S3-WROOM-
 * **Q. Arduino IDE prompts to upgrade libraries?**
   A. Do not upgrade — stay with the versions tested with this project.
 
-## Version History
+## Changelog
 
 | Version | Hardware | Software | Notes |
 | :-----: | :------: | :------: | :---: |

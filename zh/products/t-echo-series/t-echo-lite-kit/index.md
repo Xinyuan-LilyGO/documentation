@@ -5,6 +5,7 @@ tags: LoRa, nRF52840, E-Paper, Keyboard, Audio, GPS, IMU, Low Power, Meshtastic
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-echo-lite-kit" />
+<SkuBadge sku="K279" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-echo-series/t-echo-lite-kit/index/image/t-echo-lite-kit-1.jpg', alt: 'T-Echo Lite Kit 正面图' },
@@ -16,6 +17,9 @@ tags: LoRa, nRF52840, E-Paper, Keyboard, Audio, GPS, IMU, Low Power, Meshtastic
 T-Echo Lite Kit 是 T-Echo Lite 主板与 **KeyShield** 键盘配件底板的组合套件。KeyShield 扩展了 5×4 物理键盘（TCA8418）、ES8311 音频编解码器（含扬声器和耳机接口）、AW21009QNR 键盘背光以及振动马达，并预留了可选 GPS（L76K）和 IMU（ICM20948）插槽。整套方案基于 **nRF52840** 主控，搭载 LoRa SX1262、1.22 英寸电子墨水屏，具备极低深睡眠功耗，适用于便携通信终端、LoRa Meshtastic 节点等应用场景。
 
 ## 快速开始
+
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
 
 ### 固件烧录
 
@@ -42,7 +46,7 @@ T-Echo Lite Kit 是 T-Echo Lite 主板与 **KeyShield** 键盘配件底板的组
 6. 进入 DFU 烧录模式：按下并松开 RST，等待 LED1 亮起，再次按下并松开 RST，LED1 变暗后重新变亮即进入 DFU 模式
 7. 点击 **✓** 编译，点击 **→** 上传
 
-### 示例程序
+### 示例应用
 
 #### T-Echo-Lite 示例
 
@@ -67,11 +71,24 @@ T-Echo Lite Kit 是 T-Echo Lite 主板与 **KeyShield** 键盘配件底板的组
 | [tca8418](https://github.com/Xinyuan-LilyGO/T-Echo-Lite/tree/main/examples/T-Echo-Lite-KeyShield/tca8418) | ✓ | 键盘 |
 | [original_test](https://github.com/Xinyuan-LilyGO/T-Echo-Lite/tree/main/examples/T-Echo-Lite-KeyShield/general_test) | ✓ | 出厂测试 |
 
+### PlatformIO
+
+<!-- 待核对：请补充 PlatformIO 配置，或标记为不适用。 -->
+
+### Arduino
+
+<!-- 待核对：请补充 Arduino 配置，或标记为不适用。 -->
+
+### 开发平台
+
+<!-- 待核对：请补充支持的开发平台，或标记为不适用。 -->
+
+
 ## 相关视频
 
-<!-- 产品宣传视频和使用教程视频。 -->
+- [从 T-Echo Lite 核心板到键盘版](https://www.youtube.com/watch?v=7Lnb_8jzAKY)
 
-## 主要特点
+## 主要特性
 
 - nRF52840 ARM Cortex-M4 @ 64 MHz，蓝牙 5.0，256 kB RAM，1 MB Flash
 - SX1262 LoRa（400–520 MHz / 830–945 MHz），SPI
@@ -82,7 +99,7 @@ T-Echo Lite Kit 是 T-Echo Lite 主板与 **KeyShield** 键盘配件底板的组
 - 振动马达（I2C）
 - 可选 ICM20948 九轴 IMU（I2C）
 - 可选 L76K GNSS 模块（UART）
-- 按键（IO 0.24）
+- 按键（GPIO0.24）
 - 深睡眠功耗：最低 2–10 µA
 
 ## 产品参数
@@ -108,62 +125,79 @@ T-Echo Lite Kit 是 T-Echo Lite 主板与 **KeyShield** 键盘配件底板的组
 
 <img src="/products/t-echo-series/t-echo-lite-kit/index/image/t-echo-lite-kit-pinmap.jpg" alt="T-Echo Lite Kit 引脚图" width=100%>
 
-### 电子墨水屏（1.22 英寸，176×192）
+### 引脚映射
 
-| GDEM0122T61 | BS1    | BUSY   | RST    | DC     | CS     | SCLK   | MOSI   |
-| :---------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
-| nRF52840    | IO 1.12 | IO 0.03 | IO 0.28 | IO 0.21 | IO 0.22 | IO 0.19 | IO 0.20 |
+#### 1.22 英寸电子纸
 
-### ES8311 音频
+| GDEM0122T61 | BS1   | BUSY  | RST   | DC    | CS    | SCLK  | MOSI  |
+| :---------: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| nRF52840    | P1.12 | P0.03 | P0.28 | P0.21 | P0.22 | P0.19 | P0.20 |
 
-| ES8311   | SDA    | SCL    | 地址 |
-| :------: | :----: | :----: | :--: |
-| nRF52840 | IO 1.4 | IO 1.2 | 0x34 |
+#### LoRa
 
-### 振动马达
+| SX1262   | CS    | RST   | SCLK  | MOSI  | MISO  | BUSY  | DIO1 / INT | DIO2  | RF_VC1 | RF_VC2 |
+| :------: | :---: | :---: | :---: | :---: | :---: | :---: | :--------: | :---: | :----: | :----: |
+| nRF52840 | P0.11 | P0.07 | P0.13 | P0.15 | P0.17 | P0.14 | P1.08      | P0.05 | P0.27  | P1.01  |
 
-| 振动马达 | SDA    | SCL    |
-| :------: | :----: | :----: |
-| nRF52840 | IO 1.4 | IO 1.2 |
+#### 按键
 
-### LoRa SX1262
+| Button   | BOOT  |
+| :------: | :---: |
+| nRF52840 | P0.24 |
 
-| SX1262   | CS      | RST     | SCLK    | MOSI    | MISO    | BUSY    | DIO1 / INT | DIO2    | RF_VC1  | RF_VC2  |
-| :------: | :-----: | :-----: | :-----: | :-----: | :-----: | :-----: | :--------: | :-----: | :-----: | :-----: |
-| nRF52840 | IO 0.11 | IO 0.07 | IO 0.13 | IO 0.15 | IO 0.17 | IO 0.14 | IO 1.8     | IO 0.05 | IO 0.27 | IO 1.1  |
+#### 音频
 
-### 键盘（TCA8418）
+| ES8311   | SDA   | SCL   | ADC_DATA | DAC_DATA | BCLK  | MCLK  | WS / LRCK |
+| :------: | :---: | :---: | :------: | :------: | :---: | :---: | :-------: |
+| nRF52840 | P1.04 | P1.02 | P0.23    | P1.06    | P0.10 | P0.09 | P0.25     |
 
-| TCA8418  | SDA    | SCL    | 地址 |
-| :------: | :----: | :----: | :--: |
-| nRF52840 | IO 1.4 | IO 1.2 | 0x34 |
+#### 振动马达
 
-### 按键
+| AW86224  | SDA   | SCL   |
+| :------: | :---: | :---: |
+| nRF52840 | P1.04 | P1.02 |
 
-| 功能 | 引脚    |
-| :--: | :-----: |
-| 按键 | IO 0.24 |
+#### 键盘
 
-### IMU ICM20948（可选）
+| TCA8418  | SDA   | SCL   | INT   |
+| :------: | :---: | :---: | :---: |
+| nRF52840 | P1.04 | P1.02 | P1.03 |
 
-| ICM20948 | SDA    | SCL    | INT     |
-| :------: | :----: | :----: | :-----: |
-| nRF52840 | IO 1.4 | IO 1.2 | IO 0.16 |
+#### 键盘背光
 
-### GNSS L76K（可选）
+| AW21009QNR | SDA   | SCL   |
+| :--------: | :---: | :---: |
+| nRF52840   | P1.04 | P1.02 |
 
-| L76K     | RX      | TX      | 1PPS    | WAKE    |
-| :------: | :-----: | :-----: | :-----: | :-----: |
-| nRF52840 | IO 1.13 | IO 1.15 | IO 0.29 | IO 1.10 |
+[KeyShield 配置](https://github.com/Xinyuan-LilyGO/T-Echo-Lite/blob/main/libraries/private_library/t_echo_lite_keyshield_config.h) 中的四个器件共用 I2C。ES8311、AW86224、TCA8418 和 AW21009QNR 的地址依次为 `0x18`、`0x58`、`0x34` 和 `0x20`。上方产品参数中标注的 `0x34` 是键盘控制器的地址，配置 ES8311 时请使用 **`0x18`**。
+
+#### IMU（可选）
+
+| ICM20948 | SDA   | SCL   | INT   |
+| :------: | :---: | :---: | :---: |
+| nRF52840 | P1.04 | P1.02 | P0.16 |
+
+#### GNSS（可选）
+
+| L76K     | RX    | TX    | 1PPS  | WAKE  |
+| :------: | :---: | :---: | :---: | :---: |
+| nRF52840 | P1.13 | P1.15 | P0.29 | P1.10 |
+
+表中按上图列出。[主板配置文件](https://github.com/Xinyuan-LilyGO/T-Echo-Lite/blob/main/libraries/private_library/t_echo_lite_config.h) 将 RX、TX、1PPS、WAKE 分别定义为 P1.10、P0.29、P1.15、P1.13。连接前请核对所用 L76K 扩展板的版本和接线。
 
 ## 尺寸图
 
 <img src="/products/t-echo-series/t-echo-lite-kit/index/image/t-echo-lite-kit-3.jpg" alt="T-Echo Lite Kit 尺寸图" width=100%>
 
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
+
 ## 原理图
 
-* [T-Echo-Lite V1.0 原理图](https://github.com/Xinyuan-LilyGO/T-Echo-Lite/blob/main/project/T-Echo-Lite_V1.0/T-Echo-Lite_V1.0.pdf)
-* [T-Echo-Lite-Eapper V1.0 原理图](https://github.com/Xinyuan-LilyGO/T-Echo-Lite/blob/main/project/T-Echo-Lite_V1.0/T-Echo-Lite-Eapper_V1.0.pdf)
+* [T-Echo-Lite V1.0 原理图](/products/t-echo-series/t-echo-lite/index/hardware/T-Echo-Lite_V1.0.pdf)
+* [T-Echo-Lite-Eapper V1.0 原理图](/products/t-echo-series/t-echo-lite/index/hardware/T-Echo-Lite-Epaper_V1.0.pdf)
 
 ## 数据手册
 
@@ -203,7 +237,7 @@ T-Echo Lite Kit 是 T-Echo Lite 主板与 **KeyShield** 键盘配件底板的组
 * **Q. 电子墨水屏出现残影？**
   A. GDEM0122T61 不支持快速刷新，请仅使用全刷模式。
 
-## 版本历史
+## 版本迭代
 
 | 版本 | 日期 | 说明 |
 | :--: | :--: | :--- |

@@ -5,11 +5,12 @@ tags: LoRa, nRF52840, E-Paper, Low Power, Meshtastic, Keyboard
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-echo-lite?variant=45331277906101" />
+<SkuBadge sku="H762" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-echo-series/t-echo-lite/index/image/t-echo-lite01.jpg', alt: 'T-Echo Lite 正面图' },
   { src: '/products/t-echo-series/t-echo-lite/index/image/t-echo-lite02.jpg', alt: 'T-Echo Lite 实物图' },
-  { src: '/products/t-echo-series/t-echo-lite/index/image/t-echo-lite03.jpg', alt: 'T-Echo Lite 配件图' }
+  { src: '/products/t-echo-series/t-echo-lite/index/image/t-echo-lite03.jpg', alt: 'T-Echo Lite 引脚图' }
 ]" />
 
 ## 概述
@@ -18,7 +19,10 @@ T-Echo Lite 是 T-Echo 的轻便版本，基于 nRF52840 设计，具有更小�
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 **T-Echo-Lite 示例：**
 
@@ -65,7 +69,7 @@ T-Echo Lite 是 T-Echo 的轻便版本，基于 nRF52840 设计，具有更小�
 6. 进入引导下载模式：按下 RST 后松开，等待 LED1 亮起，再次按下 RST 后松开，观察 LED1 逐渐熄灭并点亮，即已进入下载模式。
 
 > **JLINK 烧录：** 安装 [nRF-Connect-for-Desktop](https://www.nordicsemi.com/Products/Development-tools/nRF-Connect-for-Desktop) 和 [JLINK](https://www.segger.com/downloads/jlink/)，按下图连接 JLINK，同时选择 bootloader 和 firmware 文件后点击 Erase & Write。
-> <img src="/products/t-echo-series/t-echo-lite/index/image/12.jpg" alt="JLINK 连接图" width=60%>
+> <img src="/products/t-echo-series/t-echo-lite/index/image/12.jpg" alt="JLINK 连接图" width=100%>
 
 ### 开发平台
 
@@ -73,9 +77,17 @@ T-Echo Lite 是 T-Echo 的轻便版本，基于 nRF52840 设计，具有更小�
 2. [Platform IO](https://platformio.org/)（nordicnrf52 平台）
 3. [nRF Connect SDK](https://www.nordicsemi.com/Products/Development-software/nRF-Connect-SDK)（原生开发）
 
-## 视频
+### 天线识别
 
-## 主要特点
+<img src="/products/t-echo-series/t-echo-lite/index/image/14.png" alt="T-Echo Lite 天线分布图" width=100%>
+
+> T-Echo Lite 的蓝牙天线和 LoRa 天线如上图所示。
+
+## 相关视频
+
+- [从 T-Echo Lite 核心板到键盘版](https://www.youtube.com/watch?v=7Lnb_8jzAKY)
+
+## 主要特性
 
 - nRF52840：1MB Flash，256kB RAM，蓝牙 5.0
 - SX1262 LoRa，L76K GPS（UART），ICM20948 九轴 IMU
@@ -110,20 +122,84 @@ T-Echo Lite 是 T-Echo 的轻便版本，基于 nRF52840 设计，具有更小�
 
 ## 引脚图
 
-> 详细引脚定义请参考配置文件：
-> * [t_echo_lite_config.h](https://github.com/Xinyuan-LilyGO/T-Echo-Lite/blob/main/libraries/private_library/t_echo_lite_config.h)
-> * [t_echo_lite_keyshield_config.h](https://github.com/Xinyuan-LilyGO/T-Echo-Lite/blob/main/libraries/private_library/t_echo_lite_keyshield_config.h)
+<img src="/products/t-echo-series/t-echo-lite/index/image/t-echo-lite03.jpg" alt="T-Echo Lite 引脚图" width=100%>
 
-<img src="/products/t-echo-series/t-echo-lite/index/image/14.png" alt="T-Echo Lite 天线分布图" width=80%>
+### 引脚映射
 
-> T-Echo Lite 的蓝牙天线和 LoRa 天线如上图所示。
+#### 1.22 英寸电子纸
+
+| GDEM0122T61 | BS1   | BUSY  | RST   | DC    | CS    | SCLK  | MOSI  |
+| :---------: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| nRF52840    | P1.12 | P0.03 | P0.28 | P0.21 | P0.22 | P0.19 | P0.20 |
+
+#### LoRa
+
+| SX1262   | CS    | RST   | SCLK  | MOSI  | MISO  | BUSY  | DIO1 / INT | DIO2  | RF_VC1 | RF_VC2 |
+| :------: | :---: | :---: | :---: | :---: | :---: | :---: | :--------: | :---: | :----: | :----: |
+| nRF52840 | P0.11 | P0.07 | P0.13 | P0.15 | P0.17 | P0.14 | P1.08      | P0.05 | P0.27  | P1.01  |
+
+#### 按键
+
+| Button   | BOOT  |
+| :------: | :---: |
+| nRF52840 | P0.24 |
+
+#### LED
+
+| LED      | LED_1 | LED_2 | LED_3 |
+| :------: | :---: | :---: | :---: |
+| nRF52840 | P1.07 | P1.05 | P1.14 |
+
+#### IMU
+
+| ICM20948 | SDA   | SCL   | INT   |
+| :------: | :---: | :---: | :---: |
+| nRF52840 | P1.04 | P1.02 | P0.16 |
+
+图中未完整标注外置 Flash 和 KeyShield 扩展信号。使用 KeyShield 时请查阅套件的引脚图。
+
+#### GNSS（可选）
+
+| L76K     | RX    | TX    | 1PPS  | WAKE  |
+| :------: | :---: | :---: | :---: | :---: |
+| nRF52840 | P1.13 | P1.15 | P0.29 | P1.10 |
+
+表中按上图列出。[主板配置文件](https://github.com/Xinyuan-LilyGO/T-Echo-Lite/blob/main/libraries/private_library/t_echo_lite_config.h) 将 RX、TX、1PPS、WAKE 分别定义为 P1.10、P0.29、P1.15、P1.13。连接前请核对所用 L76K 扩展板的版本和接线。
 
 ## 尺寸图
 
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+- **基础配置**
+  - 1 × T-Echo Lite 主板
+  - 1 × 天线
+  - 2 × 排针
+  - 2 × 电源线
+- **L76K 配置**
+  - 1 × T-Echo Lite L76K
+  - 1 × GPS 天线
+- **SMA 配置**
+  - 1 × T-Echo Lite
+  - 2 × 排针
+  - 2 × 电源线
+  - 1 × SMA 天线接头
+  - 1 × 天线
+
+
+![包装清单图片 1](/products/t-echo-series/t-echo-lite/index/image/package-contents-1.jpg)
+
+![包装清单图片 2](/products/t-echo-series/t-echo-lite/index/image/package-contents-2.jpg)
+
+![包装清单图片 3](/products/t-echo-series/t-echo-lite/index/image/package-contents-3.jpg)
+
+![包装清单图片 4](/products/t-echo-series/t-echo-lite/index/image/package-contents-4.jpg)
+
 ## 原理图
 
-* [T-Echo-Lite V1.0 原理图](https://github.com/Xinyuan-LilyGO/T-Echo-Lite/blob/main/project/T-Echo-Lite_V1.0/T-Echo-Lite_V1.0.pdf)
-* [T-Echo-Lite E-Paper V1.0 原理图](https://github.com/Xinyuan-LilyGO/T-Echo-Lite/blob/main/project/T-Echo-Lite_V1.0/T-Echo-Lite-Eapper_V1.0.pdf)
+* [T-Echo-Lite V1.0 原理图](/products/t-echo-series/t-echo-lite/index/hardware/T-Echo-Lite_V1.0.pdf)
+* [T-Echo-Lite E-Paper V1.0 原理图](/products/t-echo-series/t-echo-lite/index/hardware/T-Echo-Lite-Epaper_V1.0.pdf)
 
 ## 数据手册
 
@@ -154,19 +230,19 @@ T-Echo Lite 是 T-Echo 的轻便版本，基于 nRF52840 设计，具有更小�
 
 ## 常见问题
 
-* **Q. 为什么 USB 没有调试信息输出？**  
+* **Q. 为什么 USB 没有调试信息输出？**<br>
   A. 请打开串口助手软件中的 "DTR" 选项。
 
-* **Q. 烧录失败怎么办？**  
+* **Q. 烧录失败怎么办？**<br>
   A. 进入引导下载模式：按下 RST 后松开，等待 LED1 亮起后再次按下 RST，观察 LED1 逐渐熄灭并点亮，即已进入引导下载模式，此时可正常烧录。
 
-* **Q. E-Paper 是否支持局部刷新？**  
+* **Q. E-Paper 是否支持局部刷新？**<br>
   A. GDEM0122T61 不支持局部刷新（已向屏厂确认），建议仅使用全刷。
 
-* **Q. 为什么 Arduino IDE 提示升级库文件？**  
+* **Q. 为什么 Arduino IDE 提示升级库文件？**<br>
   A. 建议不升级，不同版本的库文件可能不兼容。
 
-## 版本历史
+## 版本迭代
 
 | Version | Update date | Update description |
 | :-----: | :---------: | :---------------- |

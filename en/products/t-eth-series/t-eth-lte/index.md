@@ -4,7 +4,8 @@ show_source: false
 tags: LTE, 4G, GPS, L76K, T-ETH-Elite
 ---
 
-# {{ $frontmatter.title }}
+# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-eth-elite-1?variant=44498205049013" />
+<SkuBadge sku="H744-02" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-eth-series/t-eth-lte/index/image/t-eth-lte-1.jpg', alt: 'T-ETH Elite LTE Shield front view' },
@@ -18,7 +19,10 @@ T-ETH Elite LTE Shield is a 4G cellular expansion board designed for the **T-ETH
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -41,7 +45,10 @@ Refer to the [T-ETH-Elite](../t-eth-elite/index.md) Quick Start guide for Arduin
 1. [PlatformIO](https://platformio.org/)
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 
-## Video
+
+## Related Videos
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Key Features
 
@@ -50,7 +57,7 @@ Refer to the [T-ETH-Elite](../t-eth-elite/index.md) Quick Start guide for Arduin
 - L76K GPS for precise location tracking and time synchronization
 - Works with T-ETH-Elite's W5500 Ethernet, PoE (36–57 V), and Wi-Fi/BT
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -60,17 +67,44 @@ Refer to the [T-ETH-Elite](../t-eth-elite/index.md) Quick Start guide for Arduin
 | GPIO | 40-PIN (Raspberry Pi compatible) |
 | Compatible Mainboard | T-ETH-Elite |
 
-## Pin Diagram
-
+## Pinout
 <img src="/products/t-eth-series/t-eth-lte/index/image/t-eth-lte-3.jpg" alt="T-ETH Elite LTE Shield pin diagram" width=100%>
 
-## Dimension Diagram
+
+
+
+### Pin Mapping
+
+
+
+| Other | MODEM_RX | MODEM_TX | 3V3 | 5V | TX | RX | BOOT | DP | DN |
+|  :------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO4 | GPIO6 | — | — | GPIO2 | GPIO1 | GPIO0 | GPIO4 | GPIO5 |
+
+| Power/ADC | MODEM_DTR | MODEM_RI | MODEM_PWR |
+|  :------: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO5 | GPIO1 | GPIO3 |
+
+| I2C/Qwiic | QWIIC SDA | QWIIC SCL |
+|  :------: | :----: | :----: |
+| ESP32-S3 | — | — |
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
 
 ## Schematic
 
-* [T-ETH-ELite-LTE-Shield Schematic](https://github.com/Xinyuan-LilyGO/LilyGO-T-ETH-Series/blob/master/schematic/T-ETH-ELite-LTE-Shield.pdf)
+* [T-ETH-ELite-LTE-Shield Schematic](/products/t-eth-series/t-eth-lte/index/hardware/T-ETH-ELite-LTE-Shield.pdf)
 
-## Datasheet
+## Datasheets
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Software Development
 
@@ -96,7 +130,7 @@ Refer to the [T-ETH-Elite](../t-eth-elite/index.md) Quick Start guide for Arduin
 * **Q. What LTE modules are compatible?**
   A. Compatible with T-PCIE LTE modules. Supports T-PCIE mode (4.2 V) or official PCIE mode (3.3 V).
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |

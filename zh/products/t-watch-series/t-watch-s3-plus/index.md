@@ -5,6 +5,12 @@ tags: T-Watch, ESP32-S3, 智能手表, GPS, LoRa
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-watch-s3-plus" />
+<SkuBadge sku="K254-02" />
+<SkuBadge sku="K254-01" />
+<SkuBadge sku="K254" />
+<SkuBadge sku="K254-04" />
+<SkuBadge sku="K254-03" />
+<SkuBadge sku="DEK254-01" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-watch-series/t-watch-s3-plus/index/image/t-watch-s3-plus1.jpg', alt: 'T-Watch S3 Plus 正面图' },
@@ -18,7 +24,10 @@ T-Watch S3 Plus 是基于 T-Watch S3 的增强版本，增加了 GNSS 功能，�
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :------ | :----------------: | :-----: | :---------- |
@@ -66,6 +75,12 @@ T-Watch S3 Plus 是基于 T-Watch S3 的增强版本，增加了 GNSS 功能，�
 
 > 注意：如果串口没有消息输出，请检查 USB CDC ON Boot 是否设置为 Enabled。本库依赖于最新版 arduino-esp32 **V3.3.0-alpha1** 或更高版本。
 
+### 开发平台
+1. [Platform IO](https://platformio.org/)
+2. [Arduino IDE](https://www.arduino.cc/en/software)
+3. [VS Code](https://code.visualstudio.com/)
+4. [Micropython](https://micropython.org/)
+
 ### T-Watch-S3-Plus 进入下载模式
 
 > 下载模式仅在程序不允许上传代码时才需要。正常情况下不需要此步骤。
@@ -77,15 +92,12 @@ T-Watch S3 Plus 是基于 T-Watch S3 的增强版本，增加了 GNSS 功能，�
 > 5. USB 端口固定后，点击上传
 > 6. 按下 **RST** 退出下载模式
 
-### 开发平台
-1. [Platform IO](https://platformio.org/)
-2. [Arduino IDE](https://www.arduino.cc/en/software)
-3. [VS Code](https://code.visualstudio.com/)
-4. [Micropython](https://micropython.org/)
 
-## 视频
+## 相关视频
 
-## 主要特点
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 主要特性
 
 - ESP32-S3：16 MB Flash，8 MB PSRAM，Wi-Fi + 蓝牙 5.0
 - SX1262/SX1280 LoRa（433~923MHz），u-blox MIA-M10Q 或 Quectel LS550G GNSS
@@ -133,55 +145,104 @@ T-Watch S3 Plus 是基于 T-Watch S3 的增强版本，增加了 GNSS 功能，�
 
 ### 引脚映射
 
-参考：[pins_arduino.h](https://github.com/espressif/arduino-esp32/blob/master/variants/lilygo_twatch_s3/pins_arduino.h)
+触摸屏使用独立的 I2C 总线。RTC、加速度计、电源管理芯片和触觉驱动器共用 GPIO10、GPIO11。
 
-| 名称 | GPIO | 可用 |
-| :-- | :--: | :--: |
-| SDA | 10 | ❌ |
-| SCL | 11 | ❌ |
-| 触摸 (FT6336U) SDA | 39 | ❌ |
-| 触摸 (FT6336U) SCL | 40 | ❌ |
-| 触摸 INT | 16 | ❌ |
-| RTC INT | 17 | ❌ |
-| IMU (BMA423) INT | 14 | ❌ |
-| PCM 放大器 BCLK | 48 | ❌ |
-| PCM 放大器 WCLK | 15 | ❌ |
-| PCM 放大器 DOUT | 46 | ❌ |
-| GNSS TX | 42 | ❌ |
-| GNSS RX | 41 | ❌ |
-| LoRa SCK | 3 | ❌ |
-| LoRa MISO | 4 | ❌ |
-| LoRa MOSI | 1 | ❌ |
-| LoRa RST | 8 | ❌ |
-| LoRa BUSY | 7 | ❌ |
-| LoRa CS | 5 | ❌ |
-| LoRa INT | 9 | ❌ |
-| 显示屏 CS | 12 | ❌ |
-| 显示屏 MOSI | 13 | ❌ |
-| 显示屏 SCK | 18 | ❌ |
-| 显示屏 DC | 38 | ❌ |
-| 显示屏 背光 | 45 | ❌ |
-| PMU INT | 21 | ❌ |
-| PDM 麦克风 SCK | 44 | ❌ |
-| PDM 麦克风 DATA | 47 | ❌ |
-| 红外发射器 | 2 | ❌ |
+#### 显示屏
 
-### I2C 设备地址
+| ST7789V3 | MOSI   | SCLK   | CS     | DC     | BL     |
+| :------: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO13 | GPIO18 | GPIO12 | GPIO38 | GPIO45 |
 
-| 设备 | 7-Bit 地址 | 总线 |
-| :-- | :--: | :--: |
-| 触摸面板 FT6336U | 0x38 | Wire1 独立 |
-| 加速度传感器 BMA423 | 0x19 | 共享 |
-| 电源管理 AXP2101 | 0x34 | 共享 |
-| 实时时钟 PCF8563 | 0x51 | 共享 |
-| 触觉驱动器 DRV2605 | 0x5A | 共享 |
+显示屏的 MISO、RESET 和触摸屏的 RESET 未连接。
+
+#### 触摸屏
+
+| FT6336U  | SDA    | SCL    | INT    |
+| :------: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO39 | GPIO40 | GPIO16 |
+
+#### 实时时钟
+
+| PCF8563  | SDA    | SCL    | INT    |
+| :------: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO10 | GPIO11 | GPIO17 |
+
+#### 加速度计
+
+| BMA423   | SDA    | SCL    | INT    |
+| :------: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO10 | GPIO11 | GPIO14 |
+
+#### 电源管理
+
+| AXP2101  | SDA    | SCL    | INT    |
+| :------: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO10 | GPIO11 | GPIO21 |
+
+#### 触觉驱动器
+
+| DRV2605  | SDA    | SCL    |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO10 | GPIO11 |
+
+#### LoRa
+
+| SX1262 / SX1280 | SCK   | MISO  | MOSI  | CS    | DIO1  | RST   | BUSY  |
+| :-------------: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| ESP32-S3        | GPIO3 | GPIO4 | GPIO1 | GPIO5 | GPIO9 | GPIO8 | GPIO7 |
+
+#### 音频功放
+
+| MAX98357A | BCLK   | WCLK   | DOUT   |
+| :-------: | :----: | :----: | :----: |
+| ESP32-S3  | GPIO48 | GPIO15 | GPIO46 |
+
+#### PDM 麦克风
+
+| SPM1423HM4H | SCK    | DATA   |
+| :---------: | :----: | :----: |
+| ESP32-S3    | GPIO44 | GPIO47 |
+
+#### 红外发射器
+
+| IR       | TX    |
+| :------: | :---: |
+| ESP32-S3 | GPIO2 |
+
+#### GNSS
+
+| MIA-M10Q / LS550G | TX     | RX     |
+| :---------------: | :----: | :----: |
+| ESP32-S3          | GPIO42 | GPIO41 |
+
+表中 TX 和 RX 以 ESP32-S3 为准。上图以 GNSS 模块为准，模块 TX 接 GPIO41，RX 接 GPIO42。
+
+上述引脚均已分配给板载外设。
+
+#### I2C 设备地址
+
+| 设备                | 7-Bit 地址 | 总线       |
+| :-----------------: | :--------: | :--------: |
+| 触摸面板 FT6336U    | 0x38       | Wire1 独立 |
+| 加速度传感器 BMA423 | 0x19       | 共享       |
+| 电源管理 AXP2101    | 0x34       | 共享       |
+| 实时时钟 PCF8563    | 0x51       | 共享       |
+| 触觉驱动器 DRV2605  | 0x5A       | 共享       |
 
 ## 尺寸图
 
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+
+![包装清单图片 1](/products/t-watch-series/t-watch-s3-plus/index/image/package-contents-1.jpg)
+
+
 ## 原理图
 
-* [T-Watch S3 Plus 主板原理图](https://github.com/Xinyuan-LilyGO/LilyGoLib/tree/master/schematic/T_WATCH-S3%2025-03-24.pdf)
-* [T-Watch S3 Plus GPS 原理图](https://github.com/Xinyuan-LilyGO/LilyGoLib/tree/master/schematic/T-Watch-S3-Plus-GPS%20V1.0%202025-04-29.pdf)
+* [T-Watch S3 Plus 主板原理图](/products/t-watch-series/t-watch-s3-plus/index/hardware/T_WATCH-S3-25-03-24.pdf)
+* [T-Watch S3 Plus GPS 原理图](/products/t-watch-series/t-watch-s3-plus/index/hardware/T-Watch-S3-Plus-GPS-V1.0-2025-04-29.pdf)
 
 ## 数据手册
 
@@ -201,17 +262,25 @@ T-Watch S3 Plus 是基于 T-Watch S3 的增强版本，增加了 GNSS 功能，�
 
 ## 常见问题
 
-* **Q. T-Watch S3 Plus 与 T-Watch S3 的主要区别是什么？**  
+* **Q. T-Watch S3 Plus 与 T-Watch S3 的主要区别是什么？**<br>
   A. T-Watch S3 Plus 在 T-Watch S3 的基础上增加了 GPS 功能，其他硬件配置基本一致。
 
-* **Q. 如何开机和关机？**  
+* **Q. 如何开机和关机？**<br>
   A. 按住 POWER 按键两秒开机，按住六秒关机。BOOT 按键用于进入下载模式。
 
-* **Q. 支持哪些 LoRa 频段？**  
+* **Q. 支持哪些 LoRa 频段？**<br>
   A. 目前有 SX1262 和 SX1280 两个版本，支持 433MHz~923MHz 频段，请根据所在地区法规选择合适版本。
 
-* **Q. 电池续航时间如何？**  
+* **Q. 电池续航时间如何？**<br>
   A. 续航取决于使用场景，深度睡眠模式下电流约为 460~530uA，正常使用可达数天。
+
+
+## 版本迭代
+
+| Version | Update date | Update description |
+| :-----: | :---------: | :---------------- |
+| T-Watch-S3-Plus_V1.0 | 2024-01-01 | 初始版本，增加 GPS 功能 |
+
 
 ## 功耗测试
 
@@ -227,9 +296,3 @@ T-Watch S3 Plus 是基于 T-Watch S3 的增强版本，增加了 GNSS 功能，�
 | 关机 | 仅保留备份电源 | 50 µA |
 
 > 数据来自[官方 T-Watch S3 Plus 硬件文档](https://github.com/Xinyuan-LilyGO/LilyGoLib/blob/master/docs/hardware/lilygo-t-watch-s3-plus.md#-power-consumption-reference)，实际电流会随固件和已启用外设变化。触摸复位引脚未连接；若让触摸控制器进入睡眠，将无法通过触摸唤醒。
-
-## 版本历史
-
-| Version | Update date | Update description |
-| :-----: | :---------: | :---------------- |
-| T-Watch-S3-Plus_V1.0 | 2024-01-01 | 初始版本，增加 GPS 功能 |

@@ -5,6 +5,11 @@ tags: LoRa, GPS, ESP32-S3, OLED, AXP2101
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-beam-1w" />
+<SkuBadge sku="H768-01" />
+<SkuBadge sku="H768" />
+<SkuBadge sku="H768-04" />
+<SkuBadge sku="H768-03" />
+<SkuBadge sku="H768-02" />
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-beam-series/t-beam-1w/index/image/t-beam-1w-1.jpg', alt: 'T-Beam 1W front view' },
   { src: '/products/t-beam-series/t-beam-1w/index/image/t-beam-1w-2.jpg', alt: 'T-Beam 1W physical image' },
@@ -23,7 +28,10 @@ T-Beam-1W is a high-performance IoT development board integrating **ESP32-S3** d
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -73,7 +81,14 @@ T-Beam-1W is a high-performance IoT development board integrating **ESP32-S3** d
 6. In `utilities.h`, uncomment your board model (e.g., `T_BEAM_1W`) before compiling
 7. Click **Upload**
 
-## Video
+### Development Platforms
+
+<!-- Pending verification: list supported development platforms or mark them not applicable. -->
+
+
+## Related Videos
+
+- [Introducing the 1W version of T-Beam](https://www.youtube.com/watch?v=MM8kIs7dl1o)
 
 ## Key Features
 
@@ -86,7 +101,7 @@ T-Beam-1W is a high-performance IoT development board integrating **ESP32-S3** d
 - QWIIC / I²C expansion interface
 - Onboard fan control (GPIO41)
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -104,63 +119,104 @@ T-Beam-1W is a high-performance IoT development board integrating **ESP32-S3** d
 | Storage Expansion | TF card slot |
 | Dimensions | 133 × 43 × 27 mm |
 
-## Pin Diagram
+## Pinout
 
 <img src="/products/t-beam-series/t-beam-1w/index/image/t-beam-1w-pin.jpg" alt="T-Beam 1W pin diagram" width=100%>
 
 ### Pin Mapping
 
-| Pin Name | GPIO | Available |
-| :--- | :---: | :---: |
-| Uart1 TX | 43 | ✅ |
-| Uart1 RX | 44 | ✅ |
-| I2C SDA | 8 | ❌ |
-| I2C SCL | 9 | ❌ |
-| SPI MOSI | 11 | ❌ |
-| SPI MISO | 12 | ❌ |
-| SPI SCK | 13 | ❌ |
-| SD CS | 10 | ❌ |
-| GPS TX | 6 | ❌ |
-| GPS RX | 5 | ❌ |
-| GPS PPS | 7 | ❌ |
-| GPS Wake-up | 16 | ❌ |
-| LoRa RESET | 3 | ❌ |
-| LoRa DIO1 | 1 | ❌ |
-| LoRa CS | 15 | ❌ |
-| LoRa LDO EN | 40 | ❌ |
-| LoRa Ctrl | 21 | ❌ |
-| LoRa BUSY | 38 | ❌ |
-| BOOT Button | 0 | ❌ |
-| Custom Button | 17 | ❌ |
-| Onboard LED | 18 | ❌ |
-| NTC ADC | 14 | ❌ |
-| Battery ADC | 4 | ❌ |
-| Fan Control | 41 | ❌ |
+#### QWIIC (UART1)
 
-> LDO EN is the module internal enable pin (high = Radio ON). LoRa Ctrl is the internal LNA control pin (high = RX mode, low = TX/sleep).
+| QWIIC    | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
 
-### Buttons and LED
+Only UART1 TX and RX are marked available. The other signals connect to onboard peripherals.
 
-| Button | Function |
-| :---: | :--- |
-| IO17 | Custom Button |
-| BOOT | Download Mode / Custom |
-| RST | Reset |
-| PWR | Long press 6 s to shut down |
+#### OLED Display
 
-| LED | Description |
-| :---: | :---: |
-| IO18 LED | Controlled by GPIO18 |
-| PPS LED | Flashes with GPS pulse |
-| USB LED | Lights up when USB is connected |
+| SH1106   | SDA   | SCL   |
+| :------: | :---: | :---: |
+| ESP32-S3 | GPIO8 | GPIO9 |
 
-## Dimension Diagram
+#### TF Card
+
+| microSD  | MOSI   | MISO   | SCK    | CS     |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO11 | GPIO12 | GPIO13 | GPIO10 |
+
+#### GNSS
+
+| L76K     | ESP TX | ESP RX | PPS   | WAKE   |
+| :------: | :----: | :----: | :---: | :----: |
+| ESP32-S3 | GPIO6  | GPIO5  | GPIO7 | GPIO16 |
+
+#### LoRa
+
+| SX1262   | MOSI   | MISO   | SCK    | RST   | DIO1  | CS     | LDO EN | CTRL   | BUSY   |
+| :------: | :----: | :----: | :----: | :---: | :---: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO11 | GPIO12 | GPIO13 | GPIO3 | GPIO1 | GPIO15 | GPIO40 | GPIO21 | GPIO38 |
+
+The TF card and SX1262 share the SPI bus. The V1.0 and V1.1 schematics and example code use **MISO = GPIO12 and SCK = GPIO13**. The diagram above swaps these two pins.
+
+Drive LDO EN **high** to power the radio. Set CTRL **high** during reception and **low** during transmission or sleep to control the internal LNA.
+
+#### Buttons
+
+| Button   | BOOT  | User   |
+| :------: | :---: | :----: |
+| ESP32-S3 | GPIO0 | GPIO17 |
+
+BOOT enters download mode and can also serve as a user button. RST resets the board. Hold PWR for 6 seconds to shut down.
+
+#### Onboard LED
+
+| LED      | User   |
+| :------: | :----: |
+| ESP32-S3 | GPIO18 |
+
+The PPS LED flashes with the GPS pulse. The USB LED lights when USB is connected.
+
+#### Temperature Measurement
+
+| NTC      | ADC    |
+| :------: | :----: |
+| ESP32-S3 | GPIO14 |
+
+#### Battery Measurement
+
+| Battery  | ADC   |
+| :------: | :---: |
+| ESP32-S3 | GPIO4 |
+
+The V1.0 and V1.1 schematics connect GPIO4 to the battery sensing circuit, and the example uses it as an ADC input. The diagram labels GPIO4 as AXP2101 IRQ. Check your board revision.
+
+#### Fan
+
+| Fan      | CTRL   |
+| :------: | :----: |
+| ESP32-S3 | GPIO41 |
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+- 1 × T-Beam 1W
+- 1 × 868 MHz antenna
+- 2 × pins
+
+
+![Packaging contents image 1](/products/t-beam-series/t-beam-1w/index/image/package-contents-1.jpg)
+
+![Packaging contents image 2](/products/t-beam-series/t-beam-1w/index/image/package-contents-2.jpg)
 
 ## Schematic
 
-* [T-Beam 1W V1.0 Schematic PDF](https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/13db0dd8bd4fdc8c080ef1337d56255529870630/schematic/T-Beam_1W_V1.0.pdf)
+* [T-Beam 1W V1.0 Schematic PDF](/products/t-beam-series/t-beam-1w/index/hardware/T-Beam_1W_V1.0.pdf)
 
-## Datasheet
+## Datasheets
 
 * [SX1262 Datasheet](/datasheet/DS_SX1261_SX1262.pdf)
 * [AXP2101 Datasheet](/datasheet/AXP2101_Datasheet_V1.4_en.pdf)
@@ -183,7 +239,7 @@ T-Beam-1W is a high-performance IoT development board integrating **ESP32-S3** d
 * **Q. GPS positioning slow or no signal?**
   A. Use in an outdoor open environment and check antenna connection.
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |
@@ -191,6 +247,9 @@ T-Beam-1W is a high-performance IoT development board integrating **ESP32-S3** d
 | T-Beam-1W V1.1 | 2024-08-22 | Optimized power circuit, added fan control |
 
 ---
+
+
+
 
 ## Related Tests
 

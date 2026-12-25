@@ -65,7 +65,7 @@ If upload fails, hold **BOOT** and retry.
 
 ---
 
-## Examples
+## Example Applications
 
 | Example | Description |
 | :-----: | :---------- |

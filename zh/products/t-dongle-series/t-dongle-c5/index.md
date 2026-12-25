@@ -5,6 +5,7 @@ tags: ESP32-C5, USB Dongle, TFT, Wi-Fi 6, 蓝牙, TF卡, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-dongle-c5" />
+<SkuBadge sku="K193-A" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-dongle-series/t-dongle-c5/index/image/t-dongle-c5-1.jpg', alt: 'T-Dongle-C5 正面' },
@@ -18,7 +19,10 @@ LILYGO T-Dongle-C5 是一款基于 **ESP32-C5** 的紧凑型 USB 加密狗开发
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :--: | :----------------: | :-----: | :--: |
@@ -57,6 +61,7 @@ LILYGO T-Dongle-C5 是一款基于 **ESP32-C5** 的紧凑型 USB 加密狗开发
 1. [ESP-IDF](https://www.espressif.com/en/products/sdks/esp-idf)
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 
+
 ## 相关视频
 
 <!-- 产品宣传视频和教程视频。 -->
@@ -72,7 +77,7 @@ LILYGO T-Dongle-C5 是一款基于 **ESP32-C5** 的紧凑型 USB 加密狗开发
 - 16 MB Flash、8 MB PSRAM
 - 支持 Matter 智能家居生态
 
-## 规格参数
+## 产品参数
 
 | 参数 | 值 |
 | --- | --- |
@@ -89,21 +94,67 @@ LILYGO T-Dongle-C5 是一款基于 **ESP32-C5** 的紧凑型 USB 加密狗开发
 
 ## 引脚图
 
-![T-Dongle-C5 引脚图](/products/t-dongle-series/t-dongle-c5/index/image/t-dongle-c5-pinout.jpg)
+<img src="/products/t-dongle-series/t-dongle-c5/index/image/t-dongle-c5-pinout.jpg" alt="T-Dongle-C5 引脚图" width=100%>
+
+### 引脚映射
+
+#### 按键
+
+| Button   | BOOT   |
+| :------: | :----: |
+| ESP32-C5 | GPIO28 |
+
+#### TF 卡（SDMMC）
+
+| SDMMC    | D0    | CS     | CLK   | CMD   |
+| :------: | :---: | :----: | :---: | :---: |
+| ESP32-C5 | GPIO7 | GPIO23 | GPIO6 | GPIO2 |
+
+#### USB
+
+| USB      | DN     | DP     |
+| :------: | :----: | :----: |
+| ESP32-C5 | GPIO13 | GPIO14 |
+
+#### RGB LED
+
+| RGB LED  | DI    | CI    |
+| :------: | :---: | :---: |
+| ESP32-C5 | GPIO2 | GPIO7 |
+
+#### 屏幕
+
+| ST7735   | CS     | SCK   | MISO  | MOSI  | RS    | BL    | RST   |
+| :------: | :----: | :---: | :---: | :---: | :---: | :---: | :---: |
+| ESP32-C5 | GPIO10 | GPIO6 | GPIO7 | GPIO2 | GPIO3 | GPIO0 | GPIO1 |
+
+屏幕和 TF 卡复用 GPIO2、GPIO6 和 GPIO7，其中 GPIO2 和 GPIO7 还连接 RGB LED。
+
+#### QWIIC（UART）
+
+| QWIIC    | RX     | TX     |
+| :------: | :----: | :----: |
+| ESP32-C5 | GPIO12 | GPIO11 |
 
 ## 尺寸图
 
 ![T-Dongle-C5 尺寸图](/products/t-dongle-series/t-dongle-c5/index/image/t-dongle-c5-3.jpg)
 
+## 包装清单
+
+
+![包装清单图片 1](/products/t-dongle-series/t-dongle-c5/index/image/package-contents-1.jpg)
+
+
 ## 原理图
 
-- [T-Dongle-C5 GitHub 仓库（硬件）](https://github.com/Xinyuan-LilyGO/T-Dongle-C5/tree/master/hardware)
+- [T-Dongle C5 V1.1 原理图](/products/t-dongle-series/t-dongle-c5/index/hardware/T-Dongle-C5-V1.1.pdf)
 
 ## 数据手册
 
 - [ESP32-C5 数据手册](/datasheet/esp32-c5_datasheet_en.pdf)
 
-## 软件库
+## 软件开发
 
 - [T-Dongle-C5 GitHub 仓库](https://github.com/Xinyuan-LilyGO/T-Dongle-C5)
 
@@ -118,7 +169,7 @@ LILYGO T-Dongle-C5 是一款基于 **ESP32-C5** 的紧凑型 USB 加密狗开发
 * **Q. 与 T-Dongle-S3 有何区别？**
   A. C5 版本采用更新的 ESP32-C5 芯片，支持双频 Wi-Fi 6（含 5 GHz）以及 Thread/Zigbee；而 S3 版本使用 ESP32-S3，仅支持 2.4 GHz Wi-Fi 4 和 Bluetooth 5 LE。
 
-## 更新日志
+## 版本迭代
 
 | 版本 | 日期 | 说明 |
 | --- | --- | --- |

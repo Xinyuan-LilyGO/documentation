@@ -13,6 +13,9 @@ show_source: false
 
 ```cpp
 #define BOARD_POWERON       10   // 外设电源控制引脚，使用电池供电时必须拉高
+#define BOARD_I2S_WS          5
+#define BOARD_I2S_BCK         7
+#define BOARD_I2S_DOUT        6
 #define BOARD_I2C_SDA       18
 #define BOARD_I2C_SCL        8
 #define BOARD_BAT_ADC        4
@@ -42,7 +45,7 @@ show_source: false
 #define BOARD_BOOT_PIN       0
 ```
 
-> **SPI 总线共享：** TFT、SD 卡和 LoRa 模块共用同一 SPI 总线。每SPI 通信前，需先将其他两个 CS 脚拉高：
+> **SPI 总线共享：** TFT、SD 卡和 LoRa 模块共用同一 SPI 总线。每次 SPI 通信前，需先将其他两个 CS 脚拉高：
 > ```cpp
 > digitalWrite(BOARD_SDCARD_CS, HIGH);
 > digitalWrite(BOARD_TFT_CS,    HIGH);
@@ -286,15 +289,17 @@ void setup() {
 
 ### 外设示例
 
+以下代码片段展示了使用[引脚定义](#引脚定义)初始化各外设的最小配置。使用 SPI 设备前，请先将其他设备的 CS 线拉高。
+
 #### 电源使能
 
 ```cpp
-// 使用电池供电时必须调用，USB 供电时调用也无影
+// 使用电池供电时必须调用，USB 供电时调用也无害
 pinMode(BOARD_POWERON, OUTPUT);
 digitalWrite(BOARD_POWERON, HIGH);
 ```
 
-#### 显示例(LovyanGFX)
+#### 显示屏（LovyanGFX）
 
 ```cpp
 #define LILYGO_LGFX_USE_T_DECK
@@ -310,7 +315,45 @@ void setup() {
 }
 ```
 
-#### LoRa (SX1262 秒RadioLib)
+#### 屏幕（ST7789 — Arduino_GFX）
+
+```cpp
+#include <Arduino_GFX_Library.h>
+
+Arduino_DataBus *bus = new Arduino_ESP32SPI(
+    BOARD_TFT_DC, BOARD_TFT_CS,
+    BOARD_SPI_SCK, BOARD_SPI_MOSI, BOARD_SPI_MISO);
+
+// 320×240，无 RST 引脚 (-1)，竖屏
+Arduino_GFX *gfx = new Arduino_ST7789(bus, -1, 0, true, 320, 240);
+
+void setup() {
+    pinMode(BOARD_TFT_BACKLIGHT, OUTPUT);
+    digitalWrite(BOARD_TFT_BACKLIGHT, HIGH);
+    gfx->begin();
+    gfx->fillScreen(BLACK);
+}
+```
+
+#### 屏幕（ST7789 — TFT_eSPI）
+
+> 需要为 T-Deck 配置 `User_Setup.h`。参考 [2024-07-26 提交](https://github.com/Xinyuan-LilyGO/T-Deck/commit/6adb8884c689f174c29a6d7172a0daa367a582eb) 获取正确的初始化序列。
+
+```cpp
+#include <TFT_eSPI.h>
+
+TFT_eSPI tft;
+
+void setup() {
+    pinMode(BOARD_TFT_BACKLIGHT, OUTPUT);
+    digitalWrite(BOARD_TFT_BACKLIGHT, HIGH);
+    tft.init();
+    tft.setRotation(1);
+    tft.fillScreen(TFT_BLACK);
+}
+```
+
+#### LoRa（SX1262 — RadioLib）
 
 ```cpp
 #include <RadioLib.h>
@@ -322,7 +365,7 @@ void setup() {
     pinMode(BOARD_TFT_CS,    OUTPUT); digitalWrite(BOARD_TFT_CS,    HIGH);
     SPI.begin(BOARD_SPI_SCK, BOARD_SPI_MISO, BOARD_SPI_MOSI);
 
-    // 915 MHz25 kHz 带宽，SF7，CR4/5，私有同步字2 dBm
+    // 915 MHz，125 kHz 带宽，SF7，CR4/5，私有同步字，22 dBm
     int state = radio.begin(915.0, 125.0, 7, 5, RADIOLIB_SX126X_SYNC_WORD_PRIVATE, 22);
     if (state != RADIOLIB_ERR_NONE) {
         Serial.printf("LoRa 初始化失败 %d\n", state);
@@ -336,7 +379,7 @@ void loop() {
 }
 ```
 
-#### 键盘 (I²C)
+#### 键盘（I²C）
 
 ```cpp
 #include <Wire.h>
@@ -386,9 +429,9 @@ void loop() {
 }
 ```
 
-#### 麦克风(ES7210 I²S)
+#### 麦克风（ES7210 — I²S）
 
-> 麦克风启用后*GPIO0（BOOT / 轨迹球中键）不可*
+> 麦克风启用后，**GPIO0（BOOT / 轨迹球中键）不可用**。
 
 ```cpp
 #include <driver/i2s.h>
@@ -417,7 +460,7 @@ void setup() {
 }
 ```
 
-#### GPS (MIA-M10Q TinyGPSPlus)
+#### GPS（MIA-M10Q TinyGPSPlus）
 
 ```cpp
 #include <TinyGPSPlus.h>
@@ -441,7 +484,7 @@ void loop() {
 }
 ```
 
-#### SD (SPI)
+#### SD 卡（SPI）
 
 ```cpp
 #include <SD.h>

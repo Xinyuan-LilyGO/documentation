@@ -5,6 +5,7 @@ tags: ESP32, Ethernet, RTL8201, PoE, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-eth-lite?variant=43120880746677" />
+<SkuBadge sku="H673" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-eth-series/t-eth-lite/index/image/t-eth-lite-1.jpg', alt: 'T-ETH-Lite 正面图' },
@@ -20,9 +21,16 @@ T-ETH-Lite 是一款多功能嵌入式开发板，搭载 ESP32 主控芯片，�
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 更多示例代码请参考 [GitHub 仓库](https://github.com/Xinyuan-LilyGO/LilyGO-T-ETH-Series)。
+
+### PlatformIO
+
+<!-- 待核对：请补充 PlatformIO 配置，或标记为不适用。 -->
 
 ### Arduino
 1. 安装[Arduino](https://www.arduino.cc/en/software)，根据你的系统类型选择安装。
@@ -51,9 +59,12 @@ T-ETH-Lite 是一款多功能嵌入式开发板，搭载 ESP32 主控芯片，�
 3. [VS Code](https://code.visualstudio.com/)
 4. [Micropython](https://micropython.org/)
 
-## 视频
 
-## 主要特点
+## 相关视频
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 主要特性
 
 - ESP32：16 MB Flash，8 MB PSRAM，Wi-Fi + 蓝牙
 - RTL8201 以太网模块，支持可选 PoE 供电扩展
@@ -81,13 +92,46 @@ T-ETH-Lite 是一款多功能嵌入式开发板，搭载 ESP32 主控芯片，�
 
 <img src="/products/t-eth-series/t-eth-lite/index/image/t-eth-lite-pin-zh.jpg" alt="T-ETH-Lite 引脚图" width=100%>
 
-<img src="/products/t-eth-series/t-eth-lite/index/image/t-eth-lite-info-zh.jpg" alt="T-ETH-Lite 概述图" width=100%>
+### 引脚映射
+
+#### TF 卡
+
+| TF    | MISO   | SCLK   | MOSI   | CS    |
+| :---: | :----: | :----: | :----: | :---: |
+| ESP32 | GPIO34 | GPIO14 | GPIO13 | GPIO5 |
+
+#### UART
+
+| UART  | TXD   | RXD   |
+| :---: | :---: | :---: |
+| ESP32 | GPIO1 | GPIO3 |
+
+#### 按键
+
+| Button | BOOT  |
+| :----: | :---: |
+| ESP32  | GPIO0 |
+
+#### 以太网
+
+| RTL8201 | RESET | MDC    | Power EN | MDIO   |
+| :-----: | :---: | :----: | :------: | :----: |
+| ESP32   | -1    | GPIO23 | GPIO12   | GPIO18 |
+
+图中将 ETH_RESET_PIN 标为 -1，未分配 GPIO。
 
 ## 尺寸图
 
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
+
 ## 原理图
 
-* [T-ETH-Lite-ESP32](https://github.com/Xinyuan-LilyGO/LilyGO-T-ETH-Series/blob/master/schematic/T-ETH-Lite-ESP32.pdf)
+* [T-ETH-Lite-ESP32](/products/t-eth-series/t-eth-lite/index/hardware/T-ETH-Lite-ESP32.pdf)
 
 ## 数据手册
 
@@ -111,10 +155,10 @@ T-ETH-Lite 是一款多功能嵌入式开发板，搭载 ESP32 主控芯片，�
 
 ## 常见问题
 
-* **Q. T-ETH-Lite 和 T-ETH-Lite S3 有什么区别？**  
+* **Q. T-ETH-Lite 和 T-ETH-Lite S3 有什么区别？**<br>
   A. T-ETH-Lite 基于 ESP32，使用 RTL8201 以太网芯片；T-ETH-Lite S3 基于 ESP32-S3，使用 W5500 以太网芯片，支持 OPI PSRAM。
 
-## 版本历史
+## 版本迭代
 
 | Version | Update date | Update description |
 | :-----: | :---------: | :----------------: |

@@ -5,6 +5,7 @@ tags: ESP32-S3, LoRa, GPS, Trackball, Keyboard
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-deck" />
+<SkuBadge sku="H666" />
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-deck-series/t-deck/index/image/t-deck-1.jpg', alt: 'T-Deck front view' },
   { src: '/products/t-deck-series/t-deck/index/image/t-deck-2.jpg', alt: 'T-Deck physical image' },
@@ -25,7 +26,7 @@ LILYGO T-Deck is a highly integrated multi-functional embedded development platf
 
 > For a full development guide covering Arduino setup, PlatformIO config, LVGL, and peripheral code examples, see the [T-Deck Quick Start Guide](quick-start.md).
 
-### Example Support
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -84,7 +85,12 @@ Available examples:
 3. [PlatformIO](https://platformio.org/)
 4. [MicroPython](https://micropython.org/)
 
-## Video
+
+## Related Videos
+
+- [Communication between two T-Deck devices using Meshtastic](https://www.youtube.com/watch?v=fd-HwNn1AKc)
+- [MeshCore communication between T-Lora Pager and T-Deck](https://www.youtube.com/watch?v=Y05rDxq5ICs)
+- [How to check the T-Deck battery level](https://www.youtube.com/watch?v=WJZbUhbNvUo)
 
 ## Key Features
 
@@ -97,7 +103,7 @@ Available examples:
 - 2000 mAh lithium polymer battery
 - 16 MB Flash + 8 MB PSRAM + TF card slot
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -116,45 +122,163 @@ Available examples:
 | USB | 1 × Type-C |
 | Dimensions | 100 × 68 × 11 mm |
 
-## Pin Diagram
+## Pinout
 
 <img src="/products/t-deck-series/t-deck/index/image/t-deck-pin-en.jpg" alt="T-Deck pin diagram" width=100%>
 
 ### Pin Mapping
 
-| Signal | GPIO |
-| :----- | :--: |
-| Power Enable | 10 |
-| I2S WS | 5 |
-| I2S BCK | 7 |
-| I2S DOUT | 6 |
-| I2C SDA | 18 |
-| I2C SCL | 8 |
-| Battery ADC | 4 |
-| Touch INT | 16 |
-| Keyboard INT | 46 |
-| SD CS | 39 |
-| TFT CS | 12 |
-| LoRa CS | 9 |
-| TFT DC | 11 |
-| TFT Backlight | 42 |
-| SPI MOSI | 41 |
-| SPI MISO | 38 |
-| SPI SCK | 40 |
-| Trackball G01 | 3 |
-| Trackball G02 | 2 |
-| Trackball G03 | 15 |
-| Trackball G04 | 1 |
-| ES7210 MCLK | 48 |
-| ES7210 LRCK | 21 |
-| ES7210 SCK | 47 |
-| ES7210 DIN | 14 |
-| LoRa BUSY | 13 |
-| LoRa RST | 17 |
-| LoRa DIO1 | 45 |
-| BOOT | 0 |
-| GPS TX | 43 |
-| GPS RX | 44 |
+The display, TF card and LoRa module share the SPI bus and have separate CS lines.
+
+#### Display
+
+| ST7789   | CS     | DC     | BL     | SCK    | MOSI   | MISO   |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO12 | GPIO11 | GPIO42 | GPIO40 | GPIO41 | GPIO38 |
+
+#### TF Card
+
+| TF       | CS     | SCK    | MOSI   | MISO   |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO39 | GPIO40 | GPIO41 | GPIO38 |
+
+#### LoRa
+
+| SX1262   | CS    | SCK    | MOSI   | MISO   | RST    | DIO1 / IRQ | BUSY   |
+| :------: | :---: | :----: | :----: | :----: | :----: | :--------: | :----: |
+| ESP32-S3 | GPIO9 | GPIO40 | GPIO41 | GPIO38 | GPIO17 | GPIO45     | GPIO13 |
+
+#### Keyboard
+
+| Keyboard | SDA    | SCL    | INT    | BL    |
+| :------: | :----: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO18 | GPIO8  | GPIO46 |       |
+| ESP32-C3 | GPIO2  | GPIO10 |        | GPIO9 |
+
+The keyboard ESP32-C3 is an I2C slave (`0x55`) and controls the backlight. GPIO46 is the keyboard interrupt input on the ESP32-S3.
+
+#### Trackball
+
+| Trackball | G01 (Down) | G02 (Up) | G03 (Right) | G04 (Left) | Center / BOOT |
+| :-------: | :--------: | :------: | :---------: | :--------: | :-----------: |
+| ESP32-S3  | GPIO3      | GPIO2    | GPIO15      | GPIO1      | GPIO0         |
+
+The trackball center button (BOOT) on GPIO0 is unavailable when the microphone is enabled.
+
+#### Microphone
+
+| ES7210   | MCLK   | LRCK   | SCK    | DIN    |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO48 | GPIO21 | GPIO47 | GPIO14 |
+
+#### Speaker
+
+| MAX98357A | WS    | BCK   | DOUT  |
+| :-------: | :---: | :---: | :---: |
+| ESP32-S3  | GPIO5 | GPIO7 | GPIO6 |
+
+#### GNSS
+
+| MIA-M10Q | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+#### Peripheral Power
+
+| Power    | POWER_ON   |
+| :------: | :--------: |
+| ESP32-S3 | **GPIO10** |
+
+On battery power, **drive GPIO10 high** to enable peripheral power.
+
+#### Battery Measurement
+
+| Battery  | ADC   |
+| :------: | :---: |
+| ESP32-S3 | GPIO4 |
+
+#### Touch Interrupt (Reserved on Standard T-Deck)
+
+| Touch    | INT    |
+| :------: | :----: |
+| ESP32-S3 | GPIO16 |
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+- **868 MHz configuration**
+  - 1 × T-Deck
+  - 1 × power cable
+  - 1 × 6-pin header
+  - 1 × 868 MHz FPC antenna
+- **T-Keyboard configuration**
+  - 1 × T-Deck
+  - 1 × power cable
+  - 1 × 6-pin header
+- **433 MHz configuration**
+  - 1 × T-Deck
+  - 1 × power cable
+  - 1 × 6-pin header
+  - 1 × 433 MHz FPC antenna
+
+
+![Packaging contents image 1](/products/t-deck-series/t-deck/index/image/package-contents-1.jpg)
+
+![Packaging contents image 2](/products/t-deck-series/t-deck/index/image/package-contents-2.jpg)
+
+![Packaging contents image 3](/products/t-deck-series/t-deck/index/image/package-contents-3.jpg)
+
+![Packaging contents image 4](/products/t-deck-series/t-deck/index/image/package-contents-4.jpg)
+
+## Schematic
+
+* [T-Deck Schematic PDF](/products/t-deck-series/t-deck/index/hardware/T-Deck.pdf)
+
+## Datasheets
+
+* [ESP32-S3 Datasheet](/datasheet/esp32-s3_datasheet_en.pdf)
+* [T-Deck ANT 868–915 MHz](/datasheet/T-Deck%20ANT%20868-915MHZ.pdf)
+* [T-Deck ANT 433 MHz](/datasheet/T-Deck%20ANT%20433MHZ.pdf)
+
+## Software Development
+
+* [T-Deck GitHub Repository](https://github.com/Xinyuan-LilyGO/T-Deck)
+
+### Dependent Libraries
+
+* [AceButton](https://github.com/bxparks/AceButton)
+* [Arduino_GFX](https://github.com/moononournation/Arduino_GFX)
+* [ESP32-audioI2S](https://github.com/schreibfaul1/ESP32-audioI2S)
+* [RadioLib](https://github.com/jgromes/RadioLib)
+* [SensorsLib](https://github.com/lewisxhe/SensorsLib)
+* [TFT_eSPI](https://github.com/Bodmer/TFT_eSPI)
+* [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus)
+* [TouchLib](https://github.com/mmMicky/TouchLib)
+* [LVGL v8.4.0](https://github.com/lvgl/lvgl/tree/v8.4.0)
+
+## FAQ
+
+* **Q. Still don't know how to set up the programming environment?**
+  A. Refer to the [LilyGo-Document](https://github.com/Xinyuan-LilyGO/LilyGo-Document) for additional setup instructions.
+
+* **Q. Arduino IDE prompts to upgrade library files — should I?**
+  A. Do not upgrade. Different library versions may be incompatible; stay with the versions in the `lib` directory.
+
+* **Q. Does T-Deck have a touch screen?**
+  A. No. T-Deck uses a trackball navigation module instead of a touch screen.
+
+* **Q. Upload keeps failing?**
+  A. Hold the trackball center button (BOOT), then insert USB, then click Upload. After completion, press RST to exit download mode.
+
+## Changelog
+
+| Version | Release Date | Update Description |
+| :-----: | :----------: | :----------------: |
+| V1.0 | — | Initial release |
+
 
 ## Peripheral Initialization
 
@@ -320,51 +444,3 @@ void setup() {
     }
 }
 ```
-
-## Dimension Diagram
-
-## Schematic
-
-* [T-Deck Schematic PDF](https://github.com/Xinyuan-LilyGO/T-Deck/blob/master/schematic/schematic.pdf)
-
-## Datasheet
-
-* [ESP32-S3 Datasheet](/datasheet/esp32-s3_datasheet_en.pdf)
-* [T-Deck ANT 868–915 MHz](/datasheet/T-Deck%20ANT%20868-915MHZ.pdf)
-* [T-Deck ANT 433 MHz](/datasheet/T-Deck%20ANT%20433MHZ.pdf)
-
-## Software Development
-
-* [T-Deck GitHub Repository](https://github.com/Xinyuan-LilyGO/T-Deck)
-
-### Dependent Libraries
-
-* [AceButton](https://github.com/bxparks/AceButton)
-* [Arduino_GFX](https://github.com/moononournation/Arduino_GFX)
-* [ESP32-audioI2S](https://github.com/schreibfaul1/ESP32-audioI2S)
-* [RadioLib](https://github.com/jgromes/RadioLib)
-* [SensorsLib](https://github.com/lewisxhe/SensorsLib)
-* [TFT_eSPI](https://github.com/Bodmer/TFT_eSPI)
-* [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus)
-* [TouchLib](https://github.com/mmMicky/TouchLib)
-* [LVGL v8.4.0](https://github.com/lvgl/lvgl/tree/v8.4.0)
-
-## FAQ
-
-* **Q. Still don't know how to set up the programming environment?**
-  A. Refer to the [LilyGo-Document](https://github.com/Xinyuan-LilyGO/LilyGo-Document) for additional setup instructions.
-
-* **Q. Arduino IDE prompts to upgrade library files — should I?**
-  A. Do not upgrade. Different library versions may be incompatible; stay with the versions in the `lib` directory.
-
-* **Q. Does T-Deck have a touch screen?**
-  A. No. T-Deck uses a trackball navigation module instead of a touch screen.
-
-* **Q. Upload keeps failing?**
-  A. Hold the trackball center button (BOOT), then insert USB, then click Upload. After completion, press RST to exit download mode.
-
-## Version History
-
-| Version | Release Date | Update Description |
-| :-----: | :----------: | :----------------: |
-| V1.0 | — | Initial release |

@@ -5,6 +5,7 @@ tags: ESP32-P4, ESP32-C6, WiFi-HaLow, 802.11ah, MIPI, Camera, IoT, LongRange
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-halow-p4" />
+<SkuBadge sku="H777" />
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-halow-series/t-halow-p4/index/image/t-halow-p4-1.jpg', alt: 'T-Halow P4 front view' },
   { src: '/products/t-halow-series/t-halow-p4/index/image/t-halow-p4-2.jpg', alt: 'T-Halow P4 physical image' },
@@ -19,11 +20,27 @@ T-Halow P4 is a high-performance IoT development board based on **ESP32-P4** (16
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
 | [T-Halow-P4 Examples](https://github.com/Xinyuan-LilyGO/T-Halow-P4) | | ✓ | Camera, HaLow, display examples |
+
+### PlatformIO
+
+<!-- Pending verification: add the PlatformIO configuration or mark this platform not applicable. -->
+
+### Arduino
+
+<!-- Pending verification: add the Arduino configuration or mark this platform not applicable. -->
+
+### Development Platforms
+
+1. [ESP-IDF](https://www.espressif.com/en/products/sdks/esp-idf) — Primary platform (v5.4.1+)
+2. [PlatformIO](https://platformio.org/)
 
 ### ESP-IDF (Primary)
 
@@ -44,12 +61,10 @@ T-Halow P4 is a high-performance IoT development board based on **ESP32-P4** (16
 3. Serial output "wait for download" → in download mode
 4. Release **BOOT**, then flash
 
-### Development Platforms
 
-1. [ESP-IDF](https://www.espressif.com/en/products/sdks/esp-idf) — Primary platform (v5.4.1+)
-2. [PlatformIO](https://platformio.org/)
+## Related Videos
 
-## Video
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Key Features
 
@@ -59,7 +74,7 @@ T-Halow P4 is a high-performance IoT development board based on **ESP32-P4** (16
 - MIPI-DSI display + MIPI-CSI camera, H264 encoding, JPEG decoding (1080P 30fps)
 - PPA pixel accelerator, 2D DMA, SPI, I2S, I2C, LED PWM, Ethernet
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -75,24 +90,71 @@ T-Halow P4 is a high-performance IoT development board based on **ESP32-P4** (16
 | Video | H264 + JPEG encoding, JPEG decoding (1080P 30fps) |
 | USB | 1 × Type-C |
 
-## Pin Diagram
+## Pinout
 
 <img src="/products/t-halow-series/t-halow-p4/index/image/t-halow-p4-pin.jpg" alt="T-Halow P4 pin diagram" width=100%>
 
 ### Pin Mapping
 
-| I2C | IO8 (SCL), IO7 (SDA) |
-| :--: | :-- |
-| Touch | IO8 (SCL), IO7 (SDA), IO11 (INT), IO10 (RST) |
-| MIPI DSI | IO9 (RST) |
-| Halow (SPI+UART) | IO44 (CMD), IO43 (CLK), IO42–IO39 (D3–D0), IO12 (TX), IO13 (RX) |
-| ESP32-C6 (SDIO) | IO19 (CMD), IO18 (CLK), IO17–IO14 (D3–D0), IO6 (WAKEUP) |
+#### HaLow Module
 
-## Dimension Diagram
+| HaLow    | AH_CMD | AH_CLK | AH_D3  | AH_D2  | AH_D1  | AH_D0  | AH_TX  | AH_RX  |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-P4 | GPIO44 | GPIO43 | GPIO42 | GPIO41 | GPIO40 | GPIO39 | GPIO12 | GPIO13 |
+
+#### ESP32-C6 Coprocessor (SDIO)
+
+| ESP32-C6 | CMD    | CLK    | D3     | D2     | D1     | D0     | WAKEUP |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-P4 | GPIO19 | GPIO18 | GPIO17 | GPIO16 | GPIO15 | GPIO14 | GPIO6  |
+
+These are the ESP32-P4 pins. The diagram labels GPIO14 as C6_SD2_D6. The official SDIO configuration uses it for D0.
+
+#### I2C
+
+| I2C      | SDA   | SCL   |
+| :------: | :---: | :---: |
+| ESP32-P4 | GPIO7 | GPIO8 |
+
+#### Touch Panel
+
+| Touch    | SDA   | SCL   | INT    | RST    |
+| :------: | :---: | :---: | :----: | :----: |
+| ESP32-P4 | GPIO7 | GPIO8 | GPIO11 | GPIO10 |
+
+#### Display (MIPI-DSI)
+
+| MIPI-DSI | RST   |
+| :------: | :---: |
+| ESP32-P4 | GPIO9 |
+
+#### Camera (MIPI-CSI)
+
+| OV2710   | SDA    | SCL    |
+| :------: | :----: | :----: |
+| ESP32-P4 | GPIO20 | GPIO21 |
+
+The optional touch panel shares the main I2C bus. The camera uses a separate pair of SDA and SCL pins.
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+- 1 × T-Halow-P4
+- 1 × antenna
+- 1 × pin
+- 1 × FPC 2.4G antenna
+
+
+![Packaging contents image 1](/products/t-halow-series/t-halow-p4/index/image/package-contents-1.jpg)
 
 ## Schematic
 
-## Datasheet
+* [T-Halow P4 V0.2 Schematic](/products/t-halow-series/t-halow-p4/index/hardware/T-Halow-P4-V0.2.pdf)
+
+## Datasheets
 
 * [ESP32-P4 Datasheet](/datasheet/esp32-p4_datasheet_en.pdf)
 * [TX-AH Module Resources](/datasheet/泰芯802.11ah%20TX-AH-Rx00P系列模组技术规格书_V6.9.pdf)
@@ -119,7 +181,7 @@ T-Halow P4 is a high-performance IoT development board based on **ESP32-P4** (16
 * **Q. What frequency bands does the HaLow module support?**
   A. 868 MHz (859–894 MHz) and 915 MHz (902–928 MHz). Select appropriate band per regional regulations.
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |

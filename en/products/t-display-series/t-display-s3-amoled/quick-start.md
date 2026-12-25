@@ -97,7 +97,7 @@ src_dir = examples/Factory
 
 ---
 
-## Examples
+## Example Applications
 
 | Example | Description |
 | :-----: | :---------- |

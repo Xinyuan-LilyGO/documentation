@@ -5,6 +5,7 @@ tags: ESP32-P4, MIPI, AMOLED, LoRa, GPS, ESP32-C6
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-display-p4" />
+<SkuBadge sku="H753" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-display-series/t-display-p4/index/image/t-display-p4-1.jpg', alt: 'T-Display-P4 正面图' },
@@ -55,24 +56,25 @@ T-Display-P4-Keyboard 通过小尺寸子板和 Pogo Pin 与 P4 主机连接。�
 
 ## 快速开始
 
-### 示例支持
+### 示例应用
 
 #### T-Display-P4 示例
 
 | 示例 | ESP-IDF | 描述 |
 | :------ | :-----: | :---------- |
 | [afe](https://github.com/Xinyuan-LilyGO/T-Display-P4/tree/main/main/examples/afe) | ✓ | 音频前端 |
-| [aw86224](https://github.com/Xinyuan-LilyGO/T-Display-P4/tree/main/main/examples/aw86224) | ✓ | 振动马达 |
-| [bq27220](https://github.com/Xinyuan-LilyGO/T-Display-P4/tree/main/main/examples/bq27220) | ✓ | 电量监测 |
-| [deep_sleep](https://github.com/Xinyuan-LilyGO/T-Display-P4/tree/main/main/examples/deep_sleep) | ✓ | 深度睡眠 |
-| [es8311](https://github.com/Xinyuan-LilyGO/T-Display-P4/tree/main/main/examples/es8311) | ✓ | 音频编解码器 |
-| [l76k](https://github.com/Xinyuan-LilyGO/T-Display-P4/tree/main/main/examples/l76k) | ✓ | GPS 定位 |
-| [lvgl_9_ui](https://github.com/Xinyuan-LilyGO/T-Display-P4/tree/main/main/examples/lvgl_9_ui) | ✓ | 出厂示例 |
-| [screen_camera](https://github.com/Xinyuan-LilyGO/T-Display-P4/tree/main/main/examples/screen_camera) | ✓ | 摄像头屏幕显示 |
+| [AW86224 数据手册](https://github.com/Xinyuan-LilyGO/T-Display-P4/blob/main/docs/AW86224AFCR.pdf) | — | 当前仓库没有旧版 `main/examples/aw86224` 路径 |
+| [bq27220](https://github.com/Xinyuan-LilyGO/T-Display-P4/blob/main/docs/bq27220_en.pdf) | ✓ | 电量监测 |
+| [深度睡眠固件](https://github.com/Xinyuan-LilyGO/T-Display-P4/tree/main/firmware/sleep) | ✓ | 当前仓库的深度睡眠固件目录，旧版 `main/examples/deep_sleep` 路径已不存在 |
+| [es8311_sd_wav](https://github.com/Xinyuan-LilyGO/T-Display-P4/tree/main/main/examples/es8311_sd_wav) | ✓ | 音频编解码与 SD 卡 WAV 播放 |
+| [L76K 数据手册](https://github.com/Xinyuan-LilyGO/T-Display-P4/blob/main/docs/L76KB-A58.pdf) | — | 当前仓库没有旧版 `main/examples/l76k` 路径 |
+| [lvgl_9_ui 固件](https://github.com/Xinyuan-LilyGO/T-Display-P4/tree/main/firmware/deprecated/%5BT-Display-P4%5D%5Blvgl_9_ui%5D) | ✓ | 当前仓库标记为 deprecated 的出厂固件目录 |
+| 旧版 `screen_camera` 引用 | — | [当前固件目录](https://github.com/Xinyuan-LilyGO/T-Display-P4/tree/main/firmware)；旧版 `main/examples/screen_camera` 路径在当前仓库中不存在 |
 | [sx1262_lora_send_receive](https://github.com/Xinyuan-LilyGO/T-Display-P4/tree/main/main/examples/sx1262_lora_send_receive) | ✓ | LoRa 收发 |
-| [icm20948](https://github.com/Xinyuan-LilyGO/T-Display-P4/tree/main/main/examples/icm20948) | ✓ | 惯性传感器 |
-| [pcf8563](https://github.com/Xinyuan-LilyGO/T-Display-P4/tree/main/main/examples/pcf8563) | ✓ | RTC 时钟 |
+| [ICM20948 数据手册](https://github.com/Xinyuan-LilyGO/T-Display-P4/blob/main/docs/ICM20948.pdf) | — | 当前仓库没有旧版 `main/examples/icm20948` 路径 |
 | [xiaozhi](https://github.com/78/xiaozhi-esp32) | ✓ | 小智 AI |
+
+> 当前 GitHub 仓库没有旧版产品资料中列出的部分示例路径。上表保留了路径差异，并改为指向当前可访问的官方固件或数据手册。请后续核对这些示例是否迁移到其他分支或仓库。
 
 #### T-Display-P4-Keyboard 扩展板示例
 
@@ -80,8 +82,8 @@ T-Display-P4-Keyboard 通过小尺寸子板和 Pogo Pin 与 P4 主机连接。�
 | :------ | :-----: | :---------- |
 | [radiolib_cc1101_send_receive](https://github.com/Xinyuan-LilyGO/T-Display-P4/tree/main/main/keyboard_examples/radiolib_cc1101_send_receive) | ✓ | CC1101 收发 |
 | [radiolib_nrf24l01_send_receive](https://github.com/Xinyuan-LilyGO/T-Display-P4/tree/main/main/keyboard_examples/radiolib_nrf24l01_send_receive) | ✓ | NRF24L01 收发 |
-| [st25r3916](https://github.com/Xinyuan-LilyGO/T-Display-P4/tree/main/main/keyboard_examples/st25r3916) | ✓ | NFC 测试 |
-| [tca8418](https://github.com/Xinyuan-LilyGO/T-Display-P4/tree/main/main/keyboard_examples/tca8418) | ✓ | 键盘测试 |
+| [st25r3916](https://github.com/Xinyuan-LilyGO/T-Display-P4/tree/main/main/keyboard_examples/nfc-rfal_st25r3916) | ✓ | NFC 测试 |
+| [tca8418](https://github.com/Xinyuan-LilyGO/T-Display-P4/tree/main/main/keyboard_examples/screen_tca8418_lvgl_touch_draw) | ✓ | 键盘测试 |
 
 ### ESP-IDF（VS Code）
 1. 安装 [Visual Studio Code](https://code.visualstudio.com/Download)，在扩展中搜索并安装 "ESP-IDF"。
@@ -99,9 +101,14 @@ T-Display-P4-Keyboard 通过小尺寸子板和 Pogo Pin 与 P4 主机连接。�
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [Platform IO](https://platformio.org/)
 
-## 视频
+## 相关视频
 
-## 主要特点
+- [T-Display P4 固件烧录与键盘使用指南](https://www.youtube.com/watch?v=QB8p1ywy5ks)
+- [T-Display P4 键盘扩展板组装与设置](https://www.youtube.com/watch?v=bvEHRLypjYw)
+- [T-Display P4 功能演示（AI 语音、摄像头、LoRa Mesh 和键盘）](https://www.youtube.com/watch?v=TFWhoT9B1XU)
+- [在 T-Display P4 上体验 MeshOS](https://www.youtube.com/watch?v=Whhc6ferQ7o)
+
+## 主要特性
 
 **T-Display-P4 主板：**
 - ESP32-P4：16 MB Flash，高性能处理器
@@ -142,40 +149,141 @@ T-Display-P4-Keyboard 通过小尺寸子板和 Pogo Pin 与 P4 主机连接。�
 
 ## 引脚图
 
-T-Display-P4 有 AMOLED、TFT 两个版本：
-
-::: info LoRa 模块版本说明
-T-Display-P4 可选 SX1262 或新增的 LR2021 LoRa 模块，并同时提供 TFT、AMOLED 两种屏幕版本。LR2021 与 SX1262 版本共用产品资料及 LoRa 引脚定义。LR2021 版本新增 **MMCX 2**，用于 2.4 GHz LoRa；**MMCX 1** 用于 400–520 MHz 和 830–945 MHz 频段。
-:::
-
-#### AMOLED 版本
+**AMOLED 版本**
 
 <img src="/products/t-display-series/t-display-p4/index/image/t-display-p4-amoled.jpg" alt="T-Display-P4 AMOLED 引脚图" width=100%>
 
-#### TFT 版本
+**TFT 版本**
 
 <img src="/products/t-display-series/t-display-p4/index/image/t-display-p4-tft.jpg" alt="T-Display-P4 TFT 引脚图" width=100%>
 
-引脚定义请参考配置文件：
-- [t_display_p4_config.h](https://github.com/Xinyuan-LilyGO/T-Display-P4/tree/main/components/private_library/t_display_p4_config.h)
-- [t_display_p4_keyboard_config.h](https://github.com/Xinyuan-LilyGO/T-Display-P4/tree/main/components/private_library/t_display_p4_keyboard_config.h)
+### 引脚映射
+
+以下映射适用于搭载 ESP32-C6 的 V1 主板。V2 改用 ESP32-C5，I2C 和 XL9535 的引脚分配也有变化。空白单元格表示该信号由另一器件连接。
+
+#### I/O 扩展器
+
+| XL9535   | SDA   | SCL   | INT   |
+| :------: | :---: | :---: | :---: |
+| ESP32-P4 | GPIO7 | GPIO8 | GPIO5 |
+
+#### ESP32-C6 协处理器（SDIO）
+
+| ESP32-C6 | D0     | D1     | D2     | D3     | CLK    | CMD    | WAKE        | EN          |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :---------: | :---------: |
+| ESP32-P4 | GPIO14 | GPIO15 | GPIO16 | GPIO17 | GPIO18 | GPIO19 |             |             |
+| XL9535   |        |        |        |        |        |        | XL9535-IO13 | XL9535-IO14 |
+
+#### 显示屏
+
+| Display  | BL     | RST         |
+| :------: | :----: | :---------: |
+| ESP32-P4 | GPIO51 |             |
+| XL9535   |        | XL9535-IO02 |
+
+仅 TFT 版本使用 GPIO51 控制背光。
+
+#### 触摸
+
+| Touch    | SDA   | SCL   | RST         | INT         |
+| :------: | :---: | :---: | :---------: | :---------: |
+| ESP32-P4 | GPIO7 | GPIO8 |             |             |
+| XL9535   |       |       | XL9535-IO03 | XL9535-IO04 |
+
+#### 摄像头
+
+| OV2710   | SDA    | SCL    |
+| :------: | :----: | :----: |
+| ESP32-P4 | GPIO20 | GPIO21 |
+
+#### LoRa
+
+| SX1262 / LR2021 | CS     | BUSY  | SCLK  | MOSI  | MISO  | RST         | DIO1        |
+| :-------------: | :----: | :---: | :---: | :---: | :---: | :---------: | :---------: |
+| ESP32-P4        | GPIO24 | GPIO6 | GPIO2 | GPIO3 | GPIO4 |             |             |
+| XL9535          |        |       |       |       |       | XL9535-IO16 | XL9535-IO17 |
+
+#### GNSS
+
+| L76K     | TX     | RX     | WAKE        |
+| :------: | :----: | :----: | :---------: |
+| ESP32-P4 | GPIO22 | GPIO23 |             |
+| XL9535   |        |        | XL9535-IO11 |
+
+#### 音频
+
+| ES8311   | SDA    | SCL    | ADC    | DAC    | BCLK   | MCLK   | LRCK  | Power EN    |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :---: | :---------: |
+| ESP32-P4 | GPIO20 | GPIO21 | GPIO11 | GPIO10 | GPIO12 | GPIO13 | GPIO9 |             |
+| XL9535   |        |        |        |        |        |        |       | XL9535-IO06 |
+
+#### 惯性传感器
+
+| ICM20948 | SDA    | SCL    | INT         |
+| :------: | :----: | :----: | :---------: |
+| ESP32-P4 | GPIO20 | GPIO21 |             |
+| XL9535   |        |        | XL9535-IO07 |
+
+#### 振动马达驱动器
+
+| AW86224  | SDA    | SCL    |
+| :------: | :----: | :----: |
+| ESP32-P4 | GPIO20 | GPIO21 |
+
+#### 实时时钟
+
+| PCF8563  | SDA   | SCL   | INT         |
+| :------: | :---: | :---: | :---------: |
+| ESP32-P4 | GPIO7 | GPIO8 |             |
+| XL9535   |       |       | XL9535-IO12 |
+
+#### 电量计
+
+| BQ27220  | SDA   | SCL   |
+| :------: | :---: | :---: |
+| ESP32-P4 | GPIO7 | GPIO8 |
+
+XL9535、触摸控制器、RTC 和电量计共用 GPIO7（SDA）和 GPIO8（SCL）。摄像头、ES8311、ICM20948 和 AW86224 共用 GPIO20（SDA）和 GPIO21（SCL）。
+
+#### TF 卡（SDIO）
+
+| TF       | D0     | D1     | D2     | D3     | CLK    | CMD    | Power EN    |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :---------: |
+| ESP32-P4 | GPIO39 | GPIO40 | GPIO41 | GPIO42 | GPIO43 | GPIO44 |             |
+| XL9535   |        |        |        |        |        |        | XL9535-IO15 |
+
+TF 卡的电源使能信号为**低电平有效**。
+
+#### 以太网（RMII）
+
+| IP101    | REF_CLK | MDC    | MDIO   | TX_EN  | TXD0   | TXD1   | CRS_DV | RXD0   | RXD1   | ETH_RST     |
+| :------: | :-----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :---------: |
+| ESP32-P4 | GPIO50  | GPIO31 | GPIO52 | GPIO49 | GPIO34 | GPIO35 | GPIO28 | GPIO29 | GPIO30 |             |
+| XL9535   |         |        |        |        |        |        |        |        |        | XL9535-IO05 |
+
+T-Display-P4 有 AMOLED、TFT 两个版本。LR2021 版本新增 `MMCX 2` 用于 2.4 GHz LoRa，`MMCX 1` 用于 400–520 MHz 和 830–945 MHz 频段。引脚定义还请参考 [t_display_p4_config.h](https://github.com/Xinyuan-LilyGO/lilygo_device_driver/blob/main/src/device/t_display_p4/config.h) 与 [t_display_p4_keyboard_config.h](https://github.com/Xinyuan-LilyGO/lilygo_device_driver/blob/main/src/device/t_display_p4/keyboard_expansion_config.h)。
 
 ## 尺寸图
 
+## 包装清单
+
+> **待核对：** 当前仓库快照未记录包装清单。
+
 ## 原理图
 
-* [T-Display-P4 GitHub 仓库](https://github.com/Xinyuan-LilyGO/T-Display-P4)
+* [T-Display P4 V1.0 原理图（4.05 英寸 TFT）](/products/t-display-series/t-display-p4/index/hardware/T-Display-P4_V1.0-H0405S002T002-V0_202601061148.pdf)
+* [T-Display P4 V1.0 原理图（4.1 英寸 AMOLED）](/products/t-display-series/t-display-p4/index/hardware/T-Display-P4_V1.0-H0410S001AMT001-V0_202601061148.pdf)
 
 ## 数据手册
 
-* [ESP32-P4 Datasheet](https://www.espressif.com/en/support/documents/technical-documents)
-* [ESP32-C6-MINI-1U Datasheet](https://www.espressif.com/sites/default/files/documentation/esp32-c6-mini-1_mini-1u_datasheet_en.pdf)
-* [SX1262 Datasheet](https://github.com/Xinyuan-LilyGO/T-Display-P4/tree/main/information/DS_SX1261-2_V2_1.pdf)
-* [ES8311 Datasheet](https://github.com/Xinyuan-LilyGO/T-Display-P4/tree/main/information/ES8311.pdf)
-* [ICM20948 Datasheet](https://github.com/Xinyuan-LilyGO/T-Display-P4/tree/main/information/ICM20948.pdf)
-* [BQ27220 Datasheet](https://github.com/Xinyuan-LilyGO/T-Display-P4/tree/main/information/bq27220_en.pdf)
-* [L76K Datasheet](https://github.com/Xinyuan-LilyGO/T-Display-P4/tree/main/information/L76KB-A58.pdf)
-* [PCF8563 Datasheet](https://github.com/Xinyuan-LilyGO/T-Display-P4/tree/main/information/PCF8563.pdf)
+* [ESP32-P4 数据手册](/datasheet/esp32-p4_datasheet_en.pdf)
+* [ESP32-C6-MINI-1U 数据手册](/datasheet/esp32-c6-mini-1_mini-1u_datasheet_en.pdf)
+* [SX1261/SX1262 数据手册](/datasheet/DS_SX1261-2_V2_1.pdf)
+* [ES8311 数据手册](/datasheet/ES8311.pdf)
+* [ICM20948 数据手册](/datasheet/ICM20948.pdf)
+* [BQ27220 数据手册](/datasheet/bq27220_en.pdf)
+* [L76K 数据手册](/datasheet/L76KB-A58.pdf)
+* [PCF8563 数据手册](/datasheet/PCF8563.pdf)
 
 ## 软件开发
 
@@ -202,7 +310,7 @@ T-Display-P4 可选 SX1262 或新增的 LR2021 LoRa 模块，并同时提供 TFT
   A. 确保设备在室外或信号良好处测试，并烧录最新固件。
 
 * **Q. 关机无法充电或续航严重缩水？**  
-  A. 出厂固件最多使用 3-5 小时，未加入睡眠功能。参考[睡眠示例](https://github.com/Xinyuan-LilyGO/T-Display-P4/tree/main/main/examples/deep_sleep)添加深度睡眠。
+  A. 出厂固件最多使用 3-5 小时，未加入睡眠功能。可参考[当前深度睡眠固件目录](https://github.com/Xinyuan-LilyGO/T-Display-P4/tree/main/firmware/sleep)进行核对。
 
 * **Q. OLED 屏幕出现波浪纹？**  
   A. 若低电量时波纹更明显，基本与电池相关；若电量充足仍出现，需检查屏幕供电回路。
@@ -236,7 +344,7 @@ T-Display-P4 可选 SX1262 或新增的 LR2021 LoRa 模块，并同时提供 TFT
 | :-- | :-- |
 | Deep Sleep | 平均 1.2mA |
 
-## 版本历史
+## 版本迭代
 
 | Version | Update date | Update description |
 | :-----: | :---------: | :---------------- |

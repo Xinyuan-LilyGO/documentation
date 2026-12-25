@@ -5,6 +5,14 @@ tags: nRF52840, LoRa, GNSS, BLE, Bluetooth Mesh, Zigbee, OLED, IMU, Audio
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-echo-card" />
+<SkuBadge sku="H791-01" />
+<SkuBadge sku="H791" />
+<SkuBadge sku="H791-02" />
+<SkuBadge sku="H791-03" />
+<SkuBadge sku="H791-01-A" />
+<SkuBadge sku="H791-A" />
+<SkuBadge sku="H791-02-A" />
+<SkuBadge sku="H791-03-A" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-echo-series/t-echo-card/index/image/t-echo-card-1.jpg', alt: 'T-Echo Card front' },
@@ -20,6 +28,9 @@ T-Echo Card is a compact, low-power IoT development board built around the **nRF
 
 ## Quick Start
 
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
 ### Hardware Assembly
 
 <!-- Connecting solar panel, antennas (LoRa + GNSS), speaker, and battery. -->
@@ -31,13 +42,30 @@ T-Echo Card is a compact, low-power IoT development board built around the **nRF
    `https://adafruit.github.io/arduino-board-index/package_adafruit_index.json`
 3. Install **Adafruit nRF52** board package
 4. Select **Adafruit Feather nRF52840 Express** (or closest nRF52840 variant)
-5. Install the required libraries listed in [Software Libraries](#software-libraries)
+5. Install the required libraries listed in [Software Development](#software-development)
 6. Clone [T-Echo-Card](https://github.com/Xinyuan-LilyGO/T-Echo-Card) and open an example sketch
 7. Click **Upload**
+### Example Applications
+
+<!-- Pending verification: add authoritative examples or mark this platform not applicable. -->
+
+### PlatformIO
+
+<!-- Pending verification: add the PlatformIO configuration or mark this platform not applicable. -->
+
+### Arduino
+
+<!-- Pending verification: add the Arduino configuration or mark this platform not applicable. -->
+
+### Development Platforms
+
+<!-- Pending verification: list supported development platforms or mark them not applicable. -->
+
 
 ## Related Videos
 
-<!-- Product promo videos and tutorial videos. -->
+- [LoRa, GPS and voice features on T-Echo Card](https://www.youtube.com/watch?v=ttLyKe1P4TI)
+- [T-Echo Card water resistance and solar power](https://www.youtube.com/watch?v=sCA_10HZkzE)
 
 ## Key Features
 
@@ -72,77 +100,104 @@ T-Echo Card is a compact, low-power IoT development board built around the **nRF
 | Wireless | BLE 5, Thread, Zigbee, ANT, NFC, 802.15.4 |
 | Dimensions | 90 × 60 × 9.5 mm |
 
-## Pin Diagram
+## Pinout
 
 <img src="/products/t-echo-series/t-echo-card/index/image/t-echo-card-pinout.jpg" alt="T-Echo Card pin diagram" width=100%>
 
-### LoRa (SX1262)
+### Pin Mapping
 
-| SX1262   | SCK    | MOSI   | MISO   | CS     | RST    | BUSY   | INT (DIO1) |
-| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :--------: |
-| nRF52840 | GPIO13 | GPIO15 | GPIO17 | GPIO11 | GPIO7  | GPIO14 | GPIO40     |
+The tables use the GPIO numbering in the [board configuration](https://github.com/Xinyuan-LilyGO/T-Echo-Card/blob/main/libraries/private_library/t_echo_card_config.h). Each (port, pin) pair in the diagram maps to port × 32 + pin. For example, (1, 8) is GPIO40.
 
-### GNSS (L76K)
+#### LoRa
 
-| L76K     | TX     | RX     | 1PPS   | Wake Up | EN     | RF EN  |
-| :------: | :----: | :----: | :----: | :-----: | :----: | :----: |
-| nRF52840 | GPIO19 | GPIO21 | GPIO23 | GPIO25  | GPIO47 | GPIO29 |
+| SX1262   | SCK    | MOSI   | MISO   | CS     | RST   | BUSY   | INT / DIO1 | DIO2  | RF_VC1 | RF_VC2 |
+| :------: | :----: | :----: | :----: | :----: | :---: | :----: | :--------: | :---: | :----: | :----: |
+| nRF52840 | GPIO13 | GPIO15 | GPIO17 | GPIO11 | GPIO7 | GPIO14 | GPIO40     | GPIO5 | GPIO27 | GPIO33 |
 
-### Display (OLED SSD1315)
+#### GNSS
+
+| L76K     | TX     | RX     | 1PPS   | WAKE   | EN     | RF EN  |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: |
+| nRF52840 | GPIO19 | GPIO21 | GPIO23 | GPIO25 | GPIO47 | GPIO29 |
+
+#### OLED Display
 
 | SSD1315  | SDA    | SCL    |
 | :------: | :----: | :----: |
 | nRF52840 | GPIO36 | GPIO34 |
 
-### IMU (ICM20948)
+#### IMU
 
 | ICM20948 | SDA    | SCL    |
 | :------: | :----: | :----: |
 | nRF52840 | GPIO36 | GPIO34 |
 
-### Flash (ZD25WQ32CEIGR)
+The OLED and IMU share the I2C bus at addresses `0x3C` and `0x68` respectively.
 
-| ZD25WQ32C | CS     | SCLK   | MOSI   | MISO   |
-| :-------: | :----: | :----: | :----: | :----: |
-| nRF52840  | GPIO12 | GPIO4  | GPIO6  | GPIO8  |
+#### Flash
 
-### Audio
+| ZD25WQ32C | CS     | SCLK  | MOSI  | MISO  |
+| :-------: | :----: | :---: | :---: | :---: |
+| nRF52840  | GPIO12 | GPIO4 | GPIO6 | GPIO8 |
 
-| Function           | GPIO   |
-| :----------------: | :----: |
-| Microphone CLK     | GPIO35 |
-| Microphone DATA    | GPIO37 |
-| Speaker EN         | GPIO43 |
-| Speaker BCLK       | GPIO16 |
-| Speaker DATA       | GPIO20 |
-| Speaker WS (LRCK)  | GPIO22 |
+#### Microphone
 
-### RGB LED (WS2812)
+| MP34DT05 | CLK    | DATA   |
+| :------: | :----: | :----: |
+| nRF52840 | GPIO35 | GPIO37 |
 
-| Function   | GPIO   |
-| :--------: | :----: |
-| WS2812 #1  | GPIO39 |
-| WS2812 #2  | GPIO44 |
-| WS2812 #3  | GPIO28 |
+#### Speaker
 
-### Other
+| Speaker  | EN     | EN_2  | BCLK   | DATA   | WS / LRCK |
+| :------: | :----: | :---: | :----: | :----: | :-------: |
+| nRF52840 | GPIO43 | GPIO3 | GPIO16 | GPIO20 | GPIO22    |
 
-| Function                    | GPIO   |
-| :-------------------------: | :----: |
-| Button (KEY_1)              | GPIO42 |
-| Battery ADC                 | GPIO2  |
-| Battery Measurement Control | GPIO31 |
-| RT9080 Enable               | GPIO30 |
+#### Buzzer
+
+| Buzzer   | DATA   |
+| :------: | :----: |
+| nRF52840 | GPIO38 |
+
+#### RGB LED
+
+| WS2812   | DATA_1 | DATA_2 | DATA_3 |
+| :------: | :----: | :----: | :----: |
+| nRF52840 | GPIO39 | GPIO44 | GPIO28 |
+
+#### Buttons
+
+| Button   | A / KEY_1 | B / RESET | C / BOOT |
+| :------: | :-------: | :-------: | :------: |
+| nRF52840 | GPIO42    |           | GPIO24   |
+
+Button B is labeled RESET without a GPIO number.
+
+#### Battery Measurement
+
+| Battery  | ADC   | Measurement Control |
+| :------: | :---: | :-----------------: |
+| nRF52840 | GPIO2 | GPIO31              |
+
+#### LDO
+
+| RT9080   | EN     |
+| :------: | :----: |
+| nRF52840 | GPIO30 |
 
 ## Dimensions
 
 <!-- PCB and enclosure dimension diagrams. -->
 
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
+
 ## Schematic
 
-* [T-Echo Card Schematic](https://github.com/Xinyuan-LilyGO/T-Echo-Card/blob/main/project/T-Echo-Lite-Card_V1.0.pdf)
+* [T-Echo Card Schematic](/products/t-echo-series/t-echo-card/index/hardware/T-Echo-Lite-Card_V1.0.pdf)
 
-## Datasheet
+## Datasheets
 
 * [nRF52840 Datasheet](/datasheet/nRF52840_PS_v1.11.pdf)
 * [SX1262 Datasheet](/datasheet/DS_SX1261_SX1262.pdf)
@@ -151,7 +206,7 @@ T-Echo Card is a compact, low-power IoT development board built around the **nRF
 * [MAX98357 Datasheet](/datasheet/max98357a-max98357b.pdf)
 * [MP34DT05 Datasheet](/datasheet/mp34dt05-a.pdf)
 
-## Software Libraries
+## Software Development
 
 * [T-Echo-Card GitHub Repository](https://github.com/Xinyuan-LilyGO/T-Echo-Card)
 

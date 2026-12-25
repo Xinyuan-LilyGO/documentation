@@ -5,6 +5,7 @@ tags: ESP32-S3, LoRa, SX1278, BPF, GPS, OLED, AXP2101, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-beam" />
+<SkuBadge sku="Q438" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-beam-series/t-beam-bpf/index/image/t-beam-bpf-1.jpg', alt: 'T-Beam-BPF 正面图' },
@@ -26,7 +27,10 @@ LILYGO T-Beam-BPF 是 T-Beam 系列的特殊变体，集成了**带通滤波器�
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -76,6 +80,7 @@ LILYGO T-Beam-BPF 是 T-Beam 系列的特殊变体，集成了**带通滤波器�
 2. [PlatformIO](https://platformio.org/)
 3. [ESP-IDF](https://www.espressif.com/en/products/sdks/esp-idf)
 
+
 ## 相关视频
 
 <!-- 产品宣传视频和教程视频。-->
@@ -110,52 +115,114 @@ LILYGO T-Beam-BPF 是 T-Beam 系列的特殊变体，集成了**带通滤波器�
 
 ## 引脚图
 
-![T-Beam-BPF 引脚图](/products/t-beam-series/t-beam-bpf/index/image/t-beam-bpf-pinout.jpg)
+<img src="/products/t-beam-series/t-beam-bpf/index/image/t-beam-bpf-pinout.jpg" alt="T-Beam-BPF 引脚图" width=100%>
 
 ### 引脚映射
 
-| 名称 | GPIO | 可用 |
-| ---- | ---- | ---- |
-| UART1 TX | 43（外部 QWIIC 接口） | ✅ |
-| UART1 RX | 44（外部 QWIIC 接口） | ✅ |
-| SDA | 8（外部 QWIIC 接口） | ❌ |
-| SCL | 9（外部 QWIIC 接口） | ❌ |
-| OLED（SH1106）SDA | 共享 I2C 总线 | ❌ |
-| OLED（SH1106）SCL | 共享 I2C 总线 | ❌ |
-| SPI MOSI | 11 | ❌ |
-| SPI MISO | 13 | ❌ |
-| SPI SCK | 12 | ❌ |
-| SD CS | 10 | ❌ |
-| SD MOSI | 共享 SPI 总线 | ❌ |
-| SD MISO | 共享 SPI 总线 | ❌ |
-| SD SCK | 共享 SPI 总线 | ❌ |
-| GNSS（L76K）TX | 6 | ❌ |
-| GNSS（L76K）RX | 5 | ❌ |
-| GNSS（L76K）PPS | 7 | ❌ |
-| LoRa（SX1278）SCK | 共享 SPI 总线 | ❌ |
-| LoRa（SX1278）MISO | 共享 SPI 总线 | ❌ |
-| LoRa（SX1278）MOSI | 共享 SPI 总线 | ❌ |
-| LoRa（SX1278）RESET | 18 | ❌ |
-| LoRa（SX1278）DIO0 | 14 | ❌ |
-| LoRa（SX1278）DIO1 | 21 | ❌ |
-| LoRa（SX1278）CS | 1 | ❌ |
-| LoRa（SX1278）LDO EN | 16 | ❌ |
-| LoRa（SX1278）Ctrl | 39 | ❌ |
-| 按键1（BOOT） | 0 | ❌ |
-| 按键2 | 3 | ❌ |
-| PMU（AXP2101）IRQ | 4 | ❌ |
-| PMU（AXP2101）SDA | 共享 I2C 总线 | ❌ |
-| PMU（AXP2101）SCL | 共享 I2C 总线 | ❌ |
+#### QWIIC (UART1)
 
-> **注意：** LDO EN 为射频模块电源控制引脚——高电平开启，低电平关闭。
-> LoRa Ctrl 为内部 LNA 电源控制——接收时置高，发射或休眠时置低。
+| QWIIC    | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
 
-### I2C 设备地址
+#### QWIIC (I2C)
 
-| 设备 | 7位地址 | 共享总线 |
-| ---- | ------- | -------- |
-| OLED SH1106 | 0x3C | ✅ |
-| PMU AXP2101 | 0x34 | ✅ |
+| QWIIC    | SDA   | SCL   |
+| :------: | :---: | :---: |
+| ESP32-S3 | GPIO8 | GPIO9 |
+
+#### OLED 屏幕
+
+| OLED     | SDA   | SCL   |
+| :------: | :---: | :---: |
+| ESP32-S3 | GPIO8 | GPIO9 |
+
+引脚图标注的 OLED 控制器为 SSD1306，示例使用 SH1106。请按实际屏幕选择驱动。
+
+#### TF 卡
+
+| microSD  | CS     | MOSI   | MISO   | SCK    |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO10 | GPIO11 | GPIO13 | GPIO12 |
+
+#### GNSS
+
+| L76K     | ESP TX | ESP RX | PPS   |
+| :------: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO6  | GPIO5  | GPIO7 |
+
+#### LoRa
+
+| SX1278   | SCK    | MISO   | MOSI   | RST    | DIO0   | DIO1   | CS    | LDO EN | CTRL   |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :---: | :----: | :----: |
+| ESP32-S3 | GPIO12 | GPIO13 | GPIO11 | GPIO18 | GPIO14 | GPIO21 | GPIO1 | GPIO16 | GPIO39 |
+
+SX1278 与 TF 卡共用 SPI 总线。LDO EN 控制射频模块供电，CTRL 控制内部 LNA 供电。
+
+#### 按键
+
+| Button   | BTN1 (BOOT) | BTN2  |
+| :------: | :---------: | :---: |
+| ESP32-S3 | GPIO0       | GPIO3 |
+
+#### 电源管理
+
+| AXP2101  | IRQ   | SDA   | SCL   |
+| :------: | :---: | :---: | :---: |
+| ESP32-S3 | GPIO4 | GPIO8 | GPIO9 |
+
+OLED（7 位地址 0x3C）和 AXP2101（7 位地址 0x34）与外部 QWIIC 接口共用 I2C 总线。
+
+## 尺寸图
+
+<!-- PCB 及外壳尺寸图。-->
+![T-Beam-BPF 尺寸图](/products/t-beam-series/t-beam-bpf/index/image/t-beam-bpf-3.jpg)
+
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
+
+## 原理图
+
+* [LilyGo_TBeam_BPF.pdf](/products/t-beam-series/t-beam-bpf/index/hardware/LilyGo_TBeam_BPF.pdf)
+
+## 数据手册
+
+* [ESP32-S3 数据手册](/datasheet/esp32-s3_datasheet_en.pdf)
+* [SX1278 数据手册](/datasheet/SX1276-7-8-9_Datasheet.pdf)
+
+## 软件开发
+
+* [LilyGo-LoRa-Series GitHub 仓库](https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series)
+
+### 依赖库
+
+* [RadioLib](https://github.com/jgromes/RadioLib)
+* [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus)
+* [U8g2](https://github.com/olikraus/u8g2)
+* [XPowersLib](https://github.com/lewisxhe/XPowersLib)
+
+## 常见问题
+
+* **Q. BPF 带通滤波器的作用？**
+  A. 内置滤波器将接收频段限制在 144–148 MHz VHF，有效减少带外干扰，提升在密集 RF 环境下的接收灵敏度。
+
+* **Q. 可以用于 APRS 吗？**
+  A. 可以。144 MHz VHF 频段是大多数地区的 APRS 标准频率，BPF 专为此应用设计。
+
+* **Q. 插入电池后设备不上电？**
+  A. 板载 BMS 处于出厂运输模式，需插入 USB-C 激活。若拔出电池后重新插入，需重复此步骤。
+
+* **Q. 如何启用 PSRAM？**
+  A. 在 Arduino IDE 中将 PSRAM 设置为 **OPI PSRAM**。在 ESP-IDF 中通过 menuconfig 启用 SPIRAM 支持。
+
+## 版本迭代
+
+| 版本 | 日期 | 说明 |
+| --- | --- | --- |
+| V1.0 | | 初始版本 |
+
 
 ## 电气参数
 
@@ -187,19 +254,25 @@ LILYGO T-Beam-BPF 是 T-Beam 系列的特殊变体，集成了**带通滤波器�
 | CPUSLDO | 未使用 |
 | VBACKUP | 未使用 |
 
+
+
 ## 按键说明
 
 | 按键 | 功能 |
 | ---- | ---- |
-| IO3 | 可自定义 |
+| GPIO3 | 可自定义 |
 | PWR | PMU 按键——按下开机；长按 6 秒关机 |
 | BOOT | 启动模式 / 可自定义 |
 | RST | 复位 |
+
+
 
 ## LED 说明
 
 - **CHG LED**：充电时常亮，充满后熄灭。可通过程序控制。
 - **PPS LED**：连接至 GPS PPS 引脚，PPS 脉冲到达时闪烁，无法通过程序关闭。
+
+
 
 ## RF 参数
 
@@ -216,49 +289,3 @@ LILYGO T-Beam-BPF 是 T-Beam 系列的特殊变体，集成了**带通滤波器�
 > 2. 发射/接收前先切换 RF 开关管通道（SX127X RXTX/RFMOD：高电平切换至 TX，低电平切换至 RX）。
 > 3. 输出功率控制在 +10 dBm，不超过 +12 dBm。
 > 4. 休眠时若 TCXO_EN 为高电平，TCXO 晶振仍消耗约 2.5 mA。将 TCXO_EN 置低可实现真正休眠，但 SX127X 配置将丢失，唤醒后需重新初始化。
-
-## 尺寸图
-
-<!-- PCB 及外壳尺寸图。-->
-![T-Beam-BPF 尺寸图](/products/t-beam-series/t-beam-bpf/index/image/t-beam-bpf-3.jpg)
-
-## 原理图
-
-* [LilyGo_TBeam_BPF.pdf](/products/t-beam-series/t-beam-bpf/index/hardware/LilyGo_TBeam_BPF.pdf)
-* [LilyGo-LoRa-Series 硬件文件](https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/tree/master/schematic)
-
-## 数据手册
-
-* [ESP32-S3 数据手册](/datasheet/esp32-s3_datasheet_en.pdf)
-* [SX1278 数据手册](/datasheet/SX1276-7-8-9_Datasheet.pdf)
-
-## 软件库
-
-* [LilyGo-LoRa-Series GitHub 仓库](https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series)
-
-### 依赖库
-
-* [RadioLib](https://github.com/jgromes/RadioLib)
-* [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus)
-* [U8g2](https://github.com/olikraus/u8g2)
-* [XPowersLib](https://github.com/lewisxhe/XPowersLib)
-
-## 常见问题
-
-* **Q. BPF 带通滤波器的作用？**
-  A. 内置滤波器将接收频段限制在 144–148 MHz VHF，有效减少带外干扰，提升在密集 RF 环境下的接收灵敏度。
-
-* **Q. 可以用于 APRS 吗？**
-  A. 可以。144 MHz VHF 频段是大多数地区的 APRS 标准频率，BPF 专为此应用设计。
-
-* **Q. 插入电池后设备不上电？**
-  A. 板载 BMS 处于出厂运输模式，需插入 USB-C 激活。若拔出电池后重新插入，需重复此步骤。
-
-* **Q. 如何启用 PSRAM？**
-  A. 在 Arduino IDE 中将 PSRAM 设置为 **OPI PSRAM**。在 ESP-IDF 中通过 menuconfig 启用 SPIRAM 支持。
-
-## 版本历史
-
-| 版本 | 日期 | 说明 |
-| --- | --- | --- |
-| V1.0 | | 初始版本 |

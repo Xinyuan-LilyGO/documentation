@@ -89,7 +89,7 @@ LilyGo_T_Circle_S3 tft;
 
 ---
 
-## 示例程序
+## 示例应用
 
 | 示例 | 说明 |
 | :--: | :--- |
@@ -158,7 +158,7 @@ void loop() {}
 ```cpp
 #include <Wire.h>
 
-// 根据引脚表：CST816D 使用 SDA=IO11，SCL=IO14，INT=IO12
+// 根据引脚表：CST816D 使用 SDA=GPIO11，SCL=GPIO14，INT=GPIO12
 #define TOUCH_SDA   11
 #define TOUCH_SCL   14
 #define TOUCH_INT   12
@@ -318,8 +318,8 @@ A：按住 **BOOT**，按一下 **RST**，先松开 RST，保持按住 BOOT 后�
 **Q：USB 串口无输出？**  
 A：在 Arduino IDE 工具菜单中将 **USB CDC On Boot** 设为 **Enabled**。
 
-**Q：T-Circle T-Circle S3 有何区别？**  
-A：T-Circle S3 使用 ESP32-S3，具备 USB-OTG、OPI PSRAM 和更多 GPIO，推荐用于新项目
+**Q：T-Circle 和 T-Circle S3 有何区别？**
+A：T-Circle S3是集成 ESP32-S3、USB-OTG、OPI PSRAM 和更多 GPIO 的完整开发板。T-Circle是不带主控的屏幕驱动板，需要外接 ESP32 或其他 MCU。
 
 **Q：屏幕不亮？**
 A：`LilyGo_LovyanGFX` 通过 LovyanGFX `Light_PWM` 配置自动控制背光。请确认库中T-Circle S3 配置与板子版本一致，并确认USB 或电池供电正常。

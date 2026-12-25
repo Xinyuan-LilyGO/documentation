@@ -4,7 +4,11 @@ show_source: false
 tags: ESP32-S3, LoRa, CAN, Ethernet, Industrial
 ---
 
-# {{ $frontmatter.title }}
+# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-connect-pro?variant=45141487517877" />
+<SkuBadge sku="H761" />
+<SkuBadge sku="H761-01" />
+<SkuBadge sku="H761-03" />
+<SkuBadge sku="H761-02" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-connect-series/t-connect-pro/index/image/t-connect-pro-1.jpg', alt: 'T-Connect Pro front view' },
@@ -13,11 +17,25 @@ tags: ESP32-S3, LoRa, CAN, Ethernet, Industrial
 
 ## Overview
 
-T-Connect Pro is a 3-layer stackable industrial-grade module based on **ESP32-S3-R8** (16 MB Flash, 8 MB PSRAM). Integrates **SX1262 LoRa** (HPD16A, 433–920 MHz), **ST7796 TFT LCD** (222 × 480, SPI) with **CST226SE** capacitive touch, **W5500 Ethernet**, **CAN** (TD501MCANFD), **RS485** (TD501D485H-A), **RS232** (TD501D232H), and 10 A relay. **12–24 V DC** wide-range input. Suitable for complex industrial automation and IoT terminals.
+T-Connect Pro is a 3-layer stackable industrial-grade module based on **ESP32-S3-R8** (16 MB Flash, 8 MB PSRAM). It integrates **SX1262 LoRa** (HPD16A, 433–920 MHz), **ST7796 TFT LCD** (222 × 480, SPI) with **CST226SE** capacitive touch, **W5500 Ethernet**, **CAN** (TD501MCANFD), **RS485** (TD501D485H-A), **RS232** (TD501D232H), and a 10 A relay. It accepts **12–24 V DC** and is suitable for industrial automation and IoT terminals.
+
+The display-version PCB and enclosure are shared across the H761 sales options. Only the LoRa frequency changes.
+
+The no-display H788 series is a separate hardware configuration. See [T-Connect Pro Lite](../t-connect-pro-lite/).
+
+| Radio version | SKU |
+| :-- | :-- |
+| 915 MHz | `H761` |
+| 868 MHz | `H761-01` |
+| 920 MHz | `H761-03` |
+| 433 MHz | `H761-02` |
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -76,7 +94,10 @@ T-Connect Pro is a 3-layer stackable industrial-grade module based on **ESP32-S3
 1. [PlatformIO](https://platformio.org/)
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 
-## Video
+
+## Related Videos
+
+- [MicroPython setup and demo on T-Connect Pro](https://www.youtube.com/watch?v=5VYlltTAFGA)
 
 ## Key Features
 
@@ -86,7 +107,7 @@ T-Connect Pro is a 3-layer stackable industrial-grade module based on **ESP32-S3
 - CAN (TWAI), RS485, RS232 industrial protocols; 10 A relay
 - 12–24 V DC input, 3-layer stackable design
 
-## Product Parameters
+## Specifications
 
 <img src="/products/t-connect-series/t-connect-pro/index/image/t-connect-pro-info.jpg" alt="T-Connect Pro overview" width=100%>
 
@@ -112,31 +133,73 @@ T-Connect Pro is a 3-layer stackable industrial-grade module based on **ESP32-S3
 | Mounting Holes | 4 × M3 |
 | Dimensions | 88 × 72 × 60 mm (with base) |
 
-## Pin Diagram
+## Pinout
 
 <img src="/products/t-connect-series/t-connect-pro/index/image/t-connect-pro-pinout.jpg" alt="T-Connect Pro pin diagram" width=100%>
 
 ### Pin Mapping
 
-| Display | IO11 (MOSI), IO13 (MISO), IO41 (DC), IO12 (SCLK), IO21 (CS), IO46 (BL) |
-| :--: | :-- |
-| Touch (CST226SE) | IO39 (SDA), IO40 (SCL), IO47 (RST), IO3 (INT) |
-| Ethernet (W5500) | IO11 (MOSI), IO13 (MISO), IO48 (RST), IO12 (SCLK), IO10 (CS), IO9 (INT) |
-| LoRa (SX1262) | IO11 (MOSI), IO13 (MISO), IO42 (RST), IO12 (SCLK), IO14 (CS), IO45 (DIO1), IO38 (BUSY) |
-| RS485 | IO17 (TX), IO18 (RX) |
-| RS232 | IO4 (TX), IO5 (RX) |
-| CAN | IO6 (TWAI_TX), IO7 (TWAI_RX) |
+#### Display
 
-## Dimension Diagram
+| ST7796   | MOSI   | MISO   | DC     | SCLK   | CS     | BL     |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO11 | GPIO13 | GPIO41 | GPIO12 | GPIO21 | GPIO46 |
+
+#### Touch
+
+| CST226SE | SDA    | SCL    | RST    | INT   |
+| :------: | :----: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO39 | GPIO40 | GPIO47 | GPIO3 |
+
+#### Ethernet
+
+| W5500    | MOSI   | MISO   | RST    | SCLK   | CS     | INT   |
+| :------: | :----: | :----: | :----: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO11 | GPIO13 | GPIO48 | GPIO12 | GPIO10 | GPIO9 |
+
+#### LoRa
+
+| SX1262   | MOSI   | MISO   | RST    | SCLK   | CS     | INT/DIO1 | BUSY   |
+| :------: | :----: | :----: | :----: | :----: | :----: | :------: | :----: |
+| ESP32-S3 | GPIO11 | GPIO13 | GPIO42 | GPIO12 | GPIO14 | GPIO45   | GPIO38 |
+
+The ST7796, W5500 and SX1262 share an SPI bus. Each has a separate CS pin.
+
+#### RS485
+
+| TD501D485H-A | UART_TX | UART_RX |
+| :----------: | :-----: | :-----: |
+| ESP32-S3     | GPIO17  | GPIO18  |
+
+#### RS232
+
+| TD501D232H | UART_TX | UART_RX |
+| :--------: | :-----: | :-----: |
+| ESP32-S3   | GPIO4   | GPIO5   |
+
+#### CAN
+
+| TD501MCANFD | TWAI_TX | TWAI_RX |
+| :---------: | :-----: | :-----: |
+| ESP32-S3    | GPIO6   | GPIO7   |
+
+## Dimensions
 
 <img src="/products/t-connect-series/t-connect-pro/index/image/t-connect-pro-3.jpg" alt="T-Connect Pro dimension diagram" width=100%>
 
+## Package Contents
+
+- 1 × T-Connect Pro
+- 1 × antenna
+
+![Packaging contents image 1](/products/t-connect-series/t-connect-pro/index/image/package-contents-1.jpg)
+
 ## Schematic
 
-* [T-Connect-Pro_V1.0 Schematic](https://github.com/Xinyuan-LilyGO/T-Connect-Pro/blob/main/project/T-Connect-Pro_V1.0.pdf)
-* [T-Connect-Pro_V1.1 Schematic](https://github.com/Xinyuan-LilyGO/T-Connect-Pro/blob/main/project/T-Connect-Pro_v1.1.pdf)
+* [T-Connect-Pro_V1.0 Schematic](/products/t-connect-series/t-connect-pro/index/hardware/T-Connect-Pro_V1.0.pdf)
+* [T-Connect-Pro_V1.1 Schematic](/products/t-connect-series/t-connect-pro/index/hardware/T-Connect-Pro_v1.1.pdf)
 
-## Datasheet
+## Datasheets
 
 * [ESP32-S3 Datasheet](/datasheet/esp32-s3_datasheet_en.pdf)
 * [HPD16A Module](/datasheet/HPDTEK_HPD16A_TCXO_V1.1.pdf)
@@ -167,7 +230,7 @@ T-Connect Pro is a 3-layer stackable industrial-grade module based on **ESP32-S3
 * **Q. Are there any GPIO conflicts when using LoRa with Wi-Fi or Bluetooth?**
   A. No, Wi-Fi and Bluetooth are built-in chip functions with no GPIO conflicts.
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |

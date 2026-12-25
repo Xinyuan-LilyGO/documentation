@@ -5,8 +5,9 @@ tags: ESP32-S3, USB Dongle, Dual MCU, TFT, Wi-Fi, Bluetooth, APA102, TF Card
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-dongle-s3" />
+<SkuBadge sku="K194-B" />
 
-<ImageGallery :columns="1" :images="[
+<ImageGallery :columns="3" :images="[
   { src: '/products/t-dongle-series/t-dongle-s3-dual/index/image/t-dongle-s3-dual-1.png', alt: 'T-Dongle-S3-Dual 产品图' },
 ]" />
 
@@ -16,9 +17,16 @@ T-Dongle-S3-Dual 是 T-Dongle-S3 系列中的双 ESP32-S3 版本，采用 USB Ty
 
 ## 快速开始
 
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :-----: | :----------------: | :-----: | :---------: |
 | [T-Dongle-S3](https://github.com/Xinyuan-LilyGO/T-Dongle-S3) | ✓ | | Dual、显示屏、TF 卡、LED、QWIIC 示例 |
+
+### 示例应用
+
+<!-- 待核对：请补充该产品的权威示例链接，或标记为不适用。 -->
 
 ### PlatformIO
 
@@ -48,6 +56,15 @@ git clone https://github.com/Xinyuan-LilyGO/T-Dongle-S3.git
 
 > **注意：** T-Dongle-S3-Dual 两个 ESP32-S3 均无 PSRAM，Arduino IDE 中需要将 PSRAM 设置为 **Disabled**。
 
+### 开发平台
+
+<!-- 待核对：请补充支持的开发平台，或标记为不适用。 -->
+
+
+## 相关视频
+
+<!-- 待核对：请补充权威产品信息。 -->
+
 ## 主要特性
 
 - 双 ESP32-S3 MCU
@@ -74,36 +91,64 @@ git clone https://github.com/Xinyuan-LilyGO/T-Dongle-S3.git
 
 ## 引脚图
 
-### ESP Core 1
+<!-- 待核对：请补充权威引脚图。 -->
 
-| 名称 | GPIO |
-| --- | --- |
-| Core 1 RGB DIN | GPIO40 |
-| Core 1 RGB CLK | GPIO39 |
-| Core 1 SDMMC D0 | GPIO14 |
-| Core 1 SDMMC D1 | GPIO17 |
-| Core 1 SDMMC D2 | GPIO21 |
-| Core 1 SDMMC D3 | GPIO18 |
-| Core 1 SDMMC CLK | GPIO12 |
-| Core 1 SDMMC CMD | GPIO16 |
-| Core 1 Button | GPIO0 |
+### 引脚映射
 
-### ESP Core 2
+#### RGB LED
 
-| 名称 | GPIO |
-| --- | --- |
-| Core 2 RGB DIN | GPIO40 |
-| Core 2 RGB CLK | GPIO39 |
+| APA102            | DIN    | CLK    |
+| :---------------: | :----: | :----: |
+| ESP32-S3 (Core 1) | GPIO40 | GPIO39 |
+| ESP32-S3 (Core 2) | GPIO40 | GPIO39 |
+
+两颗 ESP32-S3 之间没有直接连接。两行中的同号 GPIO 分别属于各自的主控。
+
+#### TF 卡（SDMMC）
+
+| SDMMC             | D0     | D1     | D2     | D3     | CLK    | CMD    |
+| :---------------: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 (Core 1) | GPIO14 | GPIO17 | GPIO21 | GPIO18 | GPIO12 | GPIO16 |
+
+#### 按键
+
+| Button            | BOOT  |
+| :---------------: | :---: |
+| ESP32-S3 (Core 1) | GPIO0 |
+
+## 尺寸图
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+
+![包装清单图片 1](/products/t-dongle-series/t-dongle-s3-dual/index/image/package-contents-1.jpg)
+
+![包装清单图片 2](/products/t-dongle-series/t-dongle-s3-dual/index/image/package-contents-2.jpg)
+
+![包装清单图片 3](/products/t-dongle-series/t-dongle-s3-dual/index/image/package-contents-3.jpg)
+
+![包装清单图片 4](/products/t-dongle-series/t-dongle-s3-dual/index/image/package-contents-4.jpg)
+
 
 ## 原理图
 
-- [T-Dongle-S3-Dual 原理图](https://github.com/Xinyuan-LilyGO/T-Dongle-S3/blob/main/schematic/T-Dongle-DualS3.pdf)
+- [T-Dongle-S3-Dual 原理图](/products/t-dongle-series/t-dongle-s3-dual/index/hardware/T-Dongle-DualS3.pdf)
 
 ## 数据手册
 
-- [ST7735 显示屏数据手册](https://github.com/Xinyuan-LilyGO/T-Dongle-S3/blob/main/datasheet/ST773_datasheet.pdf)
-- [APA102 数据手册](https://github.com/Xinyuan-LilyGO/T-Dongle-S3/blob/main/datasheet/APA102%202020%20256%206A.pdf)
+- [ST7735 显示屏数据手册](/datasheet/ST7735_Datasheet.pdf)
+- [APA102 数据手册](/datasheet/APA102-2020-256-6A.pdf)
 
 ## 软件开发
 
 - [T-Dongle-S3 GitHub 仓库](https://github.com/Xinyuan-LilyGO/T-Dongle-S3)
+## 常见问题
+
+## 版本迭代
+
+<!-- 待核对：请补充权威产品信息。 -->
+| 版本 | 发布日期 | 更新说明 |
+| :--: | :------: | :------: |
+| — | — | 待补充，等待权威资料核对。 |

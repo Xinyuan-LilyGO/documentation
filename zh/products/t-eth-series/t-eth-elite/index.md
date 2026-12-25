@@ -5,6 +5,7 @@ tags: ESP32-S3, Ethernet, PoE, W5500, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-eth-elite-1?variant=44498204983477" />
+<SkuBadge sku="H744" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-eth-series/t-eth-elite/index/image/t-eth-elite-1.jpg', alt: 'T-ETH ELite 正面图' },
@@ -18,9 +19,16 @@ LILYGO T-ETH ELITE 是一款基于 ESP32-S3-WROOM-1 模组的高性能物联网�
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 更多示例代码请参考 [GitHub 仓库](https://github.com/Xinyuan-LilyGO/LilyGO-T-ETH-Series/tree/master)。
+
+### PlatformIO
+
+<!-- 待核对：请补充 PlatformIO 配置，或标记为不适用。 -->
 
 ### Arduino
 
@@ -53,9 +61,12 @@ LILYGO T-ETH ELITE 是一款基于 ESP32-S3-WROOM-1 模组的高性能物联网�
 3. [Platform IO](https://platformio.org/)
 4. [MicroPython](https://micropython.org/)
 
-## 视频
 
-## 主要特点
+## 相关视频
+
+- [T-ETH Elite 产品视频](https://www.youtube.com/watch?v=NyL87WWntP4)
+
+## 主要特性
 
 - ESP32-S3-WROOM-1：16 MB Flash，8 MB PSRAM，Wi-Fi + 蓝牙 5.0
 - W5500 以太网控制器，支持 IEEE 802.3af PoE（36~57V 输入）
@@ -76,7 +87,7 @@ LILYGO T-ETH ELITE 是一款基于 ESP32-S3-WROOM-1 模组的高性能物联网�
 | 无线 | 2.4 GHz Wi-Fi & Bluetooth 5.0 |
 | USB | 1 × TYPE-C (USB + OTG) |
 | 扩展接口 | 40-PIN GPIO（树莓派兼容） |
-| 按键 | RESET + BOOT + OTG switch + IO38 |
+| 按键 | RESET + BOOT + OTG switch + GPIO38 |
 | 电源输入 | 5V/500mA |
 | 定位孔 | 4 × M2.5 |
 | 尺寸 | 50 × 67 × 17mm |
@@ -85,13 +96,50 @@ LILYGO T-ETH ELITE 是一款基于 ESP32-S3-WROOM-1 模组的高性能物联网�
 
 <img src="/products/t-eth-series/t-eth-elite/index/image/t-eth-elite-3.jpg" alt="T-ETH ELite 引脚图" width=100%>
 
-<img src="/products/t-eth-series/t-eth-elite/index/image/t-eth-elite-zh.jpg" alt="T-ETH ELite 概述图" width=100%>
+### 引脚映射
+
+#### 以太网
+
+| W5500    | MISO   | MOSI   | SCLK   | CS     | INT    | RST   | ADDR  |
+| :------: | :----: | :----: | :----: | :----: | :----: | :---: | :---: |
+| ESP32-S3 | GPIO47 | GPIO21 | GPIO48 | GPIO45 | GPIO14 | -1    | GPIO1 |
+
+ETH_RST 在图中标为 -1，未分配 GPIO。
+
+#### microSD 卡
+
+| microSD  | MISO  | MOSI   | SCLK   | CS     |
+| :------: | :---: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO9 | GPIO11 | GPIO10 | GPIO12 |
+
+#### 按键
+
+| Button   | User   |
+| :------: | :----: |
+| ESP32-S3 | GPIO38 |
+
+图中其余控件标为 RST、BOOT 和 OTG ON/OFF，未标出对应的 GPIO。
+
+#### 40 针扩展接口
+
+以下列表按上图方向从上到下排列。
+
+- **左列** 3V3、GPIO17、GPIO18、GPIO2、GND、GPIO41、GPIO40、GPIO42、3V3、GPIO11、GPIO9、GPIO10、GND、GPIO8、GPIO16、GPIO7、GPIO6、DN、DP、GND。
+
+- **右列** 5V、5V、GND、TX、RX、GPIO1、GND、GPIO39、GPIO38、GND、GPIO12、BOOT、GPIO3、GPIO46、GND、GPIO15、GND、GPIO5、GPIO4、GPIO13。
 
 ## 尺寸图
 
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
+
 ## 原理图
 
-* [T-ETH-ELite](https://github.com/Xinyuan-LilyGO/LilyGO-T-ETH-Series/blob/master/schematic/T-ETH-ELite.pdf)
+* [T-ETH-ELite](/products/t-eth-series/t-eth-elite/index/hardware/T-ETH-ELite.pdf)
 
 ## 数据手册
 
@@ -116,6 +164,16 @@ LILYGO T-ETH ELITE 是一款基于 ESP32-S3-WROOM-1 模组的高性能物联网�
 * [TinyGPSPlus](https://github.com/mikalhart/TinyGPSPlus)
 * [TinyGSM](https://github.com/vshymanskyy/TinyGSM)
 * [U8g2](https://github.com/olikraus/u8g2)
+
+
+## 常见问题
+
+## 版本迭代
+
+| Version | Update date | Update description |
+| :-----: | :---------: | :----------------: |
+| T-ETH-ELite_V1.0 | — | 初始版本 |
+
 
 ## 应用参考
 
@@ -143,7 +201,7 @@ LILYGO T-ETH ELITE 是一款基于 ESP32-S3-WROOM-1 模组的高性能物联网�
 
 ### LoRa 网关配置说明
 
-网关项目参考：[LilyGO-ETH-Gateway](https://github.com/Xinyuan-LilyGO/LilyGO-ETH-Gateway)  
+网关项目参考：[LilyGO-ETH-Gateway](https://github.com/Xinyuan-LilyGO/LilyGO-ETH-Gateway)<br>
 参考视频：[TTN & LilyGO LoRa Gateway](https://www.youtube.com/watch?v=NyL87WWntP4)
 
 **配置方法一（Wi-Fi AP 模式）：**
@@ -171,11 +229,3 @@ LILYGO T-ETH ELITE 是一款基于 ESP32-S3-WROOM-1 模组的高性能物联网�
 | Gateway ID | 8字节十六进制网关ID，不可重复 |
 
 频率计划参考：[The Things Network Regional Parameters](https://www.thethingsnetwork.org/docs/lorawan/regional-parameters/)
-
-## 常见问题
-
-## 版本历史
-
-| Version | Update date | Update description |
-| :-----: | :---------: | :----------------: |
-| T-ETH-ELite_V1.0 | — | 初始版本 |

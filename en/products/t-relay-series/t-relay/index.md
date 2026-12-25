@@ -5,6 +5,7 @@ tags: ESP32, Relay, Wi-Fi, Bluetooth, IoT, Smart Home
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-relay" />
+<SkuBadge sku="H516" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-relay-series/t-relay/index/image/t-relay-1.jpg', alt: 'T-Relay front view' },
@@ -19,7 +20,10 @@ LILYGO T-Relay is an ESP32-based development board with integrated relay outputs
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -43,6 +47,11 @@ LILYGO T-Relay is an ESP32-based development board with integrated relay outputs
 4. Set **Partition Scheme** to **Huge APP (3MB No OTA/1MB SPIFFS)**
 5. Set **PSRAM** to **Enabled**
 6. Click **Upload**
+
+### Development Platforms
+
+<!-- Pending verification: list supported development platforms or mark them not applicable. -->
+
 
 ## Related Videos
 
@@ -77,32 +86,38 @@ LILYGO T-Relay is an ESP32-based development board with integrated relay outputs
 
 ![T-Relay Specifications](/products/t-relay-series/t-relay/index/image/t-relay-info.jpg)
 
-## Pin Diagram
+## Pinout
+![T-Relay pinout](/products/t-relay-series/t-relay/index/image/t-relay-pinout.jpg)
 
-![T-Relay Pinout](/products/t-relay-series/t-relay/index/image/t-relay-pinout.jpg)
+### Pin Mapping
 
-| Relay | GPIO |
-| :---: | :--: |
-| K1 | GPIO21 |
-| K2 | GPIO19 |
-| K3 | GPIO18 |
-| K4 | GPIO5 |
+#### Relay outputs
 
-<!-- Full GPIO header pinout diagram. -->
+
+| Relay | K1 | K2 | K3 | K4 |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32 | GPIO21 | GPIO19 | GPIO18 | GPIO5 |
+
+<!-- Pending verification: explain shared buses, power-enable pins, and reserved pins. -->
 
 ## Dimensions
 
 <!-- PCB and enclosure dimension diagrams. -->
 
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
+
 ## Schematic
 
-- [LilyGo-T-Relay GitHub Repository (hardware)](https://github.com/Xinyuan-LilyGO/LilyGo-T-Relay/tree/main/Schematic)
+- [T-Relay 4-channel ESP32 schematic](/products/t-relay-series/t-relay/index/hardware/T_Relay4_ESP32.pdf)
 
-## Datasheet
+## Datasheets
 
 <!-- Links to SOC and peripheral datasheets. -->
 
-## Software Libraries
+## Software Development
 
 - [LilyGo-T-Relay GitHub Repository](https://github.com/Xinyuan-LilyGO/LilyGo-T-Relay)
 
@@ -111,8 +126,6 @@ LILYGO T-Relay is an ESP32-based development board with integrated relay outputs
 - [T-Relay Tasmota Template](https://templates.blakadder.com/lilygo_T-Relay.html)
 
 ## FAQ
-
-<!-- Errata and common issues. -->
 
 ## Changelog
 

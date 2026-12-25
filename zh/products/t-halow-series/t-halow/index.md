@@ -5,6 +5,9 @@ tags: ESP32-S3, WiFi-HaLow, 802.11ah, Camera, IoT, LongRange
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-halow" />
+<SkuBadge sku="H766" />
+<SkuBadge sku="H765-01" />
+<SkuBadge sku="H765" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-halow-series/t-halow/index/image/t-halow-1.jpg', alt: 'T-Halow 正面图' },
@@ -26,6 +29,13 @@ T-Halow 有两个不同版本，主要在配对方式上有所区别：
 > **注意**：两个版本使用相同的 [AT 指令集](https://github.com/Xinyuan-LilyGO/T-Halow/blob/master/docs/AT_cmd.md)。
 
 ## 快速开始
+
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
+
+<!-- 待核对：请补充该产品的权威示例链接，或标记为不适用。 -->
 
 ### PlatformIO
 
@@ -59,6 +69,10 @@ T-Halow 有两个不同版本，主要在配对方式上有所区别：
 
 4. 选择正确的端口，上传程序。
 
+### 开发平台
+
+<!-- 待核对：请补充支持的开发平台，或标记为不适用。 -->
+
 ### 固件下载
 
 如需下载 TX-AH 固件，可使用以下两种方法：
@@ -68,9 +82,13 @@ T-Halow 有两个不同版本，主要在配对方式上有所区别：
 | 通过下载器下载固件 | [查看文档](https://github.com/Xinyuan-LilyGO/T-Halow/blob/master/docs/Firmware_burn_1.md) |
 | 通过 ESP32 flash_download_tool 下载固件 | [查看文档](https://github.com/Xinyuan-LilyGO/T-Halow/blob/master/docs/Firmware_burn_2.md) |
 
-## 视频
+## 相关视频
 
-## 主要特点
+- [T-Halow 配置指南](https://www.youtube.com/watch?v=vBQ7ZstuEPk)
+- [配置 T-Halow 桥接模式](https://www.youtube.com/watch?v=NAkRoxhzuro)
+- [多台 T-Halow 之间的通信演示](https://www.youtube.com/watch?v=nM2GE8Imshc)
+
+## 主要特性
 
 - ESP32-S3：16MB Flash，8MB PSRAM，2.4GHz Wi-Fi + 蓝牙 5 (LE)
 - Wi-Fi HaLow (802.11ah)：730~950MHz，信道带宽 1/2/4/8MHz，传输距离可达数公里
@@ -109,33 +127,45 @@ T-Halow 有两个不同版本，主要在配对方式上有所区别：
 
 ### 引脚映射
 
-**摄像头引脚：**
+#### 摄像头
 
-| 摄像头信号 | GPIO |
-| :-- | :--: |
-| SIOC | I004 |
-| SIOD | I005 |
-| HREF | I017 |
-| PCLK | I012 |
-| MCLK | I008 |
-| VSYNC | I016 |
-| RESET | I018 |
-| Data0~Data9 | I009~I021, I047~I048 |
+| OV2640 / OV5640 | SIOC  | SIOD  | HREF   | PCLK   | MCLK  | VSYNC  | RESET  | Data2  | Data3  | Data4  | Data5  | Data6  | Data7  | Data8  | Data9 |
+| :-------------: | :---: | :---: | :----: | :----: | :---: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :---: |
+| ESP32-S3        | GPIO4 | GPIO5 | GPIO17 | GPIO12 | GPIO8 | GPIO16 | GPIO18 | GPIO14 | GPIO47 | GPIO48 | GPIO21 | GPIO13 | GPIO11 | GPIO10 | GPIO9 |
 
-**SPI 引脚（以太网/外设）：**
+摄像头的数据线标为 Data2 至 Data9。Data0、Data1 未标出 GPIO，接线待核对。
 
-| 信号 | GPIO |
-| :-- | :--: |
-| SPI_CS | I039 |
-| SPI_SCK | I041 |
-| SPI_MOSI | I040 |
-| SPI_MISO | I042 |
+#### TF 卡（SPI）
+
+| TF       | CS     | SCK    | MOSI   | MISO   |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO39 | GPIO41 | GPIO40 | GPIO42 |
+
+#### 电池
+
+| Battery  | ADC   |
+| :------: | :---: |
+| ESP32-S3 | GPIO3 |
+
+#### UART
+
+| UART     | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
 
 ## 尺寸图
 
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
+
 ## 原理图
 
-* [T-Halow GitHub 仓库](https://github.com/Xinyuan-LilyGO/T-Halow)
+* [T-Halow V1.0 (Version 1) 原理图](/products/t-halow-series/t-halow/index/hardware/T-Halow-V1.0-24-08-23-Version1.pdf)
+* [T-Halow V1.0 (Version 2) 原理图](/products/t-halow-series/t-halow/index/hardware/T-Halow-V1.0-24-04-16-Version2.pdf)
 
 ## 数据手册
 
@@ -154,16 +184,16 @@ T-Halow 有两个不同版本，主要在配对方式上有所区别：
 
 ## 常见问题
 
-* **Q. VER1 和 VER2 有什么区别？**  
+* **Q. VER1 和 VER2 有什么区别？**<br>
   A. 两个版本主要在配对方式上有所不同，使用相同的 AT 指令集。请根据手中的硬件版本参考对应文档。
 
-* **Q. 能否获取 TX-AH 模块的详细 SDK？**  
+* **Q. 能否获取 TX-AH 模块的详细 SDK？**<br>
   A. 泰芯暂不提供详细的 API 说明。如需自行编译，可参考 [hgSDK](https://github.com/Xinyuan-LilyGO/T-Halow/tree/master/SDK) 项目。
 
-* **Q. RJ45 以太网功能如何启用？**  
+* **Q. RJ45 以太网功能如何启用？**<br>
   A. 需要刷入专用固件才能启用 RJ45 以太网网络功能，请参考 GitHub 仓库中的固件下载说明。
 
-## 版本历史
+## 版本迭代
 
 | Version | Update date | Update description |
 | :-----: | :---------: | :---------------- |

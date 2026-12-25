@@ -5,6 +5,7 @@ tags: ESP32-S3, 摄像头, OV2640, SIM, mPCIe, 蜂窝, 4G, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-simcam" />
+<SkuBadge sku="H574" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-sim-series/t-simcam/index/image/t-simcam-1.jpg', alt: 'T-SIMCam 正面' },
@@ -19,7 +20,10 @@ LILYGO T-SIMCam 是一款集摄像头与蜂窝通信于一体的 ESP32-S3 IoT �
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :--: | :----------------: | :-----: | :--: |
@@ -60,6 +64,7 @@ LILYGO T-SIMCam 是一款集摄像头与蜂窝通信于一体的 ESP32-S3 IoT �
 2. [PlatformIO](https://platformio.org/)
 3. [ESP-IDF](https://www.espressif.com/en/products/sdks/esp-idf)
 
+
 ## 相关视频
 
 <!-- 产品宣传视频和教程视频。 -->
@@ -75,7 +80,7 @@ LILYGO T-SIMCam 是一款集摄像头与蜂窝通信于一体的 ESP32-S3 IoT �
 - 3.7 V 锂电池接口
 - 16 MB Flash，8 MB PSRAM
 
-## 规格参数
+## 产品参数
 
 | 参数 | 值 |
 | --- | --- |
@@ -94,42 +99,66 @@ LILYGO T-SIMCam 是一款集摄像头与蜂窝通信于一体的 ESP32-S3 IoT �
 
 ## 引脚图
 
-### 摄像头（OV2640，DVP）
+<img src="/products/t-sim-series/t-simcam/index/image/t-simcam-pinout.jpg" alt="T-SIMCam 引脚图" width=100%>
 
-| 信号 | GPIO |
-| :--: | :--: |
-| HREF | 26 |
-| VSYNC | 25 |
-| PCLK | 36 |
-| XCLK | 40 |
-| D0–D7 | 39, 41, 42, 43, 44, 45, 46, 48 |
-| SDA（SCCB） | 4 |
-| SCL（SCCB） | 5 |
-| PWDN | 9 |
-| RESET | 8 |
+### 引脚映射
 
-### 调制解调器 UART
+#### 摄像头
 
-| 信号 | GPIO |
-| :--: | :--: |
-| UART TX（发往调制解调器） | 18 |
-| UART RX（来自调制解调器） | 17 |
-| PWR KEY | 10 |
+| OV2640 / OV5640 | RESET  | XCLK   | SIOD  | SIOC  | Y9     | Y8     | Y7     | Y6     | Y5     | Y4    | Y3    | Y2     | VSYNC | HREF  | PCLK   | PWDN  |
+| :-------------: | :----: | :----: | :---: | :---: | :----: | :----: | :----: | :----: | :----: | :---: | :---: | :----: | :---: | :---: | :----: | :---: |
+| ESP32-S3        | GPIO18 | GPIO14 | GPIO4 | GPIO5 | GPIO15 | GPIO16 | GPIO17 | GPIO12 | GPIO10 | GPIO8 | GPIO9 | GPIO11 | GPIO6 | GPIO7 | GPIO13 | NC    |
+
+#### TF 卡
+
+| TF       | MISO   | MOSI   | SCLK   | CS     |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO40 | GPIO38 | GPIO39 | GPIO47 |
+
+#### 麦克风
+
+| Microphone | WS     | SCK    | DATA  |
+| :--------: | :----: | :----: | :---: |
+| ESP32-S3   | GPIO42 | GPIO41 | GPIO2 |
+
+#### 电源控制
+
+| Power    | POWER_ON |
+| :------: | :------: |
+| ESP32-S3 | GPIO1    |
+
+#### UART
+
+| UART     | RX     | TX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO44 | GPIO43 |
+
+#### mPCIe
+
+| mPCIe    | PWR    | TX     | RX     | LED    |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO48 | GPIO45 | GPIO46 | GPIO21 |
 
 ## 尺寸图
 
 <!-- PCB 和外壳尺寸图。 -->
 
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
+
 ## 原理图
 
-- [T-SIMCam GitHub 仓库（硬件）](https://github.com/Xinyuan-LilyGO/LilyGo-Camera-Series/tree/master/schematic)
+- [T-SIMCam V1.0 原理图](/products/t-sim-series/t-simcam/index/hardware/T_SIMCAM-V1.0_Schematic.pdf)
+- [T-SIMCam V1.3 原理图](/products/t-sim-series/t-simcam/index/hardware/T_SIMCAM-V1.3_Schematic.pdf)
 
 ## 数据手册
 
 - [ESP32-S3 数据手册](/datasheet/esp32-s3_datasheet_en.pdf)
 - [OV2640 数据手册](/datasheet/OV2640-DATASHEET.pdf)
 
-## 软件库
+## 软件开发
 
 - [T-SIMCam GitHub 仓库](https://github.com/Xinyuan-LilyGO/LilyGo-Camera-Series)
 
@@ -150,7 +179,7 @@ LILYGO T-SIMCam 是一款集摄像头与蜂窝通信于一体的 ESP32-S3 IoT �
 * **Q. 可以通过 4G 进行实时视频流传输吗？**
   A. 在网络带宽足够的情况下，可以通过 LTE 进行 MJPEG 实时流传输。压缩 JPEG 帧并使用 MQTT 或 HTTP 服务器中转图像。完整的 H.264 视频流需要 OV2640 不支持的外部视频编码器。
 
-## 更新日志
+## 版本迭代
 
 | 版本 | 日期 | 说明 |
 | --- | --- | --- |

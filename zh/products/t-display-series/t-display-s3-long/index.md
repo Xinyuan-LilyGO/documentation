@@ -5,6 +5,7 @@ tags: ESP32-S3, Long Display, AMOLED, IoT, Touch Screen
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-display-s3-long" />
+<SkuBadge sku="H721" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-display-series/t-display-s3-long/index/image/t-display-s3-long-1.jpg', alt: 'T-Display-S3-Long 正面图' },
@@ -18,7 +19,10 @@ T-Display-S3-Long 是一款基于 ESP32-S3R8 的长条形显示屏开发板，�
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :------ | :----------------: | :-----: | :---------- |
@@ -41,7 +45,7 @@ T-Display-S3-Long 是一款基于 ESP32-S3R8 的长条形显示屏开发板，�
 2. 将 `lib` 目录中的所有文件夹复制到 Arduino 库目录（`~/Documents/Arduino/libraries`）。
 3. 按照下图配置 Arduino IDE 设置：
 
-<img src="/products/t-display-series/t-display-s3-long/index/image/arduinoide.jpg" alt="Arduino IDE 设置" width=80%>
+<img src="/products/t-display-series/t-display-s3-long/index/image/arduinoide.jpg" alt="Arduino IDE 设置" width=100%>
 
 4. 选择正确的端口，上传程序。
 
@@ -51,9 +55,12 @@ T-Display-S3-Long 是一款基于 ESP32-S3R8 的长条形显示屏开发板，�
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [ESP-IDF](https://www.espressif.com/zh-hans/products/sdks/esp-idf)
 
-## 视频
 
-## 主要特点
+## 相关视频
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 主要特性
 
 - ESP32-S3R8：16MB Flash，8MB OPI PSRAM，Wi-Fi + 蓝牙 5.0
 - 180×640 AXS15231B AMOLED，电容触摸（I2C）
@@ -80,40 +87,64 @@ T-Display-S3-Long 是一款基于 ESP32-S3R8 的长条形显示屏开发板，�
 
 ## 引脚图
 
-<img src="/products/t-display-series/t-display-s3-long/index/image/t-display-s3-long-pin-zh.jpg" alt="T-Display-S3-Long 引脚图" width=100%>
+<img src="/products/t-display-series/t-display-s3-long/index/image/t-display-s3-long-pin-zh.jpg" alt="T-Display S3 Long 引脚图" width=100%>
 
 ### 引脚映射
 
-```c
-#define TFT_QSPI_CS    12
-#define TFT_QSPI_SCK   17
-#define TFT_QSPI_D0    13
-#define TFT_QSPI_D1    18
-#define TFT_QSPI_D2    21
-#define TFT_QSPI_D3    14
-#define TFT_QSPI_RST   16
-#define TFT_BL         1
+#### 显示屏（QSPI）
 
-#define PIN_BAT_VOLT   2
-#define PIN_BUTTON_1   0
-#define PIN_BUTTON_2   21
+| AXS15231B | BL    | SCK    | RST    | CS     | D0     | D1     | D2     | D3     |
+| :-------: | :---: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3  | GPIO1 | GPIO17 | GPIO16 | GPIO12 | GPIO13 | GPIO18 | GPIO21 | GPIO14 |
 
-#define SPI_SD_CS      38
-#define SPI_SD_MOSI    39
-#define SPI_SD_MISO    41
-#define SPI_SD_SCLK    40
+#### 电池电压检测
 
-#define TOUCH_IICSCL   10
-#define TOUCH_IICSDA   15
-#define TOUCH_INT      11
-#define TOUCH_RES      16
-```
+| Battery  | ADC   |
+| :------: | :---: |
+| ESP32-S3 | GPIO2 |
+
+#### 触摸
+
+| Touch    | SDA    | SCL    | INT    | RST   |
+| :------: | :----: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO15 | GPIO10 | GPIO11 | GPIO2 |
+
+官方 `QWIIC_Sensor` 示例将触摸复位和电池电压检测都定义在 GPIO2 上。切换功能时请核对引脚模式。
+
+#### QWIIC（Wire）
+
+| QWIIC    | SDA    | SCL    |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO15 | GPIO10 |
+
+#### QWIIC（Wire1）
+
+| QWIIC    | SDA    | SCL    |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+示例中，`Wire` 与触摸共用 I2C 总线。`Wire1` 在标有 TX、RX 的另一个接口上配置 I2C。
 
 ## 尺寸图
 
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+- 1 × T-Display-S3-long-3.4-V1.0
+- 1 × 电源线
+- 2 × STEMMA QT/Qwiic 接口线 [P352]
+- 1 × 双排母排针
+
+
+![包装清单图片 1](/products/t-display-series/t-display-s3-long/index/image/package-contents-1.jpg)
+
+![包装清单图片 2](/products/t-display-series/t-display-s3-long/index/image/package-contents-2.jpg)
+
 ## 原理图
 
-* [T-Display-S3-Long GitHub 仓库](https://github.com/Xinyuan-LilyGO/T-Display-S3-Long)
+* [T-Display S3 Long V1.0 原理图](/products/t-display-series/t-display-s3-long/index/hardware/T-Display-S3-Long-3.4-V1.0.pdf)
+* [T-Display S3 Long 带 SD 卡槽版原理图](/products/t-display-series/t-display-s3-long/index/hardware/T-Display-S3-Long-3.4-with-SD-slot.pdf)
 
 ## 数据手册
 
@@ -132,20 +163,28 @@ T-Display-S3-Long 是一款基于 ESP32-S3R8 的长条形显示屏开发板，�
 
 ## 常见问题
 
-* **Q. 开发板无法烧录程序怎么办？**  
+* **Q. 开发板无法烧录程序怎么办？**<br>
   A. 手动进入下载模式：按住 BOOT 键，同时按下 RST 键，先释放 RST，再释放 BOOT，即可正常上传程序。
 
-* **Q. USB 设备频繁断开连接？**  
+* **Q. USB 设备频繁断开连接？**<br>
   A. 检查 USB 线缆质量，尝试更换其他 USB 端口，确保电源供应稳定。
 
-* **Q. OTG 功能如何使用？**  
+* **Q. OTG 功能如何使用？**<br>
   A. 需要软件启用 PMU 的 OTG 功能：`PMU.enableOTG()` 启用，`PMU.disableOTG()` 禁用。
 
-* **Q. 电池充电指示灯闪烁？**  
+* **Q. 电池充电指示灯闪烁？**<br>
   A. 未连接电池只连接 USB 时状态灯会闪烁，可使用 `PMU.disableStatLed()` 关闭（同时禁用充电状态指示）。
 
-* **Q. 物理开关的作用？**  
+* **Q. 物理开关的作用？**<br>
   A. 将物理开关切换到 OFF 会完全断开电池与主板的连接，充电时需切换到 ON。
+
+
+## 版本迭代
+
+| Version | Update date | Update description |
+| :-----: | :---------: | :---------------- |
+| T-Display-S3-Long_V1.0 | — | 长条形显示屏开发板初始版本 |
+
 
 ## 功耗测试
 
@@ -153,9 +192,3 @@ T-Display-S3-Long 是一款基于 ESP32-S3R8 的长条形显示屏开发板，�
 | :--: | :--: | :-- |
 | 正常工作 | 90~350mA | Wi-Fi 开启，240MHz |
 | 睡眠模式 | 1.1mA | 低功耗待机 |
-
-## 版本历史
-
-| Version | Update date | Update description |
-| :-----: | :---------: | :---------------- |
-| T-Display-S3-Long_V1.0 | — | 长条形显示屏开发板初始版本 |

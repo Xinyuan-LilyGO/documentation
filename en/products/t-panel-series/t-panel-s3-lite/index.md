@@ -5,6 +5,7 @@ tags: ESP32-S3, Display, SD Card
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-panel-s3?variant=43906154168501" />
+<SkuBadge sku="H702" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-panel-series/t-panel-s3-lite/index/image/t-panel-s3-lite-1.jpg', alt: 'T-Panel S3 Lite front' },
@@ -17,13 +18,28 @@ T-Panel S3 Lite is a streamlined variant of the T-Panel S3, powered by a single 
 
 ## Quick Start
 
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
 ### Hardware Assembly
 
 <!-- Soldering headers, installing antennas, etc. -->
 
+### Example Applications
+
+<!-- Pending verification: add authoritative examples or mark this platform not applicable. -->
+
+### PlatformIO
+
+<!-- Pending verification: add the PlatformIO configuration or mark this platform not applicable. -->
+
 ### Arduino
 
 <!-- Link to or embed the Arduino setup guide. -->
+
+### Development Platforms
+
+<!-- Pending verification: list supported development platforms or mark them not applicable. -->
 
 ### ESP-IDF
 
@@ -58,52 +74,51 @@ T-Panel S3 Lite is a streamlined variant of the T-Panel S3, powered by a single 
 | Weight | <!-- g --> |
 | Package size | <!-- mm --> |
 
-## Pin Diagram
+## Pinout
 
 <img src="/products/t-panel-series/t-panel-s3-lite/index/image/t-panel-s3-lite-pinout.jpg" alt="pin diagram" width=100%>
 
-### Display (ST7701S)
+### Pin Mapping
 
-| ST7701S  | BL     | VSYNC  | HSYNC  | PCLK   | R0     | R1     | R2     | R3     | R4     | G0     | G1     | G2     | G3     | G4     | G5     | B0     | B1     | B2     | B3     | B4     |
-| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
-| ESP32-S3 | GPIO14 | GPIO40 | GPIO39 | GPIO41 | GPIO12 | GPIO13 | GPIO42 | GPIO46 | GPIO45 | GPIO6  | GPIO7  | GPIO8  | GPIO9  | GPIO10 | GPIO11 | GPIO1  | GPIO2  | GPIO3  | GPIO4  | GPIO5  |
+#### Display
 
-Display SPI init (via XL9535):
+| ST7701S  | BL     | VSYNC  | HSYNC  | PCLK   | R0     | R1     | R2     | R3     | R4     | G0    | G1    | G2    | G3    | G4     | G5     | B0    | B1    | B2    | B3    | B4    | DE     | SPI CS | SPI SCLK | SPI MOSI |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :---: | :---: | :---: | :---: | :----: | :----: | :---: | :---: | :---: | :---: | :---: | :----: | :----: | :------: | :------: |
+| ESP32-S3 | GPIO33 | GPIO40 | GPIO39 | GPIO41 | GPIO12 | GPIO13 | GPIO42 | GPIO46 | GPIO45 | GPIO6 | GPIO7 | GPIO8 | GPIO9 | GPIO10 | GPIO11 | GPIO1 | GPIO2 | GPIO3 | GPIO4 | GPIO5 | GPIO38 | GPIO14 | GPIO36   | GPIO35   |
 
-| Function    | XL9535 Pin |
-| :---------: | :--------: |
-| SPI CS      | IO14       |
-| SPI SCLK    | IO36 (shared with SD) |
-| SPI MOSI    | IO35 (shared with SD) |
+On the V1.0 Lite board, the ESP32-S3 initializes the display directly without an XL9535. The display and SD card share SCLK and MOSI and use separate chip selects.
 
-### SD Card
+#### SD Card
 
-| SD Card  | CS     | SCK    | MOSI   | MISO   |
+| SD       | CS     | SCK    | MOSI   | MISO   |
 | :------: | :----: | :----: | :----: | :----: |
 | ESP32-S3 | GPIO34 | GPIO36 | GPIO35 | GPIO37 |
 
-### Buttons
+#### Buttons
 
-| Function | GPIO   |
-| :------: | :----: |
-| KEY1     | GPIO48 |
-| KEY2     | GPIO47 |
-| BOOT     | GPIO0  |
+| Button   | KEY1   | KEY2   | BOOT  |
+| :------: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO48 | GPIO47 | GPIO0 |
 
 ## Dimensions
 
 <img src="/products/t-panel-series/t-panel-s3-lite/index/image/t-panel-s3-lite-3.jpg" alt="dimensions" width=100%>
 
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
+
 ## Schematic
 
-[T-Panel-Lite V1.0 Schematic (PDF)](https://github.com/Xinyuan-LilyGO/T-Panel-Lite/blob/main/project/T-Panel_Lite_V1.0.pdf)
+[T-Panel-Lite V1.0 Schematic (PDF)](/products/t-panel-series/t-panel-s3-lite/index/hardware/T-Panel_Lite_V1.0.pdf)
 
-## Datasheet
+## Datasheets
 
 - [ST7701S Display Controller](/datasheet/ST7701S_SPEC_V1.4.pdf)
 - [YDP395BT001 Display Panel](/datasheet/YDP395BT001-V2.pdf)
 
-## Software Libraries
+## Software Development
 
 - [T-Panel-Lite GitHub Repository](https://github.com/Xinyuan-LilyGO/T-Panel-Lite)
 - [Arduino_GFX](https://github.com/moononournation/Arduino_GFX) (v1.3.7)
@@ -111,8 +126,6 @@ Display SPI init (via XL9535):
 - [MiniTV](https://github.com/moononournation/MiniTV)
 
 ## FAQ
-
-<!-- Errata and common issues. -->
 
 ## Changelog
 

@@ -5,6 +5,7 @@ tags: ESP32-S3, Long Display, AMOLED, IoT, Touch Screen
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-display-s3-long" />
+<SkuBadge sku="H721" />
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-display-series/t-display-s3-long/index/image/t-display-s3-long-1.jpg', alt: 'T-Display S3 Long front view' },
   { src: '/products/t-display-series/t-display-s3-long/index/image/t-display-s3-long-2.jpg', alt: 'T-Display S3 Long physical image' },
@@ -17,7 +18,10 @@ T-Display S3 Long is a long-strip display development board based on **ESP32-S3R
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -61,7 +65,10 @@ T-Display S3 Long is a long-strip display development board based on **ESP32-S3R
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [ESP-IDF](https://www.espressif.com/en/products/sdks/esp-idf)
 
-## Video
+
+## Related Videos
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Key Features
 
@@ -71,7 +78,7 @@ T-Display S3 Long is a long-strip display development board based on **ESP32-S3R
 - Built-in PMU: battery charge/discharge management, OTG output
 - Sleep current: 1.1 mA; GPIO wakeup supported
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -88,40 +95,68 @@ T-Display S3 Long is a long-strip display development board based on **ESP32-S3R
 | Power (working) | 90–350 mA |
 | Power (sleep) | 1.1 mA |
 
-## Pin Diagram
+## Pinout
 
 <img src="/products/t-display-series/t-display-s3-long/index/image/t-display-s3-long-pin-en.jpg" alt="T-Display S3 Long pin diagram" width=100%>
 
 ### Pin Mapping
 
-```c
-#define TFT_QSPI_CS     12
-#define TFT_QSPI_SCK    17
-#define TFT_QSPI_D0     13
-#define TFT_QSPI_D1     18
-#define TFT_QSPI_D2     21
-#define TFT_QSPI_D3     14
-#define TFT_QSPI_RST    16
-#define TFT_BL          1
+#### Display (QSPI)
 
-#define PIN_BAT_VOLT    2
-#define PIN_BUTTON_1    0
-#define SPI_SD_CS       38
-#define SPI_SD_MOSI     39
-#define SPI_SD_MISO     41
-#define SPI_SD_SCLK     40
+| AXS15231B | BL    | SCK    | RST    | CS     | D0     | D1     | D2     | D3     |
+| :-------: | :---: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3  | GPIO1 | GPIO17 | GPIO16 | GPIO12 | GPIO13 | GPIO18 | GPIO21 | GPIO14 |
 
-#define TOUCH_IICSCL    10
-#define TOUCH_IICSDA    15
-#define TOUCH_INT       11
-#define TOUCH_RES       16
-```
+#### Battery Voltage
 
-## Dimension Diagram
+| Battery  | ADC   |
+| :------: | :---: |
+| ESP32-S3 | GPIO2 |
+
+#### Touch
+
+| Touch    | SDA    | SCL    | INT    | RST   |
+| :------: | :----: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO15 | GPIO10 | GPIO11 | GPIO2 |
+
+The official `QWIIC_Sensor` example defines both touch reset and battery voltage measurement on GPIO2. Check the pin mode when switching functions.
+
+#### QWIIC (Wire)
+
+| QWIIC    | SDA    | SCL    |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO15 | GPIO10 |
+
+#### QWIIC (Wire1)
+
+| QWIIC    | SDA    | SCL    |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+In the example, `Wire` shares the touch controller’s I2C bus. `Wire1` configures I2C on the second connector, labeled TX and RX.
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+- 1 × T-Display-S3-long-3.4-V1.0
+- 1 × power cable
+- 2 × STEMMA QT/Qwiic interface cables [P352]
+- 1 × double-row female pin header
+
+
+![Packaging contents image 1](/products/t-display-series/t-display-s3-long/index/image/package-contents-1.jpg)
+
+![Packaging contents image 2](/products/t-display-series/t-display-s3-long/index/image/package-contents-2.jpg)
 
 ## Schematic
 
-## Datasheet
+* [T-Display S3 Long V1.0 Schematic](/products/t-display-series/t-display-s3-long/index/hardware/T-Display-S3-Long-3.4-V1.0.pdf)
+* [T-Display S3 Long schematic with SD slot](/products/t-display-series/t-display-s3-long/index/hardware/T-Display-S3-Long-3.4-with-SD-slot.pdf)
+
+## Datasheets
 
 * [ESP32-S3 Datasheet](/datasheet/esp32-s3_datasheet_en.pdf)
 
@@ -147,7 +182,7 @@ T-Display S3 Long is a long-strip display development board based on **ESP32-S3R
 * **Q. Battery charging indicator flashing?**
   A. When no battery is connected, the status LED will flash. Use `PMU.disableStatLed()` to turn off the indicator.
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |

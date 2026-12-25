@@ -639,9 +639,9 @@ The T-Deck Pro repository does not include an official ESP-IDF project template.
 
 | Change | V1.0 | V1.1 |
 | :----- | :--- | :--- |
-| LCD RST (IO16 freed) | Used for LCD RST | IO16 available as ALS INT |
-| T-RST (IO38 freed) | Used for T-RST | IO38 used for 1V8 EN |
-| Screen backlight | Not separately controlled | IO45 controls EPD backlight |
+| LCD RST (GPIO16 freed) | Used for LCD RST | GPIO16 available as ALS INT |
+| T-RST (GPIO38 freed) | Used for T-RST | GPIO38 used for 1V8 EN |
+| Screen backlight | Not separately controlled | GPIO45 controls EPD backlight |
 | Haptic motor driver | ERM driver | DRV2605 (I2C) |
 | PSRAM supply voltage | 1.8 V | 3.3 V |
 

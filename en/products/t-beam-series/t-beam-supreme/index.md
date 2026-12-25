@@ -5,6 +5,7 @@ tags: LoRa, GPS, ESP32-S3, IoT, Sensor
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-beam-supreme" />
+<SkuBadge sku="H664" />
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-beam-series/t-beam-supreme/index/image/t-beam-supreme-1.jpg', alt: 'T-Beam Supreme front view' },
   { src: '/products/t-beam-series/t-beam-supreme/index/image/t-beam-supreme-2.jpg', alt: 'T-Beam Supreme physical image' },
@@ -19,7 +20,10 @@ Suitable for smart hardware, environmental monitoring, LoRa long-range communica
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -94,7 +98,10 @@ Suitable for smart hardware, environmental monitoring, LoRa long-range communica
 3. [ESP-IDF](https://www.espressif.com/en/products/sdks/esp-idf)
 4. [MicroPython](https://micropython.org/)
 
-## Video
+
+## Related Videos
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Key Features
 
@@ -110,7 +117,7 @@ Suitable for smart hardware, environmental monitoring, LoRa long-range communica
 - 8 MB Flash + 8 MB PSRAM + TF card slot
 - QWIIC / STEMMA QT expansion interface
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -158,48 +165,105 @@ Suitable for smart hardware, environmental monitoring, LoRa long-range communica
 
 > GPS backup power is provided by the 18650 battery. Remove the battery and GPS hot start will not be available.
 
-## Pin Diagram
+## Pinout
 
 <img src="/products/t-beam-series/t-beam-supreme/index/image/t-beam-supreme-pin-en.jpg" alt="T-Beam Supreme pin diagram" width=100%>
+<img src="/products/t-beam-series/t-beam-supreme/index/image/t-beam-s3-core.jpg" alt="T-Beam S3 core board" width=100%>
+<img src="/products/t-beam-series/t-beam-supreme/index/image/t-beam-supreme-3.jpg" alt="T-Beam Supreme expansion board" width=100%>
 
 ### Pin Mapping
 
-| Pin Name | GPIO | Available |
-| :------- | :--: | :-------: |
-| Uart1 TX | 43 (QWIIC) | ✅ |
-| Uart1 RX | 44 (QWIIC) | ✅ |
-| I2C SDA | 17 | ❌ |
-| I2C SCL | 18 | ❌ |
-| SPI MOSI | 35 | ❌ |
-| SPI MISO | 37 | ❌ |
-| SPI SCK | 36 | ❌ |
-| SD CS | 47 | ❌ |
-| GNSS TX | 8 | ❌ |
-| GNSS RX | 9 | ❌ |
-| GNSS PPS | 6 | ❌ |
-| GNSS Wake-up (L76K only) | 7 | ❌ |
-| LoRa SCK | 12 | ❌ |
-| LoRa MISO | 13 | ❌ |
-| LoRa MOSI | 11 | ❌ |
-| LoRa RESET | 5 | ❌ |
-| LoRa DIO1/DIO9 | 1 | ❌ |
-| LoRa BUSY | 4 | ❌ |
-| LoRa CS | 10 | ❌ |
-| IMU (QMI8658) CS | 34 | ❌ |
-| IMU (QMI8658) INT | 33 | ❌ |
-| RTC INT | 14 | ❌ |
-| BOOT Button | 0 | ❌ |
-| PMU IRQ | 40 | ❌ |
-| PMU SDA | 42 | ❌ |
-| PMU SCL | 41 | ❌ |
+#### QWIIC (UART1)
 
-## Dimension Diagram
+| QWIIC    | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+#### OLED Display
+
+| SH1106   | SDA    | SCL    |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO17 | GPIO18 |
+
+#### Environmental Sensor
+
+| BME280   | SDA    | SCL    |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO17 | GPIO18 |
+
+#### Magnetometer
+
+| QMC6310  | SDA    | SCL    |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO17 | GPIO18 |
+
+The display, BME280 and magnetometer share the I2C bus. The device address varies between QMC6310N, QMC6310U and QMC6309.
+
+#### RTC
+
+| RTC      | INT    |
+| :------: | :----: |
+| ESP32-S3 | GPIO14 |
+
+The diagram shows RTC SDA and SCL on GPIO17 and GPIO18. The device address table lists the RTC on I2C Bus 1 with the AXP2101. Check your board revision.
+
+#### IMU
+
+| QMI8658  | INT    | CS     | MOSI   | MISO   | SCK    |
+| :------: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO33 | GPIO34 | GPIO35 | GPIO37 | GPIO36 |
+
+#### TF Card
+
+| microSD  | MOSI   | MISO   | SCK    | CS     |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO35 | GPIO37 | GPIO36 | GPIO47 |
+
+#### GNSS
+
+| MAX-M10S / L76K | ESP TX | ESP RX | PPS   | WAKE  |
+| :-------------: | :----: | :----: | :---: | :---: |
+| ESP32-S3        | GPIO8  | GPIO9  | GPIO6 | GPIO7 |
+
+The 18650 battery provides backup power for GNSS hot starts.
+
+#### LoRa
+
+| SX1262   | SCK    | MISO   | MOSI   | RST   | DIO1  | BUSY  | CS     |
+| :------: | :----: | :----: | :----: | :---: | :---: | :---: | :----: |
+| ESP32-S3 | GPIO12 | GPIO13 | GPIO11 | GPIO5 | GPIO1 | GPIO4 | GPIO10 |
+
+The SX1262 uses a dedicated SPI bus. The QMI8658 and TF card share the main SPI bus.
+
+#### Buttons
+
+| Button   | BOOT  |
+| :------: | :---: |
+| ESP32-S3 | GPIO0 |
+
+#### Power Management
+
+| AXP2101  | IRQ    | SDA    | SCL    |
+| :------: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO40 | GPIO42 | GPIO41 |
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+- 1 × T-Beam-Supreme-V3.0 + T-Beam-Core V3.0 (L76K version), 868 MHz SX1262
+- 1 × LoRa 868 antenna, 11 cm
+
+
+![Packaging contents image 1](/products/t-beam-series/t-beam-supreme/index/image/package-contents-1.jpg)
 
 ## Schematic
 
-* [T-Beam Supreme Schematic PDF](https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/schematic/T-Beam-S3-Supreme/T-Beam-S3-Supreme-V3.1.pdf)
+* [T-Beam Supreme Schematic PDF](/products/t-beam-series/t-beam-supreme/index/hardware/T-Beam-S3-Supreme-V3.1.pdf)
 
-## Datasheet
+## Datasheets
 
 * [SX1262 Datasheet](/datasheet/DS_SX1261_SX1262.pdf)
 * [MAX-M10S Datasheet](/datasheet/MAX-M10S_DataSheet_UBX-20035208.pdf)
@@ -237,7 +301,7 @@ Suitable for smart hardware, environmental monitoring, LoRa long-range communica
 * **Q. T-Beam Supreme has three magnetometer variants?**
   A. Yes: QMC6310N, QMC6310U, and QMC6309, each with a different I2C device address. Check the label on your board.
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |

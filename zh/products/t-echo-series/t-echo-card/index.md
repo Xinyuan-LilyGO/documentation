@@ -5,6 +5,14 @@ tags: nRF52840, LoRa, GNSS, BLE, Bluetooth Mesh, Zigbee, OLED, IMU, Audio
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-echo-card" />
+<SkuBadge sku="H791-01" />
+<SkuBadge sku="H791" />
+<SkuBadge sku="H791-02" />
+<SkuBadge sku="H791-03" />
+<SkuBadge sku="H791-01-A" />
+<SkuBadge sku="H791-A" />
+<SkuBadge sku="H791-02-A" />
+<SkuBadge sku="H791-03-A" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-echo-series/t-echo-card/index/image/t-echo-card-1.jpg', alt: 'T-Echo Card 正面' },
@@ -20,6 +28,9 @@ T-Echo Card 是一款基于 **nRF52840** 的紧凑型低功耗 IoT 开发板，�
 
 ## 快速开始
 
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
 ### 硬件组装
 
 <!-- 连接太阳能电池板、天线（LoRa + GNSS）、扬声器和电池。 -->
@@ -34,10 +45,27 @@ T-Echo Card 是一款基于 **nRF52840** 的紧凑型低功耗 IoT 开发板，�
 5. 安装 [软件开发](#软件开发) 中列出的依赖库
 6. 克隆 [T-Echo-Card](https://github.com/Xinyuan-LilyGO/T-Echo-Card) 仓库，打开示例工程
 7. 点击**上传**
+### 示例应用
+
+<!-- 待核对：请补充该产品的权威示例链接，或标记为不适用。 -->
+
+### PlatformIO
+
+<!-- 待核对：请补充 PlatformIO 配置，或标记为不适用。 -->
+
+### Arduino
+
+<!-- 待核对：请补充 Arduino 配置，或标记为不适用。 -->
+
+### 开发平台
+
+<!-- 待核对：请补充支持的开发平台，或标记为不适用。 -->
+
 
 ## 相关视频
 
-<!-- 产品宣传视频和使用教程视频。 -->
+- [T-Echo Card 的 LoRa、GPS 与语音功能介绍](https://www.youtube.com/watch?v=ttLyKe1P4TI)
+- [T-Echo Card 防水设计与太阳能供电介绍](https://www.youtube.com/watch?v=sCA_10HZkzE)
 
 ## 主要特性
 
@@ -76,71 +104,98 @@ T-Echo Card 是一款基于 **nRF52840** 的紧凑型低功耗 IoT 开发板，�
 
 <img src="/products/t-echo-series/t-echo-card/index/image/t-echo-card-pinout.jpg" alt="T-Echo Card 引脚图" width=100%>
 
-### LoRa（SX1262）
+### 引脚映射
 
-| SX1262   | SCK    | MOSI   | MISO   | CS     | RST    | BUSY   | INT (DIO1) |
-| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :--------: |
-| nRF52840 | GPIO13 | GPIO15 | GPIO17 | GPIO11 | GPIO7  | GPIO14 | GPIO40     |
+表中沿用 [板级配置](https://github.com/Xinyuan-LilyGO/T-Echo-Card/blob/main/libraries/private_library/t_echo_card_config.h) 的 GPIO 编号。图中端口和引脚组成的数对按“端口号 × 32 + 引脚号”换算，例如 (1, 8) 对应 GPIO40。
 
-### GNSS（L76K）
+#### LoRa
 
-| L76K     | TX     | RX     | 1PPS   | Wake Up | EN     | RF EN  |
-| :------: | :----: | :----: | :----: | :-----: | :----: | :----: |
-| nRF52840 | GPIO19 | GPIO21 | GPIO23 | GPIO25  | GPIO47 | GPIO29 |
+| SX1262   | SCK    | MOSI   | MISO   | CS     | RST   | BUSY   | INT / DIO1 | DIO2  | RF_VC1 | RF_VC2 |
+| :------: | :----: | :----: | :----: | :----: | :---: | :----: | :--------: | :---: | :----: | :----: |
+| nRF52840 | GPIO13 | GPIO15 | GPIO17 | GPIO11 | GPIO7 | GPIO14 | GPIO40     | GPIO5 | GPIO27 | GPIO33 |
 
-### 显示屏（OLED SSD1315）
+#### GNSS
+
+| L76K     | TX     | RX     | 1PPS   | WAKE   | EN     | RF EN  |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: |
+| nRF52840 | GPIO19 | GPIO21 | GPIO23 | GPIO25 | GPIO47 | GPIO29 |
+
+#### OLED 显示屏
 
 | SSD1315  | SDA    | SCL    |
 | :------: | :----: | :----: |
 | nRF52840 | GPIO36 | GPIO34 |
 
-### IMU（ICM20948）
+#### IMU
 
 | ICM20948 | SDA    | SCL    |
 | :------: | :----: | :----: |
 | nRF52840 | GPIO36 | GPIO34 |
 
-### Flash（ZD25WQ32CEIGR）
+OLED 和 IMU 共用 I2C 总线，地址分别为 `0x3C` 和 `0x68`。
 
-| ZD25WQ32C | CS     | SCLK   | MOSI   | MISO   |
-| :-------: | :----: | :----: | :----: | :----: |
-| nRF52840  | GPIO12 | GPIO4  | GPIO6  | GPIO8  |
+#### Flash
 
-### 音频
+| ZD25WQ32C | CS     | SCLK  | MOSI  | MISO  |
+| :-------: | :----: | :---: | :---: | :---: |
+| nRF52840  | GPIO12 | GPIO4 | GPIO6 | GPIO8 |
 
-| 功能               | GPIO   |
-| :----------------: | :----: |
-| 麦克风 CLK         | GPIO35 |
-| 麦克风 DATA        | GPIO37 |
-| 扬声器 EN          | GPIO43 |
-| 扬声器 BCLK        | GPIO16 |
-| 扬声器 DATA        | GPIO20 |
-| 扬声器 WS（LRCK）  | GPIO22 |
+#### 麦克风
 
-### RGB LED（WS2812）
+| MP34DT05 | CLK    | DATA   |
+| :------: | :----: | :----: |
+| nRF52840 | GPIO35 | GPIO37 |
 
-| 功能        | GPIO   |
-| :---------: | :----: |
-| WS2812 #1   | GPIO39 |
-| WS2812 #2   | GPIO44 |
-| WS2812 #3   | GPIO28 |
+#### 扬声器
 
-### 其他
+| Speaker  | EN     | EN_2  | BCLK   | DATA   | WS / LRCK |
+| :------: | :----: | :---: | :----: | :----: | :-------: |
+| nRF52840 | GPIO43 | GPIO3 | GPIO16 | GPIO20 | GPIO22    |
 
-| 功能                 | GPIO   |
-| :------------------: | :----: |
-| 按键（KEY_1）        | GPIO42 |
-| 电池 ADC             | GPIO2  |
-| 电池测量控制         | GPIO31 |
-| RT9080 使能          | GPIO30 |
+#### 蜂鸣器
+
+| Buzzer   | DATA   |
+| :------: | :----: |
+| nRF52840 | GPIO38 |
+
+#### RGB LED
+
+| WS2812   | DATA_1 | DATA_2 | DATA_3 |
+| :------: | :----: | :----: | :----: |
+| nRF52840 | GPIO39 | GPIO44 | GPIO28 |
+
+#### 按键
+
+| Button   | A / KEY_1 | B / RESET | C / BOOT |
+| :------: | :-------: | :-------: | :------: |
+| nRF52840 | GPIO42    |           | GPIO24   |
+
+图中仅将按键 B 标为 RESET，未标出 GPIO。
+
+#### 电池检测
+
+| Battery  | ADC   | Measurement Control |
+| :------: | :---: | :-----------------: |
+| nRF52840 | GPIO2 | GPIO31              |
+
+#### LDO
+
+| RT9080   | EN     |
+| :------: | :----: |
+| nRF52840 | GPIO30 |
 
 ## 尺寸图
 
 <!-- PCB 和外壳尺寸图。 -->
 
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
+
 ## 原理图
 
-* [T-Echo Card 原理图](https://github.com/Xinyuan-LilyGO/T-Echo-Card/blob/main/project/T-Echo-Lite-Card_V1.0.pdf)
+* [T-Echo Card 原理图](/products/t-echo-series/t-echo-card/index/hardware/T-Echo-Lite-Card_V1.0.pdf)
 
 ## 数据手册
 

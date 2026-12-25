@@ -50,7 +50,7 @@ show_source: false
    pio device monitor --baud 115200
    ```
 
-### 示例程序
+### 示例应用
 
 | 示例 | 说明 |
 | :--- | :--- |

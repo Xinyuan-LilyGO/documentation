@@ -5,6 +5,7 @@ tags: ESP32, LTE, SIM7600, 4G, Cat4, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-sim7600" />
+<SkuBadge sku="Q210" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-sim-series/t-sim7600x/index/image/t-sim7600x-e.jpg', alt: 'T-SIM7600E' },
@@ -16,17 +17,13 @@ tags: ESP32, LTE, SIM7600, 4G, Cat4, IoT
 
 T-SIM7600X 是一款基于 **ESP32-WROVER-B**（N4R8：4 MB Flash，8 MB PSRAM）和 **SIM7600** 系列蜂窝模块的 4G LTE Cat-4 IoT 开发板。所有型号硬件设计完全相同，仅调制解调器芯片不同，从而支持不同地区的频段。配备 Nano SIM 卡槽、TF 卡、18650 电池座和 2 × 16-pin 2.54 mm IO 扩展接口，尺寸 111 × 34 × 19 mm。
 
-## 型号对比
-
-| 型号 | 调制解调器 | 地区 | LTE-FDD | LTE-TDD | GSM |
-| :--: | :------: | :--- | :------ | :------ | :-- |
-| T-SIM7600E | SIM7600E | 欧洲 / 中东 / 非洲 / 韩国 / 泰国 | B1/B3/B5/B8/B20 | — | 900/1800 MHz |
-| T-SIM7600G | SIM7600G | 全球 | B1/B2/B3/B4/B5/B7/B8/B12/B13/B18/B19/B20/B25/B26/B28/B66 | B34/B38/B39/B40/B41 | 850/900/1800/1900 MHz |
-| T-SIM7600SA-H | SIM7600SA-H | 南美 / 澳大利亚 / 新西兰 | B1/B2/B3/B4/B5/B7/B8/B28 | — | 850/900/1800/1900 MHz |
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :--: | :----------------: | :-----: | :--: |
@@ -68,7 +65,10 @@ T-SIM7600X 是一款基于 **ESP32-WROVER-B**（N4R8：4 MB Flash，8 MB PSRAM�
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [ESP-IDF](https://www.espressif.com/zh-hans/products/sdks/esp-idf)
 
+
 ## 相关视频
+
+- [T-SIM7600 系列快速上手](https://www.youtube.com/watch?v=ohgLGYYOW74)
 
 ## 主要特性
 
@@ -99,38 +99,63 @@ T-SIM7600X 是一款基于 **ESP32-WROVER-B**（N4R8：4 MB Flash，8 MB PSRAM�
 
 ## 引脚图
 
-| 功能 | GPIO |
-| :--: | :--: |
-| 调制解调器 TX | 27 |
-| 调制解调器 RX | 26 |
-| 调制解调器 PWRKEY | 4 |
-| 调制解调器 RING | 33 |
-| 调制解调器 DTR | 32 |
-| 调制解调器飞行模式 | 25 |
-| 调制解调器状态 | 34 |
-| 板载 LED | 12 |
-| SD SCK | 14 |
-| SD MISO | 2 |
-| SD MOSI | 15 |
-| SD CS | 13 |
-| 电池 ADC | 35 |
-| 太阳能 ADC | 36 |
-| 默认 SDA | 21 |
-| 默认 SCL | 22 |
+<!-- 待核对：请补充权威引脚图。 -->
 
-> ⚠️ 请勿在 GPIO4、GPIO25、GPIO32、GPIO33 引脚上连接任何导线，这些引脚已保留给调制解调器功能使用。
+### 引脚映射
 
+#### 蜂窝模块
+
+| SIM7600X | TX     | RX     | PWRKEY | RING   | DTR    | Flight Mode | Status |
+| :------: | :----: | :----: | :----: | :----: | :----: | :---------: | :----: |
+| ESP32    | GPIO27 | GPIO26 | GPIO4  | GPIO33 | GPIO32 | GPIO25      | GPIO34 |
+
+> GPIO4、GPIO25、GPIO32、GPIO33 已预留给蜂窝模块，请勿在这些排针位置外接导线。
+
+#### 板载 LED
+
+| LED   | LED    |
+| :---: | :----: |
+| ESP32 | GPIO12 |
+
+#### TF 卡
+
+| TF    | SCK    | MISO  | MOSI   | CS     |
+| :---: | :----: | :---: | :----: | :----: |
+| ESP32 | GPIO14 | GPIO2 | GPIO15 | GPIO13 |
+
+#### 电压检测
+
+| ADC   | Battery | Solar  |
+| :---: | :-----: | :----: |
+| ESP32 | GPIO35  | GPIO36 |
+
+#### 默认 I2C
+
+| I2C   | SDA    | SCL    |
+| :---: | :----: | :----: |
+| ESP32 | GPIO21 | GPIO22 |
 
 ## 尺寸图
 
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+
+![包装清单图片 1](/products/t-sim-series/t-sim7600x/index/image/package-contents-1.jpg)
+
+![包装清单图片 2](/products/t-sim-series/t-sim7600x/index/image/package-contents-2.jpg)
+
+
 ## 原理图
 
-* [T-SIM7600X 原理图](https://github.com/Xinyuan-LilyGO/LilyGo-Modem-Series/blob/main/schematic/esp32/T-SIM7600X-V1.3.pdf)
+* [T-SIM7600X 原理图](/datasheet/T-SIM7600X-V1.3.pdf)
 
 ## 数据手册
 
 * [ESP32 数据手册](/datasheet/esp32_datasheet_en.pdf)
-* [SIM7600 系列数据手册](https://cn.simcom.com/product/SIM7600X.html)
+* [SIM7600X（LTE Cat 1）规格书](/datasheet/SIM7600X_SPEC_201801.pdf)
+* [SIM7600X-H（LTE Cat 4）规格表（离线版）](/datasheet/SIM7600X-H_web_specifications.pdf)
 
 ## 软件开发
 
@@ -156,8 +181,17 @@ T-SIM7600X 是一款基于 **ESP32-WROVER-B**（N4R8：4 MB Flash，8 MB PSRAM�
 * **Q. 检测不到 SIM 卡。**
   A. 请在上电前插入 SIM 卡，热插拔可能导致识别失败。
 
-## 版本历史
+## 版本迭代
 
 | 版本 | 日期 | 说明 |
 | :--: | :--: | :--- |
 | V1.0 | — | 初始版本 |
+
+
+## 型号对比
+
+| 型号 | 调制解调器 | 地区 | LTE-FDD | LTE-TDD | GSM |
+| :--: | :------: | :--- | :------ | :------ | :-- |
+| T-SIM7600E | SIM7600E | 欧洲 / 中东 / 非洲 / 韩国 / 泰国 | B1/B3/B5/B8/B20 | — | 900/1800 MHz |
+| T-SIM7600G | SIM7600G | 全球 | B1/B2/B3/B4/B5/B7/B8/B12/B13/B18/B19/B20/B25/B26/B28/B66 | B34/B38/B39/B40/B41 | 850/900/1800/1900 MHz |
+| T-SIM7600SA-H | SIM7600SA-H | 南美 / 澳大利亚 / 新西兰 | B1/B2/B3/B4/B5/B7/B8/B28 | — | 850/900/1800/1900 MHz |

@@ -4,7 +4,8 @@ show_source: false
 tags: ESP32-S3, LCD, Audio, Touch Screen, QWIIC
 ---
 
-# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-circle-s3" />
+# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-circle-s3?variant=44581781700789" />
+<SkuBadge sku="H738" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/other/t-circle-s3/index/image/t-circle-s3-1.jpg', alt: 'T-Circle S3 正面图' },
@@ -16,11 +17,16 @@ tags: ESP32-S3, LCD, Audio, Touch Screen, QWIIC
 
 LILYGO T-Circle S3 是基于 ESP32-S3-R8 的圆形显示屏开发板，搭载 0.75 英寸 GC9D01N 圆形 TFT LCD（160×160px）和 CST816D 电容触摸，集成 MAX98357A I2S 数字音频放大器、MP34DT05-A PDM 麦克风（V1.1）、APA102 LED 和 QWIIC 扩展接口，支持 Wi-Fi 和蓝牙 5.0，适用于物联网终端、智能穿戴和音频可视化项目。
 
-> T-Circle S3 为 ESP32-S3 版本；ESP32 版本请参见 [T-Circle](../t-circle/)。
+如需电池扩展座，请参阅独立的 [T-Circle S3 电池扩展座](../t-circle-s3-battery-expansion-board/)。它需要与本页所述 T-Circle S3 主板配合使用。
+
+> T-Circle S3 是集成 ESP32-S3 主控的开发板。独立的 [T-Circle](../t-circle/) 是不带 SoC 或 MCU 的屏幕驱动板，需要外接主控。
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | 描述 |
 | :------ | :----------------: | :---------- |
@@ -73,9 +79,12 @@ LILYGO T-Circle S3 是基于 ESP32-S3-R8 的圆形显示屏开发板，搭载 0.
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [Micropython](https://micropython.org/)
 
-## 视频
 
-## 主要特点
+## 相关视频
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 主要特性
 
 - ESP32-S3-R8：16MB Flash，8MB OPI PSRAM，Wi-Fi + 蓝牙 5.0
 - 0.75 英寸 GC9D01N 圆形 TFT LCD（160×160px），CST816D 电容触摸
@@ -111,31 +120,53 @@ LILYGO T-Circle S3 是基于 ESP32-S3-R8 的圆形显示屏开发板，搭载 0.
 
 ### 引脚映射
 
-| 功能 | GPIO |
-| :-- | :--: |
-| LCD MOSI | IO17 |
-| LCD DC | IO16 |
-| LCD SCLK | IO15 |
-| LCD CS | IO13 |
-| LCD BL | IO18 |
-| 触摸 INT | IO12 |
-| 触摸 SDA | IO11 |
-| 触摸 SCL | IO14 |
-| 扬声器 BCLK | IO5 |
-| 扬声器 LRCLK | IO4 |
-| 扬声器 DATA | IO6 |
-| 扬声器 SD_MODE | IO45 |
-| LED CLOCK | IO39 |
-| LED DATA | IO38 |
-| 麦克风 BCLK（V1.0）/ LRCLK（V1.1） | IO9 |
-| 麦克风 DATA | IO8 |
-| 麦克风 WS（V1.0） | IO9 |
+#### 屏幕
+
+| GC9D01N  | MOSI   | DC     | SCLK   | CS     | BL     |
+| :------: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO17 | GPIO16 | GPIO15 | GPIO13 | GPIO18 |
+
+#### 触摸
+
+| CST816D  | INT    | SDA    | SCL    |
+| :------: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO12 | GPIO11 | GPIO14 |
+
+#### 扬声器
+
+| MAX98357A | BCLK  | LRCLK | DATA  | SD_MODE |
+| :-------: | :---: | :---: | :---: | :-----: |
+| ESP32-S3  | GPIO5 | GPIO4 | GPIO6 | GPIO45  |
+
+#### RGB LED
+
+| APA102   | CLOCK  | DATA   |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO39 | GPIO38 |
+
+#### I2S 麦克风（V1.0）
+
+| MSM261S4030H0R | BCLK  | WS    | DATA  |
+| :------------: | :---: | :---: | :---: |
+| ESP32-S3       | GPIO7 | GPIO9 | GPIO8 |
+
+#### PDM 麦克风（V1.1）
+
+| MP34DT05-A | LRCLK | DATA  |
+| :--------: | :---: | :---: |
+| ESP32-S3   | GPIO9 | GPIO8 |
 
 ## 尺寸图
 
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+![包装清单图片 1](/products/other/t-circle-s3/index/image/package-contents-1.jpg)
+
 ## 原理图
 
-* [T-Circle-S3 V1.0 原理图](https://github.com/Xinyuan-LilyGO/T-Circle-S3/blob/master/project/T-Circle-S3_V1.0.pdf)
+* [T-Circle-S3 V1.0 原理图](/products/other/t-circle-s3/index/hardware/T-Circle-S3_V1.0.pdf)
 
 ## 数据手册
 
@@ -158,16 +189,16 @@ LILYGO T-Circle S3 是基于 ESP32-S3-R8 的圆形显示屏开发板，搭载 0.
 
 ## 常见问题
 
-* **Q. 为什么板子一直烧录失败？**  
+* **Q. 为什么板子一直烧录失败？**
   A. 请按住 "BOOT" 按键重新下载程序。
 
-* **Q. 外部 UART 接口没有输出怎么办？**  
+* **Q. 外部 UART 接口没有输出怎么办？**
   A. 默认将 USB 接口作为 UART0 调试输出。PlatformIO 用户在 `platformio.ini` 中将 `-DARDUINO_USB_CDC_ON_BOOT=true` 改为 `false`；Arduino 用户在"工具"菜单中将 USB CDC On Boot 设为 Disabled。
 
-* **Q. 为什么 Arduino IDE 提示升级库文件？**  
+* **Q. 为什么 Arduino IDE 提示升级库文件？**
   A. 建议不升级，不同版本的库文件可能不兼容。
 
-## 版本历史
+## 版本迭代
 
 | Version | Update date | Update description |
 | :-----: | :---------: | :---------------- |

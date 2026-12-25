@@ -5,6 +5,7 @@ tags: ESP32-S3, AMOLED, RM67162, Touch, Wi-Fi, Bluetooth, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/en-us/products/t-display-s3-amoled" />
+<SkuBadge sku="H717" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-display-series/t-display-s3-amoled/index/image/t-display-s3-amoled-1.jpg', alt: 'T-Display-S3-AMOLED 正面' },
@@ -18,7 +19,10 @@ LILYGO T-Display-S3-AMOLED 是 T-Display-S3 的升级版本，搭载 **1.91 英�
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -61,9 +65,10 @@ LILYGO T-Display-S3-AMOLED 是 T-Display-S3 的升级版本，搭载 **1.91 英�
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [PlatformIO](https://platformio.org/)
 
+
 ## 相关视频
 
-<!-- 产品宣传视频和使用教程视频。 -->
+- [T-Display AMOLED 带外壳版本展示](https://www.youtube.com/watch?v=DvLjJZNfrDo)
 
 ## 主要特性
 
@@ -91,32 +96,66 @@ LILYGO T-Display-S3-AMOLED 是 T-Display-S3 的升级版本，搭载 **1.91 英�
 | 按键 | 2 × 可编程按键 |
 | USB | 1 × USB-C |
 
-## 功耗参考
-
-| 工作条件 | 电流 | 唤醒方式 |
-| :-- | :-- | :-- |
-| CPU 240 MHz、Wi-Fi 开启 | 90-230+ mA | - |
-| 睡眠 | 约 230 µA | 外部 GPIO0 |
-
-> 数据来自[官方 LilyGo AMOLED Series 仓库](https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series#current-consumption)。实际电流会随屏幕亮度、无线活动、已启用外设及固件变化。
 
 ## 引脚图
 
-<!-- GPIO 映射关系表。 -->
+<img src="/products/t-display-series/t-display-s3-amoled/index/image/t-display-s3-amoled-pinout.jpg" alt="T-Display-S3 AMOLED 引脚图" width=100%>
 
-### 显示屏 (RM67162)
+### 引脚映射
 
-| RM67162  | D0     | D1     | D2     | D3     | CS     | SCK    | RESET  | TE     |
-| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
-| ESP32-S3 | GPIO47 | GPIO41 | GPIO0  | GPIO42 | GPIO6  | GPIO5  | GPIO17 | GPIO18 |
+#### AMOLED 显示屏
+
+| RM67162  | D0     | D1    | D2     | D3    | CS    | CLK    | RES    | TE    | SDO   |
+| :------: | :----: | :---: | :----: | :---: | :---: | :----: | :----: | :---: | :---: |
+| ESP32-S3 | GPIO18 | GPIO7 | GPIO48 | GPIO5 | GPIO6 | GPIO47 | GPIO17 | GPIO9 | GPIO8 |
+
+#### QWIIC（UART）
+
+| QWIIC    | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+原理图中 P4 的信号线为 U0TXD 和 U0RXD。GPIO6 和 GPIO7 分别连接显示屏的 CS 和 D1。
+
+#### 电池电压检测
+
+| Battery  | ADC   |
+| :------: | :---: |
+| ESP32-S3 | GPIO4 |
+
+#### 绿色指示灯
+
+| LED      | Green  |
+| :------: | :----: |
+| ESP32-S3 | GPIO38 |
+
+#### 按键
+
+| Button   | BOOT  | User   |
+| :------: | :---: | :----: |
+| ESP32-S3 | GPIO0 | GPIO21 |
 
 ## 尺寸图
 
 <!-- PCB 和外壳尺寸图。 -->
 
+## 包装清单
+
+- **T-Display-S3 AMOLED 配置**
+  - 1 × T-Display-S3 AMOLED
+  - 2 × 14 针排针
+  - 1 × 电源线
+- **T-Display-S3-Camera 配置**
+  - 2 × 14 针母排针
+
+
+![包装清单图片 1](/products/t-display-series/t-display-s3-amoled/index/image/package-contents-1.jpg)
+
+![包装清单图片 2](/products/t-display-series/t-display-s3-amoled/index/image/package-contents-2.jpg)
+
 ## 原理图
 
-* [T-Display-S3-AMOLED 原理图（PDF）](https://github.com/Xinyuan-LilyGO/T-Display-S3-AMOLED/blob/main/schematic/T-DISPLAY-S3-AMOLED.pdf)
+* [T-Display-S3-AMOLED 原理图（PDF）](/products/t-display-series/t-display-s3-amoled/index/hardware/T-DISPLAY-S3-AMOLED.pdf)
 
 ## 数据手册
 
@@ -135,10 +174,18 @@ LILYGO T-Display-S3-AMOLED 是 T-Display-S3 的升级版本，搭载 **1.91 英�
 
 ## 常见问题
 
-<!-- 产品勘误和常见问题解答。 -->
-
 ## 版本迭代
 
 | 版本 | 日期 | 说明 |
 | --- | --- | --- |
 | V1.0 | | 初版发布 |
+
+
+## 功耗参考
+
+| 工作条件 | 电流 | 唤醒方式 |
+| :-- | :-- | :-- |
+| CPU 240 MHz、Wi-Fi 开启 | 90-230+ mA | - |
+| 睡眠 | 约 230 µA | 外部 GPIO0 |
+
+> 数据来自[官方 LilyGo AMOLED Series 仓库](https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series#current-consumption)。实际电流会随屏幕亮度、无线活动、已启用外设及固件变化。

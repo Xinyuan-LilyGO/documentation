@@ -5,6 +5,7 @@ tags: AMOLED, Display, ESP32-S3
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-display-s3-amoled-1-64?variant=44848332931253" />
+<SkuBadge sku="H741-01" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-display-series/t-display-s3-amoled-1.75/index/image/t-display-s3-amoled-1.75-1.jpg', alt: 'T-Display S3 AMOLED 1.75 正面图' },
@@ -18,7 +19,10 @@ T-Display S3 AMOLED 是一款基于 ESP32-S3 微控制器的高集成度开发�
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :------ | :----------------: | :-----: | :---------- |
@@ -65,9 +69,12 @@ T-Display S3 AMOLED 是一款基于 ESP32-S3 微控制器的高集成度开发�
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [VS Code](https://code.visualstudio.com/)
 
-## 视频
 
-## 主要特点
+## 相关视频
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 主要特性
 
 - ESP32-S3R8：16 MB Flash，8 MB OPI PSRAM，Wi-Fi + 蓝牙 5.0
 - 1.43 英寸 AMOLED（DO0143FMST02/DO0143FMST10）或 1.75 英寸 AMOLED（H0175Y003AM，280×456）
@@ -100,11 +107,68 @@ T-Display S3 AMOLED 是一款基于 ESP32-S3 微控制器的高集成度开发�
 
 <img src="/products/t-display-series/t-display-s3-amoled-1.75/index/image/t-display-s3-amoled-1.75-zh.jpg" alt="T-Display S3 AMOLED 1.75 引脚图" width=100%>
 
+### 引脚映射
+
+#### AMOLED 显示屏（QSPI）
+
+| AMOLED   | SDIO0  | SDIO1  | SDIO2  | SDIO3  | SCLK   | CS     | RST    | EN     |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO11 | GPIO13 | GPIO14 | GPIO15 | GPIO12 | GPIO10 | GPIO17 | GPIO16 |
+
+引脚图标注的屏幕驱动为 SH8601。官方 `pin_config.h` 中，1.75 英寸 H0175Y003AM 配置使用 CO5300 和 CST9217。请按屏幕型号选择驱动。
+
+#### 触摸
+
+| Touch    | INT   | SDA   | SCL   |
+| :------: | :---: | :---: | :---: |
+| ESP32-S3 | GPIO9 | GPIO7 | GPIO6 |
+
+#### 实时时钟
+
+| PCF8563  | INT   | SDA   | SCL   |
+| :------: | :---: | :---: | :---: |
+| ESP32-S3 | GPIO9 | GPIO7 | GPIO6 |
+
+#### 电源管理
+
+| SY6970   | SDA   | SCL   |
+| :------: | :---: | :---: |
+| ESP32-S3 | GPIO7 | GPIO6 |
+
+触摸控制器、PCF8563 和 SY6970 共用 I2C 总线。触摸和 RTC 中断共用 GPIO9。
+
+#### microSD 卡
+
+| microSD  | CS     | MOSI   | MISO   | SCLK   |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO38 | GPIO39 | GPIO40 | GPIO41 |
+
+V1.0 原理图和 `pin_config.h` 均将 SD_CS 接到 GPIO38。项目 README 的 SD 卡表将 CS 列为 GPIO4，该引脚实际用于电池电压检测。
+
+#### 电池电压检测
+
+| Battery  | ADC   |
+| :------: | :---: |
+| ESP32-S3 | GPIO4 |
+
+#### QWIIC（UART）
+
+| QWIIC    | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
 ## 尺寸图
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
 
 ## 原理图
 
-* [T-Display-S3-AMOLED-1.43-1.75 V1.0 原理图](https://github.com/Xinyuan-LilyGO/T-Display-S3-AMOLED-1.43-1.75/blob/main/project/T-Display-S3-AMOLED-1.43-1.75_V1.0.pdf)
+* [T-Display-S3-AMOLED-1.43-1.75 V1.0 原理图](/products/t-display-series/t-display-s3-amoled-1.43/index/hardware/T-Display-S3-AMOLED-1.43-1.75_V1.0.pdf)
 
 ## 数据手册
 
@@ -127,16 +191,16 @@ T-Display S3 AMOLED 是一款基于 ESP32-S3 微控制器的高集成度开发�
 
 ## 常见问题
 
-* **Q. 1.43 英寸和 1.75 英寸版本有什么区别？**  
+* **Q. 1.43 英寸和 1.75 英寸版本有什么区别？**<br>
   A. 同一主板支持两种屏幕，1.43 英寸使用 DO0143FMST02/DO0143FMST10，1.75 英寸使用 H0175Y003AM，请使用对应的示例程序。
 
-* **Q. 屏幕显示异常怎么办？**  
+* **Q. 屏幕显示异常怎么办？**<br>
   A. 确认使用了对应屏幕型号的示例程序，并检查 QSPI 接口连接是否正常。
 
-* **Q. 未接电池时电源不稳定？**  
+* **Q. 未接电池时电源不稳定？**<br>
   A. 这是已知特性，建议连接电池使用，或在软件中关闭电池通道。
 
-## 版本历史
+## 版本迭代
 
 | Version | Update date | Update description |
 | :-----: | :---------: | :---------------- |

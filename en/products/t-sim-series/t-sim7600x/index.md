@@ -5,6 +5,7 @@ tags: ESP32, LTE, SIM7600, 4G, Cat4, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-sim7600" />
+<SkuBadge sku="Q210" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-sim-series/t-sim7600x/index/image/t-sim7600x-e.jpg', alt: 'T-SIM7600E' },
@@ -16,17 +17,13 @@ tags: ESP32, LTE, SIM7600, 4G, Cat4, IoT
 
 T-SIM7600X is a 4G LTE Cat-4 IoT development board based on **ESP32-WROVER-B** (N4R8: 4 MB Flash, 8 MB PSRAM) and the **SIM7600** series cellular module. All variants share the same PCB design — the only difference is the modem chip, which determines the supported regional frequency bands. Features Nano SIM slot, TF card, 18650 battery support, and 2 × 16-pin 2.54 mm IO expansion. 111 × 34 × 19 mm.
 
-## Variant Comparison
-
-| Variant | Modem | Region | LTE-FDD | LTE-TDD | GSM |
-| :-----: | :---: | :----- | :------ | :------ | :-- |
-| T-SIM7600E | SIM7600E | Europe / Middle East / Africa / South Korea / Thailand | B1/B3/B5/B8/B20 | — | 900/1800 MHz |
-| T-SIM7600G | SIM7600G | Global | B1/B2/B3/B4/B5/B7/B8/B12/B13/B18/B19/B20/B25/B26/B28/B66 | B34/B38/B39/B40/B41 | 850/900/1800/1900 MHz |
-| T-SIM7600SA-H | SIM7600SA-H | South America / Australia / New Zealand | B1/B2/B3/B4/B5/B7/B8/B28 | — | 850/900/1800/1900 MHz |
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -68,7 +65,10 @@ T-SIM7600X is a 4G LTE Cat-4 IoT development board based on **ESP32-WROVER-B** (
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [ESP-IDF](https://www.espressif.com/en/products/sdks/esp-idf)
 
+
 ## Related Videos
+
+- [Getting started with the T-SIM7600 series](https://www.youtube.com/watch?v=ohgLGYYOW74)
 
 ## Key Features
 
@@ -77,7 +77,7 @@ T-SIM7600X is a 4G LTE Cat-4 IoT development board based on **ESP32-WROVER-B** (
 - Integrated multi-constellation GNSS
 - Nano SIM, TF card, 18650 battery, 2 × 16-pin 2.54 mm expansion
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :-----: | :-----------: |
@@ -97,40 +97,65 @@ T-SIM7600X is a 4G LTE Cat-4 IoT development board based on **ESP32-WROVER-B** (
 | Mounting Holes | 4 × 2 mm |
 | Dimensions | 111 × 34 × 19 mm |
 
-## Pin Diagram
+## Pinout
 
-| Function | GPIO |
-| :------: | :--: |
-| Modem TX | 27 |
-| Modem RX | 26 |
-| Modem PWRKEY | 4 |
-| Modem RING | 33 |
-| Modem DTR | 32 |
-| Modem Flight Mode | 25 |
-| Modem Status | 34 |
-| Board LED | 12 |
-| SD SCK | 14 |
-| SD MISO | 2 |
-| SD MOSI | 15 |
-| SD CS | 13 |
-| Battery ADC | 35 |
-| Solar ADC | 36 |
-| Default SDA | 21 |
-| Default SCL | 22 |
+<!-- Pending verification: add the authoritative pin diagram. -->
 
-> ⚠️ Do not connect any wires to GPIO4, GPIO25, GPIO32, or GPIO33 header positions — these are reserved for modem functions.
+### Pin Mapping
+
+#### Cellular Modem
+
+| SIM7600X | TX     | RX     | PWRKEY | RING   | DTR    | Flight Mode | Status |
+| :------: | :----: | :----: | :----: | :----: | :----: | :---------: | :----: |
+| ESP32    | GPIO27 | GPIO26 | GPIO4  | GPIO33 | GPIO32 | GPIO25      | GPIO34 |
+
+> GPIO4, GPIO25, GPIO32 and GPIO33 are reserved for the modem. Leave these header positions unwired.
+
+#### Onboard LED
+
+| LED   | LED    |
+| :---: | :----: |
+| ESP32 | GPIO12 |
+
+#### TF Card
+
+| TF    | SCK    | MISO  | MOSI   | CS     |
+| :---: | :----: | :---: | :----: | :----: |
+| ESP32 | GPIO14 | GPIO2 | GPIO15 | GPIO13 |
+
+#### Voltage Monitoring
+
+| ADC   | Battery | Solar  |
+| :---: | :-----: | :----: |
+| ESP32 | GPIO35  | GPIO36 |
+
+#### Default I2C
+
+| I2C   | SDA    | SCL    |
+| :---: | :----: | :----: |
+| ESP32 | GPIO21 | GPIO22 |
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
 
 
-## Dimension Diagram
+![Packaging contents image 1](/products/t-sim-series/t-sim7600x/index/image/package-contents-1.jpg)
+
+![Packaging contents image 2](/products/t-sim-series/t-sim7600x/index/image/package-contents-2.jpg)
+
 
 ## Schematic
 
-* [T-SIM7600X Schematic](https://github.com/Xinyuan-LilyGO/LilyGo-Modem-Series/blob/main/schematic/esp32/T-SIM7600X-V1.3.pdf)
+* [T-SIM7600X Schematic](/datasheet/T-SIM7600X-V1.3.pdf)
 
-## Datasheet
+## Datasheets
 
 * [ESP32 Datasheet](/datasheet/esp32_datasheet_en.pdf)
-* [SIM7600 Series Datasheet](https://cn.simcom.com/product/SIM7600X.html)
+* [SIM7600X (LTE Cat 1) specifications](/datasheet/SIM7600X_SPEC_201801.pdf)
+* [SIM7600X-H (LTE Cat 4) specifications (offline edition)](/datasheet/SIM7600X-H_web_specifications.pdf)
 
 ## Software Development
 
@@ -156,8 +181,17 @@ T-SIM7600X is a 4G LTE Cat-4 IoT development board based on **ESP32-WROVER-B** (
 * **Q. SIM card not detected.**
   A. Insert the SIM card before powering on. Hot-inserting may cause detection failure.
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |
 | V1.0 | — | Initial version |
+
+
+## Variant Comparison
+
+| Variant | Modem | Region | LTE-FDD | LTE-TDD | GSM |
+| :-----: | :---: | :----- | :------ | :------ | :-- |
+| T-SIM7600E | SIM7600E | Europe / Middle East / Africa / South Korea / Thailand | B1/B3/B5/B8/B20 | — | 900/1800 MHz |
+| T-SIM7600G | SIM7600G | Global | B1/B2/B3/B4/B5/B7/B8/B12/B13/B18/B19/B20/B25/B26/B28/B66 | B34/B38/B39/B40/B41 | 850/900/1800/1900 MHz |
+| T-SIM7600SA-H | SIM7600SA-H | South America / Australia / New Zealand | B1/B2/B3/B4/B5/B7/B8/B28 | — | 850/900/1800/1900 MHz |

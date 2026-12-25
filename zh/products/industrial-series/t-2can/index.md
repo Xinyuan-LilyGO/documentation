@@ -6,6 +6,8 @@ tags: CAN, ESP32-S3, Communication
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-2can" />
 
+<SkuBadge sku="H784" />
+
 <ImageGallery :columns="3" :images="[
   { src: '/products/industrial-series/t-2can/index/image/t-2can-1.jpg', alt: 'T-2Can 正面图' },
   { src: '/products/industrial-series/t-2can/index/image/t-2can-2.jpg', alt: 'T-2Can 实物图' },
@@ -18,7 +20,10 @@ LILYGO T-2CAN 是一款高性能、紧凑型嵌入式通信模块，基于 ESP32
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :------ | :----------------: | :-----: | :---------- |
@@ -62,9 +67,12 @@ LILYGO T-2CAN 是一款高性能、紧凑型嵌入式通信模块，基于 ESP32
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [VS Code](https://code.visualstudio.com/)
 
-## 视频
 
-## 主要特点
+## 相关视频
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 主要特性
 
 - ESP32-S3-WROOM-1U：16MB Flash，8MB OPI PSRAM，Wi-Fi + 蓝牙 5.0
 - CAN 总线 1：外置 **MCP2515** 控制器（SPI，CAN 2.0B，最高 1 Mb/s）
@@ -95,11 +103,45 @@ LILYGO T-2CAN 是一款高性能、紧凑型嵌入式通信模块，基于 ESP32
 
 <img src="/products/industrial-series/t-2can/index/image/t-2can-pin.jpg" alt="T-2Can 引脚图" width=100%>
 
+### 引脚映射
+
+#### QWIIC (UART)
+
+| QWIIC    | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+#### QWIIC (I2C)
+
+| QWIIC    | SDA   | SCL   |
+| :------: | :---: | :---: |
+| ESP32-S3 | GPIO1 | GPIO2 |
+
+#### CAN 控制器（SPI）
+
+| MCP2515  | CS     | SCLK   | MOSI   | MISO   | RST   | INT   |
+| :------: | :----: | :----: | :----: | :----: | :---: | :---: |
+| ESP32-S3 | GPIO10 | GPIO12 | GPIO11 | GPIO13 | GPIO9 | GPIO8 |
+
+#### 按键
+
+| Button   | BOOT  |
+| :------: | :---: |
+| ESP32-S3 | GPIO0 |
+
 ## 尺寸图
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+- 1 × T-2CAN
+- 1 × 天线
+
+![包装清单图片 1](/products/industrial-series/t-2can/index/image/package-contents-1.jpg)
 
 ## 原理图
 
-* [T-2Can V1.0 原理图](https://github.com/Xinyuan-LilyGO/T-2Can/blob/main/project/T-2Can_V1.0.pdf)
+* [T-2Can V1.0 原理图](/products/industrial-series/t-2can/index/hardware/T-2Can_V1.0.pdf)
 
 ## 数据手册
 
@@ -119,19 +161,19 @@ LILYGO T-2CAN 是一款高性能、紧凑型嵌入式通信模块，基于 ESP32
 
 ## 常见问题
 
-* **Q. 看了教程还是不会搭建编程环境怎么办？**  
+* **Q. 看了教程还是不会搭建编程环境怎么办？**<br>
   A. 参考 [LilyGo-Document](https://github.com/Xinyuan-LilyGO/LilyGo-Document) 文档说明来搭建。
 
-* **Q. Arduino IDE 提示升级库文件，应该升级吗？**  
+* **Q. Arduino IDE 提示升级库文件，应该升级吗？**<br>
   A. 建议不升级，不同版本的库文件可能不兼容。
 
-* **Q. UART 接口没有输出数据？**  
+* **Q. UART 接口没有输出数据？**<br>
   A. 默认将 USB 接口作为 UART0 调试输出。PlatformIO 用户修改 `platformio.ini` 中 `-DARDUINO_USB_CDC_ON_BOOT=true` 为 `false`；Arduino 用户在工具菜单将 "USB CDC On Boot" 改为 "Disabled"。
 
-* **Q. 板子一直烧录失败？**  
+* **Q. 板子一直烧录失败？**<br>
   A. 请按住 "BOOT" 按键重新下载程序。
 
-## 版本历史
+## 版本迭代
 
 | Version | Update date | Update description |
 | :-----: | :---------: | :---------------- |

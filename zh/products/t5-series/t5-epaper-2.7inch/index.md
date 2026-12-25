@@ -5,6 +5,7 @@ tags: ESP32, 电子纸, 2.7寸, ePaper, Wi-Fi, 蓝牙, IoT, 低功耗
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t5s-2-7inch-e-paper" />
+<SkuBadge sku="Q305" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t5-series/t5-epaper-2.7inch/index/image/t5-epaper-2.7inch-1.jpg', alt: 'T5 E-Paper 2.7 inch 正面' },
@@ -16,7 +17,10 @@ LILYGO T5 E-Paper 2.7 inch 是一款基于 ESP32 的电子纸开发板，搭载 
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :--: | :----------------: | :-----: | :--: |
@@ -52,6 +56,7 @@ LILYGO T5 E-Paper 2.7 inch 是一款基于 ESP32 的电子纸开发板，搭载 
 1. [Arduino IDE](https://www.arduino.cc/en/software)
 2. [PlatformIO](https://platformio.org/)
 
+
 ## 相关视频
 
 <!-- 产品宣传视频和教程视频。 -->
@@ -67,7 +72,7 @@ LILYGO T5 E-Paper 2.7 inch 是一款基于 ESP32 的电子纸开发板，搭载 
 - 电池接口，支持便携使用
 - 支持深度睡眠，延长电池续航
 
-## 规格参数
+## 产品参数
 
 | 参数 | 值 |
 | --- | --- |
@@ -83,49 +88,69 @@ LILYGO T5 E-Paper 2.7 inch 是一款基于 ESP32 的电子纸开发板，搭载 
 
 ## 引脚图
 
-### 电子纸显示屏（SPI）
+<img src="/products/t5-series/t5-epaper-2.7inch/index/image/t5-epaper-2.7inch-pinout.png" alt="TTGO T5s V2.8 电子墨水屏、microSD 卡和按键引脚图" width=100%>
 
-| 信号 | GPIO |
-| :--: | :--: |
-| MOSI | 23 |
-| MISO | 19 |
-| CLK  | 18 |
-| CS   | 5  |
-| DC   | 17 |
-| RST  | 16 |
-| BUSY | 4  |
+### 引脚映射
 
-### MicroSD 卡（SPI）
+#### 电子墨水屏（SPI）
 
-| 信号 | GPIO |
-| :--: | :--: |
-| MOSI | 23 |
-| MISO | 19 |
-| CLK  | 18 |
-| CS   | 13 |
+| EPD   | MOSI   | SCLK   | CS    | DC     | RST    | BUSY  |
+| :---: | :----: | :----: | :---: | :----: | :----: | :---: |
+| ESP32 | GPIO23 | GPIO18 | GPIO5 | GPIO17 | GPIO16 | GPIO4 |
 
-### I2S 音频（MAX98357A）
+V2.8 引脚图和 2.7 英寸屏幕示例均未标出显示屏的 MISO 引脚。
 
-| 信号 | GPIO |
-| :--: | :--: |
-| BCLK | 26 |
-| LRC  | 25 |
-| DIN  | 22 |
+#### microSD 卡（SPI）
+
+| microSD | MOSI   | MISO  | SCK    | CS     |
+| :-----: | :----: | :---: | :----: | :----: |
+| ESP32   | GPIO15 | GPIO2 | GPIO14 | GPIO13 |
+
+microSD 卡与显示屏使用不同的 SPI 引脚。
+
+#### 按键（V2.8）
+
+| Button | Button1 | Button2 | Button3 |
+| :----: | :-----: | :-----: | :-----: |
+| ESP32  | GPIO37  | GPIO38  | GPIO39  |
+
+早期 TTGO T5S 引脚图将 Button1、Button2 分别标为 GPIO38、GPIO37，与 V2.8 的顺序相反。
+
+#### I2S 功放（V2.1）
+
+| MAX98357A | BCLK   | LRCLK  | DIN    |
+| :-------: | :----: | :----: | :----: |
+| ESP32     | GPIO26 | GPIO25 | GPIO19 |
+
+V2.1 板背面丝印标明上述功放引脚。V2.8 引脚图未标出功放 GPIO，接线前请核对实物版本。
+
+#### I2S 麦克风（示例配置）
+
+| ICS-43434 | BCK    | WS     | DIN    |
+| :-------: | :----: | :----: | :----: |
+| ESP32     | GPIO32 | GPIO33 | GPIO27 |
+
+麦克风表中 DIN 表示 ESP32 的数据输入，采用 2.7 英寸版 ESP32_MEMSMic 示例的配置。
 
 ## 尺寸图
 
 <!-- PCB 和外壳尺寸图。 -->
 
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
+
 ## 原理图
 
-- [LilyGo-T5-Epaper-Series GitHub 仓库（硬件）](https://github.com/Xinyuan-LilyGO/LilyGo-T5-Epaper-Series/tree/master/schematic)
+- [T5 2.7 英寸原理图（文件名 T5V2.8，图纸版本 V2.1）](/products/t5-series/t5-epaper-2.7inch/index/hardware/T5-2.7-inch-Rev-V2.1.pdf)
 
 ## 数据手册
 
 - [ESP32 数据手册](/datasheet/esp32_datasheet_en.pdf)
 - [CP2102 数据手册](/datasheet/CP2102-9.pdf)
 
-## 软件库
+## 软件开发
 
 - [LilyGo-T5-Epaper-Series GitHub 仓库](https://github.com/Xinyuan-LilyGO/LilyGo-T5-Epaper-Series)
 
@@ -147,7 +172,7 @@ LILYGO T5 E-Paper 2.7 inch 是一款基于 ESP32 的电子纸开发板，搭载 
 * **Q. 可以在刷新间隔使用深度睡眠吗？**
   A. 可以。ESP32 深度睡眠电流处于微安级别，使用 `esp_deep_sleep_start()` 并通过定时器或 GPIO 中断唤醒，可实现极长的电池续航。
 
-## 更新日志
+## 版本迭代
 
 | 版本 | 日期 | 说明 |
 | --- | --- | --- |

@@ -5,6 +5,7 @@ tags: ESP32, Smartwatch, AXP202, BMA423, TFT, Wi-Fi, Bluetooth, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-watch-2021" />
+<SkuBadge sku="N/A" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-watch-series/t-watch-2021/index/image/t-watch-2021-1.jpg', alt: 'T-Watch 2021 front view' },
@@ -18,7 +19,10 @@ LILYGO T-Watch 2021 is an open-source ESP32-based smart watch development platfo
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -55,9 +59,10 @@ LILYGO T-Watch 2021 is an open-source ESP32-based smart watch development platfo
 1. [Arduino IDE](https://www.arduino.cc/en/software)
 2. [PlatformIO](https://platformio.org/)
 
+
 ## Related Videos
 
-<!-- Product promo videos and tutorial videos. -->
+- [T-Watch 2021 smartwatch overview](https://www.youtube.com/watch?v=qosHKgTNLYc)
 
 ## Key Features
 
@@ -91,49 +96,80 @@ LILYGO T-Watch 2021 is an open-source ESP32-based smart watch development platfo
 
 ![T-Watch 2021 Specifications](/products/t-watch-series/t-watch-2021/index/image/t-watch-2021-info.jpg)
 
-## Pin Diagram
+## Pinout
 
-### Display (ST7789V)
+<img src="/products/t-watch-series/t-watch-2021/index/image/t-watch-2021-pinout.jpg" alt="T-Watch 2021 pinout diagram" width=100%>
 
-| Signal | GPIO |
-| :----: | :--: |
-| MOSI | 19 |
-| SCLK | 18 |
-| CS   | 5  |
-| DC   | 27 |
-| BL   | 12 |
-| RST  | — (hardware) |
+### Pin Mapping
 
-### I2C Bus (AXP202, BMA423, FT6236)
+#### Display
 
-| Signal | GPIO |
-| :----: | :--: |
-| SDA | 21 |
-| SCL | 22 |
+| GC9A01 | MOSI   | DC     | CLK    | CS     | RST    | BL     |
+| :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32  | GPIO13 | GPIO19 | GPIO14 | GPIO15 | GPIO27 | GPIO21 |
 
-### GNSS (S76G, UART)
+The diagram shows the round GC9A01. It does not provide a pin mapping for the ST7789V listed in the specifications. Check the display model before use.
 
-| Signal | GPIO |
-| :----: | :--: |
-| TX  | 34 |
-| RX  | 33 |
-| PPS | 37 |
+#### Touch Panel
+
+| Touch | SDA    | SCL    | RST    | INT    |
+| :---: | :----: | :----: | :----: | :----: |
+| ESP32 | GPIO26 | GPIO25 | GPIO33 | GPIO32 |
+
+#### Magnetometer
+
+| QMC5883L | SDA    | SCL    | DRDY       |
+| :------: | :----: | :----: | :--------: |
+| ESP32    | GPIO26 | GPIO25 | **GPIO12** |
+
+Keep the DRDY output disabled as indicated in the diagram.
+
+#### Real-Time Clock
+
+| RTC   | SDA    | SCL    |
+| :---: | :----: | :----: |
+| ESP32 | GPIO26 | GPIO25 |
+
+#### Accelerometer
+
+| BMA423 | SDA    | SCL    | INT1   | INT2   |
+| :----: | :----: | :----: | :----: | :----: |
+| ESP32  | GPIO26 | GPIO25 | GPIO22 | GPIO39 |
+
+The touch panel, QMC5883L, RTC and BMA423 share the I2C bus.
+
+#### Vibration Motor
+
+| Motor | Motor |
+| :---: | :---: |
+| ESP32 | GPIO4 |
+
+#### Power and Monitoring
+
+| Power | Power | Charge Status | Battery Voltage |
+| :---: | :---: | :-----------: | :-------------: |
+| ESP32 | GPIO5 | GPIO2         | GPIO36          |
 
 ## Dimensions
 
 <!-- PCB and enclosure dimension diagrams. -->
 
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
+
 ## Schematic
 
-- [T-Watch 2021 GitHub Repository (hardware)](https://github.com/Xinyuan-LilyGO/TTGO_TWatch_Library/tree/master/docs)
+- [T-Watch 2021 Schematic](/products/t-watch-series/t-watch-2021/index/hardware/T-Watch-2021.pdf)
 
-## Datasheet
+## Datasheets
 
 - [ESP32 Datasheet](/datasheet/esp32_datasheet_en.pdf)
-- [AXP202 Datasheet](/datasheet/AXP192%20Brief.pdf)
+- [AXP202 Datasheet](/datasheet/AXP202_Datasheet_v1.0_en.pdf)
 - [BMA423 Datasheet](/datasheet/BMA423.PDF)
 
-## Software Libraries
+## Software Development
 
 - [TTGO_TWatch_Library GitHub Repository](https://github.com/Xinyuan-LilyGO/TTGO_TWatch_Library)
 
@@ -149,7 +185,7 @@ LILYGO T-Watch 2021 is an open-source ESP32-based smart watch development platfo
   A. In your sketch, include `LilyGoWatch.h` and define `LILYGO_WATCH_2021` before the include. This configures pin assignments for the 2021 model automatically.
 
 * **Q. The touchscreen is not responding. What should I check?**
-  A. Confirm I2C address for FT6236 is 0x38. Check that SDA = GPIO21 and SCL = GPIO22. Ensure AXP202 powers the display backlight before touch initialization.
+  A. Confirm I2C address for FT6236 is 0x38. Check that SDA = GPIO26 and SCL = GPIO25. Ensure AXP202 powers the display backlight before touch initialization.
 
 * **Q. Can I replace the watch strap?**
   A. Yes. The T-Watch uses a standard 20 mm watch strap. Any 20 mm quick-release strap is compatible.

@@ -5,6 +5,7 @@ tags: ESP32-S3, AMOLED, SH8501B0, Touch, AXP2101, Display, Low Power, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-display-amoled-lite" />
+<SkuBadge sku="H593" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-display-series/t-display-amoled-lite/index/image/t-display-amoled-lite-1.jpg', alt: 'T-Display-AMOLED-Lite 正面图' },
@@ -21,7 +22,10 @@ LILYGO T-Display-AMOLED-Lite 是一款基于 **ESP32-S3R8**（双核 LX7，240 M
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -51,6 +55,11 @@ LILYGO T-Display-AMOLED-Lite 是一款基于 **ESP32-S3R8**（双核 LX7，240 M
 | USB Mode | **CDC and JTAG** |
 
 3. 打开 `examples/` 目录下的示例，选择正确串口，点击 **上传**
+
+### 开发平台
+
+<!-- 待核对：请补充支持的开发平台，或标记为不适用。 -->
+
 
 ## 相关视频
 
@@ -90,41 +99,47 @@ LILYGO T-Display-AMOLED-Lite 是一款基于 **ESP32-S3R8**（双核 LX7，240 M
 
 ## 引脚图
 
-### 显示屏
+<img src="/products/t-display-series/t-display-amoled-lite/index/image/t-display-amoled-lite-pinout.jpg" alt="T-Display-AMOLED-Lite 引脚图" width=100%>
+
+### 引脚映射
+
+#### 显示屏
 
 | SH8501B0 | D0    | D1     | D2     | D3     | SCK   | CS    | RST    | TE    |
 | :------: | :---: | :----: | :----: | :----: | :---: | :---: | :----: | :---: |
 | ESP32-S3 | GPIO7 | GPIO10 | GPIO11 | GPIO12 | GPIO5 | GPIO4 | GPIO40 | GPIO6 |
 
-### 触摸
+#### 触摸
 
 | CHSC5816 | SDA   | SCL   | IRQ    | RST    |
 | :------: | :---: | :---: | :----: | :----: |
 | ESP32-S3 | GPIO1 | GPIO2 | GPIO13 | GPIO14 |
 
-### 电源管理
+#### 电源管理
 
 | AXP2101  | SDA   | SCL   | IRQ   |
 | :------: | :---: | :---: | :---: |
 | ESP32-S3 | GPIO1 | GPIO2 | GPIO3 |
 
-### 光照传感器
+#### 环境光传感器
 
 | CM32181A3OP | SDA   | SCL   | IRQ   |
 | :---------: | :---: | :---: | :---: |
 | ESP32-S3    | GPIO1 | GPIO2 | GPIO8 |
 
-### 按键
+触摸控制器、AXP2101 和环境光传感器共用 I2C 总线，SDA 为 GPIO1，SCL 为 GPIO2。
 
-| ESP32-S3 | BOOT  | USER   |
+#### 按键
+
+| Button   | BOOT  | User   |
 | :------: | :---: | :----: |
-|          | GPIO0 | GPIO21 |
+| ESP32-S3 | GPIO0 | GPIO21 |
 
-### RGB LED
+#### RGB LED
 
-| ESP32-S3 | DATA   |
+| RGB LED  | DATA   |
 | :------: | :----: |
-|          | GPIO18 |
+| ESP32-S3 | GPIO18 |
 
 ## 尺寸图
 
@@ -133,9 +148,14 @@ LILYGO T-Display-AMOLED-Lite 是一款基于 **ESP32-S3R8**（双核 LX7，240 M
 * [T-Display-AMOLED-Lite PCB 尺寸图（DWG）](https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series/blob/master/dimensions/T-Display-AMOLED-Lite.DWG)
 * [T-Display-AMOLED-Lite 3D PCB 模型（STP）](https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series/blob/master/dimensions/T-Display-AMOLED-Lite-PCB-3D.7z)
 
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
+
 ## 原理图
 
-* [T-Display-AMOLED-Lite 原理图（PDF）](https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series/blob/master/schematic/T-Display_AMOLED-Lite.pdf)
+* [T-Display-AMOLED-Lite 原理图（PDF）](/products/t-display-series/t-display-amoled-lite/index/hardware/T-Display_AMOLED-Lite.pdf)
 
 ## 数据手册
 

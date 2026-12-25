@@ -5,6 +5,7 @@ tags: ESP32-S3, AMOLED, USB OTG, IPS, Capacitive Touch
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://www.lilygo.cc/products/t-display-s3-pro" />
+<SkuBadge sku="K239" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-display-series/t-display-s3-pro/index/image/t-display-s3-pro-1.jpg', alt: 'T-Display S3 Pro 正面图' },
@@ -20,12 +21,15 @@ tags: ESP32-S3, AMOLED, USB OTG, IPS, Capacitive Touch
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :------ | :----------------: | :-----: | :---------- |
 | [Factory](https://github.com/Xinyuan-LilyGO/T-Display-S3-Pro/tree/master/examples/factory) | ✓ | | 出厂综合测试 |
-| [Display_Example](https://github.com/Xinyuan-LilyGO/T-Display-S3-Pro/tree/main/examples) | ✓ | | Arduino_GFX 显示绘图基础 |
+| [Arduino_GFX_HelloWorld](https://github.com/Xinyuan-LilyGO/T-Display-S3-Pro/tree/master/examples/Arduino_GFX_HelloWorld) | ✓ | | Arduino_GFX 显示绘图基础 |
 | [AdjustBacklight](https://github.com/Xinyuan-LilyGO/T-Display-S3-Pro/tree/master/examples/AdjustBacklight) | ✓ | | 背光调节（区分 V1.0/V1.1） |
 | [PMU_Example](https://github.com/Xinyuan-LilyGO/T-Display-S3-Pro/tree/master/examples/PMU_Example) | ✓ | | 电源管理配置与电池信息 |
 | [USB_HID_Example](https://github.com/Xinyuan-LilyGO/T-Display-S3-Pro/tree/master/examples/USB_HID_Example) | ✓ | | USB HID 和 OTG 功能 |
@@ -66,9 +70,12 @@ tags: ESP32-S3, AMOLED, USB OTG, IPS, Capacitive Touch
 3. [ESP-IDF](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/)
 4. [MicroPython](https://micropython.org/)
 
-## 视频
 
-## 主要特点
+## 相关视频
+
+- [T-Display S3 Pro 开发板介绍](https://www.youtube.com/watch?v=fWUdUAEcNBw)
+
+## 主要特性
 
 - ESP32-S3R8：16MB Flash，8MB OPI PSRAM，2.4GHz Wi-Fi + 蓝牙 5.0
 - 2.2 英寸 ST7789V2 IPS（222×480），CST816S 电容触摸
@@ -96,20 +103,6 @@ tags: ESP32-S3, AMOLED, USB OTG, IPS, Capacitive Touch
 | 安装孔 | 4 × 2mm 定位孔 |
 | 尺寸 | 56.5 × 56.5 × 9.6mm |
 
-## 电气参数
-
-| 项目 | 参数 |
-| :-- | :-- |
-| USB-C 输入电压 | 3.9 V - 6 V |
-| USB-C 输出电压 | 4.55 V - 5.55 V |
-| USB-C 输出电流 | 0.5 A - 1 A |
-| 充电电流 | 0 - 5056 mA（可编程） |
-| 电池电压 | 3840 - 4608 mV（可编程） |
-| 电池容量 | 3800 mV / 470 mAh |
-| 电池接口 | ACHL 1.2 mm 接口 |
-| 充电温度 | 0 - 60°C |
-
-> 推荐充电电流：**< 200 mA**。充电电流不应超过电池容量的一半。未连接电池时，请关闭充电功能以保持供电稳定。
 
 ## 引脚图
 
@@ -117,12 +110,69 @@ tags: ESP32-S3, AMOLED, USB OTG, IPS, Capacitive Touch
 
 <img src="/products/t-display-series/t-display-s3-pro/index/image/t-display-pro-pin-behind.jpg" alt="T-Display S3 Pro 引脚图（背面）" width=100%>
 
+### 引脚映射
+
+#### TF 卡
+
+| TF       | MISO  | MOSI   | SCLK   | CS     |
+| :------: | :---: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO8 | GPIO17 | GPIO18 | GPIO14 |
+
+#### 显示屏
+
+| ST7796U  | BL     | DC    | RST    | CS     | MISO  | MOSI   | SCLK   |
+| :------: | :----: | :---: | :----: | :----: | :---: | :----: | :----: |
+| ESP32-S3 | GPIO48 | GPIO9 | GPIO47 | GPIO39 | GPIO8 | GPIO17 | GPIO18 |
+
+显示屏与 TF 卡共用 SPI 总线。正面引脚图将 LCD CS 标为 GPIO6，原理图和官方 `utilities.h` 中则为 GPIO39。
+
+#### 环境光传感器
+
+| LTR553   | SDA   | SCL   |
+| :------: | :---: | :---: |
+| ESP32-S3 | GPIO5 | GPIO6 |
+
+#### 电源管理
+
+| SY6970   | SDA   | SCL   | INT    |
+| :------: | :---: | :---: | :----: |
+| ESP32-S3 | GPIO5 | GPIO6 | GPIO21 |
+
+#### 触摸
+
+| CST226SE | SDA   | SCL   | RST    | INT    |
+| :------: | :---: | :---: | :----: | :----: |
+| ESP32-S3 | GPIO5 | GPIO6 | GPIO13 | GPIO21 |
+
+原理图中，触摸控制器与 SY6970 共用 I2C 总线和中断线。正面引脚图另将触摸标为 SCLK（GPIO8）、MISO（GPIO17）、MOSI（GPIO18）、RST（GPIO2）和 IRQ（GPIO9）。请按板卡版本核对接口。
+
+#### 按键
+
+| Button   | BOOT  | User1  | User2  |
+| :------: | :---: | :----: | :----: |
+| ESP32-S3 | GPIO0 | GPIO12 | GPIO16 |
+
+#### 绿色指示灯
+
+| LED      | Green  |
+| :------: | :----: |
+| ESP32-S3 | GPIO38 |
+
 ## 尺寸图
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
 
 ## 原理图
 
-* [T-Display-S3-Pro 原理图](https://github.com/Xinyuan-LilyGO/T-Display-S3-Pro/blob/master/schematic/T-Display-Pro.pdf)
-* [T-Display-S3-Pro 背板设计文件](https://github.com/Xinyuan-LilyGO/T-Display-S3-Pro/tree/master/dimensions/BackCover)
+* [T-Display-S3-Pro 原理图](/products/t-display-series/t-display-s3-pro/index/hardware/T-Display-Pro.pdf)
+* [背板预览图](/products/t-display-series/t-display-s3-pro/index/image/BackCover.jpg)
+* <a href="/products/t-display-series/t-display-s3-pro/index/model/K231-camera-back-v6.f3d" download>相机背板 v6（Fusion 360）</a>
+* <a href="/products/t-display-series/t-display-s3-pro/index/model/K231-lens-mount-v3.f3d" download>镜头支架 v3（Fusion 360）</a>
 
 ## 数据手册
 
@@ -148,23 +198,48 @@ tags: ESP32-S3, AMOLED, USB OTG, IPS, Capacitive Touch
 
 ## 常见问题
 
-* **Q. 看了教程还是不会搭建编程环境怎么办？**  
+* **Q. 看了教程还是不会搭建编程环境怎么办？**<br>
   A. 参考 [LilyGo-Document](https://github.com/Xinyuan-LilyGO/LilyGo-Document) 文档说明来搭建。
 
-* **Q. 板子一直烧录失败？**  
+* **Q. 板子一直烧录失败？**<br>
   A. 按住 "BOOT" 键，再按 "RST" 键，然后点击烧录进入下载模式。
 
-* **Q. 如何区分 V1.0 和 V1.1 版本？**  
+* **Q. 如何区分 V1.0 和 V1.1 版本？**<br>
   A. 查看 USB-C 接口旁是否标注 "V1.1"；V1.1 使用恒流背光，调节方式不同，请使用对应示例。
 
-* **Q. 未连接电池时上电后设备反复重启？**  
+* **Q. 未连接电池时上电后设备反复重启？**<br>
   A. 未接电池时需关闭充电功能，可在初始化 PMU 时调用 `PMU.disableCharge()` 或参考 `PMU_Example`。
 
-* **Q. 使用 OTG 外设时无法识别？**  
+* **Q. 使用 OTG 外设时无法识别？**<br>
   A. 需在代码中启用 OTG 输出功能，启用 OTG 时 USB 输入不会对电池充电。
 
-* **Q. 屏幕不亮或背光异常？**  
+* **Q. 屏幕不亮或背光异常？**<br>
   A. 检查背光驱动方式是否与版本匹配（V1.0 用 PWM，V1.1 用恒流），并确保 PMU 正常供电。
+
+
+## 版本迭代
+
+| Version | Update date | Update description |
+| :-----: | :---------: | :---------------- |
+| T-Display-S3-Pro_V1.0 | 2023-08-01 | 初始版本，PWM 背光 |
+| T-Display-S3-Pro_V1.1 | 2023-11-01 | 升级为恒流背光驱动 |
+
+
+## 电气参数
+
+| 项目 | 参数 |
+| :-- | :-- |
+| USB-C 输入电压 | 3.9 V - 6 V |
+| USB-C 输出电压 | 4.55 V - 5.55 V |
+| USB-C 输出电流 | 0.5 A - 1 A |
+| 充电电流 | 0 - 5056 mA（可编程） |
+| 电池电压 | 3840 - 4608 mV（可编程） |
+| 电池容量 | 3800 mV / 470 mAh |
+| 电池接口 | ACHL 1.2 mm 接口 |
+| 充电温度 | 0 - 60°C |
+
+> 推荐充电电流：**< 200 mA**。充电电流不应超过电池容量的一半。未连接电池时，请关闭充电功能以保持供电稳定。
+
 
 ## 功耗测试
 
@@ -173,10 +248,3 @@ tags: ESP32-S3, AMOLED, USB OTG, IPS, Capacitive Touch
 | 背光功耗（最大） | ≈120mA | V1.1 恒流驱动 |
 | 充电电流（最大） | 1.5A | SY6970 |
 | USB OTG 供电 | 5V 500mA | 需 PMU 启用 |
-
-## 版本历史
-
-| Version | Update date | Update description |
-| :-----: | :---------: | :---------------- |
-| T-Display-S3-Pro_V1.0 | 2023-08-01 | 初始版本，PWM 背光 |
-| T-Display-S3-Pro_V1.1 | 2023-11-01 | 升级为恒流背光驱动 |

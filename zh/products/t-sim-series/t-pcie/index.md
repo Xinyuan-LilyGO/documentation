@@ -5,6 +5,7 @@ tags: ESP32, PCIe, 蜂窝, 4G, LTE, AXP2101, IoT, 调制解调器
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/a-t-pcie" />
+<SkuBadge sku="Q415" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-sim-series/t-pcie/index/image/t-pcie-1.jpg', alt: 'T-PCIE 正面' },
@@ -18,7 +19,10 @@ LILYGO T-PCIE 是一款基于 ESP32 的蜂窝开发板，配备 **Mini PCIe（mP
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :--: | :----------------: | :-----: | :--: |
@@ -62,7 +66,10 @@ LILYGO T-PCIE 是一款基于 ESP32 的蜂窝开发板，配备 **Mini PCIe（mP
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [ESP-IDF](https://www.espressif.com/zh-hans/products/sdks/esp-idf)
 
+
 ## 相关视频
+
+<!-- 待核对：请补充权威产品信息。 -->
 
 ## 主要特性
 
@@ -75,7 +82,7 @@ LILYGO T-PCIE 是一款基于 ESP32 的蜂窝开发板，配备 **Mini PCIe（mP
 - 4 MB 或 16 MB Flash，8 MB PSRAM
 - 18650 电池座 + 太阳能充电接口
 
-## 规格参数
+## 产品参数
 
 | 参数 | 值 |
 | :--: | :-: |
@@ -90,89 +97,52 @@ LILYGO T-PCIE 是一款基于 ESP32 的蜂窝开发板，配备 **Mini PCIe（mP
 | USB | 1 × USB-C |
 | 电池 | 18650 电池座 + JST 太阳能输入 |
 
-## 调制解调器模块兼容性
-
-| 模块 | 标准 | 备注 |
-| :--: | :--: | :--- |
-| SIM7000G | NB-IoT / LTE Cat-M / GPRS | 含 GPS |
-| SIM7600X | LTE Cat-4 | 多区域版本 |
-| A7608X | LTE Cat-4 / Cat-1 | 多区域版本 |
-| SIM7670G | LTE Cat-1 | 多区域版本 |
-| SIM7080G | NB-IoT / Cat-M | 含 GPS |
-
-## 拨码开关
-
-| 编号 | GPIO | ON | OFF |
-| :--: | :--: | :- | :-- |
-| Pin 1 | 27 | 调制解调器 TX 连接至 ESP | 断开 |
-| Pin 2 | 26 | 调制解调器 RX 连接至 ESP | 断开 |
-| Pin 3 | NC | 无连接 | 无连接 |
-| Pin 4 | PWRKEY | 由 ESP 控制调制解调器开机 | 上电自动开机 |
-
-**ESP 编程模式** — Pin 1 & 2 拨至 ON，Pin 4 拨至 OFF：调制解调器 UART 连接 ESP32，ESP 控制调制解调器电源。
-
-**USB 调制解调器模式** — Pin 1 & 2 拨至 OFF，Pin 4 拨至 ON：调制解调器直接通过 USB 连接 PC，用于更新固件或直接拨号上网。
-
-## 引脚映射
-
-| 名称 | GPIO | 可用 |
-| :--- | :--: | :--: |
-| 调制解调器 DC 升压使能 | 25 | ❌ |
-| 调制解调器 TX | 27 | ❌ |
-| 调制解调器 RX | 26 | ❌ |
-| 调制解调器 PWRKEY | 4 | ❌ |
-| 调制解调器 DTR | 32 | ❌ |
-| 调制解调器 RING | 33 | ❌ |
-| 板载 LED | 12 | ❌ |
-| PMIC IRQ | 35 | ❌ |
-| PMIC SDA | 21 | ✅ |
-| PMIC SCL | 22 | ✅ |
-
-> - ESP32 GPIO33 及以上仅支持输入，不可用于输出。
-> - I2C 引脚已与 AXP2101 PMU 共用，不可更改。
-> - 请勿在 GPIO4（PWRKEY）、GPIO25、GPIO32、GPIO33 的引脚排位置连接外部导线。
-
-## 电气参数
-
-| 参数 | 值 |
-| :--: | :-: |
-| USB-C 输入电压 | 5 V |
-| USB-C 最大充电电流 | 1000 mA |
-| 电池电压 | 3.7 V |
-
-> 充电电流可通过 AXP2101 PMU 调节，最高 1 A。
-
-## 按键说明
-
-| 按键 | 功能 |
-| :--: | :--- |
-| EN（靠近 USB-C） | 复位设备 |
-| PWR | 长按 1 秒开机；长按 6 秒关机 |
-
-## 天线
-
-| 接口 | 功能 |
-| :--: | :--- |
-| SIM / MAIN | LTE 主天线 |
-| GPS / GNSS | 有源 GPS 天线 |
-
-## LED 指示灯
-
-| LED | 颜色 | 位置 |
-| :-: | :--: | :--- |
-| 调制解调器状态 | 红色 | 调制解调器模块上 |
-| 调制解调器网络状态 | 红色 | 调制解调器模块上 |
-| 充电指示 | 蓝色 | 靠近板载 LED |
-
-> 调制解调器状态灯和网络灯无法通过软件关闭。
 
 ## 引脚图
 
+<!-- 待核对：请补充权威引脚图。 -->
+
+### 引脚映射
+
+#### mPCIe 蜂窝模块
+
+| mPCIe | DC Boost EN | TX     | RX     | PWRKEY | DTR    | RING   |
+| :---: | :---------: | :----: | :----: | :----: | :----: | :----: |
+| ESP32 | GPIO25      | GPIO27 | GPIO26 | GPIO4  | GPIO32 | GPIO33 |
+
+**拉高 GPIO25** 为蜂窝模块供电。GPIO4、GPIO25、GPIO32、GPIO33 已预留给模块，请勿在这些排针位置外接导线。
+
+#### 板载 LED
+
+| LED   | LED    |
+| :---: | :----: |
+| ESP32 | GPIO12 |
+
+#### 电源管理
+
+| AXP2101 | IRQ    | SDA    | SCL    |
+| :-----: | :----: | :----: | :----: |
+| ESP32   | GPIO35 | GPIO21 | GPIO22 |
+
+只有 SDA 和 SCL 标为可用，外接 I2C 设备需与 AXP2101 共用这两个固定引脚。GPIO35 仅支持输入。
+
 ## 尺寸图
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+
+![包装清单图片 1](/products/t-sim-series/t-pcie/index/image/package-contents-1.jpg)
+
+![包装清单图片 2](/products/t-sim-series/t-pcie/index/image/package-contents-2.jpg)
+
+![包装清单图片 3](/products/t-sim-series/t-pcie/index/image/package-contents-3.jpg)
+
 
 ## 原理图
 
-* [T-PCIE V1.2 原理图](https://github.com/Xinyuan-LilyGO/LilyGo-T-PCIE/blob/master/schematic/T-PCIE-V1.2.pdf)
+* [T-PCIE V1.2 原理图](/products/t-sim-series/t-pcie/index/hardware/T-PCIE-V1.2.pdf)
 
 ## 数据手册
 
@@ -196,7 +166,7 @@ LILYGO T-PCIE 是一款基于 ESP32 的蜂窝开发板，配备 **Mini PCIe（mP
 ## 常见问题
 
 * **Q. 无法上传固件。**
-  A. 将 GND 与 IO0 短接，按下 RST 后松开，断开 IO0 与 GND，再上传。或按住 BOOT 再按 RST。
+  A. 将 GND 与 GPIO0 短接，按下 RST 后松开，断开 GPIO0 与 GND，再上传。或按住 BOOT 再按 RST。
 
 * **Q. 检测不到 SIM 卡。**
   A. 请先插入 SIM 卡再上电，上电后热插可能导致无法识别。
@@ -213,8 +183,75 @@ LILYGO T-PCIE 是一款基于 ESP32 的蜂窝开发板，配备 **Mini PCIe（mP
 * **Q. 切换 USB 和电池供电时设备重启。**
   A. 正常现象，板子没有无缝切换电源方案，无法通过软件改变。
 
-## 更新日志
+## 版本迭代
 
 | 版本 | 日期 | 说明 |
 | :--: | :--: | :--- |
 | V1.2 | — | 当前版本 |
+
+
+## 调制解调器模块兼容性
+
+| 模块 | 标准 | 备注 |
+| :--: | :--: | :--- |
+| SIM7000G | NB-IoT / LTE Cat-M / GPRS | 含 GPS |
+| SIM7600X | LTE Cat-4 | 多区域版本 |
+| A7608X | LTE Cat-4 / Cat-1 | 多区域版本 |
+| SIM7670G | LTE Cat-1 | 多区域版本 |
+| SIM7080G | NB-IoT / Cat-M | 含 GPS |
+
+
+
+## 拨码开关
+
+| 编号 | GPIO | ON | OFF |
+| :--: | :--: | :- | :-- |
+| Pin 1 | 27 | 调制解调器 TX 连接至 ESP | 断开 |
+| Pin 2 | 26 | 调制解调器 RX 连接至 ESP | 断开 |
+| Pin 3 | NC | 无连接 | 无连接 |
+| Pin 4 | PWRKEY | 由 ESP 控制调制解调器开机 | 上电自动开机 |
+
+**ESP 编程模式** — Pin 1 & 2 拨至 ON，Pin 4 拨至 OFF：调制解调器 UART 连接 ESP32，ESP 控制调制解调器电源。
+
+**USB 调制解调器模式** — Pin 1 & 2 拨至 OFF，Pin 4 拨至 ON：调制解调器直接通过 USB 连接 PC，用于更新固件或直接拨号上网。
+
+
+## 电气参数
+
+| 参数 | 值 |
+| :--: | :-: |
+| USB-C 输入电压 | 5 V |
+| USB-C 最大充电电流 | 1000 mA |
+| 电池电压 | 3.7 V |
+
+> 充电电流可通过 AXP2101 PMU 调节，最高 1 A。
+
+
+
+## 按键说明
+
+| 按键 | 功能 |
+| :--: | :--- |
+| EN（靠近 USB-C） | 复位设备 |
+| PWR | 长按 1 秒开机；长按 6 秒关机 |
+
+
+
+## 天线
+
+| 接口 | 功能 |
+| :--: | :--- |
+| SIM / MAIN | LTE 主天线 |
+| GPS / GNSS | 有源 GPS 天线 |
+
+
+
+## LED 指示灯
+
+| LED | 颜色 | 位置 |
+| :-: | :--: | :--- |
+| 调制解调器状态 | 红色 | 调制解调器模块上 |
+| 调制解调器网络状态 | 红色 | 调制解调器模块上 |
+| 充电指示 | 蓝色 | 靠近板载 LED |
+
+> 调制解调器状态灯和网络灯无法通过软件关闭。

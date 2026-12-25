@@ -87,7 +87,7 @@ Open `platformio.ini`, uncomment the `default_envs` line for the T-2Can-FD confi
 
 ---
 
-## Examples
+## Example Applications
 
 | Example | Description |
 | :-----: | :---------- |

@@ -5,6 +5,7 @@ tags: ESP32-S3, LoRa, SX1262, SX1280, OLED, Meshtastic, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t3-s3-v1-3" />
+<SkuBadge sku="H771" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t3-series/t3-s3-v1.3/index/image/t3-s3-v1.3-1.jpg', alt: 'T3-S3 V1.3 正面图' },
@@ -19,7 +20,10 @@ LILYGO T3-S3 V1.3 是 T3-S3 的更新版本，基于 **ESP32-S3FH4R2** 双核 LX
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -50,6 +54,15 @@ LILYGO T3-S3 V1.3 是 T3-S3 的更新版本，基于 **ESP32-S3FH4R2** 双核 LX
 
 > 若上传失败：按住 **BOOT**，按下并释放 **RST**，再点击上传。
 
+### 开发平台
+
+<!-- 待核对：请补充支持的开发平台，或标记为不适用。 -->
+
+
+## 相关视频
+
+<!-- 待核对：请补充权威产品信息。 -->
+
 ## 主要特性
 
 - ESP32-S3FH4R2 双核 LX7 @ 240 MHz，Wi-Fi + 蓝牙 5.0
@@ -78,39 +91,83 @@ LILYGO T3-S3 V1.3 是 T3-S3 的更新版本，基于 **ESP32-S3FH4R2** 双核 LX
 
 ## 引脚图
 
-### SX1262 引脚映射
+<img src="/products/t3-series/t3-s3-v1.3/index/image/t3-s3-v1.3-pinout.jpg" alt="T3-S3 V1.3 引脚图" width=100%>
 
-| 信号 | GPIO | 可用 |
-| :----- | :--: | :---: |
-| QWIIC Uart1 TX | 43 | ✅ |
-| QWIIC Uart1 RX | 44 | ✅ |
-| I2C SDA | 18 | ❌ |
-| I2C SCL | 17 | ❌ |
-| LoRa SCK | 5 | ❌ |
-| LoRa MISO | 3 | ❌ |
-| LoRa MOSI | 6 | ❌ |
-| LoRa RESET | 8 | ❌ |
-| LoRa DIO1 | 33 | ❌ |
-| LoRa BUSY | 34 | ❌ |
-| LoRa CS | 7 | ❌ |
-| SD CS | 13 | ❌ |
-| 板载 LED | 37 | ❌ |
+### 引脚映射
 
-### 对比图
+#### OLED 显示屏
 
-![T3-S3 V1.3 对比图](/products/t3-series/t3-s3-v1.3/index/image/t3-s3-v1.3-contrast.jpg)
+| SSD1306  | SDA    | SCL    |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO18 | GPIO17 |
 
-### 引脚图
+#### TF 卡
 
-![T3-S3 V1.3 引脚图](/products/t3-series/t3-s3-v1.3/index/image/t3-s3-v1.3-pinout.jpg)
+| TF       | CS     | MOSI   | MISO  | SCK    |
+| :------: | :----: | :----: | :---: | :----: |
+| ESP32-S3 | GPIO13 | GPIO11 | GPIO2 | GPIO14 |
+
+#### QWIIC（UART）
+
+| QWIIC    | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+两个 QWIIC 接口均提供 3V3 和 GND。要在另一个接口上使用 **GPIO10 和 GPIO21**，请先按上图移除对应的两个电阻。SX1276 和 SX1278 版本的这两根线分别连接 DIO4 和 DIO3。
+
+#### LoRa（SX1262）
+
+| SX1262   | SCK   | MISO  | MOSI  | RST   | DIO1   | BUSY   | CS    |
+| :------: | :---: | :---: | :---: | :---: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO5 | GPIO3 | GPIO6 | GPIO8 | GPIO33 | GPIO34 | GPIO7 |
+
+#### LoRa（SX1276 / SX1278）
+
+| SX1276 / SX1278 | SCK   | MISO  | MOSI  | RST   | DIO0  | DIO1   | DIO2   | DIO3   | DIO4   | DIO5   | CS    |
+| :-------------: | :---: | :---: | :---: | :---: | :---: | :----: | :----: | :----: | :----: | :----: | :---: |
+| ESP32-S3        | GPIO5 | GPIO3 | GPIO6 | GPIO8 | GPIO9 | GPIO33 | GPIO34 | GPIO21 | GPIO10 | GPIO36 | GPIO7 |
+
+#### LoRa（SX1280）
+
+| SX1280   | SCK   | MISO  | MOSI  | RST   | DIO1  | BUSY   | CS    |
+| :------: | :---: | :---: | :---: | :---: | :---: | :----: | :---: |
+| ESP32-S3 | GPIO5 | GPIO3 | GPIO6 | GPIO8 | GPIO9 | GPIO36 | GPIO7 |
+
+#### 按键
+
+| Button   | BOOT  |
+| :------: | :---: |
+| ESP32-S3 | GPIO0 |
+
+#### 电池检测
+
+| Battery  | ADC   |
+| :------: | :---: |
+| ESP32-S3 | GPIO1 |
+
+#### 板载 LED
+
+| LED      | LED    |
+| :------: | :----: |
+| ESP32-S3 | GPIO37 |
+
+#### 版本对比
+
+<img src="/products/t3-series/t3-s3-v1.3/index/image/t3-s3-v1.3-contrast.jpg" alt="T3-S3 V1.3 版本对比" width=100%>
 
 ## 尺寸图
 
 <!-- PCB 和外壳尺寸图。 -->
 
+## 包装清单
+
+
+![包装清单图片 1](/products/t3-series/t3-s3-v1.3/index/image/package-contents-1.jpg)
+
+
 ## 原理图
 
-* [T3-S3 V1.3 原理图](https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/schematic/T3_S3_V1.3.pdf)
+* [T3-S3 V1.3 原理图](/products/t3-series/t3-s3-v1.3/index/hardware/T3_S3_V1.3.pdf)
 
 ## 数据手册
 
@@ -131,7 +188,7 @@ LILYGO T3-S3 V1.3 是 T3-S3 的更新版本，基于 **ESP32-S3FH4R2** 双核 LX
 * **Q. 如何选择 LoRa 模块版本？**  A. SX1262/SX1276 适用于 Sub-1 GHz 频段，通信距离更远；SX1280 适用于 2.4 GHz 频段，数据速率更高。
 * **Q. 烧录失败？**  A. 按住 **BOOT**，按下并释放 **RST**，再点击上传。
 
-## 版本历史
+## 版本迭代
 
 | 版本 | 日期 | 说明 |
 | --- | --- | --- |

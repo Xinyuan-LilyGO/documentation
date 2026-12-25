@@ -69,7 +69,7 @@ Click **Upload**.
 
 ---
 
-## Examples
+## Example Applications
 
 | Example | Description |
 | :-----: | :---------- |

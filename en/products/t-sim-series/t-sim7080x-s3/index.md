@@ -5,6 +5,7 @@ tags: ESP32-S3, SIM7080G, NB-IoT, Cat-M1, GNSS, GPS, IoT, LTE
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-sim7080-s3" />
+<SkuBadge sku="H606" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-sim-series/t-sim7080x-s3/index/image/t-sim7080x-s3-1.jpg', alt: 'T-SIM7080X-S3 front view' },
@@ -20,7 +21,10 @@ LILYGO T-SIM7080X-S3 is a compact IoT development board combining the **ESP32-S3
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -61,9 +65,10 @@ LILYGO T-SIM7080X-S3 is a compact IoT development board combining the **ESP32-S3
 1. [ESP-IDF](https://www.espressif.com/en/products/sdks/esp-idf)
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 
+
 ## Related Videos
 
-<!-- Product promo videos and tutorial videos. -->
+- [How to update firmware on SIM7080G series modules](https://www.youtube.com/watch?v=lGctqLDGHz4)
 
 ## Key Features
 
@@ -97,31 +102,107 @@ LILYGO T-SIM7080X-S3 is a compact IoT development board combining the **ESP32-S3
 
 ![T-SIM7080X-S3 Specifications Part 2](/products/t-sim-series/t-sim7080x-s3/index/image/t-sim7080x-s3-info-2.jpg)
 
-## Pin Diagram
+## Pinout
 
-![T-SIM7080X-S3 Pinout](/products/t-sim-series/t-sim7080x-s3/index/image/t-sim7080x-s3-pinout.jpg)
+<img src="/products/t-sim-series/t-sim7080x-s3/index/image/t-sim7080x-s3-pinout.jpg" alt="T-SIM7080G-S3 pinout" width=100%>
+
+### Pin Mapping
+
+#### Cellular Modem
+
+| SIM7080G | PWR    | DTR    | RI    | RXD   | TXD   |
+| :------: | :----: | :----: | :---: | :---: | :---: |
+| ESP32-S3 | GPIO41 | GPIO42 | GPIO3 | GPIO4 | GPIO5 |
+
+#### Power Management
+
+| AXP2101  | SDA    | SCL   | INT   |
+| :------: | :----: | :---: | :---: |
+| ESP32-S3 | GPIO15 | GPIO7 | GPIO6 |
+
+#### Optional Camera
+
+| Camera   | RESET  | XCLK  | SIOD  | SIOC  | Y9    | Y8     | Y7     | Y6     | Y5     | Y4     | Y3     | Y2     | VSYNC  | HREF   | PCLK   |
+| :------: | :----: | :---: | :---: | :---: | :---: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO18 | GPIO8 | GPIO2 | GPIO1 | GPIO9 | GPIO10 | GPIO11 | GPIO13 | GPIO21 | GPIO48 | GPIO47 | GPIO14 | GPIO16 | GPIO17 | GPIO12 |
+
+#### TF Card
+
+| TF       | CMD    | CLK    | DATA0  |
+| :------: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO39 | GPIO38 | GPIO40 |
+
+The TF card uses a 1-bit SD interface. The FSPI signals below are alternate functions of the header pins.
+
+#### UART
+
+| UART     | U0CTS  | U1TXD  | U1RXD  | TXD    | RXD    |
+| :------: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO16 | GPIO17 | GPIO18 | GPIO43 | GPIO44 |
+
+#### Clock Outputs
+
+| Clock    | CLK_OUT1 | CLK_OUT2 |
+| :------: | :------: | :------: |
+| ESP32-S3 | GPIO43   | GPIO44   |
+
+#### Capacitive Touch Channels
+
+| Touch    | TOUCH08 | TOUCH03 | TOUCH01 | TOUCH02 |
+| :------: | :-----: | :-----: | :-----: | :-----: |
+| ESP32-S3 | GPIO8   | GPIO3   | GPIO1   | GPIO2   |
+
+#### FSPI (Left Header)
+
+| FSPI     | HD    | CS0    | D      | CLK    | Q      | WP     |
+| :------: | :---: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO9 | GPIO10 | GPIO11 | GPIO12 | GPIO13 | GPIO14 |
+
+#### FSPI (Right Header)
+
+| FSPI     | Q      | CLK    | D      |
+| :------: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO37 | GPIO36 | GPIO35 |
+
+The camera shares pins with the left FSPI header and some UART and touch signals. Leave those alternate functions disabled while using the camera.
 
 ## Dimensions
 
 <!-- PCB and enclosure dimension diagrams. -->
 
+## Package Contents
+
+- 1 × T-SIM7080-S3
+- 1 × LTE antenna
+- 1 × GPS antenna
+- 1 × power cable
+- 2 × pins
+
+
+![Packaging contents image 1](/products/t-sim-series/t-sim7080x-s3/index/image/package-contents-1.jpg)
+
 ## Schematic
 
-* [T-SIM7080G Schematic](https://github.com/Xinyuan-LilyGO/LilyGo-T-SIM7080G/blob/master/schematic/T-SIM7080G_Schematic.pdf)
+* [T-SIM7080G Schematic](/products/t-sim-series/t-sim7080x-s3/index/hardware/T-SIM7080G_Schematic.pdf)
 
-## Datasheet
+## Datasheets
 
 <!-- Links to SOC and peripheral datasheets. -->
 
-## Software Libraries
+## Software Development
 
 * [LilyGo-T-SIM7080G GitHub Repository](https://github.com/Xinyuan-LilyGO/LilyGo-T-SIM7080G)
 
 ## FAQ
 
-- **SIM card not detected:** Insert the SIM card before powering on. Hot-inserting after the SIM7080G has started will not be detected.
-- **Turning off the board:** Press and hold PWRKEY for 6 seconds to power off; press for 128 ms to power on.
-- **GPIO 35–37 unavailable:** These pins are used internally by the Octal SPI PSRAM.
+* **Q. Why is the SIM card not detected?**<br>
+  A. Insert the SIM card before powering on. Hot-inserting after the SIM7080G has started will not be detected.
+
+* **Q. How do I turn off the board?**<br>
+  A. Press and hold `PWRKEY` for 6 seconds to power off. Press it for 128 ms to power on.
+
+* **Q. Can GPIO35–37 be used?**<br>
+  A. No. These pins are used internally by the Octal SPI PSRAM.
 
 ## Changelog
 

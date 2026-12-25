@@ -5,6 +5,9 @@ tags: ESP32-C6, LoRa, Wi-Fi 6, Bluetooth 5, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-lora-c6" />
+<SkuBadge sku="H725" />
+<SkuBadge sku="H725-01" />
+<SkuBadge sku="H725-02" />
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-lora-series/t-lora-c6/index/image/t-lora-c6-1.jpg', alt: 'T-LoRa C6 front view' },
   { src: '/products/t-lora-series/t-lora-c6/index/image/t-lora-c6-2.jpg', alt: 'T-LoRa C6 physical image' },
@@ -17,7 +20,10 @@ LILYGO T-LoRa C6 is a compact IoT development board based on the **ESP32-C6-MINI
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -72,7 +78,10 @@ LILYGO T-LoRa C6 is a compact IoT development board based on the **ESP32-C6-MINI
 4. [Visual Studio Code](https://code.visualstudio.com/)
 5. [ESP-IDF](https://github.com/espressif/esp-idf)
 
-## Video
+
+## Related Videos
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Key Features
 
@@ -83,7 +92,7 @@ LILYGO T-LoRa C6 is a compact IoT development board based on the **ESP32-C6-MINI
 - Type-C USB power (5 V / 500 mA)
 - Compact size: 33 × 29 × 6 mm
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -99,30 +108,38 @@ LILYGO T-LoRa C6 is a compact IoT development board based on the **ESP32-C6-MINI
 | Mounting Holes | 4 × M1.2 |
 | Dimensions | 33 × 29 × 6 mm |
 
-## Pin Diagram
+## Pinout
 
 <img src="/products/t-lora-series/t-lora-c6/index/image/t-lora-c6-3.jpg" alt="T-LoRa C6 pin diagram" width=100%>
 
 ### Pin Mapping
 
-| Pin Name | GPIO | Available |
-| :------- | :--: | :-------: |
-| LoRa SCK | 6 | ❌ |
-| LoRa MISO | 1 | ❌ |
-| LoRa MOSI | 0 | ❌ |
-| LoRa RESET | 21 | ❌ |
-| LoRa DIO0 | 23 | ❌ |
-| LoRa BUSY | 22 | ❌ |
-| LoRa CS | 18 | ❌ |
-| Onboard LED | 7 | ❌ |
+#### LoRa
 
-## Dimension Diagram
+| SX1262   | SCLK  | MISO  | MOSI  | RST    | DIO1   | BUSY   | CS     |
+| :------: | :---: | :---: | :---: | :----: | :----: | :----: | :----: |
+| ESP32-C6 | GPIO6 | GPIO1 | GPIO0 | GPIO21 | GPIO23 | GPIO22 | GPIO18 |
+
+#### Onboard LED
+
+| LED      | LED   |
+| :------: | :---: |
+| ESP32-C6 | GPIO7 |
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
 
 ## Schematic
 
-* [T-LoRa-C6 V1.0 Schematic](https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/schematic/T3-C6_V1.0.pdf)
+* [T-LoRa-C6 V1.0 Schematic](/products/t-lora-series/t-lora-c6/index/hardware/T3-C6_V1.0.pdf)
 
-## Datasheet
+## Datasheets
 
 * [ESP32-C6 Datasheet](/datasheet/esp32-c6_datasheet_en.pdf)
 * [ESP32-C6 Technical Reference](/datasheet/esp32-c6_technical_reference_manual_en.pdf)
@@ -156,7 +173,7 @@ LILYGO T-LoRa C6 is a compact IoT development board based on the **ESP32-C6-MINI
 * **Q. Can Wi-Fi 6 and Bluetooth work simultaneously?**
   A. Yes, ESP32-C6 supports Wi-Fi and Bluetooth coexistence mode.
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |

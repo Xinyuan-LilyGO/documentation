@@ -4,7 +4,8 @@ show_source: false
 tags: CM0, Cortex-A53, Linux, Raspberry Pi OS, AMOLED, Touch, Camera, LoRa
 ---
 
-# {{ $frontmatter.title }}
+# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-display-cm0?variant=53783789830325" />
+<SkuBadge sku="K280" />
 
 <!-- 官方购买链接公布后添加 ShopLink。 -->
 
@@ -38,7 +39,7 @@ T-Display-CM0 是一款基于 **Raspberry Pi Compute Module 0 (CM0)** 的手持 
 - LoRa 天线连接到左侧的 **MMCX** 接口。
 - 顶部的 **MMCX** 接口为预留接口，请保持空置，不要连接天线。
 
-<img src="/products/t-display-series/t-display-cm0/index/image/t-display-cm0-antenna-assembly.png" alt="T-Display-CM0 天线安装示意图" width="100%">
+<img src="/products/t-display-series/t-display-cm0/index/image/t-display-cm0-antenna-assembly.png" alt="T-Display-CM0 天线安装示意图" width=100%>
 
 ### 开机
 
@@ -49,9 +50,25 @@ T-Display-CM0 是一款基于 **Raspberry Pi Compute Module 0 (CM0)** 的手持 
 
 按下电源键后，红色电源指示灯应亮起；设备关机后指示灯熄灭。若开机后屏幕没有反应，请先查看红色电源指示灯是否亮起，并确认 Type-C 电源连接正常。
 
-<img src="/products/t-display-series/t-display-cm0/index/image/t-display-cm0-power-indicator.png" alt="T-Display-CM0 红色电源指示灯位置和状态" width="100%">
+<img src="/products/t-display-series/t-display-cm0/index/image/t-display-cm0-power-indicator.png" alt="T-Display-CM0 红色电源指示灯位置和状态" width=100%>
 
 固件烧录、应用使用和开发说明请参阅 [LILYGO UI 文档站](https://lilygo-ui.github.io/zh/)。
+### 示例应用
+
+<!-- 待核对：请补充该产品的权威示例链接，或标记为不适用。 -->
+
+### PlatformIO
+
+<!-- 待核对：请补充 PlatformIO 配置，或标记为不适用。 -->
+
+### Arduino
+
+<!-- 待核对：请补充 Arduino 配置，或标记为不适用。 -->
+
+### 开发平台
+
+<!-- 待核对：请补充支持的开发平台，或标记为不适用。 -->
+
 
 ## 相关视频
 
@@ -108,94 +125,103 @@ BQ25896 充电芯片、BQ27220 电池电量计和 TCA8418 键盘控制器由键�
 
 ## 引脚图
 
-<img src="/products/t-display-series/t-display-cm0/index/image/t-display-cm0-pin.jpg" alt="T-Display-CM0 外设引脚图" width="100%">
+<img src="/products/t-display-series/t-display-cm0/index/image/t-display-cm0-pin.jpg" alt="T-Display-CM0 外设引脚图" width=100%>
 
-以下映射以所提供的产品引脚图为依据。`GPIO` 编号表示 CM0 的 GPIO 信号。XL9555 引脚保留 `Pxx` 端口表示法（例如 `P11` 表示端口 1 的第 1 位），并非 CM0 GPIO 编号。`CM0_*` 名称保留图中使用的信号标识。
+<img src="/products/t-display-series/t-display-cm0/index/image/t-display-cm0-expansion.jpg" alt="T-Display-CM0 背部接口、键盘触点及拓展信号" width=100%>
 
-### Display
+### 引脚映射
 
-| RM69A10 | DSI Data 0 | DSI Data 1 | DSI Clock | RESET | Power EN |
-| :------: | :------: | :------: | :------: | :------: | :------: |
-| CM0 | CM0_MIPI DSI DATA0 | CM0_MIPI DSI DATA1 | CM0_MIPI DSI CLK |  |  |
-| XL9555 |  |  |  | P11 | P07 |
+CM0 的引脚以 GPIO 编号或 CM0 信号名表示。XL9535 扩展器使用 Pxx 端口编号，例如 P11 表示端口 1 的第 1 位。空白单元格表示该信号由另一器件连接。
 
-### Touch
+#### 显示屏
 
-| GT9895 | SDA | SCL | INT | RESET |
-| :------: | :------: | :------: | :------: | :------: |
-| CM0 | CM0_SDA0 | CM0_SCL0 | GPIO13 |  |
-| XL9555 |  |  |  | P10 |
+| RM69A10 | DSI Data 0         | DSI Data 1         | DSI Clock        | RESET | Power EN |
+| :-----: | :----------------: | :----------------: | :--------------: | :---: | :------: |
+| CM0     | CM0_MIPI DSI DATA0 | CM0_MIPI DSI DATA1 | CM0_MIPI DSI CLK |       |          |
+| XL9535  |                    |                    |                  | P11   | P07      |
 
-### Audio
+#### 触摸
+
+| GT9895 | SDA      | SCL      | INT    | RESET |
+| :----: | :------: | :------: | :----: | :---: |
+| CM0    | CM0_SDA0 | CM0_SCL0 | GPIO13 |       |
+| XL9535 |          |          |        | P10   |
+
+#### 音频
 
 | ES8390 | PCM_CLK | PCM_FS | PCM_DIN | PCM_DOUT | AUDIO_MCLK | Power EN |
-| :------: | :------: | :------: | :------: | :------: | :------: | :------: |
-| CM0 | GPIO18 | GPIO19 | GPIO20 | GPIO21 | GPIO6 |  |
-| XL9555 |  |  |  |  |  | P12 |
+| :----: | :-----: | :----: | :-----: | :------: | :--------: | :------: |
+| CM0    | GPIO18  | GPIO19 | GPIO20  | GPIO21   | GPIO6      |          |
+| XL9535 |         |        |         |          |            | P12      |
 
-### LoRa
+#### LoRa
 
-| LR2021 | SCK | MOSI | MISO | CS | RESET | INT | BUSY | Power EN |
-| :------: | :------: | :------: | :------: | :------: | :------: | :------: | :------: | :------: |
-| CM0 | GPIO11 | GPIO10 | GPIO9 | GPIO8 | GPIO7 | GPIO25 | GPIO24 |  |
-| XL9555 |  |  |  |  |  |  |  | P15 |
+| LR2021 | SCK    | MOSI   | MISO  | CS    | RESET | INT    | BUSY   | Power EN |
+| :----: | :----: | :----: | :---: | :---: | :---: | :----: | :----: | :------: |
+| CM0    | GPIO11 | GPIO10 | GPIO9 | GPIO8 | GPIO7 | GPIO25 | GPIO24 |          |
+| XL9535 |        |        |       |       |       |        |        | P15      |
 
-### Camera
+#### 摄像头
 
-| IMX219-AF | CSI Lane 0 | CSI Lane 1 | CSI Clock | SDA | SCL | RESET | Power EN |
-| :------: | :------: | :------: | :------: | :------: | :------: | :------: | :------: |
-| CM0 | CM0_MIPI CSI Lane 0 | CM0_MIPI CSI Lane 1 | CM0_MIPI CSI Clock | CM0_SDA | CM0_SCL |  |  |
-| XL9555 |  |  |  |  |  | P13 | P14 |
+| IMX219-AF | CSI Lane 0          | CSI Lane 1          | CSI Clock          | SDA     | SCL     | RESET | Power EN |
+| :-------: | :-----------------: | :-----------------: | :----------------: | :-----: | :-----: | :---: | :------: |
+| CM0       | CM0_MIPI CSI Lane 0 | CM0_MIPI CSI Lane 1 | CM0_MIPI CSI Clock | CM0_SDA | CM0_SCL |       |          |
+| XL9535    |                     |                     |                    |         |         | P13   | P14      |
 
-### I2C1 Devices
+#### I2C1 器件
 
-CM0 载板上未搭载 BQ25896、BQ27220 或 TCA8418；连接键盘拓展模块后，才可使用这些器件及其对应地址。
+BQ25896、BQ27220 和 TCA8418 位于键盘拓展模块上，仅在连接该模块后可用。
 
-| Device | Address |
-| :------: | :------: |
-| BQ25896 charging management（键盘拓展模块） | `0x6B` |
-| BQ27220 battery gauge（键盘拓展模块） | `0x55` |
-| TCA8418 keyboard controller（键盘拓展模块） | `0x34` |
-| QMI8658B IMU | `0x6A` |
-| RX8130CE RTC | `0x32` |
-| XL9555 I/O expander | `0x26` |
-| ES8390 audio codec | `0x11` |
+| 器件                | I2C 地址 |
+| :-----------------: | :------: |
+| BQ25896 充电管理    | 0x6B     |
+| BQ27220 电量计      | 0x55     |
+| TCA8418 键盘控制器  | 0x34     |
+| IMU                 | 0x68     |
+| RX8130CE RTC        | 0x32     |
+| XL9535 I/O 扩展器   | 0x27     |
+| ES8390 音频编解码器 | 0x11     |
 
-### USB and Wireless Control
+V0.3 主板原理图与引脚图均标出 XL9535（0x27）和 IMU（0x68）。产品参数表列出的是 XL9555（0x26）和 QMI8658B（0x6A）。请按实板型号核对地址。
 
-| Control | USB_SEL | WIFI_ON | BT_ON |
-| :------: | :------: | :------: | :------: |
-| XL9555 | P06 | P16 | P17 |
+#### USB 选择
 
-### Expansion Connectors
+| USB    | USB_SEL |
+| :----: | :-----: |
+| XL9535 | P06     |
 
-<img src="/products/t-display-series/t-display-cm0/index/image/t-display-cm0-expansion.jpg" alt="T-Display-CM0 背部接口、键盘触点及拓展信号" width="100%">
+#### 无线控制
 
-上图展示接口朝向和键盘触点排列。接线时请按照图示朝向核对信号；QWIIC 和 Grove 接口提供的电源电压不同。
+| 无线控制 | WIFI_ON | BT_ON |
+| :------: | :-----: | :---: |
+| XL9535   | P16     | P17   |
 
-| Connector | Signals shown in the diagram |
-| :------: | :------: |
-| QWIIC 4-pin | GND, 3V3, SDA1, SCL1 |
-| Grove 4-pin | GND, 5V, SDA1, SCL1 |
-| Rear header, upper row | TX, CM0_SDA1, SCL0, GPIO27, GND |
-| Rear header, lower row | RX, CM0_SCL1, SDA0, GPIO4, 3V3 |
-| Keyboard expansion | 3 × 8 contacts; signal and power layout shown above |
+#### 拓展接口
+
+QWIIC 和 Grove 共用 SDA1 和 SCL1，但供电电压不同。下表按上方背面接口图从左至右排列。键盘拓展接口的 3 × 8 触点请按图示方向对接。
+
+| 接口         | 1     | 2        | 3     | 4      | 5     |
+| :----------: | :---: | :------: | :---: | :----: | :---: |
+| QWIIC        | GND   | 3V3      | SDA1  | SCL1   |       |
+| Grove        | GND   | 5V       | SDA1  | SCL1   |       |
+| 背面排针上排 | TX    | CM0_SDA1 | SCL0  | GPIO27 | GND   |
+| 背面排针下排 | RX    | CM0_SCL1 | SDA0  | GPIO4  | 3V3   |
 
 ## 尺寸图
 
-<img src="/products/t-display-series/t-display-cm0/index/image/t-display-cm0-dimensions.jpg" alt="T-Display-CM0 外壳尺寸：长 110 mm、宽 58 mm、高 30 mm" width="100%">
+<img src="/products/t-display-series/t-display-cm0/index/image/t-display-cm0-dimensions.jpg" alt="T-Display-CM0 外壳尺寸：长 110 mm、宽 58 mm、高 30 mm" width=100%>
 
 ## 包装清单
 
 所提供的包装清单图展示 **1 × T-Display-CM0** 和 **1 × 天线**。随附模块和配件请以所选产品配置为准。
 
-<img src="/products/t-display-series/t-display-cm0/index/image/t-display-cm0-packing-zh.jpg" alt="T-Display-CM0 包装清单：一台设备和一根天线" width="100%">
+<img src="/products/t-display-series/t-display-cm0/index/image/t-display-cm0-packing-zh.jpg" alt="T-Display-CM0 包装清单：一台设备和一根天线" width=100%>
 
 ## 原理图
 
 完整原理图包括以下三份 PDF：
 
-- [T-DIsplay-CM0-V0.3-20260815.pdf（主板）](/products/t-display-series/t-display-cm0/index/hardware/T-DIsplay-CM0-V0.3-20260815.pdf)
+- [T-DIsplay-CM0-V0.3-20260818.pdf（主板）](/products/t-display-series/t-display-cm0/index/hardware/T-DIsplay-CM0-V0.3-20260818.pdf)
 - [T-DIsplay-CM0_SUB-V0.3-20260818.pdf（SUB 子板）](/products/t-display-series/t-display-cm0/index/hardware/T-DIsplay-CM0_SUB-V0.3-20260818.pdf)
 - [T-DIsplay-CM0_FPC-V0.3-20260818.pdf（FPC）](/products/t-display-series/t-display-cm0/index/hardware/T-DIsplay-CM0_FPC-V0.3-20260818.pdf)
 
@@ -233,17 +259,14 @@ CM0 载板上未搭载 BQ25896、BQ27220 或 TCA8418；连接键盘拓展模块�
 
 ## 常见问题
 
-### 出厂固件的软件与文档在哪里？
+* **Q. 出厂固件的软件和文档在哪里？**<br>
+  A. 相关软件维护在 [LILYGO-UI](https://github.com/LILYGO-UI)。详细的使用文档和开发文档将陆续更新至 [LILYGO UI 文档站](https://lilygo-ui.github.io/zh/)。
 
-相关软件维护在 [LILYGO-UI](https://github.com/LILYGO-UI)。详细的使用文档和开发文档将陆续更新至 [LILYGO UI 文档站](https://lilygo-ui.github.io/zh/)。
+* **Q. 驱动提示 `Invalid module format` 是什么原因？**<br>
+  A. 内核模块与正在运行的内核不匹配。请根据目标内核版本及配置重新编译，并参阅 [T-DisplayCM0 内核驱动说明](https://github.com/Xinyuan-LILYGO/lilygo-linux-dtoverlays/tree/master/boards/T-DisplayCM0)。
 
-### 驱动提示 `Invalid module format` 是什么原因？
-
-内核模块与正在运行的内核不匹配。请根据目标内核版本及配置重新编译，并参阅 [T-DisplayCM0 内核驱动说明](https://github.com/Xinyuan-LilyGO/lilygo-linux-dtoverlays/tree/master/boards/T-DisplayCM0)。
-
-### 每台设备都包含 LoRa、GNSS 和 LTE-M 吗？
-
-所有 T-Display-CM0 均标配 LR2021 LoRa。GNSS、LTE-M、键盘和电池功能取决于实际安装的拓展模块。使用对应应用前，请核对所选硬件配置。
+* **Q. 每台设备都包含 LoRa、GNSS 和 LTE-M 吗？**<br>
+  A. 所有 T-Display-CM0 均标配 LR2021 LoRa。GNSS、LTE-M、键盘和电池功能取决于实际安装的拓展模块。使用对应应用前，请核对所选硬件配置。
 
 ## 版本迭代
 

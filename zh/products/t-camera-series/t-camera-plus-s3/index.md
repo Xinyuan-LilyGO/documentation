@@ -5,6 +5,7 @@ tags: ESP32-S3, Camera, TFT, Audio, Vision
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-camera-plus-s3" />
+<SkuBadge sku="H703" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-camera-series/t-camera-plus-s3/index/image/t-cameraplus-s3-1.jpg', alt: 'T-Camera Plus S3 正面图' },
@@ -18,7 +19,10 @@ T-CameraPlus-S3是一款基于ESP32-S3主控芯片的多功能智能硬件开发
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :------ | :----------------: | :-----: | :---------- |
@@ -71,9 +75,12 @@ T-CameraPlus-S3是一款基于ESP32-S3主控芯片的多功能智能硬件开发
 3. [VS Code](https://code.visualstudio.com/)
 4. [Micropython](https://micropython.org/)
 
-## 视频
 
-## 主要特点
+## 相关视频
+
+- [T-Camera Plus S3 开发板展示](https://www.youtube.com/watch?v=kRAh_cy3LJs)
+
+## 主要特性
 
 - ESP32-S3R8：16 MB Flash，8 MB PSRAM，Wi-Fi + 蓝牙 5.0
 - 1.3 英寸 ST7789V TFT LCD（240×240），CST816S 电容触摸
@@ -102,146 +109,130 @@ T-CameraPlus-S3是一款基于ESP32-S3主控芯片的多功能智能硬件开发
 | USB | 1 × TYPE-C (USB + OTG) |
 | IO 接口 | 2×13 双排扩展接口 |
 | 扩展接口 | TF 卡 + 2 × STEMMA QT/QWIIC + JST-GH 1.25MM |
-| 按键 | RESET + BOOT + IO17 功能按键 |
+| 按键 | RESET + BOOT + GPIO17 功能按键 |
 | 固定孔 | 4 × 2mm 定位孔 |
 | 尺寸 | 60 × 32 × 12mm |
 
-## 功耗参考
-
-| 硬件版本 | 模式 / 测试固件 | 电流 |
-| :-- | :-- | :-- |
-| T-CameraPlus-S3 V1.2 | 深度睡眠 / `Deep_Sleep_Wake_Up` | 平均 1.7 mA |
-
-> 该结果仅适用于官方测试条件下的 V1.2，详见[功耗测试报告](https://github.com/Xinyuan-LilyGO/T-CameraPlus-S3/blob/arduino-esp32-libs_V2.0.14/relevant_test/PowerConsumptionTestLog_%5BT-CameraPlus-S3_V1.2%5D_20250408.pdf)。其他硬件版本、摄像头模组及固件配置的结果可能不同。
 
 ## 引脚图
 
 <img src="/products/t-camera-series/t-camera-plus-s3/index/image/t-cameraplus-s3-pin-zh.jpg" alt="T-Camera Plus S3 引脚图" width=100%>
 
-### 引脚映射（V1.0-V1.1）
+### 引脚映射
 
-| LCD 引脚 | ESP32S3 引脚 |
-| :----: | :----: |
-| MOSI | IO35 |
-| SCLK | IO36 |
-| RST | IO33 |
-| BL | IO46 |
-| CS | IO34 |
-| DC | IO45 |
+V1.0–V1.1 与 V1.2 的接线不同。各版本的屏幕和 TF 卡共用 SPI 总线，触摸控制器和 SY6970 共用 I2C 总线。
 
-| IIS 麦克风 (MSM261S4030H0R) | ESP32S3 引脚 |
-| :----: | :----: |
-| BCLK | IO18 |
-| WS | IO39 |
-| DATA | IO40 |
+#### 屏幕（V1.0–V1.1）
 
-| 功放 MAX98357A | ESP32S3 引脚 |
-| :----: | :----: |
-| BCLK | IO41 |
-| LRCLK | IO42 |
-| DATA | IO38 |
+| ST7789V  | MOSI   | SCLK   | RST    | BL     | CS     | DC     |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO35 | GPIO36 | GPIO33 | GPIO46 | GPIO34 | GPIO45 |
 
-| SD 卡 | ESP32S3 引脚 |
-| :----: | :----: |
-| CS | IO21 |
-| SCLK | IO36 |
-| MOSI | IO35 |
-| MISO | IO37 |
+#### I2S 麦克风（V1.0–V1.1）
 
-| 电源芯片 SY6970(0x6A) | ESP32S3 引脚 |
-| :----: | :----: |
-| SDA | IO1 |
-| SCL | IO2 |
-| INT | IO47 |
+| MSM261S4030H0R | BCLK   | WS     | DATA   |
+| :------------: | :----: | :----: | :----: |
+| ESP32-S3       | GPIO18 | GPIO39 | GPIO40 |
 
-| 摄像头 OV2640 | ESP32S3 引脚 |
-| :----: | :----: |
-| RESET | IO3 |
-| XCLK | IO7 |
-| SIDO | IO1 |
-| SIOC | IO2 |
-| D7 | IO6 |
-| D6 | IO8 |
-| D5 | IO9 |
-| D4 | IO11 |
-| D3 | IO13 |
-| D2 | IO15 |
-| D1 | IO14 |
-| D0 | IO12 |
-| VSYNC | IO4 |
-| HREF | IO5 |
-| PCLK | IO10 |
+#### 功放（V1.0–V1.1）
 
-| 触摸芯片 CST816S | ESP32S3 引脚 |
-| :----: | :----: |
-| SDA | IO1 |
-| SCL | IO2 |
-| RST | IO48 |
-| INT | IO47 |
+| MAX98357A | BCLK   | LRCLK  | DATA   |
+| :-------: | :----: | :----: | :----: |
+| ESP32-S3  | GPIO41 | GPIO42 | GPIO38 |
 
-### 引脚映射（V1.2）
+#### TF 卡（V1.0–V1.1）
 
-| LCD 引脚 | ESP32S3 引脚 |
-| :----: | :----: |
-| MOSI | IO34 |
-| SCLK | IO35 |
-| BL | IO46 |
-| CS | IO36 |
-| DC | IO45 |
+| microSD  | CS     | SCLK   | MOSI   | MISO   |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO21 | GPIO36 | GPIO35 | GPIO37 |
 
-| PDM 麦克风 (MP34DT05TR) | ESP32S3 引脚 |
-| :----: | :----: |
-| LRCLK | IO40 |
-| DATA | IO38 |
+#### 电源管理（V1.0–V1.1）
 
-| 功放 MAX98357A | ESP32S3 引脚 |
-| :----: | :----: |
-| BCLK | IO41 |
-| LRCLK | IO42 |
-| DATA | IO39 |
+| SY6970   | SDA   | SCL   | INT    |
+| :------: | :---: | :---: | :----: |
+| ESP32-S3 | GPIO1 | GPIO2 | GPIO47 |
 
-| SD 卡 | ESP32S3 引脚 |
-| :----: | :----: |
-| CS | IO21 |
-| SCLK | IO35 |
-| MOSI | IO34 |
-| MISO | IO48 |
+#### 摄像头（V1.0–V1.1）
 
-| 电源芯片 SY6970(0x6A) | ESP32S3 引脚 |
-| :----: | :----: |
-| SDA | IO33 |
-| SCL | IO37 |
+| OV2640   | RESET | XCLK  | SIDO  | SIOC  | D7    | D6    | D5    | D4     | D3     | D2     | D1     | D0     | VSYNC | HREF  | PCLK   |
+| :------: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :----: | :----: | :----: | :----: | :----: | :---: | :---: | :----: |
+| ESP32-S3 | GPIO3 | GPIO7 | GPIO1 | GPIO2 | GPIO6 | GPIO8 | GPIO9 | GPIO11 | GPIO13 | GPIO15 | GPIO14 | GPIO12 | GPIO4 | GPIO5 | GPIO10 |
 
-| 摄像头 OV2640 | ESP32S3 引脚 |
-| :----: | :----: |
-| XCLK | IO7 |
-| SIDO | IO1 |
-| SIOC | IO2 |
-| D7 | IO6 |
-| D6 | IO8 |
-| D5 | IO9 |
-| D4 | IO11 |
-| D3 | IO13 |
-| D2 | IO15 |
-| D1 | IO14 |
-| D0 | IO12 |
-| VSYNC | IO3 |
-| HREF | IO5 |
-| PCLK | IO10 |
-| PWDN | IO4 |
+#### 触摸（V1.0–V1.1）
 
-| 触摸芯片 CST816S | ESP32S3 引脚 |
-| :----: | :----: |
-| SDA | IO33 |
-| SCL | IO37 |
-| INT | IO47 |
+| CST816S  | SDA   | SCL   | RST    | INT    |
+| :------: | :---: | :---: | :----: | :----: |
+| ESP32-S3 | GPIO1 | GPIO2 | GPIO48 | GPIO47 |
 
-| 其他 | ESP32S3 引脚 |
-| :----: | :----: |
-| OV2640 红外滤镜 (AP1511B_FBC) | IO16 |
-| 功能按键 KEY1 | IO17 |
+GPIO47 同时连接触摸控制器和 SY6970 的中断引脚。
+
+#### 屏幕（V1.2）
+
+| ST7789V  | MOSI   | SCLK   | BL     | CS     | DC     |
+| :------: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO34 | GPIO35 | GPIO46 | GPIO36 | GPIO45 |
+
+#### PDM 麦克风（V1.2）
+
+| MP34DT05TR | LRCLK  | DATA   |
+| :--------: | :----: | :----: |
+| ESP32-S3   | GPIO40 | GPIO38 |
+
+#### 功放（V1.2）
+
+| MAX98357A | BCLK   | LRCLK  | DATA   |
+| :-------: | :----: | :----: | :----: |
+| ESP32-S3  | GPIO41 | GPIO42 | GPIO39 |
+
+#### TF 卡（V1.2）
+
+| microSD  | CS     | SCLK   | MOSI   | MISO   |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO21 | GPIO35 | GPIO34 | GPIO48 |
+
+#### 电源管理（V1.2）
+
+| SY6970   | SDA    | SCL    |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO33 | GPIO37 |
+
+#### 摄像头（V1.2）
+
+| OV2640   | XCLK  | SIDO  | SIOC  | D7    | D6    | D5    | D4     | D3     | D2     | D1     | D0     | VSYNC | HREF  | PCLK   | PWDN  |
+| :------: | :---: | :---: | :---: | :---: | :---: | :---: | :----: | :----: | :----: | :----: | :----: | :---: | :---: | :----: | :---: |
+| ESP32-S3 | GPIO7 | GPIO1 | GPIO2 | GPIO6 | GPIO8 | GPIO9 | GPIO11 | GPIO13 | GPIO15 | GPIO14 | GPIO12 | GPIO3 | GPIO5 | GPIO10 | GPIO4 |
+
+#### 触摸（V1.2）
+
+| CST816S  | SDA    | SCL    | INT    |
+| :------: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO33 | GPIO37 | GPIO47 |
+
+#### OV2640 红外滤镜（V1.2）
+
+| AP1511B  | FBC    |
+| :------: | :----: |
+| ESP32-S3 | GPIO16 |
+
+#### 按键（V1.2）
+
+| Button   | KEY1   |
+| :------: | :----: |
+| ESP32-S3 | GPIO17 |
 
 ## 尺寸图
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+- 1 × T-Camera Plus-S3
+- 1 × 扬声器 [FUET 2112]
+- 1 × 电源线 [JST 2P 1.25]
+- 1 × Wi-Fi/Bluetooth 天线 [第三代 IPEX 接头]
+
+
+![包装清单图片 1](/products/t-camera-series/t-camera-plus-s3/index/image/package-contents-1.jpg)
 
 ## 原理图
 
@@ -275,21 +266,30 @@ T-CameraPlus-S3是一款基于ESP32-S3主控芯片的多功能智能硬件开发
 
 ## 常见问题
 
-* **Q. T-Camera Plus S3 的主要应用场景是什么？**  
+* **Q. T-Camera Plus S3 的主要应用场景是什么？**<br>
   A. 适用于智能监控、视频门铃、物联网视觉交互、多媒体终端、AI 图像识别等需要摄像头和显示功能的场景。
 
-* **Q. 出厂是否预装程序？**  
+* **Q. 出厂是否预装程序？**<br>
   A. 出厂自带基于 LVGL 的 UI 程序，支持文件管理、音乐播放、录音、摄像头投影等功能。
 
-* **Q. 支持哪些摄像头模块？**  
+* **Q. 支持哪些摄像头模块？**<br>
   A. 支持 OV2640 和 OV5640 两种摄像头模块，用户可以根据需求选择不同分辨率的摄像头。
 
-* **Q. 如何扩展外部设备？**  
+* **Q. 如何扩展外部设备？**<br>
   A. 可以通过 2 个 STEMMA QT/QWIIC 接口快速连接兼容的传感器，也可以通过 2×13 的双排扩展接口连接其他外设。
 
-## 版本历史
+## 版本迭代
 
 | Version | Update date | Update description |
 | :-----: | :---------: | :---------------- |
 | T-CameraPlus-S3_V1.0-V1.1 | 2023-10-23 | 初始版本 |
 | T-CameraPlus-S3_V1.2 | 2025-04-17 | 提升 Wi-Fi 性能，修改麦克风型号，修改引脚号优化走线 |
+
+
+## 功耗参考
+
+| 硬件版本 | 模式 / 测试固件 | 电流 |
+| :-- | :-- | :-- |
+| T-CameraPlus-S3 V1.2 | 深度睡眠 / `Deep_Sleep_Wake_Up` | 平均 1.7 mA |
+
+> 该结果仅适用于官方测试条件下的 V1.2，详见[功耗测试报告](https://github.com/Xinyuan-LilyGO/T-CameraPlus-S3/blob/arduino-esp32-libs_V2.0.14/relevant_test/PowerConsumptionTestLog_%5BT-CameraPlus-S3_V1.2%5D_20250408.pdf)。其他硬件版本、摄像头模组及固件配置的结果可能不同。

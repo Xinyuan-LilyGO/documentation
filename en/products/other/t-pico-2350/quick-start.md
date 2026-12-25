@@ -53,7 +53,7 @@ Connect via USB-C, open the example sketch, click **Upload**.
 
 ---
 
-## Examples
+## Example Applications
 
 | Example | Description |
 | :-----: | :---------- |

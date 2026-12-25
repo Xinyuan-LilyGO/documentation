@@ -5,6 +5,9 @@ tags: Smart Watch, ESP32-S3, LoRa, GNSS, AMOLED, AI Sensor, NFC
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-watch-ultra" />
+<SkuBadge sku="K253-01" />
+<SkuBadge sku="K253-02" />
+<SkuBadge sku="K253-04" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-watch-series/t-watch-ultra/index/image/t-watch-ultra-1.jpg', alt: 'T-Watch Ultra 正面图' },
@@ -24,7 +27,10 @@ LILYGO T-Watch Ultra 是一款基于 ESP32-S3 的高性能智能手表开发模�
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | Arduino IDE | 描述 |
 | :------ | :---------: | :---------- |
@@ -76,6 +82,10 @@ LilyGoLib 主仓库使用 Arduino-ESP32 3.x，目前 PlatformIO 不支持该配�
 
 > 在工厂示例正常运行前，不要升级 LilyGoLib-ThirdParty 中提供的依赖库。如果串口没有消息输出，请检查 **USB CDC On Boot** 是否设置为 **Enabled**。本库依赖 arduino-esp32 **V3.3.0-alpha1** 或更高版本。
 
+### 开发平台
+1. [Arduino IDE](https://www.arduino.cc/en/software)，使用 Arduino-ESP32 3.3.0-alpha1 或更高版本
+2. [PlatformIO](https://platformio.org/)，使用独立的 [LilyGoLib-PlatformIO](https://github.com/Xinyuan-LilyGO/LilyGoLib-PlatformIO) 仓库和 Arduino-ESP32 2.0.17
+
 ### T-Watch-Ultra 进入下载模式
 
 > 下载模式仅在程序不允许上传代码时才需要。正常情况下不需要此步骤。
@@ -87,13 +97,12 @@ LilyGoLib 主仓库使用 Arduino-ESP32 3.x，目前 PlatformIO 不支持该配�
 > 5. USB 端口固定后，点击上传
 > 6. 按下 **RST** 退出下载模式
 
-### 开发平台
-1. [Arduino IDE](https://www.arduino.cc/en/software)，使用 Arduino-ESP32 3.3.0-alpha1 或更高版本
-2. [PlatformIO](https://platformio.org/)，使用独立的 [LilyGoLib-PlatformIO](https://github.com/Xinyuan-LilyGO/LilyGoLib-PlatformIO) 仓库和 Arduino-ESP32 2.0.17
 
-## 视频
+## 相关视频
 
-## 主要特点
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 主要特性
 
 - ESP32-S3：16 MB QSPI Flash，8 MB QSPI PSRAM，Wi-Fi + 蓝牙 5.0
 - 2.06 英寸 CO5300 AMOLED（410×502、600 nit、QSPI），CST9217 电容触摸
@@ -129,16 +138,6 @@ LilyGoLib 主仓库使用 Arduino-ESP32 3.x，目前 PlatformIO 不支持该配�
 | 显示屏工作温度 | -20℃~70℃ |
 | 尺寸 | 63.5×49×22mm |
 
-## 电气参数
-
-| 项目 | 参数 |
-| :-- | :-- |
-| USB-C 输入电压 | 3.9 V - 6 V |
-| 充电电流 | 0 - 1024 mA（可编程） |
-| 电池电压 | 3.7 V |
-| 电池容量 | 1100 mAh（4.07 Wh） |
-
-> 推荐充电电流：**< 500 mA**。过大的充电电流可能导致 PMU 温度过高。充电电流不应超过电池容量的一半。
 
 ## 引脚图
 
@@ -146,46 +145,111 @@ LilyGoLib 主仓库使用 Arduino-ESP32 3.x，目前 PlatformIO 不支持该配�
 
 ### 引脚映射
 
-| 名称 | GPIO | 可用 |
-| :-- | :--: | :--: |
-| SDA | 3 | ❌ |
-| SCL | 2 | ❌ |
-| SPI MOSI | 34 | ❌ |
-| SPI MISO | 33 | ❌ |
-| SPI SCK | 35 | ❌ |
-| SD CS | 21 | ❌ |
-| RTC (PCF85063A) INT | 1 | ❌ |
-| 触摸屏 INT | 12 | ❌ |
-| NFC (ST25R3916) CS | 4 | ❌ |
-| NFC (ST25R3916) INT | 5 | ❌ |
-| BHI260 INT | 8 | ❌ |
-| T3902 麦克风 SCK | 17 | ❌ |
-| T3902 麦克风 DATA | 18 | ❌ |
-| PCM 功放 (MAX98357A) BCLK | 9 | ❌ |
-| PCM 功放 (MAX98357A) WCLK | 10 | ❌ |
-| PCM 功放 (MAX98357A) DOUT | 11 | ❌ |
-| GNSS (MIA-M10Q) TX | 43 | ❌ |
-| GNSS (MIA-M10Q) RX | 44 | ❌ |
-| GNSS (MIA-M10Q) PPS | 13 | ❌ |
-| LoRa RST | 47 | ❌ |
-| LoRa BUSY | 48 | ❌ |
-| LoRa CS | 36 | ❌ |
-| LoRa INT | 14 | ❌ |
-| 显示屏 CS | 41 | ❌ |
-| 显示屏 DATA0 | 38 | ❌ |
-| 显示屏 DATA1 | 39 | ❌ |
-| 显示屏 DATA2 | 42 | ❌ |
-| 显示屏 DATA3 | 45 | ❌ |
-| 显示屏 SCK | 40 | ❌ |
-| 显示屏 TE | 6 | ❌ |
-| 显示屏 RESET | 37 | ❌ |
-| AXP2101 INT | 7 | ❌ |
+SD 卡、NFC 和 LoRa 共用 SPI。触摸屏、传感器、RTC、电源管理芯片、触觉驱动器和 XL9555 共用 I2C。XL9555 行标出扩展器端口，留空表示该器件不控制此信号。
+
+#### 显示屏
+
+| CO5300   | CS     | DATA0  | DATA1  | DATA2  | DATA3  | SCK    | TE    | RESET  | Power EN |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :---: | :----: | :------: |
+| ESP32-S3 | GPIO41 | GPIO38 | GPIO39 | GPIO42 | GPIO45 | GPIO40 | GPIO6 | GPIO37 |          |
+| XL9555   |        |        |        |        |        |        |       |        | P07      |
+
+#### 触摸屏
+
+| CST9217  | SDA   | SCL   | INT    | RESET |
+| :------: | :---: | :---: | :----: | :---: |
+| ESP32-S3 | GPIO3 | GPIO2 | GPIO12 |       |
+| XL9555   |       |       |        | P10   |
+
+#### SD 卡
+
+| SD       | MOSI   | MISO   | SCK    | CS     | Card Detect |
+| :------: | :----: | :----: | :----: | :----: | :---------: |
+| ESP32-S3 | GPIO34 | GPIO33 | GPIO35 | GPIO21 |             |
+| XL9555   |        |        |        |        | P12         |
+
+#### 实时时钟
+
+| PCF85063A | SDA   | SCL   | INT   |
+| :-------: | :---: | :---: | :---: |
+| ESP32-S3  | GPIO3 | GPIO2 | GPIO1 |
+
+#### NFC
+
+| ST25R3916 | MOSI   | MISO   | SCK    | CS    | INT   |
+| :-------: | :----: | :----: | :----: | :---: | :---: |
+| ESP32-S3  | GPIO34 | GPIO33 | GPIO35 | GPIO4 | GPIO5 |
+
+#### 惯性传感器
+
+| BHI260AP | SDA   | SCL   | INT   |
+| :------: | :---: | :---: | :---: |
+| ESP32-S3 | GPIO3 | GPIO2 | GPIO8 |
+
+#### PDM 麦克风
+
+| T3902    | SCK    | DATA   |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO17 | GPIO18 |
+
+#### 音频功放
+
+| MAX98357A | BCLK  | WCLK   | DOUT   |
+| :-------: | :---: | :----: | :----: |
+| ESP32-S3  | GPIO9 | GPIO10 | GPIO11 |
+
+#### GNSS
+
+| MIA-M10Q | TX     | RX     | PPS    |
+| :------: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 | GPIO13 |
+
+#### LoRa
+
+| SX1262 / SX1280 | MOSI   | MISO   | SCK    | RST    | BUSY   | CS     | INT    |
+| :-------------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3        | GPIO34 | GPIO33 | GPIO35 | GPIO47 | GPIO48 | GPIO36 | GPIO14 |
+
+#### 电源管理
+
+| AXP2101  | SDA   | SCL   | INT   |
+| :------: | :---: | :---: | :---: |
+| ESP32-S3 | GPIO3 | GPIO2 | GPIO7 |
+
+#### 触觉驱动器
+
+| DRV2605  | SDA   | SCL   | EN    |
+| :------: | :---: | :---: | :---: |
+| ESP32-S3 | GPIO3 | GPIO2 |       |
+| XL9555   |       |       | P06   |
+
+#### I/O 扩展器
+
+| XL9555   | SDA   | SCL   |
+| :------: | :---: | :---: |
+| ESP32-S3 | GPIO3 | GPIO2 |
+
+#### 按键
+
+| Button   | BOOT  |
+| :------: | :---: |
+| ESP32-S3 | GPIO0 |
+
+上述引脚均已分配给板载外设。
 
 ## 尺寸图
 
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+
+![包装清单图片 1](/products/t-watch-series/t-watch-ultra/index/image/package-contents-1.jpg)
+
+
 ## 原理图
 
-* [T-Watch Ultra V1.0 原理图](https://github.com/Xinyuan-LilyGO/LilyGoLib/blob/master/schematic/T-Watch%20Ultra%20V1.0%20SCH%2025-07-24.pdf)
+* [T-Watch Ultra V1.0 原理图](/products/t-watch-series/t-watch-ultra/index/hardware/T-Watch-Ultra-V1.0-SCH-25-07-24.pdf)
 
 ## 数据手册
 
@@ -210,20 +274,40 @@ LilyGoLib 主仓库使用 Arduino-ESP32 3.x，目前 PlatformIO 不支持该配�
 
 ## 常见问题
 
-* **Q. T-Watch Ultra 相比其他版本有什么优势？**  
+* **Q. T-Watch Ultra 相比其他版本有什么优势？**<br>
   A. Ultra 版本配备了更大的 AMOLED 屏幕、AI 动作传感器、GNSS 多星座定位、NFC 功能，以及更大的电池容量，功能更加全面。
 
-* **Q. 如何开机和关机？**  
+* **Q. 如何开机和关机？**<br>
   A. 按住 POWER 按键 1 秒开机，按住 6 秒关机。BOOT 按键用于进入下载模式。
 
-* **Q. 支持哪些 GNSS 星座？**  
+* **Q. 支持哪些 GNSS 星座？**<br>
   A. MIA-M10Q 模块支持 GPS、GLONASS、Galileo、北斗等多重卫星系统。
 
-* **Q. AI 传感器有什么特殊功能？**  
+* **Q. AI 传感器有什么特殊功能？**<br>
   A. BHI260AP 可以识别复杂的动作模式，如手势识别、活动分类等，适合运动监测应用。
 
-* **Q. 电池续航如何？**  
+* **Q. 电池续航如何？**<br>
   A. 1100mAh 电池在正常使用下可提供数天续航，具体时间取决于功能使用情况。
+
+
+## 版本迭代
+
+| Version | Update date | Update description |
+| :-----: | :---------: | :---------------- |
+| T-Watch-Ultra_V1.0 | — | 初始版本 |
+
+
+## 电气参数
+
+| 项目 | 参数 |
+| :-- | :-- |
+| USB-C 输入电压 | 3.9 V - 6 V |
+| 充电电流 | 0 - 1024 mA（可编程） |
+| 电池电压 | 3.7 V |
+| 电池容量 | 1100 mAh（4.07 Wh） |
+
+> 推荐充电电流：**< 500 mA**。过大的充电电流可能导致 PMU 温度过高。充电电流不应超过电池容量的一半。
+
 
 ## 功耗测试
 
@@ -239,9 +323,3 @@ LilyGoLib 主仓库使用 Arduino-ESP32 3.x，目前 PlatformIO 不支持该配�
 | 关机 | 仅保留备份电源 | 77 µA |
 
 > 数据来自[官方 T-Watch Ultra 硬件文档](https://github.com/Xinyuan-LilyGO/LilyGoLib/blob/master/docs/hardware/lilygo-t-watch-ultra.md#-power-consumption-reference)，实际电流会随固件和已启用外设变化。
-
-## 版本历史
-
-| Version | Update date | Update description |
-| :-----: | :---------: | :---------------- |
-| T-Watch-Ultra_V1.0 | — | 初始版本 |

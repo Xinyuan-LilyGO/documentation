@@ -5,6 +5,7 @@ tags: ESP32-S3, LoRa, Audio, Voice, Vibration, RTC
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t3-s3-mvsr" />
+<SkuBadge sku="H594-01" />
 <ImageGallery :columns="3" :images="[
   { src: '/products/t3-series/t3-s3-mvsr/index/image/t3-s3_mvsrboard01.jpg', alt: 'T3-S3 MVSR Board front view' },
   { src: '/products/t3-series/t3-s3-mvsr/index/image/t3-s3_mvsrboard02.jpg', alt: 'T3-S3 MVSR Board physical image' },
@@ -17,7 +18,10 @@ The T3-S3 MVSR Board is an expansion baseboard for the **T3-S3 V1.2** main board
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -84,7 +88,10 @@ The T3-S3 MVSR Board is an expansion baseboard for the **T3-S3 V1.2** main board
 3. [PlatformIO](https://platformio.org/)
 4. [Visual Studio Code](https://code.visualstudio.com/)
 
-## Video
+
+## Related Videos
+
+- [T3-S3 MVSR hardware setup and software configuration](https://www.youtube.com/watch?v=cMuTLZzbknk)
 
 ## Key Features
 
@@ -97,7 +104,7 @@ The T3-S3 MVSR Board is an expansion baseboard for the **T3-S3 V1.2** main board
 - TF card slot for storage expansion
 - Deep sleep current: 2.77 µA
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -118,99 +125,80 @@ The T3-S3 MVSR Board is an expansion baseboard for the **T3-S3 V1.2** main board
 | Mounting Holes | 2 × M2 |
 | Dimensions | 66 × 27 × 15 mm |
 
-## Pin Diagram
+## Pinout
 
 <img src="/products/t3-series/t3-s3-mvsr/index/image/t3-s3_mvsrboard.jpg" alt="T3-S3 MVSR Board pin diagram" width=100%>
 
-### Speaker (MAX98357A)
+### Pin Mapping
 
-| Signal | GPIO |
-| :----- | :--: |
-| BCLK | 40 |
-| LRCLK | 41 |
-| DATA | 39 |
-| SD_MODE | 38 |
+#### Speaker
 
-### Microphone — V1.0 (MSM261S4030H0R, I2S)
+| MAX98357A | BCLK   | LRCLK  | DATA   | SD_MODE |
+| :-------: | :----: | :----: | :----: | :-----: |
+| ESP32-S3  | GPIO40 | GPIO41 | GPIO39 | GPIO38  |
 
-| Signal | GPIO |
-| :----- | :--: |
-| BCLK | 47 |
-| WS | 15 |
-| DATA | 48 |
-| EN | 35 |
+#### Microphone (V1.0, I2S)
 
-### Microphone — V1.1 (MP34DT05-A, PDM)
+| MSM261S4030H0R | BCLK   | WS     | DATA   | EN     |
+| :------------: | :----: | :----: | :----: | :----: |
+| ESP32-S3       | GPIO47 | GPIO15 | GPIO48 | GPIO35 |
 
-| Signal | GPIO |
-| :----- | :--: |
-| LRCLK | 15 |
-| DATA | 48 |
-| EN | 35 |
+#### Microphone (V1.1, PDM)
 
-### Vibration Motor
+| MP34DT05-A | LRCLK  | DATA   | EN     |
+| :--------: | :----: | :----: | :----: |
+| ESP32-S3   | GPIO15 | GPIO48 | GPIO35 |
 
-| Signal | GPIO |
-| :----- | :--: |
-| DATA | 46 |
+#### Vibration Motor
 
-### RTC (PCF85063ATL)
+| Motor    | DATA   |
+| :------: | :----: |
+| ESP32-S3 | GPIO46 |
 
-| Signal | GPIO |
-| :----- | :--: |
-| SDA | 42 |
-| SCL | 45 |
-| INT | 16 |
+#### RTC
 
-### SX126x (SX1262)
+| PCF85063ATL | SDA    | SCL    | INT    |
+| :---------: | :----: | :----: | :----: |
+| ESP32-S3    | GPIO42 | GPIO45 | GPIO16 |
 
-| Signal | GPIO |
-| :----- | :--: |
-| CS | 7 |
-| RST | 8 |
-| SCLK | 5 |
-| MOSI | 6 |
-| MISO | 3 |
-| DIO1 | 33 |
-| BUSY | 34 |
+#### LoRa (SX126x)
 
-### SX127x
+| SX1262   | CS    | RST   | SCLK  | MOSI  | MISO  | DIO1   | BUSY   |
+| :------: | :---: | :---: | :---: | :---: | :---: | :----: | :----: |
+| ESP32-S3 | GPIO7 | GPIO8 | GPIO5 | GPIO6 | GPIO3 | GPIO33 | GPIO34 |
 
-| Signal | GPIO |
-| :----- | :--: |
-| CS | 7 |
-| RST | 8 |
-| SCLK | 5 |
-| MOSI | 6 |
-| MISO | 3 |
-| DIO0 | 9 |
-| DIO1 | 33 |
-| DIO2 | 34 |
-| DIO3 | 21 |
-| DIO4 | 10 |
-| DIO5 | 36 |
+#### LoRa (SX127x)
 
-### SX128x (SX1280)
+| SX127x   | CS    | RST   | SCLK  | MOSI  | MISO  | DIO0  | DIO1   | DIO2   | DIO3   | DIO4   | DIO5   |
+| :------: | :---: | :---: | :---: | :---: | :---: | :---: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO7 | GPIO8 | GPIO5 | GPIO6 | GPIO3 | GPIO9 | GPIO33 | GPIO34 | GPIO21 | GPIO10 | GPIO36 |
 
-| Signal | GPIO |
-| :----- | :--: |
-| CS | 7 |
-| RST | 8 |
-| SCLK | 5 |
-| MOSI | 6 |
-| MISO | 3 |
-| DIO1 | 9 |
-| BUSY | 36 |
-| TX | 10 |
-| RX | 21 |
+#### LoRa (SX128x)
 
-## Dimension Diagram
+| SX1280   | CS    | RST   | SCLK  | MOSI  | MISO  | DIO1  | BUSY   | TX     | RX     |
+| :------: | :---: | :---: | :---: | :---: | :---: | :---: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO7 | GPIO8 | GPIO5 | GPIO6 | GPIO3 | GPIO9 | GPIO36 | GPIO10 | GPIO21 |
+
+Use the table for the installed radio. TX and RX apply to the SX1280 variant with a power amplifier.
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+- 1 × T3-S3 V1.2
+- 1 × antenna
+- 1 × cable
+
+
+![Packaging contents image 1](/products/t3-series/t3-s3-mvsr/index/image/package-contents-1.jpg)
 
 ## Schematic
 
-* [T3-S3-MVSRBoard V1.0 Schematic](https://github.com/Xinyuan-LilyGO/T3-S3-MVSRBoard/blob/main/project/T3-S3-MVSRBoard_V1.0.pdf)
+* [T3-S3-MVSRBoard V1.0 Schematic](/products/t3-series/t3-s3-mvsr/index/hardware/T3-S3-MVSRBoard_V1.0.pdf)
 
-## Datasheet
+## Datasheets
 
 * [MAX98357A Datasheet](/datasheet/MAX98357AETE+T.pdf)
 * [MP34DT05-A Datasheet](/datasheet/mp34dt05-a.pdf)
@@ -232,7 +220,7 @@ The T3-S3 MVSR Board is an expansion baseboard for the **T3-S3 V1.2** main board
 
 * **Q. How to adjust the external antenna resistor?**
   A. Refer to the image below for resistor direction adjustment:
-  <img src="/products/t3-series/t3-s3-mvsr/index/image/t3-s3_mvsrboard04.jpg" alt="Antenna resistor adjustment" width=60%>
+  <img src="/products/t3-series/t3-s3-mvsr/index/image/t3-s3_mvsrboard04.jpg" alt="Antenna resistor adjustment" width=100%>
 
 * **Q. What's the difference between SX1262 and SX1280 versions?**
   A. SX1262 supports 868/915 MHz using FSK modulation; SX1280 supports 2.4 GHz using LoRa modulation.
@@ -246,7 +234,7 @@ The T3-S3 MVSR Board is an expansion baseboard for the **T3-S3 V1.2** main board
 * **Q. Does it support real-time voice transmission?**
   A. Yes — supports real-time voice acquisition, compression, and LoRa transmission for walkie-talkie functionality.
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |
@@ -254,6 +242,9 @@ The T3-S3 MVSR Board is an expansion baseboard for the **T3-S3 V1.2** main board
 | T3-S3-MVSRBoard_V1.1 | 2025-03-18 | Changed microphone to MP34DT05-A (PDM) |
 
 ---
+
+
+
 
 ## Related Tests
 

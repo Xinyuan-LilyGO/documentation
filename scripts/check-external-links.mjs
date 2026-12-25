@@ -29,7 +29,8 @@ Usage:
 Paths default to "zh en". A path may be a Markdown file or a directory.
 
 Options:
-  --staged        Check staged Markdown files under "zh" and "en"
+  --staged        Check staged Markdown files under "zh" and "en".
+                   Report HTTP 429 rate limits as warnings without retrying.
   --concurrency N  Maximum concurrent requests (default: ${DEFAULT_CONCURRENCY})
   --host-concurrency N
                    Maximum concurrent requests to one host (default: ${DEFAULT_HOST_CONCURRENCY})
@@ -182,7 +183,18 @@ function errorMessage(error) {
   return error?.cause?.message || error?.message || String(error);
 }
 
-export async function checkUrl(url, { timeout = DEFAULT_TIMEOUT, retries = DEFAULT_RETRIES } = {}) {
+function isYouTubeUrl(url) {
+  try {
+    const hostname = new URL(url).hostname.toLowerCase();
+    return hostname === 'youtube.com' || hostname.endsWith('.youtube.com') || hostname === 'youtu.be';
+  } catch {
+    return false;
+  }
+}
+
+export async function checkUrl(url, {
+  timeout = DEFAULT_TIMEOUT, retries = DEFAULT_RETRIES, staged = false,
+} = {}) {
   let lastResult;
 
   for (let attempt = 0; attempt <= retries; attempt++) {
@@ -190,7 +202,8 @@ export async function checkUrl(url, { timeout = DEFAULT_TIMEOUT, retries = DEFAU
     try {
       const response = await request(url, 'HEAD', timeout);
       headResult = { ok: response.status < 400, status: response.status, finalUrl: response.url };
-      if (headResult.ok) return headResult;
+      // An immediate GET or retry would add load to an already rate-limited host.
+      if (headResult.ok || (staged && response.status === 429)) return headResult;
     } catch (error) {
       headResult = { ok: false, error: errorMessage(error) };
     }
@@ -198,7 +211,7 @@ export async function checkUrl(url, { timeout = DEFAULT_TIMEOUT, retries = DEFAU
     try {
       const response = await request(url, 'GET', timeout);
       lastResult = { ok: response.status < 400, status: response.status, finalUrl: response.url };
-      if (lastResult.ok) return lastResult;
+      if (lastResult.ok || (staged && response.status === 429)) return lastResult;
     } catch (error) {
       lastResult = { ok: false, error: errorMessage(error) };
     }
@@ -212,8 +225,21 @@ export async function checkUrl(url, { timeout = DEFAULT_TIMEOUT, retries = DEFAU
   return lastResult;
 }
 
-export function isWarningResult(result) {
-  return !result.ok && result.status === 403;
+export function isWarningResult(result, url = '', { staged = false } = {}) {
+  if (result.ok) return false;
+  if (result.status === 403) return true;
+  if (staged && result.status === 429) return true;
+
+  // YouTube often blocks automated HEAD/GET requests before returning an HTTP
+  // status. Keep those links visible as warnings while still failing explicit
+  // HTTP errors such as 404. A 429 response is also a temporary rate limit.
+  return isYouTubeUrl(url) && (!result.status || result.status === 429);
+}
+
+function warningReason(result) {
+  if (result.status === 403) return 'HTTP 403 (access forbidden)';
+  if (result.status === 429) return 'HTTP 429 (rate limited)';
+  return result.error || 'request could not be completed';
 }
 
 async function runPool(items, concurrency, worker) {
@@ -309,30 +335,31 @@ async function main() {
   const withHostLimit = createHostLimiter(options.hostConcurrency);
   const results = await runPool(urls, options.concurrency, async url => {
     const result = await withHostLimit(url, () => checkUrl(url, options));
+    const warning = isWarningResult(result, url, options);
     completed++;
     if (options.verbose) {
       const label = result.ok
         ? `OK ${result.status}`
-        : `${isWarningResult(result) ? 'WARN' : 'FAIL'} ${result.status || result.error}`;
+        : `${warning ? 'WARN' : 'FAIL'} ${result.status || result.error}`;
       console.log(`[${completed}/${urls.length}] ${label} ${url}`);
     } else if (process.stdout.isTTY) {
       process.stdout.write(`\rChecked ${completed}/${urls.length} unique links...`);
     }
-    return { url, ...result };
+    return { url, ...result, warning };
   });
 
   if (!options.verbose && process.stdout.isTTY && urls.length > 0) process.stdout.write('\r\x1b[K');
 
-  const warnings = results.filter(isWarningResult);
+  const warnings = results.filter(result => result.warning);
   const failures = [
     ...invalidUrls.map(([url]) => ({ url, ok: false, error: 'invalid URL' })),
-    ...results.filter(result => !result.ok && !isWarningResult(result)),
+    ...results.filter(result => !result.ok && !result.warning),
   ];
 
   if (warnings.length > 0) {
     console.warn(`\n${warnings.length} external link check(s) returned warnings:`);
     for (const warning of warnings) {
-      console.warn(`\n  ${warning.url}\n  Reason: HTTP 403 (access forbidden)`);
+      console.warn(`\n  ${warning.url}\n  Reason: ${warningReason(warning)}`);
       for (const reference of grouped.get(warning.url)) {
         console.warn(`  - ${displayPath(reference.file)}:${reference.line}:${reference.column}`);
       }

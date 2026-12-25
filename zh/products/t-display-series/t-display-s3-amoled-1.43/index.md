@@ -5,6 +5,7 @@ tags: AMOLED, Display, ESP32-S3
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-display-s3-amoled-1-64?variant=44507650556085" />
+<SkuBadge sku="H741" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-display-series/t-display-s3-amoled-1.43/index/image/t-display-s3-amoled-1.43-1.jpg', alt: 'T-Display S3 AMOLED 1.43 正面图' },
@@ -20,7 +21,10 @@ T-Display-S3-AMOLED-1.43 是一款集成 ESP32-S3 高性能 Wi-Fi/蓝牙双模�
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :------ | :----------------: | :-----: | :---------- |
@@ -68,9 +72,12 @@ T-Display-S3-AMOLED-1.43 是一款集成 ESP32-S3 高性能 Wi-Fi/蓝牙双模�
 3. [VS Code](https://code.visualstudio.com/)
 4. [Micropython](https://micropython.org/)
 
-## 视频
 
-## 主要特点
+## 相关视频
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 主要特性
 
 - ESP32-S3R8：16 MB Flash，8 MB OPI PSRAM，Wi-Fi + 蓝牙 5.0
 - 1.43 英寸 SH8601 AMOLED 圆屏（466×466），FT3168 电容触摸（QSPI）
@@ -79,7 +86,7 @@ T-Display-S3-AMOLED-1.43 是一款集成 ESP32-S3 高性能 Wi-Fi/蓝牙双模�
 
 ## 产品参数
 
-<img src="/products/t-display-series/t-display-s3-amoled-1.43/index/image/t-display-s3-amoled-1.43-info-zh.jpg" alt="T-Display S3 AMOLED 1.43 概述图" width=80%>
+<img src="/products/t-display-series/t-display-s3-amoled-1.43/index/image/t-display-s3-amoled-1.43-info-zh.jpg" alt="T-Display S3 AMOLED 1.43 概述图" width=100%>
 
 | 组件 | 描述 |
 | :--: | :--: |
@@ -104,39 +111,60 @@ T-Display-S3-AMOLED-1.43 是一款集成 ESP32-S3 高性能 Wi-Fi/蓝牙双模�
 
 ### 引脚映射
 
-| AMOLED 屏幕 | GPIO |
-| :--: | :--: |
-| SDIO0 | IO11 |
-| SDIO1 | IO13 |
-| SDIO2 | IO14 |
-| SDIO3 | IO15 |
-| SCLK | IO12 |
-| CS | IO10 |
-| RST | IO17 |
-| EN | IO16 |
+#### AMOLED 显示屏（QSPI）
 
-| 触摸芯片 (FT3168) | GPIO |
-| :--: | :--: |
-| INT | IO9 |
-| SDA | IO7 |
-| SCL | IO6 |
+| SH8601 / CO5300 | SDIO0  | SDIO1  | SDIO2  | SDIO3  | SCLK   | CS     | RST    | EN     |
+| :-------------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3        | GPIO11 | GPIO13 | GPIO14 | GPIO15 | GPIO12 | GPIO10 | GPIO17 | GPIO16 |
 
-| SD 卡 | GPIO |
-| :--: | :--: |
-| CS | IO4 |
-| MOSI | IO39 |
-| MISO | IO40 |
-| SCLK | IO41 |
+DO0143FAT01 使用 SH8601，DO0143FMST10 使用 CO5300。两个版本的 QSPI 引脚相同。
 
-| 其他 | GPIO |
-| :--: | :--: |
-| 电池电压 ADC | IO4 |
+#### 触摸
+
+| FT3168   | INT   | SDA   | SCL   |
+| :------: | :---: | :---: | :---: |
+| ESP32-S3 | GPIO9 | GPIO7 | GPIO6 |
+
+#### 实时时钟
+
+| PCF8563  | INT   | SDA   | SCL   |
+| :------: | :---: | :---: | :---: |
+| ESP32-S3 | GPIO9 | GPIO7 | GPIO6 |
+
+#### 电源管理
+
+| SY6970   | SDA   | SCL   |
+| :------: | :---: | :---: |
+| ESP32-S3 | GPIO7 | GPIO6 |
+
+触摸控制器、PCF8563 和 SY6970 共用 I2C 总线。触摸和 RTC 中断通过二极管接到同一个 GPIO9。
+
+#### microSD 卡
+
+| microSD  | CS     | MOSI   | MISO   | SCLK   |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO38 | GPIO39 | GPIO40 | GPIO41 |
+
+V1.0 原理图、引脚图和 `pin_config.h` 均将 SD_CS 接到 GPIO38。项目 README 的 SD 卡表将 CS 列为 GPIO4，该引脚实际用于电池电压检测。
+
+#### 电池电压检测
+
+| Battery  | ADC   |
+| :------: | :---: |
+| ESP32-S3 | GPIO4 |
 
 ## 尺寸图
 
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
+
 ## 原理图
 
-* [T-Display-S3-AMOLED-1.43-1.75 V1.0 原理图](https://github.com/Xinyuan-LilyGO/T-Display-S3-AMOLED-1.43-1.75/blob/main/project/T-Display-S3-AMOLED-1.43-1.75_V1.0.pdf)
+* [T-Display-S3-AMOLED-1.43-1.75 V1.0 原理图](/products/t-display-series/t-display-s3-amoled-1.43/index/hardware/T-Display-S3-AMOLED-1.43-1.75_V1.0.pdf)
 
 ## 数据手册
 
@@ -158,17 +186,27 @@ T-Display-S3-AMOLED-1.43 是一款集成 ESP32-S3 高性能 Wi-Fi/蓝牙双模�
 
 ## 常见问题
 
-* **Q. 看了教程还是不会搭建编程环境怎么办？**  
+* **Q. 看了教程还是不会搭建编程环境怎么办？**<br>
   A. 参考 [LilyGo-Document](https://github.com/Xinyuan-LilyGO/LilyGo-Document) 文档说明来搭建。
 
-* **Q. Arduino IDE 提示升级库文件，应该升级吗？**  
+* **Q. Arduino IDE 提示升级库文件，应该升级吗？**<br>
   A. 建议不升级，不同版本的库文件可能不兼容。
 
-* **Q. UART 接口没有输出数据？**  
+* **Q. UART 接口没有输出数据？**<br>
   A. 默认配置将 USB 接口作为 UART0 调试输出。如需使用外部 UART 接口，请在 Arduino IDE "工具" 中将 USB CDC On Boot 设置为 Disabled。
 
-* **Q. 板子一直烧录失败？**  
+* **Q. 板子一直烧录失败？**<br>
   A. 请按住 "BOOT-0" 按键重新下载程序。
+
+
+## 版本迭代
+
+| Version | Update date | Update description |
+| :-----: | :---------: | :---------------- |
+| T-Display-S3-AMOLED-1.43_V1.0 | 2024-05-20 | 初始版本 |
+| T-Display-S3-AMOLED-1.43-1.75_V1.0 | 2024-11-25 | 新增排线、新增 H0175Y003AM 屏幕适配 |
+| T-Display-S3-AMOLED-1.43-1.75_V1.0 | 2025-01-13 | 新增 DO0143FMST10 屏幕适配 |
+
 
 ## 功耗测试
 
@@ -176,11 +214,3 @@ T-Display-S3-AMOLED-1.43 是一款集成 ESP32-S3 高性能 Wi-Fi/蓝牙双模�
 | :-- | :-- |
 | Light_Sleep_Wake_Up | 1282.8µA |
 | Deep_Sleep_Wake_Up | 174.2µA |
-
-## 版本历史
-
-| Version | Update date | Update description |
-| :-----: | :---------: | :---------------- |
-| T-Display-S3-AMOLED-1.43_V1.0 | 2024-05-20 | 初始版本 |
-| T-Display-S3-AMOLED-1.43-1.75_V1.0 | 2024-11-25 | 新增排线、新增 H0175Y003AM 屏幕适配 |
-| T-Display-S3-AMOLED-1.43-1.75_V1.0 | 2025-01-13 | 新增 DO0143FMST10 屏幕适配 |

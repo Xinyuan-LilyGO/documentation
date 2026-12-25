@@ -4,7 +4,8 @@ show_source: false
 tags: E-Paper, ESP32-S3, Touch, E-Ink, Lite
 ---
 
-# {{ $frontmatter.title }}
+# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t5-e-paper-s3-pro-lite?variant=52289801158837" />
+<SkuBadge sku="K273" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t5-series/t5-e-paper-s3-lite/index/image/t5-e-paper-lite-1.jpg', alt: 'T5 E-Paper S3 Lite front view' },
@@ -32,7 +33,10 @@ The LILYGO T5-4.7-S3 series offers two models based on **ESP32-S3-WROOM-1-N16R8*
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -92,7 +96,7 @@ examples/
 
 6. Select the correct port and click **Upload**
 
-> If upload fails: hold **BOOT (IO0)**, press **RST**, release RST, release BOOT, then click Upload.
+> If upload fails: hold **BOOT (GPIO0)**, press **RST**, release RST, release BOOT, then click Upload.
 
 ### Development Platforms
 
@@ -101,7 +105,10 @@ examples/
 3. [Visual Studio Code](https://code.visualstudio.com/)
 4. [MicroPython](https://micropython.org/)
 
-## Video
+
+## Related Videos
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Key Features
 
@@ -113,7 +120,7 @@ examples/
 - 40-pin Raspberry Pi-compatible GPIO; USB-C; JST-GH 2.0 mm Li-Po
 - GPS / LoRa removed vs. Pro edition — lower cost
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -133,38 +140,66 @@ examples/
 | Mounting Holes | 6 × 3.8 mm |
 | Dimensions | 121 × 67 × 12 mm |
 
-## Pin Diagram
+## Pinout
 
 <img src="/products/t5-series/t5-e-paper-s3-lite/index/image/t5-4.7-s3-pro-pin.jpg" alt="T5 E-Paper S3 Lite pin diagram" width=100%>
 
+<img src="/products/t5-series/t5-e-paper-s3-lite/index/image/t5-4.7-s3-pro-info-en.jpg" alt="T5 E-Paper S3 Lite product information" width=100%>
+
 ### Pin Mapping
 
-| GPIO | Connected To | Available |
-| :--: | :----------: | :-------: |
-| 13 | 74HCT4094D CFG_DATA | ❌ |
-| 12 | 74HCT4094D CFG_CLK | ❌ |
-| 0 | 74HCT4094D CFG_STR | ❌ |
-| 38 | E-paper CKV | ❌ |
-| 40 | E-paper STH | ❌ |
-| 41 | E-paper CKH | ❌ |
-| 8–7 | E-paper D0–D7 | ❌ |
-| 21 | Button | ❌ |
-| 14 | Battery ADC | ❌ |
-| 16/15/11/42 | SD MISO/MOSI/SCK/CS | ❌* |
-| 18 | SDA | ❌ |
-| 17 | SCL | ❌ |
-| 47 | Touch IRQ | ❌ |
-| 45/10/48/39 | — | ✅ |
+These tables apply to the **T5-4.7-S3 E-Paper Pro Lite** shown above. The linked Screen-4.7-S3 V2.4 schematic covers a different board. Keep the two pin assignments separate.
 
-> *SD pins (16, 15, 11, 42) are free if SD card is not used.
+#### 4.7-inch E-Paper Display
 
-## Dimension Diagram
+| ED047TC1 | D7     | D6     | D5     | D4     | D3     | D2     | D1     | D0     | BL     | STH   | CKH    | CKV    | CFG_CLK | CFG_STR | CFG_DATA |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :---: | :----: | :----: | :-----: | :-----: | :------: |
+| ESP32-S3 | GPIO38 | GPIO45 | GPIO47 | GPIO21 | GPIO14 | GPIO13 | GPIO12 | GPIO11 | GPIO11 | GPIO9 | GPIO10 | GPIO39 | GPIO42  | GPIO1   | GPIO2    |
+
+The diagram assigns both BL and D0 to GPIO11. Several display data pins also overlap the TF card pins. Check the board revision and how these signals are multiplexed before use.
+
+#### Touch Panel
+
+| GT911    | RST   | INT   | SCL    | SDA    |
+| :------: | :---: | :---: | :----: | :----: |
+| ESP32-S3 | GPIO9 | GPIO3 | GPIO40 | GPIO39 |
+
+#### Real-Time Clock
+
+| PCF8563  | SDA    | SCL    | IRQ   |
+| :------: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO39 | GPIO40 | GPIO2 |
+
+The touch panel and RTC share I2C.
+
+#### TF Card
+
+| TF       | CS     | SCLK   | MOSI   | MISO   |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO12 | GPIO14 | GPIO13 | GPIO21 |
+
+#### Buttons
+
+| Button   | User   |
+| :------: | :----: |
+| ESP32-S3 | GPIO48 |
+
+BOOT, RST and PWR are unassigned in the diagram and need verification. Do not apply the V2.4 [touch wake-up wiring](https://github.com/Xinyuan-LilyGO/LilyGo-EPD47/issues/93) to this board.
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
 
 ## Schematic
 
-* [T5-ePaper-S3 V2.4 Schematic](https://github.com/Xinyuan-LilyGO/LilyGo-EPD47/blob/esp32s3/schematic/Screen-4.7-S3-V2.4%2024-12-03.pdf)
+* [T5-ePaper-S3 V2.4 Schematic](/products/t5-series/t5-e-paper/index/hardware/Screen-4.7-S3-V2.4-24-12-03.pdf)
 
-## Datasheet
+## Datasheets
 
 * [ESP32-S3 Datasheet](/datasheet/esp32-s3_datasheet_en.pdf)
 * [ED047TC1 Datasheet](/datasheet/ED047TC1.pdf)
@@ -192,9 +227,9 @@ examples/
   A. Do not upgrade — stay with the tested library versions.
 
 * **Q. Upload fails?**
-  A. Hold **BOOT (IO0)**, press **RST**, release RST, release BOOT, then click Upload.
+  A. Hold **BOOT (GPIO0)**, press **RST**, release RST, release BOOT, then click Upload.
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |

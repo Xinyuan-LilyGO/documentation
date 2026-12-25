@@ -5,6 +5,8 @@ tags: HaLow, 802.11ah, Sub-1GHz, RJ45, Long Range, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-halow-rj45" />
+<SkuBadge sku="H808" />
+<SkuBadge sku="H808-02" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-halow-series/t-halow-rj45/index/image/t-halow-rj45-1.jpg', alt: 'T-Halow RJ45 正面图' },
@@ -17,6 +19,9 @@ tags: HaLow, 802.11ah, Sub-1GHz, RJ45, Long Range, IoT
 T-Halow RJ45 是一款集成 **HaLow（IEEE 802.11ah）** 无线模块与 **RJ45 以太网**接口的设备，支持 Sub-1 GHz 长距离、低功耗无线组网。支持 AP、STA、APSTA 中继和 GROUP 组播多种工作模式，提供 WPA-PSK 加密、中继、漫游、组播及低功耗休眠功能，通过 AT 命令进行串口配置。适用于工业物联网、远程监控和智慧农业等场景。
 
 ## 快速开始
+
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
 
 ### 硬件连接
 
@@ -57,12 +62,28 @@ AT+PSK=baa58569a9edd7c3a55e446bc658ef76a7173d023d256786832474d737756a82
 ```
 
 配置完成后设备会自动建立连接。
+### 示例应用
+
+<!-- 待核对：请补充该产品的权威示例链接，或标记为不适用。 -->
+
+### PlatformIO
+
+<!-- 待核对：请补充 PlatformIO 配置，或标记为不适用。 -->
+
+### Arduino
+
+<!-- 待核对：请补充 Arduino 配置，或标记为不适用。 -->
+
+### 开发平台
+
+<!-- 待核对：请补充支持的开发平台，或标记为不适用。 -->
+
 
 ## 相关视频
 
 <!-- 产品宣传视频和使用教程视频。 -->
 
-## 主要特点
+## 主要特性
 
 - 支持 HaLow（IEEE 802.11ah）Sub-1 GHz 长距离无线通信
 - AP / STA / APSTA（中继）/ GROUP（组播）多种工作模式
@@ -83,6 +104,75 @@ AT+PSK=baa58569a9edd7c3a55e446bc658ef76a7173d023d256786832474d737756a82
 | 固件版本 | huge-ic-ah_v1.6.4.3-38054_2025.12.12 |
 
 <img src="/products/t-halow-series/t-halow-rj45/index/image/t-halow-rj45-info.jpg" alt="T-Halow RJ45 详情图" width=100%>
+
+
+## 引脚图
+<img src="/products/t-halow-series/t-halow-rj45/index/image/t-halow-rj45-pinout.jpg" alt="T-Halow RJ45 引脚图" width=100%>
+
+
+
+
+### 接口说明
+
+按图中从上到下顺序，Halow IO 接口 10 针信号如下：
+
+| 针脚 | 信号 | 说明 |
+| :--: | :--: | :-- |
+| 1 | MCLR | 复位 / 唤醒 |
+| 2 | IOA9 | HaLow 模块 IO |
+| 3 | IOA6 | HaLow 模块 IO |
+| 4 | IOA7 | HaLow 模块 IO |
+| 5 | IOA8 | HaLow 模块 IO |
+| 6 | IOB1 | HaLow 模块 IO |
+| 7 | TX | 串口发送 |
+| 8 | RX | 串口接收 |
+| 9 | 3V3 | 3.3 V 电源 |
+| 10 | GND | 地 |
+
+> 以上为 HaLow 模组引出的 Halow IO 接口信号。具体复用功能与电气参数请参阅 [T-Halow RJ45 V0.1 原理图](https://github.com/Xinyuan-LilyGO/T-Halow-RJ45/blob/master/hardware/T-Halow%20RJ45%20V0.1.pdf)。
+
+## 尺寸图
+
+<img src="/products/t-halow-series/t-halow-rj45/index/image/t-halow-rj45-3.jpg" alt="T-Halow RJ45 尺寸图" width=100%>
+
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
+
+## 原理图
+
+* [T-Halow RJ45 V0.1 原理图](/products/t-halow-series/t-halow-rj45/index/hardware/T-Halow-RJ45-V0.1.pdf)
+
+## 数据手册
+
+<!-- SOC 和外设传感器数据手册链接。 -->
+
+## 软件开发
+
+* [T-Halow-RJ45 GitHub 仓库](https://github.com/Xinyuan-LilyGO/T-Halow-RJ45)
+* [AT 命令完整文档](https://github.com/Xinyuan-LilyGO/T-Halow-RJ45/blob/master/docs/AT_cmd.md)
+
+## 常见问题
+
+* **Q. 两台设备如何在不预设 SSID 的情况下配对？**
+  A. 将一台设置为 AP（拨码开关拨到 NO），另一台设置为 STA（拨码开关拨到 1），同时按下 Connect 键，等待 CONN 灯快速闪烁即配对成功。
+
+* **Q. 长距离时连接断开？**
+  A. 增大 ACK 超时：`AT+ACKTMO=[us]`，公式：10 × (距离km − 1) 微秒。
+
+* **Q. 如何恢复出厂设置？**
+  A. 执行 `AT+LOADDEF=1`。
+
+* **Q. 如何配置中继？**
+  A. 设置 `AT+MODE=APSTA`，再用 `AT+R_SSID` 和 `AT+R_PSK` 指定上级 AP 的 SSID 和密码。
+
+## 版本迭代
+
+| 版本 | 日期 | 说明 |
+| :--: | :--: | :--- |
+| V0.1 | — | 初始版本 |
+
 
 ## AT 命令
 
@@ -164,6 +254,8 @@ AT+SYSDBG=LMAC,1   // 开启空口统计打印
 AT+SYSDBG=WNB,1    // 开启网络层统计打印
 ```
 
+
+
 ## 工作模式
 
 | 模式 | 说明 |
@@ -172,6 +264,8 @@ AT+SYSDBG=WNB,1    // 开启网络层统计打印
 | `STA` | 站点模式，连接到 AP |
 | `APSTA` | 中继模式，同时作为 AP 和 STA |
 | `GROUP` | 组播/广播模式 |
+
+
 
 ## 固件升级
 
@@ -183,44 +277,3 @@ AT+SYSDBG=WNB,1    // 开启网络层统计打印
 ```
 AT+VERSION=?
 ```
-
-## 引脚图
-
-<img src="/products/t-halow-series/t-halow-rj45/index/image/t-halow-rj45-pinout.jpg" alt="T-Halow RJ45 引脚图" width=100%>
-
-## 尺寸图
-
-<img src="/products/t-halow-series/t-halow-rj45/index/image/t-halow-rj45-3.jpg" alt="T-Halow RJ45 尺寸图" width=100%>
-
-## 原理图
-
-* [T-Halow RJ45 V0.1 原理图](https://github.com/Xinyuan-LilyGO/T-Halow-RJ45/blob/master/hardware/T-Halow%20RJ45%20V0.1.pdf)
-
-## 数据手册
-
-<!-- SOC 和外设传感器数据手册链接。 -->
-
-## 软件开发
-
-* [T-Halow-RJ45 GitHub 仓库](https://github.com/Xinyuan-LilyGO/T-Halow-RJ45)
-* [AT 命令完整文档](https://github.com/Xinyuan-LilyGO/T-Halow-RJ45/blob/master/docs/AT_cmd.md)
-
-## 常见问题
-
-* **Q. 两台设备如何在不预设 SSID 的情况下配对？**
-  A. 将一台设置为 AP（拨码开关拨到 NO），另一台设置为 STA（拨码开关拨到 1），同时按下 Connect 键，等待 CONN 灯快速闪烁即配对成功。
-
-* **Q. 长距离时连接断开？**
-  A. 增大 ACK 超时：`AT+ACKTMO=[us]`，公式：10 × (距离km − 1) 微秒。
-
-* **Q. 如何恢复出厂设置？**
-  A. 执行 `AT+LOADDEF=1`。
-
-* **Q. 如何配置中继？**
-  A. 设置 `AT+MODE=APSTA`，再用 `AT+R_SSID` 和 `AT+R_PSK` 指定上级 AP 的 SSID 和密码。
-
-## 版本历史
-
-| 版本 | 日期 | 说明 |
-| :--: | :--: | :--- |
-| V0.1 | — | 初始版本 |

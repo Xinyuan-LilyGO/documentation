@@ -5,6 +5,7 @@ tags: ESP32-S3, AMOLED, Touch, Display, WiFi, Bluetooth
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t4-s3" />
+<SkuBadge sku="H711" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t4-series/t4-s3/index/image/t4-s3-1.jpg', alt: 'T4-S3 正面' },
@@ -18,7 +19,10 @@ LILYGO T4-S3 是一款基于 **ESP32-S3R8** 双核 LX7 微控制器的紧凑型�
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -63,9 +67,10 @@ LILYGO T4-S3 是一款基于 **ESP32-S3R8** 双核 LX7 微控制器的紧凑型�
 3. [ESP-IDF](https://www.espressif.com/en/products/sdks/esp-idf)
 4. [MicroPython](https://micropython.org/)
 
+
 ## 相关视频
 
-<!-- 产品宣传视频和使用教程视频。 -->
+- [T4-S3 带外壳版本展示](https://www.youtube.com/watch?v=EZVfOseu20c)
 
 ## 主要特性
 
@@ -79,6 +84,8 @@ LILYGO T4-S3 是一款基于 **ESP32-S3R8** 双核 LX7 微控制器的紧凑型�
 - USB-C 编程与供电
 
 ## 产品参数
+![T4-S3 规格参数](/products/t4-series/t4-s3/index/image/t4-s3-info.jpg)
+
 
 | 参数 | 值 |
 | --- | --- |
@@ -94,30 +101,78 @@ LILYGO T4-S3 是一款基于 **ESP32-S3R8** 双核 LX7 微控制器的紧凑型�
 | 重量 | <!-- placeholder --> |
 | 外包装尺寸 | <!-- placeholder --> |
 
-## 功耗参考
-
-| 工作条件 | 电流 | 唤醒方式 |
-| :-- | :-- | :-- |
-| CPU 240 MHz、Wi-Fi 开启 | 90-230+ mA | - |
-| 睡眠 | 约 230 µA | 外部 GPIO0 |
-
-> 数据来自[官方 LilyGo AMOLED Series 仓库](https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series#current-consumption)。实际电流会随屏幕亮度、无线活动、已启用外设及固件变化。
 
 ## 引脚图
 
-![T4-S3 规格参数](/products/t4-series/t4-s3/index/image/t4-s3-info.jpg)
+<img src="/products/t4-series/t4-s3/index/image/t4-s3-pinout.jpg" alt="T4-S3 引脚图" width=100%>
 
-### 引脚图
+### 引脚映射
 
-![T4-S3 引脚图](/products/t4-series/t4-s3/index/image/t4-s3-pinout.jpg)
+#### AMOLED 显示屏
+
+| AMOLED   | D0     | D1     | D2     | D3     | SCK    | CS     | RST    | TE         |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :--------: |
+| ESP32-S3 | GPIO14 | GPIO10 | GPIO16 | GPIO12 | GPIO15 | GPIO11 | GPIO13 | **GPIO18** |
+
+GPIO18 已连接屏幕 TE 信号，请勿用于其他外设。
+
+#### 触摸屏
+
+| Touch    | SDA   | SCL   | IRQ   | RST    |
+| :------: | :---: | :---: | :---: | :----: |
+| ESP32-S3 | GPIO6 | GPIO7 | GPIO8 | GPIO17 |
+
+#### QWIIC（I2C）
+
+| QWIIC    | SDA   | SCL   |
+| :------: | :---: | :---: |
+| ESP32-S3 | GPIO6 | GPIO7 |
+
+此接口与触摸屏共用 I2C 总线。
+
+#### QWIIC（UART）
+
+| QWIIC    | TXD    | RXD    |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+#### microSD 卡
+
+| microSD  | MOSI  | MISO  | SCK   | CS    |
+| :------: | :---: | :---: | :---: | :---: |
+| ESP32-S3 | GPIO2 | GPIO4 | GPIO3 | GPIO1 |
 
 ## 尺寸图
 
 <!-- PCB 和外壳尺寸图。 -->
 
+## 包装清单
+
+- **配置 1**
+  - 1 × T4-S3-2.41
+  - 1 × 电源线 [JST 2 针 1.25]
+  - 1 × 双排母排针
+- **配置 2**
+  - 1 × T4-S3
+  - 1 × 电源线 [JST 2 针 1.25]
+  - 2 × 15 针排针 [1.27 mm 间距]
+- **配置 3**
+  - 1 × T4-S3-2.41
+  - 1 × 1.27 mm 母排针（2 × 15P）
+  - 1 × 电池线
+
+
+![包装清单图片 1](/products/t4-series/t4-s3/index/image/package-contents-1.jpg)
+
+![包装清单图片 2](/products/t4-series/t4-s3/index/image/package-contents-2.jpg)
+
+![包装清单图片 3](/products/t4-series/t4-s3/index/image/package-contents-3.jpg)
+
+![包装清单图片 4](/products/t4-series/t4-s3/index/image/package-contents-4.jpg)
+
 ## 原理图
 
-* [LilyGo-AMOLED-Series 原理图](https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series/tree/master/schematic)
+* [T4-S3 原理图](/products/t4-series/t4-s3/index/hardware/T4-S3-240719.pdf)
 
 ## 数据手册
 
@@ -146,3 +201,13 @@ LILYGO T4-S3 是一款基于 **ESP32-S3R8** 双核 LX7 微控制器的紧凑型�
 | 版本 | 日期 | 说明 |
 | --- | --- | --- |
 | V1.0 | 2023-12 | 初版发布 |
+
+
+## 功耗参考
+
+| 工作条件 | 电流 | 唤醒方式 |
+| :-- | :-- | :-- |
+| CPU 240 MHz、Wi-Fi 开启 | 90-230+ mA | - |
+| 睡眠 | 约 230 µA | 外部 GPIO0 |
+
+> 数据来自[官方 LilyGo AMOLED Series 仓库](https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series#current-consumption)。实际电流会随屏幕亮度、无线活动、已启用外设及固件变化。

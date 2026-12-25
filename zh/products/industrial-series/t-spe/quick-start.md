@@ -55,7 +55,7 @@ T-SPE 主要使用 **ESP-IDF v5.5.3** 进行开发。目前暂未提供 Arduino 
 
 ---
 
-## 示例程序
+## 示例应用
 
 | 示例 | 说明 |
 | :--: | :--- |
@@ -136,7 +136,7 @@ void app_main(void) {
 ```
 
 > RMII 引脚（MDC、MDIO、REF_CLK、TXD0/1、RXD0/1、CRS_DV）的具体分配请参考：  
-> [t_spe_config.h](https://github.com/Xinyuan-LilyGO/lilygo_device_driver/blob/main/src/device/t_spe/t_spe_config.h)
+> [t_spe_config.h](https://github.com/Xinyuan-LilyGO/lilygo_device_driver/blob/main/src/device/t_spe/config.h)
 
 #### RS485 通信
 
@@ -226,4 +226,4 @@ A：T-SPE 支持 **5–75V DC** 宽压输入，请勿超过 75V，以免损坏�
 A：10BASE-T1S 是 IEEE 802.3cg 单对线以太网标准，通过单根双绞线以 10 Mbps 速率传输数据，专为短距离工业和车载网络设计（点对点最远 25 m，多节点模式最多 15 个节点）。
 
 **Q：GPIO 引脚定义在哪里查看？**  
-A：请参考 [t_spe_config.h](https://github.com/Xinyuan-LilyGO/lilygo_device_driver/blob/main/src/device/t_spe/t_spe_config.h)。
+A：请参考 [t_spe_config.h](https://github.com/Xinyuan-LilyGO/lilygo_device_driver/blob/main/src/device/t_spe/config.h)。

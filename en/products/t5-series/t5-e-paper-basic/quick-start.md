@@ -50,7 +50,7 @@ The official project is maintained for PlatformIO. Arduino IDE can be used with 
    pio device monitor --baud 115200
    ```
 
-### Available Examples
+### Example Applications
 
 | Example | Purpose |
 | :--- | :--- |

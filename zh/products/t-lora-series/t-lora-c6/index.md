@@ -5,6 +5,9 @@ tags: ESP32-C6, LoRa, Wi-Fi 6, Bluetooth 5, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-lora-c6" />
+<SkuBadge sku="H725" />
+<SkuBadge sku="H725-01" />
+<SkuBadge sku="H725-02" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-lora-series/t-lora-c6/index/image/t-lora-c6-1.jpg', alt: 'T-LoRa C6 正面图' },
@@ -18,7 +21,10 @@ LILYGO T-LoRa C6 是一款基于 ESP32-C6-MINI-1 模组的紧凑型物联网开�
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :------ | :----------------: | :-----: | :---------- |
@@ -58,9 +64,12 @@ LILYGO T-LoRa C6 是一款基于 ESP32-C6-MINI-1 模组的紧凑型物联网开�
 4. [ESP-IDF](https://github.com/espressif/esp-idf)
 5. [Micropython](https://micropython.org/)
 
-## 视频
 
-## 主要特点
+## 相关视频
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 主要特性
 
 - ESP32-C6-MINI-1：4 MB Flash（Quad-SPI），160MHz
 - Wi-Fi 6（2.4GHz）+ 蓝牙 5.0（LE）+ 802.15.4
@@ -70,7 +79,7 @@ LILYGO T-LoRa C6 是一款基于 ESP32-C6-MINI-1 模组的紧凑型物联网开�
 
 ## 产品参数
 
-<img src="/products/t-lora-series/t-lora-c6/index/image/t-lora-c6-zh.jpg" alt="T-LoRa C6 概述图" width=80%>
+<img src="/products/t-lora-series/t-lora-c6/index/image/t-lora-c6-zh.jpg" alt="T-LoRa C6 概述图" width=100%>
 
 | 组件 | 描述 |
 | :--: | :--: |
@@ -91,22 +100,30 @@ LILYGO T-LoRa C6 是一款基于 ESP32-C6-MINI-1 模组的紧凑型物联网开�
 
 ### 引脚映射
 
-| 名称 | GPIO | 可用 |
-| :-- | :--: | :--: |
-| LoRa (SX1262) SCK | 6 | ❌ |
-| LoRa (SX1262) MISO | 1 | ❌ |
-| LoRa (SX1262) MOSI | 0 | ❌ |
-| LoRa (SX1262) RESET | 21 | ❌ |
-| LoRa (SX1262) DIO0 | 23 | ❌ |
-| LoRa (SX1262) BUSY | 22 | ❌ |
-| LoRa (SX1262) CS | 18 | ❌ |
-| 板载 LED | 7 | ❌ |
+#### LoRa
+
+| SX1262   | SCLK  | MISO  | MOSI  | RST    | DIO1   | BUSY   | CS     |
+| :------: | :---: | :---: | :---: | :----: | :----: | :----: | :----: |
+| ESP32-C6 | GPIO6 | GPIO1 | GPIO0 | GPIO21 | GPIO23 | GPIO22 | GPIO18 |
+
+#### 板载 LED
+
+| LED      | LED   |
+| :------: | :---: |
+| ESP32-C6 | GPIO7 |
 
 ## 尺寸图
 
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
+
 ## 原理图
 
-* [T-LoRa-C6 V1.0 原理图](https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/schematic/T3-C6_V1.0.pdf)
+* [T-LoRa-C6 V1.0 原理图](/products/t-lora-series/t-lora-c6/index/hardware/T3-C6_V1.0.pdf)
 
 ## 数据手册
 
@@ -125,19 +142,19 @@ LILYGO T-LoRa C6 是一款基于 ESP32-C6-MINI-1 模组的紧凑型物联网开�
 
 ## 常见问题
 
-* **Q. ESP32-C6 相比 ESP32-S3 有什么优势？**  
+* **Q. ESP32-C6 相比 ESP32-S3 有什么优势？**<br>
   A. ESP32-C6 支持 Wi-Fi 6，具有更好的能效比和网络性能，同时保持低成本。
 
-* **Q. LoRa 模块的通信距离是多少？**  
+* **Q. LoRa 模块的通信距离是多少？**<br>
   A. 在理想条件下，SX1262 LoRa 模块的通信距离可达数公里，具体取决于环境因素和天线配置。
 
-* **Q. 为什么我的板子烧录失败？**  
+* **Q. 为什么我的板子烧录失败？**<br>
   A. 请按住 "BOOT" 按键同时按 "RST" 按键，然后释放 "RST" 按键进入下载模式后重新烧录。
 
-* **Q. Wi-Fi 6 和蓝牙可以同时工作吗？**  
+* **Q. Wi-Fi 6 和蓝牙可以同时工作吗？**<br>
   A. 是的，ESP32-C6 支持 Wi-Fi 和蓝牙共存工作模式。
 
-## 版本历史
+## 版本迭代
 
 | Version | Update date | Update description |
 | :-----: | :---------: | :---------------- |

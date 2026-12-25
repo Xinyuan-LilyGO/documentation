@@ -2,7 +2,7 @@
 
 基于 LILYGO T-CameraPlus-S3 开发板的行车记录仪固件，将摄像头画面和麦克风音频录制为标准 AVI 文件保存到 microSD 卡，同时在 LCD 上实时预览。
 
-![](/products/t-camera-series/t-camera-plus-s3/dashcam/image/dashcam.gif)
+![T-Camera Plus S3 行车记录仪示例](/products/t-camera-series/t-camera-plus-s3/dashcam/image/dashcam.gif)
 
 ## 硬件要求
 

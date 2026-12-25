@@ -5,6 +5,8 @@ tags: ESP32-S3, GNSS, Walkie-Talkie, OLED
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-twr-rev2-1?variant=44505308528821" />
+<SkuBadge sku="H709" />
+<SkuBadge sku="H710" />
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-twr-series/t-twr/index/image/t-twr-1.jpg', alt: 'T-TWR front view' },
   { src: '/products/t-twr-series/t-twr/index/image/t-twr-2.jpg', alt: 'T-TWR physical image' },
@@ -21,7 +23,10 @@ T-TWR REV2.1 is a portable walkie-talkie and GNSS development board based on **E
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -70,7 +75,10 @@ T-TWR REV2.1 is a portable walkie-talkie and GNSS development board based on **E
 1. [PlatformIO](https://platformio.org/)
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 
-## Video
+
+## Related Videos
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Key Features
 
@@ -80,7 +88,7 @@ T-TWR REV2.1 is a portable walkie-talkie and GNSS development board based on **E
 - 1.3-inch SH1106 OLED (128 × 64), AXP2102 PMU, WS2812 RGB
 - 21700/18650 battery, TF card, PTT button, rotary encoder, 126 × 39 × 29 mm
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -103,23 +111,111 @@ T-TWR REV2.1 is a portable walkie-talkie and GNSS development board based on **E
 | Mounting Holes | 2 × 2 mm |
 | Dimensions | 126 × 39 × 29 mm + 200 mm antenna |
 
-## Power Consumption Reference
 
-| Hardware | Mode / Test Firmware | Current |
-| :-- | :-- | :-- |
-| T-TWR Rev2.1 | Deep sleep / `Factory` example | About 680 µA |
-
-> Reference measurement published in the [official T-TWR repository](https://github.com/Xinyuan-LilyGO/T-TWR#faq). Radio transmit current is substantially higher and depends on the selected power level; use a battery capable of supplying the required peak current.
-
-## Pin Diagram
+## Pinout
 
 <img src="/products/t-twr-series/t-twr/index/image/t-twr-3.jpg" alt="T-TWR pin diagram" width=100%>
 
-## Dimension Diagram
+### Pin Mapping
+
+#### PTT Button
+
+| Button   | PTT   |
+| :------: | :---: |
+| ESP32-S3 | GPIO3 |
+
+#### Radio Module
+
+| SA868    | TX     | RX     | PTT    | PD     | RF     | AU    |
+| :------: | :----: | :----: | :----: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO39 | GPIO48 | GPIO41 | GPIO40 | GPIO38 | GPIO1 |
+
+The board view labels RF as **GPIO38**. The module view at the top right labels RF as **GPIO39**, which it also labels TX. Check the schematic for your revision before use.
+
+#### Microphone
+
+| Microphone | MIC    |
+| :--------: | :----: |
+| ESP32-S3   | GPIO18 |
+
+#### SPI
+
+| SPI      | MOSI   | MISO   | SCK    | CS     |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO11 | GPIO13 | GPIO12 | GPIO10 |
+
+#### OLED Display
+
+| SH1106   | SDA   | SCL   |
+| :------: | :---: | :---: |
+| ESP32-S3 | GPIO8 | GPIO9 |
+
+#### Power Management
+
+| AXP2102  | SDA   | SCL   | IRQ   |
+| :------: | :---: | :---: | :---: |
+| ESP32-S3 | GPIO8 | GPIO9 | GPIO4 |
+
+#### QWIIC (I2C)
+
+| QWIIC    | SDA   | SCL   |
+| :------: | :---: | :---: |
+| ESP32-S3 | GPIO8 | GPIO9 |
+
+The OLED, power management IC and QWIIC connector share the I2C bus. LDO1, LDO2, LDO3, DC1 and DC5 are power outputs.
+
+#### GNSS
+
+| L76K     | TX    | RX    | PPS   |
+| :------: | :---: | :---: | :---: |
+| ESP32-S3 | GPIO6 | GPIO5 | GPIO7 |
+
+#### Battery Measurement
+
+| Battery  | ADC    |
+| :------: | :----: |
+| ESP32-S3 | GPIO15 |
+
+#### Rotary Encoder
+
+| Encoder  | A      | B      | OK     |
+| :------: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO47 | GPIO46 | GPIO21 |
+
+#### RGB LED
+
+| WS2812   | DATA   |
+| :------: | :----: |
+| ESP32-S3 | GPIO42 |
+
+#### Clock Outputs
+
+| Clock    | CLK_OUT1 | CLK_OUT2 |
+| :------: | :------: | :------: |
+| ESP32-S3 | GPIO43   | GPIO44   |
+
+#### UART
+
+| UART     | U0CTS  | U0RTS  |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO16 | GPIO15 |
+
+GPIO15 is labeled both BAT ADC and U0RTS. Account for this when using UART hardware flow control.
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
 
 ## Schematic
 
-## Datasheet
+* [T-TWR-Plus Rev2.1 Schematic](/products/t-twr-series/t-twr-plus/index/hardware/T-TWR-Plus_Rev2.1.pdf)
+
+## Datasheets
 
 * [ESP32-S3 Datasheet](/datasheet/esp32-s3_datasheet_en.pdf)
 
@@ -151,9 +247,18 @@ T-TWR REV2.1 is a portable walkie-talkie and GNSS development board based on **E
 * **Q. How do I power on/off?**
   A. Press **PWR** for 1 second to power on; hold **PWR** for 6 seconds to shut down. On REV2.1, inserting the battery auto-powers the board.
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |
 | T-TWR REV2.0 | — | Initial version with NiceRF/OpenRTX firmware options |
 | T-TWR REV2.1 | — | Current version; removed external mic jack; auto power-on with battery |
+
+
+## Power Consumption Reference
+
+| Hardware | Mode / Test Firmware | Current |
+| :-- | :-- | :-- |
+| T-TWR Rev2.1 | Deep sleep / `Factory` example | About 680 µA |
+
+> Reference measurement published in the [official T-TWR repository](https://github.com/Xinyuan-LilyGO/T-TWR#faq). Radio transmit current is substantially higher and depends on the selected power level; use a battery capable of supplying the required peak current.

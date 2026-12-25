@@ -5,6 +5,7 @@ tags: ESP32-S3, CC1101, LoRa, NFC, TFT, Sub-GHz
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-embed" />
+<SkuBadge sku="K230" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-embed-series/t-embed-cc1101/index/image/t-embed-cc1101-1.jpg', alt: 'T-Embed CC1101 正面图' },
@@ -27,7 +28,7 @@ LILYGO T-Embed CC1101 是一款基于 ESP32-S3 双核 LX7 处理器的高集成�
 在YouTube上有相关视频教程，请点击下面的链接观看：
 [T-Embed-CC1101 使用指南](https://www.youtube.com/watch?v=U06XI1wtp4U)
 
-### 示例支持
+### 示例应用
 
 ~~~
 - ✅ bq25896_test : 电池管理测试，在串口中打印电池状态。
@@ -84,11 +85,16 @@ LILYGO T-Embed CC1101 是一款基于 ESP32-S3 双核 LX7 处理器的高集成�
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [Platform IO](https://platformio.org/)
 
-## 视频
 
-[T-Embed CC1101 屏幕更换视频](https://www.youtube.com/watch?v=CTUad0YVT5Y)
+## 相关视频
 
-## 主要特点
+- [T-Embed CC1101 快速上手](https://www.youtube.com/watch?v=U06XI1wtp4U)
+- [在 T-Embed CC1101 上烧录 Bruce 固件](https://www.youtube.com/watch?v=xu8ZPNcjuuM)
+- [T-Embed CC1101 关机功耗测试](https://www.youtube.com/watch?v=8J03Y1oc6NE)
+- [T-Embed CC1101 屏幕更换视频](https://www.youtube.com/watch?v=CTUad0YVT5Y)
+- [T-Embed CC1101 Plus 外置天线改装教程](https://www.youtube.com/watch?v=Gcck92icI88)
+
+## 主要特性
 
 - ESP32-S3FN16R8 双核 LX7 @ 240 MHz，16 MB Flash，8 MB PSRAM，Wi-Fi 6 + 蓝牙 5.0
 - CC1101 Sub-GHz 无线模块，PN532 NFC，LoRa
@@ -121,88 +127,98 @@ LILYGO T-Embed CC1101 是一款基于 ESP32-S3 双核 LX7 处理器的高集成�
 
 <img src="/products/t-embed-series/t-embed-cc1101/index/image/t-embed-cc1101-zh.jpg" alt="T-Embed CC1101 引脚图" width=100%>
 
-### 引脚定义
+### 引脚映射
 
-~~~c
-#define BOARD_USER_KEY 6
-#define BOARD_PWR_EN   15
+#### 射频收发器
 
-// WS2812
-#define WS2812_NUM_LEDS 8
-#define WS2812_DATA_PIN 14
+| CC1101   | CS     | SCK    | MOSI  | MISO   | LORA_GPIO2 | LORA_GPIO0 | SW1    | SW0    |
+| :------: | :----: | :----: | :---: | :----: | :--------: | :--------: | :----: | :----: |
+| ESP32-S3 | GPIO12 | GPIO11 | GPIO9 | GPIO10 | GPIO38     | GPIO3      | GPIO47 | GPIO48 |
 
-// IR
-#define BOARD_IR_EN 2
-#define BOARD_IR_RX 1
+#### 屏幕
 
-// MIC
-#define BOARD_MIC_DATA 42
-#define BOARD_MIC_CLK  39
+| ST7789V  | BL     | DC     | CS     | CLK    | MOSI  | RES    |
+| :------: | :----: | :----: | :----: | :----: | :---: | :----: |
+| ESP32-S3 | GPIO21 | GPIO16 | GPIO41 | GPIO11 | GPIO9 | GPIO40 |
 
-// VOICE
-#define BOARD_VOICE_BCLK  46
-#define BOARD_VOICE_LRCLK 40
-#define BOARD_VOICE_DIN   7
+#### TF 卡
 
-// --------- DISPLAY ---------
-#define DISPLAY_WIDTH  170
-#define DISPLAY_HEIGHT 320
+| TF       | CS     | SCK    | MOSI  | MISO   |
+| :------: | :----: | :----: | :---: | :----: |
+| ESP32-S3 | GPIO13 | GPIO11 | GPIO9 | GPIO10 |
 
-#define DISPLAY_BL   21
-#define DISPLAY_CS   41
-#define DISPLAY_MISO -1
-#define DISPLAY_MOSI  9
-#define DISPLAY_SCLK 11
-#define DISPLAY_DC   16
-#define DISPLAY_RST  40
+CC1101、屏幕和 TF 卡共用 SPI 时钟和 MOSI，片选引脚分别为 GPIO12、GPIO41 和 GPIO13。图中的 LORA 前缀表示 CC1101 的信号。
 
-// --------- ENCODER ---------
-#define ENCODER_INA 4
-#define ENCODER_INB 5
-#define ENCODER_KEY 0
+#### RGB LED
 
-// --------- IIC ---------
-#define BOARD_I2C_SDA  8
-#define BOARD_I2C_SCL  18
+| WS2812   | DATA   |
+| :------: | :----: |
+| ESP32-S3 | GPIO14 |
 
-// IIC addr
-#define BOARD_I2C_ADDR_1 0x24  // PN532
-#define BOARD_I2C_ADDR_2 0x55  // BQ27220
-#define BOARD_I2C_ADDR_3 0x6b  // BQ25896
+#### 红外
 
-// NFC
-#define BOARD_PN532_SCL     BOARD_I2C_SCL
-#define BOARD_PN532_SDA     BOARD_I2C_SDA
-#define BOARD_PN532_RF_REST 45
-#define BOARD_PN532_IRQ     17
+| IR       | EN    | RX    |
+| :------: | :---: | :---: |
+| ESP32-S3 | GPIO2 | GPIO1 |
 
-// --------- SPI ---------
-#define BOARD_SPI_SCK  11
-#define BOARD_SPI_MOSI 9
-#define BOARD_SPI_MISO 10
+#### 麦克风
 
-// TF card
-#define BOARD_SD_CS   13
-#define BOARD_SD_SCK  BOARD_SPI_SCK
-#define BOARD_SD_MOSI BOARD_SPI_MOSI
-#define BOARD_SD_MISO BOARD_SPI_MISO
+| Microphone | DATA   | CLK    |
+| :--------: | :----: | :----: |
+| ESP32-S3   | GPIO42 | GPIO39 |
 
-// LORA
-#define BOARD_LORA_CS   12
-#define BOARD_LORA_SCK  BOARD_SPI_SCK
-#define BOARD_LORA_MOSI BOARD_SPI_MOSI
-#define BOARD_LORA_MISO BOARD_SPI_MISO
-#define BOARD_LORA_IO2  38
-#define BOARD_LORA_IO0  3
-#define BOARD_LORA_SW1  47
-#define BOARD_LORA_SW0  48
-~~~
+#### 扬声器
+
+| I2S      | BCLK   | WCLK   | DOUT  |
+| :------: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO46 | GPIO40 | GPIO7 |
+
+图中 GPIO40 同时标为屏幕 RES 和扬声器 WCLK，请先核对所用版本的接线。
+
+#### 旋转编码器
+
+| Encoder  | A     | B     | Button / BOOT |
+| :------: | :---: | :---: | :-----------: |
+| ESP32-S3 | GPIO4 | GPIO5 | GPIO0         |
+
+#### 按键
+
+| Button   | Key   |
+| :------: | :---: |
+| ESP32-S3 | GPIO6 |
+
+#### NFC
+
+| PN532    | SDA   | SCL    | RF_RES | IRQ    |
+| :------: | :---: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO8 | GPIO18 | GPIO45 | GPIO17 |
+
+#### QWIIC（I2C）
+
+| QWIIC    | SDA   | SCL    |
+| :------: | :---: | :----: |
+| ESP32-S3 | GPIO8 | GPIO18 |
+
+此接口与 PN532 共用 I2C 总线。
+
+#### QWIIC（UART）
+
+| QWIIC    | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
 
 ## 尺寸图
 
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
+
 ## 原理图
 
-* [T-Embed-CC1101_V1.0](https://github.com/Xinyuan-LilyGO/T-Embed-CC1101/blob/master/hardware/T-Embed-CC1101%20V1.0%2024-07-29.pdf)
+* [T-Embed-CC1101_V1.0](/products/t-embed-series/t-embed-cc1101/index/hardware/T-Embed-CC1101-V1.0-24-07-29.pdf)
 
 ## 数据手册
 
@@ -227,25 +243,25 @@ LILYGO T-Embed CC1101 是一款基于 ESP32-S3 双核 LX7 处理器的高集成�
 
 ## 常见问题
 
-* **Q. 看了以上教程我还是不会搭建编程环境怎么办？**  
+* **Q. 看了以上教程我还是不会搭建编程环境怎么办？**<br>
   A. 可以参考 [LilyGo-Document](https://github.com/Xinyuan-LilyGO/LilyGo-Document) 文档说明来搭建。
 
-* **Q. 设备出现故障时，如何排查故障原因？**  
+* **Q. 设备出现故障时，如何排查故障原因？**<br>
   A. 首先检查电源是否正常，电池是否充足；检查设备是否被电脑识别；检查固件是否正确烧录。可参考[固件下载与烧录](./quick-start#固件下载与烧录)恢复出厂固件，也可以直接在 LILYGO Spark 的固件中心搜索 `T-Embed CC1101` 下载出厂固件。
 
-* **Q. 不能检测到SD卡？**  
+* **Q. 不能检测到SD卡？**<br>
   A. 建议使用不超过 32GB 的 SanDisk 卡（FAT32 格式）。
 
-* **Q. 为什么我的板子一直烧录失败呢？**  
+* **Q. 为什么我的板子一直烧录失败呢？**<br>
   A. 请按住 BOOT 按键同时按 RST 按键，然后释放 RST，进入下载模式后重新上传。
 
-* **Q. CC1101 模块的通信距离是多少？**  
+* **Q. CC1101 模块的通信距离是多少？**<br>
   A. CC1101 通信距离受天线设计、环境干扰、数据速率等多种因素影响，在理想条件下可达数百米。
 
-* **Q. NFC 无法工作怎么办？**  
+* **Q. NFC 无法工作怎么办？**<br>
   A. 烧录出厂固件后用配送的 NFC 标签测试。检查标签是否正确贴好、固件是否正确烧录、NFC 功能是否已开启。可参考[常见问题表格](https://github.com/Xinyuan-LilyGO/T-Embed-CC1101/blob/master/docs/download_mode.md)。
 
-## 版本历史
+## 版本迭代
 
 | Version | Update date | Update description |
 | :-----: | :---------: | :----------------- |

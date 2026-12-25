@@ -5,6 +5,17 @@ tags: ESP32, LoRa, SX1276, SX1278, GPS, OLED, AXP192, Meshtastic, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-beam" />
+<SkuBadge sku="Q395+L206" />
+<SkuBadge sku="Q408" />
+<SkuBadge sku="Q401+L206" />
+<SkuBadge sku="Q410" />
+<SkuBadge sku="Q398+L206" />
+<SkuBadge sku="Q407" />
+<SkuBadge sku="Q399+L206" />
+<SkuBadge sku="Q409" />
+<SkuBadge sku="Q435+L206" />
+<SkuBadge sku="USQ407" />
+<SkuBadge sku="DEQ410" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-beam-series/t-beam/index/image/t-beam-1.jpg', alt: 'T-Beam 正面图' },
@@ -18,7 +29,10 @@ LILYGO T-Beam 是一款功能丰富的 ESP32 开发板，将 LoRa 远距离无�
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -58,9 +72,14 @@ LILYGO T-Beam 是一款功能丰富的 ESP32 开发板，将 LoRa 远距离无�
 3. [ESP-IDF](https://www.espressif.com/en/products/sdks/esp-idf)
 4. [MicroPython](https://micropython.org/)
 
+
 ## 相关视频
 
-<!-- 产品宣传视频和教程视频。-->
+- [将 T-Beam 连接到 Helium 网络](https://www.youtube.com/watch?v=3lfPhitbWgI)
+- [在 T-Beam 上安装 Meshtastic 2.0](https://www.youtube.com/watch?v=8fH5VAM0KaI)
+- [T-Beam 的 Meshtastic 安装教程](https://www.youtube.com/watch?v=uqYUobcShoE)
+- [T-Beam 常见问题与解决方法](https://www.youtube.com/watch?v=Xf1Wf-aTSmc)
+- [使用 T-Beam 连接 Meshtastic 网络](https://www.youtube.com/watch?v=NvFH3ri3R5o)
 
 ## 主要特性
 
@@ -86,19 +105,76 @@ LILYGO T-Beam 是一款功能丰富的 ESP32 开发板，将 LoRa 远距离无�
 | 电池 | 18650 锂离子电池座 |
 | USB | 1 × Micro USB |
 
-![](/products/t-beam-series/t-beam/index/image/t-beam-info.jpg)
+![T-Beam 规格参数](/products/t-beam-series/t-beam/index/image/t-beam-info.jpg)
 
 ## 引脚图
 
-<!-- PCB 引脚图。-->
-![](/products/t-beam-series/t-beam/index/image/t-beam-pinout.jpg)
+<img src="/products/t-beam-series/t-beam/index/image/t-beam-pinout.jpg" alt="T-Beam 引脚图" width=100%>
+
+### 引脚映射
+
+#### UART
+
+| UART  | TXD   | RXD   |
+| :---: | :---: | :---: |
+| ESP32 | GPIO1 | GPIO3 |
+
+#### VSPI
+
+| VSPI  | MOSI   |
+| :---: | :----: |
+| ESP32 | GPIO23 |
+
+#### LoRa
+
+| SX1276 / SX1278 | SCK   | CS     | DIO0   | DIO1   | DIO2   | RST    | MOSI   | MISO   |
+| :-------------: | :---: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32           | GPIO5 | GPIO18 | GPIO26 | GPIO33 | GPIO32 | GPIO23 | GPIO27 | GPIO19 |
+
+GPIO23 同时标为 VSPI_MOSI 和 LoRa RST。LoRa 的 MOSI 接 GPIO27。图中 Lora_GPIO1 和 Lora_GPIO2 未标出主控 GPIO，排针连接待核对。
+
+#### 触摸
+
+| 触摸  | TOUCH0 | TOUCH1 |
+| :---: | :----: | :----: |
+| ESP32 | GPIO4  | GPIO0  |
+
+#### I2C (QWIIC)
+
+| I2C   | SDA    | SCL    |
+| :---: | :----: | :----: |
+| ESP32 | GPIO21 | GPIO22 |
+
+#### 电源管理（V1.1）
+
+| AXP192 | SDA    | SCL    | IRQ    |
+| :----: | :----: | :----: | :----: |
+| ESP32  | GPIO21 | GPIO22 | GPIO35 |
+
+DCDC1 是 AXP192 的电源输出。
+
+#### GNSS
+
+| NEO GPS | TX     | RX     |
+| :-----: | :----: | :----: |
+| ESP32   | GPIO34 | GPIO12 |
+
+GNSS 的 TX、RX 按模块端标注，分别连接 ESP32 的 RX、TX。
+
 ## 尺寸图
 
 <!-- PCB 及外壳尺寸图。-->
-![](/products/t-beam-series/t-beam/index/image/t-beam-3.jpg)
+![T-Beam 引脚图](/products/t-beam-series/t-beam/index/image/t-beam-3.jpg)
+
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
+
 ## 原理图
 
-* [LilyGo-LoRa-Series 硬件文件](https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/tree/master/schematic)
+* [T-Beam V1.0 原理图](/products/t-beam-series/t-beam/index/hardware/LilyGo_TBeam_V1.0.pdf)
+* [T-Beam V1.1 原理图](/products/t-beam-series/t-beam/index/hardware/LilyGo_TBeam_V1.1.pdf)
 
 ## 数据手册
 
@@ -124,7 +200,7 @@ LILYGO T-Beam 是一款功能丰富的 ESP32 开发板，将 LoRa 远距离无�
 * **Q. 无法烧录固件？**
   A. 按住 **BOOT** 键，按下并释放 **RST**，再点击上传。
 
-## 版本历史
+## 版本迭代
 
 | 版本 | 日期 | 说明 |
 | --- | --- | --- |

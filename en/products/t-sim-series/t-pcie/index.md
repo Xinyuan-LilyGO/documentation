@@ -5,6 +5,7 @@ tags: ESP32, PCIe, Cellular, 4G, LTE, AXP2101, IoT, Modem
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/a-t-pcie" />
+<SkuBadge sku="Q415" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-sim-series/t-pcie/index/image/t-pcie-1.jpg', alt: 'T-PCIE front view' },
@@ -18,7 +19,10 @@ LILYGO T-PCIE is an ESP32-based cellular development board featuring a **Mini PC
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -62,7 +66,10 @@ LILYGO T-PCIE is an ESP32-based cellular development board featuring a **Mini PC
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [ESP-IDF](https://www.espressif.com/en/products/sdks/esp-idf)
 
+
 ## Related Videos
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Key Features
 
@@ -90,91 +97,54 @@ LILYGO T-PCIE is an ESP32-based cellular development board featuring a **Mini PC
 | USB | 1 × USB-C |
 | Battery | 18650 holder + JST solar input |
 
-## Modem Module Compatibility
 
-| Modem | Standard | Notes |
-| :---: | :------: | :---- |
-| SIM7000G | NB-IoT / LTE Cat-M / GPRS | GPS included |
-| SIM7600X | LTE Cat-4 | Multiple regional variants |
-| A7608X | LTE Cat-4 / Cat-1 | Multiple regional variants |
-| SIM7670G | LTE Cat-1 | Multiple regional variants |
-| SIM7080G | NB-IoT / Cat-M | GPS included |
+## Pinout
 
-## DIP Switch
+<!-- Pending verification: add the authoritative pin diagram. -->
 
-| Name | GPIO | ON | OFF |
-| :--: | :--: | :- | :-- |
-| Pin 1 | 27 | Connect Modem TX to ESP | Disconnect |
-| Pin 2 | 26 | Connect Modem RX to ESP | Disconnect |
-| Pin 3 | NC | No connect | No connect |
-| Pin 4 | PWRKEY | Modem power controlled by ESP | Auto power-on at startup |
+### Pin Mapping
 
-**ESP programming mode** — Pin 1 & 2 ON, Pin 4 OFF: modem UART routed to ESP32, ESP controls modem power.
+#### mPCIe Modem
 
-**USB Modem mode** — Pin 1 & 2 OFF, Pin 4 ON: modem connected directly to USB for firmware update or dial-up internet.
+| mPCIe | DC Boost EN | TX     | RX     | PWRKEY | DTR    | RING   |
+| :---: | :---------: | :----: | :----: | :----: | :----: | :----: |
+| ESP32 | GPIO25      | GPIO27 | GPIO26 | GPIO4  | GPIO32 | GPIO33 |
 
-## Pin Map
+Drive **GPIO25 high** to power the modem. Leave the GPIO4, GPIO25, GPIO32 and GPIO33 header positions unwired. These pins are reserved for the modem.
 
-| Name | GPIO | Free |
-| :--- | :--: | :--: |
-| Modem DC Booster Enable | 25 | ❌ |
-| Modem TX | 27 | ❌ |
-| Modem RX | 26 | ❌ |
-| Modem PWRKEY | 4 | ❌ |
-| Modem DTR | 32 | ❌ |
-| Modem RING | 33 | ❌ |
-| Board LED | 12 | ❌ |
-| PMIC IRQ | 35 | ❌ |
-| PMIC SDA | 21 | ✅ |
-| PMIC SCL | 22 | ✅ |
+#### Onboard LED
 
-> - GPIO33 and above on ESP32 are input-only — cannot be used as output.
-> - I2C pins are shared with the AXP2101 PMU and cannot be changed.
-> - Do not connect external wires to GPIO4 (PWRKEY), GPIO25, GPIO32, or GPIO33 header positions.
+| LED   | LED    |
+| :---: | :----: |
+| ESP32 | GPIO12 |
 
-## Electrical Parameters
+#### Power Management
 
-| Parameter | Value |
-| :-------: | :---: |
-| USB-C Input Voltage | 5 V |
-| USB-C Charge Max Current | 1000 mA |
-| Battery Voltage | 3.7 V |
+| AXP2101 | IRQ    | SDA    | SCL    |
+| :-----: | :----: | :----: | :----: |
+| ESP32   | GPIO35 | GPIO21 | GPIO22 |
 
-> The charging current can be configured via the AXP2101 PMU, up to 1 A.
+Only SDA and SCL are marked as available. External I2C devices must share these fixed pins with the AXP2101. GPIO35 is input-only.
 
-## Button Description
+## Dimensions
 
-| Button | Function |
-| :----: | :------- |
-| EN (near USB-C) | Reset the device |
-| PWR | Hold 1 s to power on; hold 6 s to power off |
+<!-- Pending verification. Add authoritative product information here. -->
 
-## Antenna
+## Package Contents
 
-| Connector | Function |
-| :-------: | :------- |
-| SIM / MAIN | LTE main antenna |
-| GPS / GNSS | Active GPS antenna |
 
-## LED Description
+![Packaging contents image 1](/products/t-sim-series/t-pcie/index/image/package-contents-1.jpg)
 
-| LED | Color | Location |
-| :-: | :---: | :------- |
-| Modem Status | Red | On the modem module |
-| Modem Network | Red | On the modem module |
-| Charge | Blue | Near board LED |
+![Packaging contents image 2](/products/t-sim-series/t-pcie/index/image/package-contents-2.jpg)
 
-> Modem Status and Network LEDs cannot be turned off in software.
+![Packaging contents image 3](/products/t-sim-series/t-pcie/index/image/package-contents-3.jpg)
 
-## Pin Diagram
-
-## Dimension Diagram
 
 ## Schematic
 
-* [T-PCIE V1.2 Schematic](https://github.com/Xinyuan-LilyGO/LilyGo-T-PCIE/blob/master/schematic/T-PCIE-V1.2.pdf)
+* [T-PCIE V1.2 Schematic](/products/t-sim-series/t-pcie/index/hardware/T-PCIE-V1.2.pdf)
 
-## Datasheet
+## Datasheets
 
 * [ESP32 Datasheet](/datasheet/esp32_datasheet_en.pdf)
 * [AXP2101 Datasheet](/datasheet/AXP2101_Datasheet_V1.4_en.pdf)
@@ -196,7 +166,7 @@ LILYGO T-PCIE is an ESP32-based cellular development board featuring a **Mini PC
 ## FAQ
 
 * **Q. Cannot upload sketch.**
-  A. Short GND and IO0, press RST, release RST, disconnect IO0 from GND, then upload. Alternatively hold BOOT and press RST.
+  A. Short GND and GPIO0, press RST, release RST, disconnect GPIO0 from GND, then upload. Alternatively hold BOOT and press RST.
 
 * **Q. SIM card not detected.**
   A. Insert the SIM card before powering on. Hot-inserting may cause detection failure.
@@ -218,3 +188,70 @@ LILYGO T-PCIE is an ESP32-based cellular development board featuring a **Mini PC
 | Version | Date | Notes |
 | :-----: | :--: | :---- |
 | V1.2 | — | Current version |
+
+
+## Modem Module Compatibility
+
+| Modem | Standard | Notes |
+| :---: | :------: | :---- |
+| SIM7000G | NB-IoT / LTE Cat-M / GPRS | GPS included |
+| SIM7600X | LTE Cat-4 | Multiple regional variants |
+| A7608X | LTE Cat-4 / Cat-1 | Multiple regional variants |
+| SIM7670G | LTE Cat-1 | Multiple regional variants |
+| SIM7080G | NB-IoT / Cat-M | GPS included |
+
+
+
+## DIP Switch
+
+| Name | GPIO | ON | OFF |
+| :--: | :--: | :- | :-- |
+| Pin 1 | 27 | Connect Modem TX to ESP | Disconnect |
+| Pin 2 | 26 | Connect Modem RX to ESP | Disconnect |
+| Pin 3 | NC | No connect | No connect |
+| Pin 4 | PWRKEY | Modem power controlled by ESP | Auto power-on at startup |
+
+**ESP programming mode** — Pin 1 & 2 ON, Pin 4 OFF: modem UART routed to ESP32, ESP controls modem power.
+
+**USB Modem mode** — Pin 1 & 2 OFF, Pin 4 ON: modem connected directly to USB for firmware update or dial-up internet.
+
+
+## Electrical Parameters
+
+| Parameter | Value |
+| :-------: | :---: |
+| USB-C Input Voltage | 5 V |
+| USB-C Charge Max Current | 1000 mA |
+| Battery Voltage | 3.7 V |
+
+> The charging current can be configured via the AXP2101 PMU, up to 1 A.
+
+
+
+## Button Description
+
+| Button | Function |
+| :----: | :------- |
+| EN (near USB-C) | Reset the device |
+| PWR | Hold 1 s to power on; hold 6 s to power off |
+
+
+
+## Antenna
+
+| Connector | Function |
+| :-------: | :------- |
+| SIM / MAIN | LTE main antenna |
+| GPS / GNSS | Active GPS antenna |
+
+
+
+## LED Description
+
+| LED | Color | Location |
+| :-: | :---: | :------- |
+| Modem Status | Red | On the modem module |
+| Modem Network | Red | On the modem module |
+| Charge | Blue | Near board LED |
+
+> Modem Status and Network LEDs cannot be turned off in software.

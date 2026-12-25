@@ -5,6 +5,7 @@ tags: ESP32-S3, SIM7670G, 4G, LTE Cat-1, GPS, IoT, Cellular
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-sim-7670g-s3" />
+<SkuBadge sku="H707" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-sim-series/t-sim7670g-s3/index/image/t-sim7670g-s3-1.jpg', alt: 'T-SIM7670G-S3 front view' },
@@ -20,7 +21,10 @@ LILYGO T-SIM7670G-S3 combines the **ESP32-S3** dual-core LX7 microcontroller wit
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -61,6 +65,7 @@ LILYGO T-SIM7670G-S3 combines the **ESP32-S3** dual-core LX7 microcontroller wit
 2. [PlatformIO](https://platformio.org/)
 3. [ESP-IDF](https://www.espressif.com/en/products/sdks/esp-idf)
 
+
 ## Related Videos
 
 <!-- Product promo videos and tutorial videos. -->
@@ -99,55 +104,71 @@ LILYGO T-SIM7670G-S3 combines the **ESP32-S3** dual-core LX7 microcontroller wit
 
 ![T-SIM7670G-S3 Specifications Part 2](/products/t-sim-series/t-sim7670g-s3/index/image/t-sim7670g-s3-info-2.jpg)
 
-## Electrical Parameters
 
-| Feature | Details |
-| :-- | :-- |
-| USB-C Input Voltage | 5 V |
-| Solar Input Voltage | 5 V - 6 V |
-| USB-C / Solar Charge Max Current | 500 mA |
-| Battery Voltage | 3.7 V |
-| VBUS pin header | 5 V |
-| VBAT pin header | 4.2 V |
+## Pinout
 
-> The onboard JST2.0 interface is only for solar-panel battery charging and cannot power the board directly. VBUS is tied to the USB-C input and is for external power input only. The USB/VBUS input should provide at least 2 A peak current and stay above 5 V to avoid low-voltage shutdown.
+<img src="/products/t-sim-series/t-sim7670g-s3/index/image/t-sim7670g-s3-pinout.jpg" alt="T-SIM7670G-S3 pinout diagram" width=100%>
 
-### Battery Protector
+### Pin Mapping
 
-| Feature | Details |
-| :-- | :-- |
-| Over-Voltage Threshold | 4.30 V |
-| Under-Voltage Threshold | 2.5 V |
-| Over-Discharge Current | 3 A |
-| Chip | DW01V |
+#### Mainboard UART
 
-> The board may reset when switching between USB and battery power because it does not have seamless power switching.
+| UART     | TXD    | RXD    |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
 
-## Pin Diagram
+#### Cellular Modem
 
-### SIM7670G UART
+| SIM7670G | DTR   | RI    | TX     | RX     | POWER  |
+| :------: | :---: | :---: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO9 | GPIO3 | GPIO11 | GPIO10 | GPIO18 |
 
-| Signal | GPIO |
-| :----: | :--: |
-| UART TX (to SIM7670G) | 17 |
-| UART RX (from SIM7670G) | 18 |
-| PWR KEY | 9 |
-| DTR | 10 |
+#### Onboard LED
+
+| LED      | EN     |
+| :------: | :----: |
+| ESP32-S3 | GPIO12 |
+
+The diagram labels GPIO12 as EN. The SIM7670G-S3 example uses it for the **active-low** power indicator.
+
+#### Battery
+
+| Battery  | ADC   |
+| :------: | :---: |
+| ESP32-S3 | GPIO4 |
+
+#### TF Card
+
+| TF       | MISO   | MOSI   | SCLK   | CS     |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO47 | GPIO14 | GPIO21 | GPIO13 |
 
 ## Dimensions
 
 <!-- PCB and enclosure dimension diagrams. -->
 
+## Package Contents
+
+- 1 × T-SIM7670G-S3
+- 1 × LTE antenna
+- 1 × PH2.0 battery cable
+- 2 × 16-pin pins
+- 1 × GPS antenna
+
+
+![Packaging contents image 1](/products/t-sim-series/t-sim7670g-s3/index/image/package-contents-1.jpg)
+
 ## Schematic
 
-- [LilyGo-Modem-Series GitHub Repository (hardware)](https://github.com/Xinyuan-LilyGO/LilyGo-Modem-Series/tree/main/schematic)
+- [T-SIM7670G-S3 V1.0 Schematic](/products/t-sim-series/t-sim7670g-s3/index/hardware/T-SIM7670G-S3-V1.0.pdf)
+- [T-SIM7670G-S3 V1.1 Schematic](/products/t-sim-series/t-sim7670g-s3/index/hardware/T-SIM7670G-S3-V1.1.pdf)
 
-## Datasheet
+## Datasheets
 
 - [ESP32-S3 Datasheet](/datasheet/esp32-s3_datasheet_en.pdf)
 - [SIM7670G Hardware Design](/datasheet/SIM7672X_Series_Hardware_Design_V1.02.pdf)
 
-## Software Libraries
+## Software Development
 
 - [LilyGo-Modem-Series GitHub Repository](https://github.com/Xinyuan-LilyGO/LilyGo-Modem-Series)
 
@@ -174,3 +195,28 @@ LILYGO T-SIM7670G-S3 combines the **ESP32-S3** dual-core LX7 microcontroller wit
 | Version | Date | Notes |
 | --- | --- | --- |
 | V1.0 | | Initial release |
+
+
+## Electrical Parameters
+
+| Feature | Details |
+| :-- | :-- |
+| USB-C Input Voltage | 5 V |
+| Solar Input Voltage | 5 V - 6 V |
+| USB-C / Solar Charge Max Current | 500 mA |
+| Battery Voltage | 3.7 V |
+| VBUS pin header | 5 V |
+| VBAT pin header | 4.2 V |
+
+> The onboard JST2.0 interface is only for solar-panel battery charging and cannot power the board directly. VBUS is tied to the USB-C input and is for external power input only. The USB/VBUS input should provide at least 2 A peak current and stay above 5 V to avoid low-voltage shutdown.
+
+### Battery Protector
+
+| Feature | Details |
+| :-- | :-- |
+| Over-Voltage Threshold | 4.30 V |
+| Under-Voltage Threshold | 2.5 V |
+| Over-Discharge Current | 3 A |
+| Chip | DW01V |
+
+> The board may reset when switching between USB and battery power because it does not have seamless power switching.

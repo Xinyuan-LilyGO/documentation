@@ -90,7 +90,7 @@ Open `platformio.ini` and uncomment the `src_dir` line for your example. Only on
 
 ---
 
-## Examples
+## Example Applications
 
 | Example | Description |
 | :-----: | :---------- |

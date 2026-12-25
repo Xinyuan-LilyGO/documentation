@@ -5,6 +5,7 @@ tags: ESP32-C5, CAN, RS485, Ethernet, Industrial
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-can485-c5" />
+<SkuBadge sku="Q331-A" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/industrial-series/t-can485-c5/index/image/t-can485-c5-1.jpg', alt: 'T-CAN485-C5 front and back' },
@@ -33,7 +34,7 @@ idf.py flash monitor
 
 In `menuconfig`, choose the desired project under **Example Configuration > Select the example to build**.
 
-### Examples
+### Example Applications
 
 - [General board test](https://github.com/Xinyuan-LilyGO/T-CAN485-C5/tree/main/main/examples/general_test)
 - [CAN and RS485](https://github.com/Xinyuan-LilyGO/T-CAN485-C5/tree/main/main/examples/rs485_can)
@@ -41,6 +42,23 @@ In `menuconfig`, choose the desired project under **Example Configuration > Sele
 - [microSD card](https://github.com/Xinyuan-LilyGO/T-CAN485-C5/tree/main/main/examples/sd)
 - [ADC and digital input](https://github.com/Xinyuan-LilyGO/T-CAN485-C5/tree/main/main/examples/adc_digital_input)
 - [RGB LED](https://github.com/Xinyuan-LilyGO/T-CAN485-C5/tree/main/main/examples/ws2812)
+
+### PlatformIO
+
+<!-- Pending verification: add the PlatformIO configuration or mark this platform not applicable. -->
+
+### Arduino
+
+<!-- Pending verification: add the Arduino configuration or mark this platform not applicable. -->
+
+### Development Platforms
+
+<!-- Pending verification: list supported development platforms or mark them not applicable. -->
+
+
+## Related Videos
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Key Features
 
@@ -64,53 +82,90 @@ In `menuconfig`, choose the desired project under **Example Configuration > Sele
 | Power | USB 5 V or DC 7-24 V (per product pin map) |
 | Dimensions | 128 x 62 x 17 mm |
 
-## Pin Diagram
+## Pinout
 
-<img src="/products/industrial-series/t-can485-c5/index/image/t-can485-c5-pin.jpg" alt="T-CAN485-C5 pin diagram" width="100%" />
+<img src="/products/industrial-series/t-can485-c5/index/image/t-can485-c5-pin.jpg" alt="T-CAN485-C5 pin diagram" width=100% />
 
-Mappings follow the board's [config.h](https://github.com/Xinyuan-LilyGO/lilygo_device_driver/blob/main/src/device/t_can485_c5/config.h).
+### Pin Mapping
 
-### CAN
+#### CAN
 
-| SN65HVD251DR | TX | RX |
-| :---: | :---: | :---: |
-| ESP32-C5 | GPIO8 | GPIO9 |
+| SN65HVD251DR | TX    | RX    |
+| :----------: | :---: | :---: |
+| ESP32-C5     | GPIO8 | GPIO9 |
 
-### RS485
+#### RS485
 
-| MAX13487E | TX | RX |
-| :---: | :---: | :---: |
-| ESP32-C5 | GPIO0 | GPIO1 |
+| MAX13487E | TX    | RX    |
+| :-------: | :---: | :---: |
+| ESP32-C5  | GPIO0 | GPIO1 |
 
-### Ethernet and microSD
+#### Ethernet
 
-| Device | MISO | MOSI | SCK | CS | INT | RESET |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| W5500 | GPIO2 | GPIO7 | GPIO6 | GPIO23 | GPIO27 | GPIO5 |
-| microSD | GPIO2 | GPIO7 | GPIO6 | GPIO10 | | |
+| W5500    | MISO  | MOSI  | SCK   | CS     | INT    | RESET |
+| :------: | :---: | :---: | :---: | :----: | :----: | :---: |
+| ESP32-C5 | GPIO2 | GPIO7 | GPIO6 | GPIO23 | GPIO27 | GPIO5 |
 
-### Inputs and RGB LED
+#### microSD
 
-| Device | Signal |
-| :---: | :---: |
-| ADC input | GPIO4 |
-| Optocoupler input | GPIO24 |
-| WS2812B | GPIO3 |
+| microSD  | MISO  | MOSI  | SCK   | CS     |
+| :------: | :---: | :---: | :---: | :----: |
+| ESP32-C5 | GPIO2 | GPIO7 | GPIO6 | GPIO10 |
+
+The W5500 and microSD share the SPI bus. The V1.0 schematic connects W5500 CS to GPIO23 and microSD CS to **GPIO10**. The diagram above labels both as GPIO23.
+
+#### Analog Input
+
+| ADC      | IN    |
+| :------: | :---: |
+| ESP32-C5 | GPIO4 |
+
+#### Optocoupler Input
+
+| Optocoupler | IN     |
+| :---------: | :----: |
+| ESP32-C5    | GPIO24 |
+
+#### RGB LED
+
+| WS2812B  | DATA  |
+| :------: | :---: |
+| ESP32-C5 | GPIO3 |
+
+#### QWIIC (UART)
+
+| QWIIC    | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-C5 | GPIO11 | GPIO12 |
+
+#### Buttons
+
+| Button   | BOOT   |
+| :------: | :----: |
+| ESP32-C5 | GPIO28 |
 
 ## Dimensions
 
-<img src="/products/industrial-series/t-can485-c5/index/image/t-can485-c5-2.jpg" alt="T-CAN485-C5 dimensions" width="100%" />
+<img src="/products/industrial-series/t-can485-c5/index/image/t-can485-c5-2.jpg" alt="T-CAN485-C5 dimensions" width=100% />
+
+## Package Contents
+
+- 1 × T-CAN485-C5
+- 1 × antenna
+
+
+![Packaging contents image 1](/products/industrial-series/t-can485-c5/index/image/package-contents-1.jpg)
 
 ## Schematic
 
-- [T-CAN485-C5 V1.0 schematic (PDF)](https://github.com/Xinyuan-LilyGO/T-CAN485-C5/blob/main/project/T-CAN485-C5-V1.0.pdf)
+- [T-CAN485-C5 V1.0 schematic (PDF)](/products/industrial-series/t-can485-c5/index/hardware/T-CAN485-C5-V1.0.pdf)
 
 ## Datasheets
 
-- [ESP32-C5-WROOM-1/1U](https://www.espressif.com/en/products/modules/esp32-c5-wroom-1)
-- [SN65HVD251](https://www.ti.com/lit/ds/symlink/sn65hvd251.pdf)
-- [MAX13487E](https://github.com/Xinyuan-LilyGO/T-CAN485-C5/blob/main/docs/MAX13487E_Datasheet.pdf)
-- [W5500](https://github.com/Xinyuan-LilyGO/T-CAN485-C5/blob/main/docs/W5500_Datasheet.pdf)
+- [ESP32-C5-WROOM-1/1U](/datasheet/esp32-c5-wroom-1_wroom-1u_datasheet_en.pdf)
+- [SN65HVD251](/datasheet/sn65hvd251.pdf)
+- [MAX13487E](/datasheet/MAX13487E_Datasheet.pdf)
+- [W5500](/datasheet/W5500_Datasheet.pdf)
 
 ## Software Development
 
@@ -120,11 +175,14 @@ Mappings follow the board's [config.h](https://github.com/Xinyuan-LilyGO/lilygo_
 
 ## FAQ
 
-**Flashing fails?** Select the ESP32-C5 target and hold **BOOT** while starting the upload.
+* **Q. What should I do if flashing fails?**<br>
+  A. Select the ESP32-C5 target and hold **BOOT** while starting the upload.
 
-**Missing driver components?** Run `git submodule update --init --recursive` in the repository.
+* **Q. What should I do if driver components are missing?**<br>
+  A. Run `git submodule update --init --recursive` in the repository.
 
-> The W5500 Ethernet port does not support Power over Ethernet. Do not supply power through the network cable.
+* **Q. Does the W5500 Ethernet interface support PoE?**<br>
+  A. No. Do not supply power through the network cable.
 
 ## Changelog
 

@@ -4,7 +4,9 @@ show_source: false
 tags: ESP32-C6, Wi-Fi 6, Bluetooth 5, IoT, Development Board
 ---
 
-# {{ $frontmatter.title }}
+# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t7-c6" />
+<SkuBadge sku="H723" />
+<SkuBadge sku="H723-01" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t7-series/t7-c6/index/image/t7_c6_1.jpg', alt: 'T7-C6 front view' },
@@ -18,7 +20,10 @@ The LILYGO T7-C6 is a compact development board based on the **ESP32-C6-MINI-1**
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -59,7 +64,10 @@ The LILYGO T7-C6 is a compact development board based on the **ESP32-C6-MINI-1**
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [ESP-IDF](https://www.espressif.com/en/products/sdks/esp-idf)
 
-## Video
+
+## Related Videos
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Key Features
 
@@ -70,7 +78,7 @@ The LILYGO T7-C6 is a compact development board based on the **ESP32-C6-MINI-1**
 - 5 V and 3.3 V power outputs
 - 1 × QWIIC interface
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -85,17 +93,85 @@ The LILYGO T7-C6 is a compact development board based on the **ESP32-C6-MINI-1**
 | Buttons | RESET + BOOT |
 | Mounting Holes | 1 × M2 |
 
-## Pin Diagram
+## Pinout
 
 <img src="/products/t7-series/t7-c6/index/image/t7_c6_3.jpg" alt="T7-C6 pin diagram" width=100%>
 
-## Dimension Diagram
+### Pin Mapping
+
+#### QWIIC (UART)
+
+| QWIIC    | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-C6 | GPIO16 | GPIO17 |
+
+The V1.1 diagram labels the four-pin connector GND, 3V, TX and RX. The V1.0 schematic also connects it to TXD0 and RXD0 and shows no SDA or SCL assignment.
+
+#### SDIO
+
+| SDIO     | CMD    | CLK    | D0     | D1     | D2     | D3     |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-C6 | GPIO18 | GPIO19 | GPIO20 | GPIO21 | GPIO22 | GPIO23 |
+
+#### FSPI
+
+| FSPI     | CS2    | CS3    | CS4    | CS5    |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-C6 | GPIO18 | GPIO19 | GPIO20 | GPIO21 |
+
+GPIO18 through GPIO21 have alternate SDIO and FSPI functions.
+
+#### ADC (V1.1 Headers)
+
+| ADC1     | CH0   | CH1   | CH3   | CH4   | CH5   | CH6   |
+| :------: | :---: | :---: | :---: | :---: | :---: | :---: |
+| ESP32-C6 | GPIO0 | GPIO1 | GPIO3 | GPIO4 | GPIO5 | GPIO6 |
+
+#### JTAG
+
+| JTAG     | MTMS  | MTDI  | MTCK  | MTDO  |
+| :------: | :---: | :---: | :---: | :---: |
+| ESP32-C6 | GPIO4 | GPIO5 | GPIO6 | GPIO7 |
+
+#### Battery Measurement (V1.0)
+
+| Battery  | ADC   |
+| :------: | :---: |
+| ESP32-C6 | GPIO2 |
+
+#### USB (V1.0)
+
+| USB      | D−     | D+     |
+| :------: | :----: | :----: |
+| ESP32-C6 | GPIO12 | GPIO13 |
+
+The V1.1 headers also expose GPIO8, GPIO14, GPIO15, RST, 3V3, 5V and GND. The diagram does not specify a PWM output pin.
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+- **H723 configuration**
+  - 1 × T7-C6
+  - 1 × antenna
+  - 2 × pins
+  - 1 × power cable
+- **H723-01 configuration**
+  - 1 × T7-C6
+  - 2 × pins
+  - 1 × power cable
+
+![Packaging contents image 1](/products/t7-series/t7-c6/index/image/package-contents-1.jpg)
+
+![Packaging contents image 2](/products/t7-series/t7-c6/index/image/package-contents-2.jpg)
 
 ## Schematic
 
-* [T7-C6 V1.0 Schematic](https://github.com/Xinyuan-LilyGO/T7-C6/blob/main/project/T7-C6_V1.0.pdf)
+* [T7-C6 V1.0 Schematic](/products/t7-series/t7-c6/index/hardware/T7-C6_V1.0.pdf)
 
-## Datasheet
+## Datasheets
 
 * [TP4065 Datasheet](/datasheet/TP4065-4.2V-SOT25-R.pdf)
 
@@ -105,7 +181,7 @@ The LILYGO T7-C6 is a compact development board based on the **ESP32-C6-MINI-1**
 
 ## FAQ
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |

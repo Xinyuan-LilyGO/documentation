@@ -4,7 +4,9 @@ show_source: false
 tags: ESP32-S3, E-Paper, LoRa, Low Power, IoT
 ---
 
-# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/ts-s3-epaper" />
+# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/ts-s3-epaper?variant=44425458811061" />
+<SkuBadge sku="H727" />
+<SkuBadge sku="H729" />
 <ImageGallery :columns="3" :images="[
   { src: '/products/t3-series/t3-s3-e-paper/index/image/t3-s3-e-paper-1.jpg', alt: 'T3-S3 E-Paper front view' },
   { src: '/products/t3-series/t3-s3-e-paper/index/image/t3-s3-e-paper-2.jpg', alt: 'T3-S3 E-Paper physical image' },
@@ -13,11 +15,14 @@ tags: ESP32-S3, E-Paper, LoRa, Low Power, IoT
 
 ## Overview
 
-T3-S3 E-Paper is a low-power IoT development board based on the **ESP32-S3FH4R2** microcontroller with 2.4 GHz Wi-Fi and Bluetooth 5.0. It integrates a **2.13-inch E-ink display** (DEPG0213BN, 250 × 122) and supports multi-band LoRa modules (SX1280 @ 2.4 GHz, or SX1276/SX1262 @ 868/915 MHz). Equipped with 4 MB Flash, 2 MB PSRAM, TF card expansion, and dual power supply (USB-C or 3.7 V Li-Po battery). Suitable for electronic labels, smart agriculture, industrial sensing, and smart warehousing.
+T3-S3 E-Paper is a low-power IoT development board based on the **ESP32-S3FH4R2** microcontroller with 2.4 GHz Wi-Fi and Bluetooth 5.0. The H727 and H729 sales options use SX1262 LoRa and share this PCB, differing only by the 868/915 MHz band. It integrates a **2.13-inch E-ink display** (DEPG0213BN, 250 × 122), 4 MB Flash, 2 MB PSRAM, TF card expansion, and USB-C or 3.7 V Li-Po power. The H730 SX1280 2.4 GHz option uses a different radio device. See [T3-S3 E-Paper 2.4G](../t3-s3-e-paper-2.4g/).
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -65,18 +70,21 @@ T3-S3 E-Paper is a low-power IoT development board based on the **ESP32-S3FH4R2*
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [PlatformIO](https://platformio.org/)
 
-## Video
+
+## Related Videos
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Key Features
 
 - ESP32-S3FH4R2 dual-core LX7 @ 240 MHz, Wi-Fi + Bluetooth 5.0 LE
 - 2.13-inch DEPG0213BN E-ink display (250 × 122), SPI
-- LoRa: SX1280 (2.4 GHz) or SX1276/SX1262 (868/915 MHz)
+- LoRa: SX1262 (868/915 MHz sales options)
 - 4 MB Flash + 2 MB OPI PSRAM + TF card slot
 - USB-C or 3.7 V Li-Po battery (with battery switch)
 - STEMMA QT / QWIIC interface
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -94,59 +102,60 @@ T3-S3 E-Paper is a low-power IoT development board based on the **ESP32-S3FH4R2*
 | Mounting Holes | 4 × M2 |
 | Dimensions | 67 × 29 × 15 mm |
 
-## Pin Diagram
+## Pinout
 
 <img src="/products/t3-series/t3-s3-e-paper/index/image/t3-s3-e-paper-en.jpg" alt="T3-S3 E-Paper pin diagram" width=100%>
 
 ### Pin Mapping
 
-```c
-#define EDP_BUSY_PIN   48
-#define EDP_RSET_PIN   47
-#define EDP_DC_PIN     16
-#define EDP_CS_PIN     15
-#define EDP_CLK_PIN    14   // CLK
-#define EDP_MOSI_PIN   11   // MOSI
-#define EDP_MISO_PIN   -1
+#### E-Paper Display
 
-#define RADIO_SCLK_PIN 5
-#define RADIO_MISO_PIN 3
-#define RADIO_MOSI_PIN 6
-#define RADIO_CS_PIN   7
-#define RADIO_DIO1_PIN 33
-#define RADIO_BUSY_PIN 34
-#define RADIO_RST_PIN  8
-#define RADIO_POW_PIN  35
+| DEPG0213BN | DC     | CS     | CLK   | RST    | BUSY   | MOSI   |
+| :--------: | :----: | :----: | :---: | :----: | :----: | :----: |
+| ESP32-S3   | GPIO16 | GPIO15 | GPIO4 | GPIO47 | GPIO48 | GPIO11 |
 
-// SX1276/78 only
-#define RADIO_DIO0_PIN 9
-#define RADIO_DIO3_PIN 21
-#define RADIO_DIO4_PIN 10
-#define RADIO_DIO5_PIN 36
+#### LoRa
 
-#define SDCARD_MOSI    EDP_MOSI_PIN
-#define SDCARD_SCLK    EDP_CLK_PIN
-#define SDCARD_MISO    2
-#define SDCARD_CS      13
+| SX1262   | MOSI  | SCLK  | CS    | DIO    | RST   | MISO  |
+| :------: | :---: | :---: | :---: | :----: | :---: | :---: |
+| ESP32-S3 | GPIO6 | GPIO5 | GPIO7 | GPIO33 | GPIO8 | GPIO3 |
 
-#define BOARD_LED      37
-#define BAT_ADC_PIN    1
-#define BUTTON_PIN     0
-```
+#### TF Card
 
-## Dimension Diagram
+| TF       | CS     | MOSI   | SCK    | MISO  |
+| :------: | :----: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO13 | GPIO11 | GPIO14 | GPIO2 |
+
+The e-paper display and TF card share GPIO11 (MOSI) and use GPIO15 and GPIO13 respectively for chip select.
+
+#### QWIIC (UART)
+
+| QWIIC    | TXD    | RXD    |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+The QWIIC connector also carries GND and 3V3. The diagram does not label separate SDA or SCL pins.
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
 
 ## Schematic
 
-* [T3-S3-E-paper V1.0 Schematic](https://github.com/Xinyuan-LilyGO/Lilygo-LoRa-Epaper-series/blob/master/schematic/T3S3_E-paper%20V1.0%2023-12-16.pdf)
+* [T3-S3-E-paper V1.0 Schematic](/products/t3-series/t3-s3-e-paper/index/hardware/T3S3_E-paper-V1.0-23-12-16.pdf)
 
-## Datasheet
+## Datasheets
 
 * DEPG0213BN (E-Paper)
 * [ESP32-S3 Datasheet](/datasheet/esp32-s3_datasheet_en.pdf)
 * [SX1262 Datasheet](/datasheet/DS_SX1261_SX1262.pdf)
 * [SX1276 Datasheet](/datasheet/SX1276-7-8-9_Datasheet.pdf)
-* [SX1280 Datasheet](https://www.semtech.com/products/wireless-rf/lora-core/sx1280zxxxxgw1)
+* [SX1280 Datasheet](/datasheet/DS_SX1280-1_V3.3.pdf)
 
 ## Software Development
 
@@ -163,7 +172,7 @@ T3-S3 E-Paper is a low-power IoT development board based on the **ESP32-S3FH4R2*
 
 * **Q. How to adjust the external antenna resistor?**
   A. Refer to the image below for resistor direction adjustment:
-  <img src="/products/t3-series/t3-s3-e-paper/index/image/t3-s3-e-paper-3.jpg" alt="Antenna resistor adjustment" width=60%>
+  <img src="/products/t3-series/t3-s3-e-paper/index/image/t3-s3-e-paper-3.jpg" alt="Antenna resistor adjustment" width=100%>
 
 * **Q. Why is the E-ink refresh slow?**
   A. E-ink full refresh takes 2–3 seconds by design. After refresh, no power is needed to maintain the display — ideal for static content.
@@ -177,7 +186,7 @@ T3-S3 E-Paper is a low-power IoT development board based on the **ESP32-S3FH4R2*
 * **Q. Upload fails?**
   A. Hold **BOOT**, press and release **RST**, then release BOOT, and click Upload.
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |
@@ -185,6 +194,9 @@ T3-S3 E-Paper is a low-power IoT development board based on the **ESP32-S3FH4R2*
 | T3-S3-E-paper V1.1 | 2024-03-10 | Software optimization update |
 
 ---
+
+
+
 
 ## Related Tests
 

@@ -10,6 +10,7 @@
     "check:links:staged": "npm run check:links:internal -- --staged && npm run check:links:external -- --staged",
     "check:links:internal": "node scripts/check-internal-links.mjs",
     "check:links:external": "node scripts/check-external-links.mjs",
+    "check:pinout": "python3 scripts/check-pinout-docs.py --strict",
     "test:links": "node --test scripts/check-*-links.test.mjs"
   },
   "dependencies": {

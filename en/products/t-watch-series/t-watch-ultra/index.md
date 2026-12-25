@@ -5,6 +5,9 @@ tags: Smart Watch, ESP32-S3, LoRa, GNSS, AMOLED, AI Sensor, NFC
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-watch-ultra" />
+<SkuBadge sku="K253-01" />
+<SkuBadge sku="K253-02" />
+<SkuBadge sku="K253-04" />
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-watch-series/t-watch-ultra/index/image/t-watch-ultra-1.jpg', alt: 'T-Watch Ultra front view' },
   { src: '/products/t-watch-series/t-watch-ultra/index/image/t-watch-ultra-2.jpg', alt: 'T-Watch Ultra physical image' },
@@ -17,7 +20,10 @@ T-Watch Ultra is a high-performance smart watch development module based on **ES
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | Arduino IDE | Description |
 | :-----: | :---------: | :---------- |
@@ -73,7 +79,10 @@ PlatformIO does not currently support the Arduino-ESP32 3.x setup used by the ma
 1. [Arduino IDE](https://www.arduino.cc/en/software) with Arduino-ESP32 3.3.0-alpha1 or later
 2. [PlatformIO](https://platformio.org/) through the separate [LilyGoLib-PlatformIO](https://github.com/Xinyuan-LilyGO/LilyGoLib-PlatformIO) repository and Arduino-ESP32 2.0.17
 
-## Video
+
+## Related Videos
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Key Features
 
@@ -83,7 +92,7 @@ PlatformIO does not currently support the Arduino-ESP32 3.x setup used by the ma
 - BHI260AP smart sensor, T3902 PDM microphone, MAX98357A amplifier, and DRV2605 haptic driver
 - AXP2101 power management, 1100 mAh battery, and MicroSD up to 32 GB (FAT32)
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -111,65 +120,120 @@ PlatformIO does not currently support the Arduino-ESP32 3.x setup used by the ma
 | Display Operating Temperature | -20 ~ 70 °C |
 | Dimensions | 63.5 × 49 × 22 mm (without strap) |
 
-## Electrical Parameters
 
-| Feature | Details |
-| :-- | :-- |
-| USB-C Input Voltage | 3.9 V - 6 V |
-| Charge Current | 0 - 1024 mA (programmable) |
-| Battery Voltage | 3.7 V |
-| Battery Capacity | 1100 mAh (4.07 Wh) |
-
-> Recommended charging current: **< 500 mA**. Excessive charging current may cause the PMU temperature to become too high. The charging current should not exceed half of the battery capacity.
-
-## Pin Diagram
+## Pinout
 
 <img src="/products/t-watch-series/t-watch-ultra/index/image/t-watch-ultra-pin.jpg" alt="T-Watch Ultra pin diagram" width=100%>
 
 ### Pin Mapping
 
-| Name | GPIO |
-| :--: | :--: |
-| I2C SDA | 3 |
-| I2C SCL | 2 |
-| SPI MOSI | 34 |
-| SPI MISO | 33 |
-| SPI SCK | 35 |
-| SD CS | 21 |
-| RTC (PCF85063A) Interrupt | 1 |
-| Touch Interrupt | 12 |
-| NFC (ST25R3916) CS | 4 |
-| NFC (ST25R3916) Interrupt | 5 |
-| BHI260 Interrupt | 8 |
-| T3902 Microphone SCK | 17 |
-| T3902 Microphone DATA | 18 |
-| MAX98357A BCLK | 9 |
-| MAX98357A WCLK | 10 |
-| MAX98357A DOUT | 11 |
-| GNSS (MIA-M10Q) TX | 43 |
-| GNSS (MIA-M10Q) RX | 44 |
-| GNSS (MIA-M10Q) PPS | 13 |
-| LoRa Reset | 47 |
-| LoRa BUSY | 48 |
-| LoRa CS | 36 |
-| LoRa Interrupt | 14 |
-| Display CS | 41 |
-| Display DATA0 | 38 |
-| Display DATA1 | 39 |
-| Display DATA2 | 42 |
-| Display DATA3 | 45 |
-| Display SCK | 40 |
-| Display TE | 6 |
-| Display Reset | 37 |
-| AXP2101 Interrupt | 7 |
+The SD card, NFC reader and LoRa radio share SPI. The touch panel, sensor, RTC, PMU, haptic driver and XL9555 share I2C. The XL9555 rows list expander ports. Blank cells indicate signals handled by the other device.
 
-## Dimension Diagram
+#### Display
+
+| CO5300   | CS     | DATA0  | DATA1  | DATA2  | DATA3  | SCK    | TE    | RESET  | Power EN |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :---: | :----: | :------: |
+| ESP32-S3 | GPIO41 | GPIO38 | GPIO39 | GPIO42 | GPIO45 | GPIO40 | GPIO6 | GPIO37 |          |
+| XL9555   |        |        |        |        |        |        |       |        | P07      |
+
+#### Touch Panel
+
+| CST9217  | SDA   | SCL   | INT    | RESET |
+| :------: | :---: | :---: | :----: | :---: |
+| ESP32-S3 | GPIO3 | GPIO2 | GPIO12 |       |
+| XL9555   |       |       |        | P10   |
+
+#### SD Card
+
+| SD       | MOSI   | MISO   | SCK    | CS     | Card Detect |
+| :------: | :----: | :----: | :----: | :----: | :---------: |
+| ESP32-S3 | GPIO34 | GPIO33 | GPIO35 | GPIO21 |             |
+| XL9555   |        |        |        |        | P12         |
+
+#### Real-Time Clock
+
+| PCF85063A | SDA   | SCL   | INT   |
+| :-------: | :---: | :---: | :---: |
+| ESP32-S3  | GPIO3 | GPIO2 | GPIO1 |
+
+#### NFC
+
+| ST25R3916 | MOSI   | MISO   | SCK    | CS    | INT   |
+| :-------: | :----: | :----: | :----: | :---: | :---: |
+| ESP32-S3  | GPIO34 | GPIO33 | GPIO35 | GPIO4 | GPIO5 |
+
+#### Inertial Sensor
+
+| BHI260AP | SDA   | SCL   | INT   |
+| :------: | :---: | :---: | :---: |
+| ESP32-S3 | GPIO3 | GPIO2 | GPIO8 |
+
+#### PDM Microphone
+
+| T3902    | SCK    | DATA   |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO17 | GPIO18 |
+
+#### Audio Amplifier
+
+| MAX98357A | BCLK  | WCLK   | DOUT   |
+| :-------: | :---: | :----: | :----: |
+| ESP32-S3  | GPIO9 | GPIO10 | GPIO11 |
+
+#### GNSS
+
+| MIA-M10Q | TX     | RX     | PPS    |
+| :------: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 | GPIO13 |
+
+#### LoRa
+
+| SX1262 / SX1280 | MOSI   | MISO   | SCK    | RST    | BUSY   | CS     | INT    |
+| :-------------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3        | GPIO34 | GPIO33 | GPIO35 | GPIO47 | GPIO48 | GPIO36 | GPIO14 |
+
+#### Power Management
+
+| AXP2101  | SDA   | SCL   | INT   |
+| :------: | :---: | :---: | :---: |
+| ESP32-S3 | GPIO3 | GPIO2 | GPIO7 |
+
+#### Haptic Driver
+
+| DRV2605  | SDA   | SCL   | EN    |
+| :------: | :---: | :---: | :---: |
+| ESP32-S3 | GPIO3 | GPIO2 |       |
+| XL9555   |       |       | P06   |
+
+#### I/O Expander
+
+| XL9555   | SDA   | SCL   |
+| :------: | :---: | :---: |
+| ESP32-S3 | GPIO3 | GPIO2 |
+
+#### Buttons
+
+| Button   | BOOT  |
+| :------: | :---: |
+| ESP32-S3 | GPIO0 |
+
+All of these pins are assigned to onboard peripherals.
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+
+![Packaging contents image 1](/products/t-watch-series/t-watch-ultra/index/image/package-contents-1.jpg)
+
 
 ## Schematic
 
-* [T-Watch Ultra V1.0 Schematic](https://github.com/Xinyuan-LilyGO/LilyGoLib/blob/master/schematic/T-Watch%20Ultra%20V1.0%20SCH%2025-07-24.pdf)
+* [T-Watch Ultra V1.0 Schematic](/products/t-watch-series/t-watch-ultra/index/hardware/T-Watch-Ultra-V1.0-SCH-25-07-24.pdf)
 
-## Datasheet
+## Datasheets
 
 * [ESP32-S3 Datasheet](/datasheet/esp32-s3_datasheet_en.pdf)
 * [SX1262 Datasheet](/datasheet/DS_SX1261_SX1262.pdf)
@@ -207,6 +271,26 @@ PlatformIO does not currently support the Arduino-ESP32 3.x setup used by the ma
 * **Q. No serial output?**
   A. Ensure **USB CDC On Boot** is set to **Enabled**.
 
+
+## Changelog
+
+| Version | Release Date | Update Description |
+| :-----: | :----------: | :----------------: |
+| T-Watch-Ultra V1.0 | — | Initial version |
+
+
+## Electrical Parameters
+
+| Feature | Details |
+| :-- | :-- |
+| USB-C Input Voltage | 3.9 V - 6 V |
+| Charge Current | 0 - 1024 mA (programmable) |
+| Battery Voltage | 3.7 V |
+| Battery Capacity | 1100 mAh (4.07 Wh) |
+
+> Recommended charging current: **< 500 mA**. Excessive charging current may cause the PMU temperature to become too high. The charging current should not exceed half of the battery capacity.
+
+
 ## Power Consumption Reference
 
 | Mode | Wake-Up Source | Current |
@@ -221,9 +305,3 @@ PlatformIO does not currently support the Arduino-ESP32 3.x setup used by the ma
 | Power off | Backup power only | 77 µA |
 
 > Reference measurements from the [official T-Watch Ultra hardware documentation](https://github.com/Xinyuan-LilyGO/LilyGoLib/blob/master/docs/hardware/lilygo-t-watch-ultra.md#-power-consumption-reference). Actual current depends on firmware and enabled peripherals.
-
-## Version History
-
-| Version | Release Date | Update Description |
-| :-----: | :----------: | :----------------: |
-| T-Watch-Ultra V1.0 | — | Initial version |

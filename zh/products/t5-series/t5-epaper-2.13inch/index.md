@@ -4,9 +4,10 @@ show_source: false
 tags: ESP32, E-Paper, 2.13inch, T5 V2.4, DEPG0213BN, GDEM0213B74, CH9102, Wi-Fi, Bluetooth, Ultra-Low-Power, IoT
 ---
 
-# {{ $frontmatter.title }}
+# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t5-v2-4?variant=42366871666869" />
+<SkuBadge sku="Q299-A" />
 
-<ImageGallery :columns="2" :images="[
+<ImageGallery :columns="3" :images="[
   { src: '/products/t5-series/t5-epaper-2.13inch/index/image/t5-epaper-2.13inch-1.jpg', alt: 'T5 V2.4 正反面' },
   { src: '/products/t5-series/t5-epaper-2.13inch/index/image/t5-epaper-2.13inch-2.jpg', alt: 'T5 V2.4 斜视图' },
 ]" />
@@ -17,7 +18,10 @@ LILYGO T5 V2.4 是一款小巧的超低功耗开发板，搭载 **ESP32** 双核
 
 ## 快速开始
 
-### 示例支持
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
+### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 说明 |
 | :--: | :----------------: | :-----: | :--: |
@@ -52,6 +56,7 @@ LILYGO T5 V2.4 是一款小巧的超低功耗开发板，搭载 **ESP32** 双核
 
 1. [ESP-IDF](https://www.espressif.com/en/products/sdks/esp-idf)
 2. [Arduino IDE](https://www.arduino.cc/en/software)
+
 
 ## 相关视频
 
@@ -95,13 +100,54 @@ LILYGO T5 V2.4 是一款小巧的超低功耗开发板，搭载 **ESP32** 双核
 
 <img src="/products/t5-series/t5-epaper-2.13inch/index/image/t5-v2.4-pinmap.jpg" alt="T5 V2.4 引脚图" width=100%>
 
+### 引脚映射
+
+#### 电子墨水屏
+
+| EPD   | MOSI   | DC     | CLK    | CS    | RST    | BUSY  | Power EN |
+| :---: | :----: | :----: | :----: | :---: | :----: | :---: | :------: |
+| ESP32 | GPIO23 | GPIO17 | GPIO18 | GPIO5 | GPIO16 | GPIO4 | GPIO12   |
+
+上图将 GPIO17 标为 MISO，官方示例将其用作 DC，显示屏未连接 MISO。仅 V2.4 使用 GPIO12 控制显示屏电源。
+
+#### TF 卡
+
+| TF    | MOSI   | SCLK   | CS     | MISO  |
+| :---: | :----: | :----: | :----: | :---: |
+| ESP32 | GPIO15 | GPIO14 | GPIO13 | GPIO2 |
+
+#### I2C
+
+| I2C   | SDA    | SCL    |
+| :---: | :----: | :----: |
+| ESP32 | GPIO21 | GPIO22 |
+
+#### UART
+
+| UART  | TXD   | RXD   |
+| :---: | :---: | :---: |
+| ESP32 | GPIO1 | GPIO3 |
+
+#### 排针复用功能
+
+| Header | Available | TOUCH9 / ADC04 | TOUCH8 / ADC05 | DAC1   | DAC2   | TOUCH7 / ADC17 | TOUCH1 / ADC11 |
+| :----: | :-------: | :------------: | :------------: | :----: | :----: | :------------: | :------------: |
+| ESP32  | GPIO19    | GPIO32         | GPIO33         | GPIO25 | GPIO26 | GPIO27         | GPIO0          |
+
+GPIO0 同时用作 BOOT 按键。
+
 ## 尺寸图
 
 <img src="/products/t5-series/t5-epaper-2.13inch/index/image/t5-epaper-2.13inch-3.jpg" alt="T5 V2.4 尺寸图" width=100%>
 
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
+
 ## 原理图
 
-- [T5 V2.4 原理图 PDF（GitHub）](https://github.com/Xinyuan-LilyGO/LilyGo-T5-Epaper-Series/blob/master/schematic/T5_2.13.pdf)
+- [T5 V2.4 原理图](/products/t5-series/t5-epaper-2.13inch/index/hardware/T5_V2.4.pdf)
 
 ## 数据手册
 
@@ -116,8 +162,6 @@ LILYGO T5 V2.4 是一款小巧的超低功耗开发板，搭载 **ESP32** 双核
 - [GxEPD2](https://github.com/ZinggJM/GxEPD2)
 
 ## 常见问题
-
-<!-- 产品勘误和常见问题解答。 -->
 
 ## 版本迭代
 

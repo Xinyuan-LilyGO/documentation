@@ -5,6 +5,7 @@ tags: LoRa, nRF52840, E-Paper, Keyboard, Audio, GPS, IMU, Low Power, Meshtastic
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-echo-lite-kit" />
+<SkuBadge sku="K279" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-echo-series/t-echo-lite-kit/index/image/t-echo-lite-kit-1.jpg', alt: 'T-Echo Lite Kit front view' },
@@ -16,6 +17,9 @@ tags: LoRa, nRF52840, E-Paper, Keyboard, Audio, GPS, IMU, Low Power, Meshtastic
 T-Echo Lite Kit is the T-Echo Lite mainboard combined with the **KeyShield** accessory baseboard. The KeyShield adds a 5×4 physical keyboard (TCA8418), ES8311 audio codec with speaker and earphone jack, AW21009QNR keyboard backlight, and a vibration motor — plus optional GPS (L76K) and IMU (ICM20948) sockets. The combination provides a complete portable communication terminal built on the **nRF52840** with LoRa SX1262, 1.22-inch e-paper display, and ultra-low deep-sleep power consumption.
 
 ## Quick Start
+
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
 
 ### Firmware Flash
 
@@ -42,7 +46,7 @@ Download [LILYGO Spark](https://lilygo.cc/en-us/pages/lilygo-spark), search for 
 6. Enter DFU boot mode: press and release RST, wait for LED1 to light, then press and release RST again. LED1 will dim then brighten — DFU mode is active.
 7. Click **✓** to compile, then **→** to upload
 
-### Example Support
+### Example Applications
 
 #### T-Echo-Lite Examples
 
@@ -67,9 +71,22 @@ Download [LILYGO Spark](https://lilygo.cc/en-us/pages/lilygo-spark), search for 
 | [tca8418](https://github.com/Xinyuan-LilyGO/T-Echo-Lite/tree/main/examples/T-Echo-Lite-KeyShield/tca8418) | ✓ | Keyboard |
 | [original_test](https://github.com/Xinyuan-LilyGO/T-Echo-Lite/tree/main/examples/T-Echo-Lite-KeyShield/general_test) | ✓ | Factory test |
 
+### PlatformIO
+
+<!-- Pending verification: add the PlatformIO configuration or mark this platform not applicable. -->
+
+### Arduino
+
+<!-- Pending verification: add the Arduino configuration or mark this platform not applicable. -->
+
+### Development Platforms
+
+<!-- Pending verification: list supported development platforms or mark them not applicable. -->
+
+
 ## Related Videos
 
-<!-- Product promo videos and tutorial videos. -->
+- [From T-Echo Lite Core to T-Echo Lite Keyboard](https://www.youtube.com/watch?v=7Lnb_8jzAKY)
 
 ## Key Features
 
@@ -82,7 +99,7 @@ Download [LILYGO Spark](https://lilygo.cc/en-us/pages/lilygo-spark), search for 
 - Vibration motor (I2C)
 - Optional ICM20948 9-axis IMU (I2C)
 - Optional L76K GNSS module (UART)
-- Key button (IO 0.24)
+- Key button (GPIO0.24)
 - Deep sleep power consumption: 2–10 µA minimum
 
 ## Specifications
@@ -104,68 +121,85 @@ Download [LILYGO Spark](https://lilygo.cc/en-us/pages/lilygo-spark), search for 
 
 <img src="/products/t-echo-series/t-echo-lite-kit/index/image/t-echo-lite-kit-info.jpg" alt="T-Echo Lite Kit info" width=100%>
 
-## Pin Diagram
+## Pinout
 
 <img src="/products/t-echo-series/t-echo-lite-kit/index/image/t-echo-lite-kit-pinmap.jpg" alt="T-Echo Lite Kit pin diagram" width=100%>
 
-### E-Paper Display (1.22-inch, 176×192)
+### Pin Mapping
 
-| GDEM0122T61 | BS1    | BUSY   | RST    | DC     | CS     | SCLK   | MOSI   |
-| :---------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
-| nRF52840    | IO 1.12 | IO 0.03 | IO 0.28 | IO 0.21 | IO 0.22 | IO 0.19 | IO 0.20 |
+#### 1.22-inch E-Paper Display
 
-### ES8311 Audio
+| GDEM0122T61 | BS1   | BUSY  | RST   | DC    | CS    | SCLK  | MOSI  |
+| :---------: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| nRF52840    | P1.12 | P0.03 | P0.28 | P0.21 | P0.22 | P0.19 | P0.20 |
 
-| ES8311   | SDA    | SCL    | Address |
-| :------: | :----: | :----: | :-----: |
-| nRF52840 | IO 1.4 | IO 1.2 | 0x34    |
+#### LoRa
 
-### Vibration Motor
+| SX1262   | CS    | RST   | SCLK  | MOSI  | MISO  | BUSY  | DIO1 / INT | DIO2  | RF_VC1 | RF_VC2 |
+| :------: | :---: | :---: | :---: | :---: | :---: | :---: | :--------: | :---: | :----: | :----: |
+| nRF52840 | P0.11 | P0.07 | P0.13 | P0.15 | P0.17 | P0.14 | P1.08      | P0.05 | P0.27  | P1.01  |
 
-| Vibration Motor | SDA    | SCL    |
-| :-------------: | :----: | :----: |
-| nRF52840        | IO 1.4 | IO 1.2 |
+#### Button
 
-### LoRa SX1262
+| Button   | BOOT  |
+| :------: | :---: |
+| nRF52840 | P0.24 |
 
-| SX1262   | CS      | RST     | SCLK    | MOSI    | MISO    | BUSY    | DIO1 / INT | DIO2    | RF_VC1  | RF_VC2  |
-| :------: | :-----: | :-----: | :-----: | :-----: | :-----: | :-----: | :--------: | :-----: | :-----: | :-----: |
-| nRF52840 | IO 0.11 | IO 0.07 | IO 0.13 | IO 0.15 | IO 0.17 | IO 0.14 | IO 1.8     | IO 0.05 | IO 0.27 | IO 1.1  |
+#### Audio
 
-### Keyboard (TCA8418)
+| ES8311   | SDA   | SCL   | ADC_DATA | DAC_DATA | BCLK  | MCLK  | WS / LRCK |
+| :------: | :---: | :---: | :------: | :------: | :---: | :---: | :-------: |
+| nRF52840 | P1.04 | P1.02 | P0.23    | P1.06    | P0.10 | P0.09 | P0.25     |
 
-| TCA8418  | SDA    | SCL    | Address |
-| :------: | :----: | :----: | :-----: |
-| nRF52840 | IO 1.4 | IO 1.2 | 0x34    |
+#### Vibration Motor
 
-### Key Button
+| AW86224  | SDA   | SCL   |
+| :------: | :---: | :---: |
+| nRF52840 | P1.04 | P1.02 |
 
-| Function | Pin     |
-| :------: | :-----: |
-| Key      | IO 0.24 |
+#### Keyboard
 
-### IMU ICM20948 (Optional)
+| TCA8418  | SDA   | SCL   | INT   |
+| :------: | :---: | :---: | :---: |
+| nRF52840 | P1.04 | P1.02 | P1.03 |
 
-| ICM20948 | SDA    | SCL    | INT     |
-| :------: | :----: | :----: | :-----: |
-| nRF52840 | IO 1.4 | IO 1.2 | IO 0.16 |
+#### Keyboard Backlight
 
-### GNSS L76K (Optional)
+| AW21009QNR | SDA   | SCL   |
+| :--------: | :---: | :---: |
+| nRF52840   | P1.04 | P1.02 |
 
-| L76K     | RX      | TX      | 1PPS    | WAKE    |
-| :------: | :-----: | :-----: | :-----: | :-----: |
-| nRF52840 | IO 1.13 | IO 1.15 | IO 0.29 | IO 1.10 |
+The four devices in the [KeyShield configuration](https://github.com/Xinyuan-LilyGO/T-Echo-Lite/blob/main/libraries/private_library/t_echo_lite_keyshield_config.h) share I2C. The addresses are `0x18` for ES8311, `0x58` for AW86224, `0x34` for TCA8418 and `0x20` for AW21009QNR. The `0x34` shown for audio in the specifications is the keyboard controller address. Use **`0x18`** for the ES8311.
+
+#### IMU (Optional)
+
+| ICM20948 | SDA   | SCL   | INT   |
+| :------: | :---: | :---: | :---: |
+| nRF52840 | P1.04 | P1.02 | P0.16 |
+
+#### GNSS (Optional)
+
+| L76K     | RX    | TX    | 1PPS  | WAKE  |
+| :------: | :---: | :---: | :---: | :---: |
+| nRF52840 | P1.13 | P1.15 | P0.29 | P1.10 |
+
+The table follows the diagram. The [board configuration](https://github.com/Xinyuan-LilyGO/T-Echo-Lite/blob/main/libraries/private_library/t_echo_lite_config.h) assigns RX, TX, 1PPS and WAKE to P1.10, P0.29, P1.15 and P1.13 respectively. Check the L76K expansion board revision and wiring before connecting it.
 
 ## Dimensions
 
 <img src="/products/t-echo-series/t-echo-lite-kit/index/image/t-echo-lite-kit-3.jpg" alt="T-Echo Lite Kit dimensions" width=100%>
 
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
+
 ## Schematic
 
-* [T-Echo-Lite V1.0 Schematic](https://github.com/Xinyuan-LilyGO/T-Echo-Lite/blob/main/project/T-Echo-Lite_V1.0/T-Echo-Lite_V1.0.pdf)
-* [T-Echo-Lite-Eapper V1.0 Schematic](https://github.com/Xinyuan-LilyGO/T-Echo-Lite/blob/main/project/T-Echo-Lite_V1.0/T-Echo-Lite-Eapper_V1.0.pdf)
+* [T-Echo-Lite V1.0 Schematic](/products/t-echo-series/t-echo-lite/index/hardware/T-Echo-Lite_V1.0.pdf)
+* [T-Echo-Lite-Eapper V1.0 Schematic](/products/t-echo-series/t-echo-lite/index/hardware/T-Echo-Lite-Epaper_V1.0.pdf)
 
-## Datasheet
+## Datasheets
 
 * [nRF52840 Datasheet](/datasheet/nRF52840_PS_v1.11.pdf)
 * [GDEM0122T61 (E-Paper)](/datasheet/GDEM0122T61.pdf)
@@ -174,7 +208,7 @@ Download [LILYGO Spark](https://lilygo.cc/en-us/pages/lilygo-spark), search for 
 * [L76KB-A58 (GNSS)](/datasheet/L76KB-A58.pdf)
 * [ICM20948](/datasheet/ICM20948.pdf)
 
-## Software Libraries
+## Software Development
 
 * [T-Echo-Lite GitHub Repository](https://github.com/Xinyuan-LilyGO/T-Echo-Lite)
 

@@ -5,6 +5,7 @@ tags: ESP32-S3, Display, SD Card
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-panel-s3?variant=43906154168501" />
+<SkuBadge sku="H702" />
 
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-panel-series/t-panel-s3-lite/index/image/t-panel-s3-lite-1.jpg', alt: 'T-Panel S3 Lite 正面' },
@@ -17,13 +18,28 @@ T-Panel S3 Lite 是 T-Panel S3 的精简版本，搭载单颗 ESP32-S3，配备 
 
 ## 快速开始
 
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
 ### 硬件组装
 
 <!-- 焊接排针、安装天线等。 -->
 
+### 示例应用
+
+<!-- 待核对：请补充该产品的权威示例链接，或标记为不适用。 -->
+
+### PlatformIO
+
+<!-- 待核对：请补充 PlatformIO 配置，或标记为不适用。 -->
+
 ### Arduino
 
 <!-- Arduino 开发环境配置教程链接或说明。 -->
+
+### 开发平台
+
+<!-- 待核对：请补充支持的开发平台，或标记为不适用。 -->
 
 ### ESP-IDF
 
@@ -62,41 +78,40 @@ T-Panel S3 Lite 是 T-Panel S3 的精简版本，搭载单颗 ESP32-S3，配备 
 
 <img src="/products/t-panel-series/t-panel-s3-lite/index/image/t-panel-s3-lite-pinout.jpg" alt="引脚图" width=100%>
 
-### 显示屏 (ST7701S)
+### 引脚映射
 
-| ST7701S  | BL     | VSYNC  | HSYNC  | PCLK   | R0     | R1     | R2     | R3     | R4     | G0     | G1     | G2     | G3     | G4     | G5     | B0     | B1     | B2     | B3     | B4     |
-| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
-| ESP32-S3 | GPIO14 | GPIO40 | GPIO39 | GPIO41 | GPIO12 | GPIO13 | GPIO42 | GPIO46 | GPIO45 | GPIO6  | GPIO7  | GPIO8  | GPIO9  | GPIO10 | GPIO11 | GPIO1  | GPIO2  | GPIO3  | GPIO4  | GPIO5  |
+#### 显示屏
 
-显示屏 SPI 初始化（通过 XL9535）：
+| ST7701S  | BL     | VSYNC  | HSYNC  | PCLK   | R0     | R1     | R2     | R3     | R4     | G0    | G1    | G2    | G3    | G4     | G5     | B0    | B1    | B2    | B3    | B4    | DE     | SPI CS | SPI SCLK | SPI MOSI |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :---: | :---: | :---: | :---: | :----: | :----: | :---: | :---: | :---: | :---: | :---: | :----: | :----: | :------: | :------: |
+| ESP32-S3 | GPIO33 | GPIO40 | GPIO39 | GPIO41 | GPIO12 | GPIO13 | GPIO42 | GPIO46 | GPIO45 | GPIO6 | GPIO7 | GPIO8 | GPIO9 | GPIO10 | GPIO11 | GPIO1 | GPIO2 | GPIO3 | GPIO4 | GPIO5 | GPIO38 | GPIO14 | GPIO36   | GPIO35   |
 
-| 功能        | XL9535 引脚 |
-| :---------: | :---------: |
-| SPI CS      | IO14        |
-| SPI SCLK    | IO36（与 SD 共用） |
-| SPI MOSI    | IO35（与 SD 共用） |
+V1.0 Lite 版由 ESP32-S3 直接初始化显示屏，无需 XL9535。SPI 时钟和 MOSI 与 SD 卡共用，片选独立。
 
-### SD 卡
+#### SD 卡
 
-| SD Card  | CS     | SCK    | MOSI   | MISO   |
+| SD       | CS     | SCK    | MOSI   | MISO   |
 | :------: | :----: | :----: | :----: | :----: |
 | ESP32-S3 | GPIO34 | GPIO36 | GPIO35 | GPIO37 |
 
-### 按键
+#### 按键
 
-| 功能  | GPIO   |
-| :---: | :----: |
-| KEY1  | GPIO48 |
-| KEY2  | GPIO47 |
-| BOOT  | GPIO0  |
+| Button   | KEY1   | KEY2   | BOOT  |
+| :------: | :----: | :----: | :---: |
+| ESP32-S3 | GPIO48 | GPIO47 | GPIO0 |
 
 ## 尺寸图
 
 <img src="/products/t-panel-series/t-panel-s3-lite/index/image/t-panel-s3-lite-3.jpg" alt="尺寸图" width=100%>
 
+## 包装清单
+
+
+> **待核对：** 当前仓库快照未记录包装清单。
+
 ## 原理图
 
-[T-Panel-Lite V1.0 原理图 (PDF)](https://github.com/Xinyuan-LilyGO/T-Panel-Lite/blob/main/project/T-Panel_Lite_V1.0.pdf)
+[T-Panel-Lite V1.0 原理图 (PDF)](/products/t-panel-series/t-panel-s3-lite/index/hardware/T-Panel_Lite_V1.0.pdf)
 
 ## 数据手册
 
@@ -111,8 +126,6 @@ T-Panel S3 Lite 是 T-Panel S3 的精简版本，搭载单颗 ESP32-S3，配备 
 - [MiniTV](https://github.com/moononournation/MiniTV)
 
 ## 常见问题
-
-<!-- 产品勘误和常见问题解答。 -->
 
 ## 版本迭代
 

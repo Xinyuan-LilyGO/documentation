@@ -5,6 +5,9 @@ tags: ESP32-S3, E-Paper, LoRa, Low Power, IoT
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-mini-epaper-s3" />
+<SkuBadge sku="H676-01" />
+<SkuBadge sku="H676-02" />
+<SkuBadge sku="H676-03" />
 <ImageGallery :columns="3" :images="[
   { src: '/products/other/t-mini-e-paper-s3/index/image/t-mini-e-paper-s3-1.jpg', alt: 'T-Mini E-Paper S3 front view' },
   { src: '/products/other/t-mini-e-paper-s3/index/image/t-mini-e-paper-s3-2.jpg', alt: 'T-Mini E-Paper S3 physical image' },
@@ -15,9 +18,20 @@ tags: ESP32-S3, E-Paper, LoRa, Low Power, IoT
 
 T-Mini E-Paper S3 is a compact multifunctional development board based on **ESP32-S3FN4R2** (4 MB Flash, 2 MB QSPI PSRAM). Features a **1.02-inch E-Ink display** (128 × 80), **SX1262 LoRa** (868/915/923 MHz), **PCF85063ATL** RTC, TF card, QWIIC interface, and 18350 3.7 V battery. Suitable for remote IoT monitoring nodes, low-power information display tags, and portable data logging. 102 × 24.5 × 53 mm.
 
+The PCB, enclosure, and MCU are shared across the sales options. Only the LoRa frequency changes, so these SKUs use this single document.
+
+| Radio version | SKU |
+| :-- | :-- |
+| 868 MHz | `H676-01` |
+| 915 MHz | `H676-02` |
+| 433 MHz | `H676-03` |
+
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -69,7 +83,10 @@ T-Mini E-Paper S3 is a compact multifunctional development board based on **ESP3
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [MicroPython](https://micropython.org/)
 
-## Video
+
+## Related Videos
+
+- [Introducing the T-Mini E-Paper S3 low-power display board](https://www.youtube.com/watch?v=l7I-NLcHeAw)
 
 ## Key Features
 
@@ -77,7 +94,7 @@ T-Mini E-Paper S3 is a compact multifunctional development board based on **ESP3
 - 1.02-inch E-Paper (128 × 80), SX1262 LoRa (868/915/923 MHz)
 - PCF85063ATL RTC, TF card, QWIIC, 18350 3.7 V battery, 102 × 24.5 × 53 mm
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -97,46 +114,68 @@ T-Mini E-Paper S3 is a compact multifunctional development board based on **ESP3
 | Mounting Holes | M1 × 4 |
 | Dimensions | 102 × 24.5 × 53 mm |
 
-## Pin Diagram
+## Pinout
 
 <img src="/products/other/t-mini-e-paper-s3/index/image/t-mini-e-paper-s3-pin.jpg" alt="T-Mini E-Paper S3 pin diagram" width=100%>
 
 ### Pin Mapping
 
-| GPIO | LoRa | TF | EPD (SPI) | RTC | Button | USB |
-| :--: | :--: | :-: | :-------: | :-: | :----: | :-: |
-| IO0 | | | | | Button_BOOT | |
-| IO3 | | | | | Button_RIGHT | |
-| IO4 | | | | | Button_LEFT | |
-| IO5 | Lora_DIO1 | | | | | |
-| IO6 | Lora_MISO | | | | | |
-| IO8 | Lora_SCK | | | | | |
-| IO9 | | | | RTC_SCL | | |
-| IO10 | | | EPD_BUSY | | | |
-| IO11 | | | EPD_RST | | | |
-| IO13 | | | EPD_CS | | | |
-| IO14 | | | EPD_SCLK | | | |
-| IO15 | | | EPD_MOSI | | | |
-| IO16 | Lora_BUSY | | | | | |
-| IO17 | Lora_MOSI | | | | | |
-| IO18 | | | | RTC_SDA | | |
-| IO19 | | | | | | USB_N |
-| IO20 | | | | | | USB_P |
-| IO21 | Lora_RST | | | | | |
-| IO38 | | TF_MISO | | | | |
-| IO39 | | TF_MOSI | | | | |
-| IO40 | | TF_CS | | | | |
-| IO41 | | TF_SCK | | | | |
-| IO42 | | | EPD_EN | | | |
+#### LoRa
 
-## Dimension Diagram
+| SX1262   | DIO1  | MISO  | CS    | SCK   | BUSY   | MOSI   | RST    |
+| :------: | :---: | :---: | :---: | :---: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO5 | GPIO6 | GPIO7 | GPIO8 | GPIO16 | GPIO17 | GPIO21 |
+
+#### TF Card
+
+| microSD  | MISO   | MOSI   | CS     | SCK    |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO38 | GPIO39 | GPIO40 | GPIO41 |
+
+#### E-Paper Display (SPI)
+
+| EPD      | BUSY   | RST    | DC     | CS     | SCLK   | MOSI   | EN     |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO10 | GPIO11 | GPIO12 | GPIO13 | GPIO14 | GPIO15 | GPIO42 |
+
+GPIO42 controls display power. The display has no MISO connection, so the example sets MISO to `-1`.
+
+#### RTC
+
+| PCF85063ATL | SCL   | SDA    |
+| :---------: | :---: | :----: |
+| ESP32-S3    | GPIO9 | GPIO18 |
+
+#### Buttons
+
+| Button   | BOOT  | RIGHT | LEFT  |
+| :------: | :---: | :---: | :---: |
+| ESP32-S3 | GPIO0 | GPIO3 | GPIO4 |
+
+The names follow `Button_RIGHT` and `Button_LEFT` in the official README. In the orientation shown above, the left arrow points to GPIO3 and the right arrow to GPIO4.
+
+#### USB
+
+| USB      | USB_N  | USB_P  |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO19 | GPIO20 |
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+
+![Packaging contents image 1](/products/other/t-mini-e-paper-s3/index/image/package-contents-1.jpg)
+
 
 ## Schematic
 
-* [T-Mini-E-paper-S3 V1.2 Schematic](https://github.com/Xinyuan-LilyGO/LilyGO-Mini-Epaper-S3/blob/main/schematic/Mini-Epaper-S3-V1.2.pdf)
-* [LoRa Shield Schematic](https://github.com/Xinyuan-LilyGO/LilyGO-Mini-Epaper-S3/blob/main/schematic/Mini%20e-paper-LoRa%20Shield_Schematic.pdf)
+* [T-Mini-E-paper-S3 V1.2 Schematic](/products/other/t-mini-e-paper-s3/index/hardware/Mini-Epaper-S3-V1.2.pdf)
+* [LoRa Shield Schematic](/products/other/t-mini-e-paper-s3/index/hardware/Mini-e-paper-LoRa-Shield_Schematic.pdf)
 
-## Datasheet
+## Datasheets
 
 * [ESP32-S3 Datasheet](/datasheet/esp32-s3_datasheet_en.pdf)
 * [SX1262 Datasheet](/datasheet/DS_SX1261_SX1262.pdf)
@@ -169,7 +208,7 @@ T-Mini E-Paper S3 is a compact multifunctional development board based on **ESP3
 * **Q. How to verify hardware is working?**
   A. Flash the [firmware test file](https://github.com/Xinyuan-LilyGO/LilyGO-Mini-Epaper-S3/blob/main/firmware/README.MD) to check peripherals.
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |

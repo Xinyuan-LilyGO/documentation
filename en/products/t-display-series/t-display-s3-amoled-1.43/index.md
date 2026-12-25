@@ -5,6 +5,7 @@ tags: ESP32-S3, AMOLED, Display, Touch
 ---
 
 # {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-display-s3-amoled-1-64?variant=44507650556085" />
+<SkuBadge sku="H741" />
 <ImageGallery :columns="3" :images="[
   { src: '/products/t-display-series/t-display-s3-amoled-1.43/index/image/t-display-s3-amoled-1.43-1.jpg', alt: 'T-Display S3 AMOLED 1.43 front view' },
   { src: '/products/t-display-series/t-display-s3-amoled-1.43/index/image/t-display-s3-amoled-1.43-2.jpg', alt: 'T-Display S3 AMOLED 1.43 physical image' },
@@ -19,7 +20,10 @@ T-Display S3 AMOLED 1.43 is a smart display development board based on **ESP32-S
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -64,7 +68,10 @@ T-Display S3 AMOLED 1.43 is a smart display development board based on **ESP32-S
 2. [Arduino IDE](https://www.arduino.cc/en/software)
 3. [PlatformIO](https://platformio.org/)
 
-## Video
+
+## Related Videos
+
+<!-- Pending verification. Add authoritative product information here. -->
 
 ## Key Features
 
@@ -75,7 +82,7 @@ T-Display S3 AMOLED 1.43 is a smart display development board based on **ESP32-S
 - TF card slot, STEMMA QT/QWIIC, JST-GH battery connector
 - 45 × 45 × 11 mm
 
-## Product Parameters
+## Specifications
 
 | Feature | Specification |
 | :------------------------------: | :------------------------------: |
@@ -93,26 +100,68 @@ T-Display S3 AMOLED 1.43 is a smart display development board based on **ESP32-S
 | Expansion | STEMMA QT/QWIIC + JST-GH battery connector |
 | Dimensions | 45 × 45 × 11 mm |
 
-## Pin Diagram
+## Pinout
 
 <img src="/products/t-display-series/t-display-s3-amoled-1.43/index/image/t-display-s3-amoled-1.43-en.jpg" alt="T-Display S3 AMOLED 1.43 pin diagram" width=100%>
 
 ### Pin Mapping
 
-| AMOLED (QSPI) | IO11 (SDIO0), IO13 (SDIO1), IO14 (SDIO2), IO15 (SDIO3), IO12 (SCLK), IO10 (CS), IO17 (RST), IO16 (EN) |
-| :--: | :-- |
-| Touch (FT3168) | IO7 (SDA), IO6 (SCL), IO9 (INT) |
-| SY6970 | IO7 (SDA), IO6 (SCL) |
-| Battery ADC | IO4 |
-| SD Card | IO4 (CS), IO39 (MOSI), IO40 (MISO), IO41 (SCLK) |
+#### AMOLED Display (QSPI)
 
-## Dimension Diagram
+| SH8601 / CO5300 | SDIO0  | SDIO1  | SDIO2  | SDIO3  | SCLK   | CS     | RST    | EN     |
+| :-------------: | :----: | :----: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3        | GPIO11 | GPIO13 | GPIO14 | GPIO15 | GPIO12 | GPIO10 | GPIO17 | GPIO16 |
+
+DO0143FAT01 uses the SH8601 and DO0143FMST10 uses the CO5300. Both versions use the same QSPI pins.
+
+#### Touch
+
+| FT3168   | INT   | SDA   | SCL   |
+| :------: | :---: | :---: | :---: |
+| ESP32-S3 | GPIO9 | GPIO7 | GPIO6 |
+
+#### RTC
+
+| PCF8563  | INT   | SDA   | SCL   |
+| :------: | :---: | :---: | :---: |
+| ESP32-S3 | GPIO9 | GPIO7 | GPIO6 |
+
+#### Power Management
+
+| SY6970   | SDA   | SCL   |
+| :------: | :---: | :---: |
+| ESP32-S3 | GPIO7 | GPIO6 |
+
+The touch controller, PCF8563, and SY6970 share the I2C bus. The touch and RTC interrupt lines both connect to GPIO9 through diodes.
+
+#### microSD Card
+
+| microSD  | CS     | MOSI   | MISO   | SCLK   |
+| :------: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO38 | GPIO39 | GPIO40 | GPIO41 |
+
+The V1.0 schematic, pin diagram, and `pin_config.h` put SD_CS on GPIO38. The project README lists GPIO4 for CS, but that pin measures battery voltage.
+
+#### Battery Voltage
+
+| Battery  | ADC   |
+| :------: | :---: |
+| ESP32-S3 | GPIO4 |
+
+## Dimensions
+
+<!-- Pending verification. Add authoritative product information here. -->
+
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
 
 ## Schematic
 
-* [T-Display-S3-AMOLED-1.43-1.75 V1.0 Schematic](https://github.com/Xinyuan-LilyGO/T-Display-S3-AMOLED-1.43-1.75/blob/main/project/T-Display-S3-AMOLED-1.43-1.75_V1.0.pdf)
+* [T-Display-S3-AMOLED-1.43-1.75 V1.0 Schematic](/products/t-display-series/t-display-s3-amoled-1.43/index/hardware/T-Display-S3-AMOLED-1.43-1.75_V1.0.pdf)
 
-## Datasheet
+## Datasheets
 
 * [SH8601](/datasheet/SH8601Z.pdf)
 * [PCF8563](/datasheet/PCF8563.pdf)
@@ -138,7 +187,7 @@ T-Display S3 AMOLED 1.43 is a smart display development board based on **ESP32-S
 * **Q. Why is there no serial data output from the Uart interface?**
   A. The project defaults to USB CDC as Uart0. Set **USB CDC On Boot** to **Disabled** in Arduino Tools, or change `-DARDUINO_USB_CDC_ON_BOOT=true` to `false` in `platformio.ini`.
 
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |

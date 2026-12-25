@@ -132,14 +132,14 @@ the G.722 wideband codec.
    **Start**. (If Wi-Fi is already connected, the channel is locked to the Wi-Fi
    channel.)
 
-    ![](/products/t-lora-series/t-lora-pager/factory/image/walkie_setup.jpg)
+![T-LoRaPager walkie-talkie setup screen](/products/t-lora-series/t-lora-pager/factory/image/walkie_setup.jpg)
 
 2. On the talk page, nearby pagers appear in the **Contacts** list automatically.
 
 3. **Press and hold** the microphone button (PTT) to talk; **release** to listen. The
    status shows *TALKING / RECEIVING / IDLE* and who is currently on air.
 
-    ![](/products/t-lora-series/t-lora-pager/factory/image/walkie_talking.jpg)
+![T-LoRaPager walkie-talkie screen](/products/t-lora-series/t-lora-pager/factory/image/walkie_talking.jpg)
 
 ### GPS
 

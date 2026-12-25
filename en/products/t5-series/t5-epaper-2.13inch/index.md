@@ -4,9 +4,10 @@ show_source: false
 tags: ESP32, E-Paper, 2.13inch, T5 V2.4, DEPG0213BN, GDEM0213B74, CH9102, Wi-Fi, Bluetooth, Ultra-Low-Power, IoT
 ---
 
-# {{ $frontmatter.title }}
+# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t5-v2-4?variant=42366871666869" />
+<SkuBadge sku="Q299-A" />
 
-<ImageGallery :columns="2" :images="[
+<ImageGallery :columns="3" :images="[
   { src: '/products/t5-series/t5-epaper-2.13inch/index/image/t5-epaper-2.13inch-1.jpg', alt: 'T5 V2.4 front and back views' },
   { src: '/products/t5-series/t5-epaper-2.13inch/index/image/t5-epaper-2.13inch-2.jpg', alt: 'T5 V2.4 angled view' },
 ]" />
@@ -17,7 +18,10 @@ LILYGO T5 V2.4 is a compact ultra-low-power development board combining the **ES
 
 ## Quick Start
 
-### Example Support
+> See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
+
+
+### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |
 | :-----: | :----------------: | :-----: | :---------: |
@@ -52,6 +56,7 @@ LILYGO T5 V2.4 is a compact ultra-low-power development board combining the **ES
 
 1. [ESP-IDF](https://www.espressif.com/en/products/sdks/esp-idf)
 2. [Arduino IDE](https://www.arduino.cc/en/software)
+
 
 ## Related Videos
 
@@ -91,23 +96,64 @@ LILYGO T5 V2.4 is a compact ultra-low-power development board combining the **ES
 | Operating Voltage | 3.3 V |
 | Operating Temperature | 0 °C to 50 °C |
 
-## Pin Diagram
+## Pinout
 
-<img src="/products/t5-series/t5-epaper-2.13inch/index/image/t5-v2.4-pinmap.jpg" alt="T5 V2.4 pin diagram" width=100%>
+<img src="/products/t5-series/t5-epaper-2.13inch/index/image/t5-v2.4-pinmap.jpg" alt="T5 V2.4 pinout diagram" width=100%>
+
+### Pin Mapping
+
+#### E-Paper Display
+
+| EPD   | MOSI   | DC     | CLK    | CS    | RST    | BUSY  | Power EN |
+| :---: | :----: | :----: | :----: | :---: | :----: | :---: | :------: |
+| ESP32 | GPIO23 | GPIO17 | GPIO18 | GPIO5 | GPIO16 | GPIO4 | GPIO12   |
+
+The diagram labels GPIO17 as MISO. The official example uses GPIO17 for DC, and the display MISO is unconnected. Only V2.4 uses GPIO12 to control display power.
+
+#### TF Card
+
+| TF    | MOSI   | SCLK   | CS     | MISO  |
+| :---: | :----: | :----: | :----: | :---: |
+| ESP32 | GPIO15 | GPIO14 | GPIO13 | GPIO2 |
+
+#### I2C
+
+| I2C   | SDA    | SCL    |
+| :---: | :----: | :----: |
+| ESP32 | GPIO21 | GPIO22 |
+
+#### UART
+
+| UART  | TXD   | RXD   |
+| :---: | :---: | :---: |
+| ESP32 | GPIO1 | GPIO3 |
+
+#### Header Functions
+
+| Header | Available | TOUCH9 / ADC04 | TOUCH8 / ADC05 | DAC1   | DAC2   | TOUCH7 / ADC17 | TOUCH1 / ADC11 |
+| :----: | :-------: | :------------: | :------------: | :----: | :----: | :------------: | :------------: |
+| ESP32  | GPIO19    | GPIO32         | GPIO33         | GPIO25 | GPIO26 | GPIO27         | GPIO0          |
+
+GPIO0 also serves as the BOOT button.
 
 ## Dimensions
 
 <img src="/products/t5-series/t5-epaper-2.13inch/index/image/t5-epaper-2.13inch-3.jpg" alt="T5 V2.4 dimensions" width=100%>
 
+## Package Contents
+
+
+> **Pending verification:** No package list is recorded in this repository snapshot.
+
 ## Schematic
 
-- [T5V2.4 Schematic PDF (GitHub)](https://github.com/Xinyuan-LilyGO/LilyGo-T5-Epaper-Series/blob/master/schematic/T5_2.13.pdf)
+- [T5 V2.4 Schematic](/products/t5-series/t5-epaper-2.13inch/index/hardware/T5_V2.4.pdf)
 
-## Datasheet
+## Datasheets
 
 <!-- Links to SOC and peripheral datasheets. -->
 
-## Software Libraries
+## Software Development
 
 - [LilyGo-T5-Epaper-Series GitHub Repository](https://github.com/Xinyuan-LilyGO/LilyGo-T5-Epaper-Series)
 
@@ -117,9 +163,7 @@ LILYGO T5 V2.4 is a compact ultra-low-power development board combining the **ES
 
 ## FAQ
 
-<!-- Errata and common issues. -->
-
-## Version History
+## Changelog
 
 | Version | Release Date | Update Description |
 | :-----: | :----------: | :----------------: |

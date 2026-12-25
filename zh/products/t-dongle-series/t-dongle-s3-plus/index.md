@@ -4,9 +4,10 @@ show_source: false
 tags: ESP32-S3, USB Dongle, TFT, Wi-Fi, Bluetooth, PSRAM, APA102, TF Card, PDM, IR
 ---
 
-# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-dongle-s3" />
+# {{ $frontmatter.title }} <ShopLink href="https://lilygo.cc/products/t-dongle-s3-plus" />
+<SkuBadge sku="K274-SSR" />
 
-<ImageGallery :columns="1" :images="[
+<ImageGallery :columns="3" :images="[
   { src: '/products/t-dongle-series/t-dongle-s3-plus/index/image/t-dongle-s3-plus-1.png', alt: 'T-Dongle-S3-Plus 产品图' },
 ]" />
 
@@ -16,9 +17,16 @@ T-Dongle-S3-Plus 是 T-Dongle-S3 系列中的增强版本，采用 ESP32-S3 MCU�
 
 ## 快速开始
 
+> 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
+
+
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |
 | :-----: | :----------------: | :-----: | :---------: |
 | [T-Dongle-S3](https://github.com/Xinyuan-LilyGO/T-Dongle-S3) | ✓ | | Plus、显示屏、TF 卡、LED、PDM、IR、QWIIC 示例 |
+
+### 示例应用
+
+<!-- 待核对：请补充该产品的权威示例链接，或标记为不适用。 -->
 
 ### PlatformIO
 
@@ -47,6 +55,15 @@ git clone https://github.com/Xinyuan-LilyGO/T-Dongle-S3.git
 | USB Mode | **Hardware CDC and JTAG** |
 
 > **注意：** T-Dongle-S3-Plus 带 8MB OPI PSRAM，Arduino IDE 中需要将 PSRAM 设置为 **OPI PSRAM**。
+
+### 开发平台
+
+<!-- 待核对：请补充支持的开发平台，或标记为不适用。 -->
+
+
+## 相关视频
+
+<!-- 待核对：请补充权威产品信息。 -->
 
 ## 主要特性
 
@@ -83,42 +100,94 @@ git clone https://github.com/Xinyuan-LilyGO/T-Dongle-S3.git
 
 ## 引脚图
 
-| 名称 | GPIO |
-| --- | --- |
-| RGB DIN | GPIO40 |
-| RGB CLK | GPIO39 |
-| SDMMC D0 | GPIO14 |
-| SDMMC D1 | GPIO17 |
-| SDMMC D2 | GPIO21 |
-| SDMMC D3 | GPIO18 |
-| SDMMC CLK | GPIO12 |
-| SDMMC CMD | GPIO16 |
-| Button | GPIO0 |
-| QWIIC TX | GPIO43 |
-| QWIIC RX | GPIO44 |
-| PDM CLK | GPIO9 |
-| PDM DATA | GPIO8 |
-| IR | GPIO7 |
-| I2C SDA（仅加密版本） | GPIO11 |
-| I2C SCL（仅加密版本） | GPIO10 |
+<!-- 待核对：请补充权威引脚图。 -->
 
-## QWIIC 接口
+### 引脚映射
 
-QWIIC 接口默认配置为串口功能。若需要作为 I2C 使用，需要为外接传感器添加上拉电阻。
+#### RGB LED
 
-## 加密芯片说明
+| APA102   | DIN    | CLK    |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO40 | GPIO39 |
 
-加密版本可选 ATECC508A。为避免芯片被锁定，出厂时仅进行 I2C 探测确认设备响应，不会对 ATECC508A 进行配置或读写。配置后芯片会按照其固有配置进入锁定状态，操作前请确认理解相关流程。
+#### TF 卡（SDMMC）
+
+| SDMMC    | D0     | D1     | D2     | D3     | CLK    | CMD    |
+| :------: | :----: | :----: | :----: | :----: | :----: | :----: |
+| ESP32-S3 | GPIO14 | GPIO17 | GPIO21 | GPIO18 | GPIO12 | GPIO16 |
+
+#### 按键
+
+| Button   | BOOT  |
+| :------: | :---: |
+| ESP32-S3 | GPIO0 |
+
+#### QWIIC（UART）
+
+| QWIIC    | TX     | RX     |
+| :------: | :----: | :----: |
+| ESP32-S3 | GPIO43 | GPIO44 |
+
+#### 麦克风
+
+| PDM      | CLK   | DATA  |
+| :------: | :---: | :---: |
+| ESP32-S3 | GPIO9 | GPIO8 |
+
+#### 红外
+
+| IR       | IR    |
+| :------: | :---: |
+| ESP32-S3 | GPIO7 |
+
+#### 安全芯片（仅加密版）
+
+| ATECC508A | SDA    | SCL    |
+| :-------: | :----: | :----: |
+| ESP32-S3  | GPIO11 | GPIO10 |
+
+## 尺寸图
+
+<!-- 待核对：请补充权威产品信息。 -->
+
+## 包装清单
+
+
+![包装清单图片 1](/products/t-dongle-series/t-dongle-s3-plus/index/image/package-contents-1.jpg)
+
+![包装清单图片 2](/products/t-dongle-series/t-dongle-s3-plus/index/image/package-contents-2.jpg)
+
+![包装清单图片 3](/products/t-dongle-series/t-dongle-s3-plus/index/image/package-contents-3.jpg)
+
+![包装清单图片 4](/products/t-dongle-series/t-dongle-s3-plus/index/image/package-contents-4.jpg)
+
 
 ## 原理图
 
-- [T-Dongle-S3-Plus 原理图](https://github.com/Xinyuan-LilyGO/T-Dongle-S3/blob/main/schematic/T-Dongle-S3-Plus.pdf)
+- [T-Dongle-S3-Plus 原理图](/products/t-dongle-series/t-dongle-s3-plus/index/hardware/T-Dongle-S3-Plus.pdf)
 
 ## 数据手册
 
-- [ST7735 显示屏数据手册](https://github.com/Xinyuan-LilyGO/T-Dongle-S3/blob/main/datasheet/ST773_datasheet.pdf)
-- [APA102 数据手册](https://github.com/Xinyuan-LilyGO/T-Dongle-S3/blob/main/datasheet/APA102%202020%20256%206A.pdf)
+- [ST7735 显示屏数据手册](/datasheet/ST7735_Datasheet.pdf)
+- [APA102 数据手册](/datasheet/APA102-2020-256-6A.pdf)
 
 ## 软件开发
 
 - [T-Dongle-S3 GitHub 仓库](https://github.com/Xinyuan-LilyGO/T-Dongle-S3)
+## 常见问题
+
+## 版本迭代
+
+<!-- 待核对：请补充权威产品信息。 -->
+| 版本 | 发布日期 | 更新说明 |
+| :--: | :------: | :------: |
+| — | — | 待补充，等待权威资料核对。 |
+## QWIIC 接口
+
+QWIIC 接口默认配置为串口功能。若需要作为 I2C 使用，需要为外接传感器添加上拉电阻。
+
+
+
+## 加密芯片说明
+
+加密版本可选 ATECC508A。为避免芯片被锁定，出厂时仅进行 I2C 探测确认设备响应，不会对 ATECC508A 进行配置或读写。配置后芯片会按照其固有配置进入锁定状态，操作前请确认理解相关流程。
