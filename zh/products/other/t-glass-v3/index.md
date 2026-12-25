@@ -133,12 +133,12 @@ P0 和 P1 输出高电平时分别开启音频功放和 LoRa 供电。
 
 | 设备 | 7 位地址 | 功能 |
 | --- | :---: | --- |
-| ES8311 | `0x18` | 音频编解码器 |
-| ES7210 | `0x40` | 音频 ADC |
-| BQ25896 | `0x6B` | 电池充电管理 |
-| BQ27220 | `0x55` | 电量计 |
-| SGM38121 | `0x28` | 摄像头电源管理 |
-| PCA9570 | `0x24` | GPIO 扩展器 |
+| ES8311 | 0x18 | 音频编解码器 |
+| ES7210 | 0x40 | 音频 ADC |
+| BQ25896 | 0x6B | 电池充电管理 |
+| BQ27220 | 0x55 | 电量计 |
+| SGM38121 | 0x28 | 摄像头电源管理 |
+| PCA9570 | 0x24 | GPIO 扩展器 |
 
 ## 尺寸图
 
@@ -147,7 +147,7 @@ P0 和 P1 输出高电平时分别开启音频功放和 LoRa 供电。
 ## 原理图
 
 * [T-Glass V3 原理图（PDF）](/products/other/t-glass-v3/index/hardware/T-Glass-V3.pdf)
-* [GitHub 中的 T-Glass V3 原理图](https://github.com/Xinyuan-LilyGO/T-Glass-V3/blob/main/schematic/T-Glass-V3.pdf)
+* [GitHub 中的 T-Glass V3 原理图](https://github.com/Xinyuan-LilyGO/T-Glass-V3/blob/master/schematic/T-Glass-V3.pdf)
 
 ## 数据手册
 
@@ -173,7 +173,7 @@ P0 和 P1 输出高电平时分别开启音频功放和 LoRa 供电。
 
 ### 出厂固件
 
-* [固件烧录说明](https://github.com/Xinyuan-LilyGO/T-Glass-V3/blob/main/firmware/README.MD)
+* [固件烧录说明](https://github.com/Xinyuan-LilyGO/T-Glass-V3/blob/master/firmware/README.MD)
 * [Factory 固件 0.1.0，868MHz](/products/other/t-glass-v3/index/firmware/t-glass-v3-factory-0.1.0-868mhz-20260808_0x0.bin)
 * [Factory 固件 0.1.4](/products/other/t-glass-v3/index/firmware/t-glass-v3-factory-0.1.4-20260827_0x0.bin)
 * [Factory Astra 固件 V1.0](/products/other/t-glass-v3/index/firmware/T-GlassV3.factory-Astra_V1.0-20260930.bin)

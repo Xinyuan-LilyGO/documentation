@@ -79,7 +79,7 @@ The repository provides `BatteryVoltage`, `AstraPort`, `CameraWebServer`, `DeepS
 | Battery connector | MX 1.2 mm |
 | Charge temperature | 0–60 °C |
 
-## Pin Diagram
+## Pinout
 
 ### Display
 
@@ -133,12 +133,12 @@ P0 and P1 are enabled by driving the corresponding output HIGH.
 
 | Device | 7-bit address | Function |
 | --- | :---: | --- |
-| ES8311 | `0x18` | Audio codec |
-| ES7210 | `0x40` | Audio ADC |
-| BQ25896 | `0x6B` | Battery charger |
-| BQ27220 | `0x55` | Battery gauge |
-| SGM38121 | `0x28` | Camera PMIC |
-| PCA9570 | `0x24` | GPIO expander |
+| ES8311 | 0x18 | Audio codec |
+| ES7210 | 0x40 | Audio ADC |
+| BQ25896 | 0x6B | Battery charger |
+| BQ27220 | 0x55 | Battery gauge |
+| SGM38121 | 0x28 | Camera PMIC |
+| PCA9570 | 0x24 | GPIO expander |
 
 ## Dimension Diagram
 
@@ -147,7 +147,7 @@ P0 and P1 are enabled by driving the corresponding output HIGH.
 ## Schematic
 
 * [T-Glass V3 schematic (PDF)](/products/other/t-glass-v3/index/hardware/T-Glass-V3.pdf)
-* [T-Glass V3 schematic in the GitHub repository](https://github.com/Xinyuan-LilyGO/T-Glass-V3/blob/main/schematic/T-Glass-V3.pdf)
+* [T-Glass V3 schematic in the GitHub repository](https://github.com/Xinyuan-LilyGO/T-Glass-V3/blob/master/schematic/T-Glass-V3.pdf)
 
 ## Datasheet
 
@@ -173,7 +173,7 @@ P0 and P1 are enabled by driving the corresponding output HIGH.
 
 ### Factory Firmware
 
-* [Firmware flashing instructions](https://github.com/Xinyuan-LilyGO/T-Glass-V3/blob/main/firmware/README.MD)
+* [Firmware flashing instructions](https://github.com/Xinyuan-LilyGO/T-Glass-V3/blob/master/firmware/README.MD)
 * [Factory firmware 0.1.0, 868 MHz](/products/other/t-glass-v3/index/firmware/t-glass-v3-factory-0.1.0-868mhz-20260808_0x0.bin)
 * [Factory firmware 0.1.4](/products/other/t-glass-v3/index/firmware/t-glass-v3-factory-0.1.4-20260827_0x0.bin)
 * [Factory Astra firmware V1.0](/products/other/t-glass-v3/index/firmware/T-GlassV3.factory-Astra_V1.0-20260930.bin)
