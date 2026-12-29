@@ -123,7 +123,7 @@ Requires ESP-IDF >= v5.3. Clone the repository and open with VS Code + ESP-IDF e
 | ESP32-C5 | GPIO0 | GPIO28 |
 ## Dimensions
 
-<!-- PCB and enclosure dimension diagrams. -->
+<img src="/products/t-display-series/t-display-c5/index/image/t-display-c5-dimensions.jpg" alt="T-Display C5 dimensions" width="100%" />
 
 ## Package Contents
 

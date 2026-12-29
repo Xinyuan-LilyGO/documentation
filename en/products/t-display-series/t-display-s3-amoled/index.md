@@ -139,7 +139,7 @@ Connector P4 carries U0TXD and U0RXD. GPIO6 and GPIO7 connect to display CS and 
 
 ## Dimensions
 
-<!-- PCB and enclosure dimension diagrams. -->
+<img src="/products/t-display-series/t-display-s3-amoled/index/image/t-display-s3-amoled-dimensions.jpg" alt="T-Display S3 AMOLED dimensions" width="100%" />
 
 ## Package Contents
 

@@ -170,6 +170,8 @@ Install Arduino IDE
 
 ## Dimensions
 
+<!-- No publishable PNG/JPG dimension preview was found in the shared product-image directory. -->
+
 * [DWG File](https://github.com/Xinyuan-LilyGO/T-Display-S3/blob/main/dimensions/PCB.dwg)
 
 ## Package Contents

@@ -212,6 +212,8 @@ The V1.0 and V1.1 schematics connect GPIO4 to the battery sensing circuit, and t
 
 ![Packaging contents image 2](/products/t-beam-series/t-beam-1w/index/image/package-contents-2.jpg)
 
+<img src="/products/t-beam-series/t-beam-1w/index/image/t-beam-1w-dimensions.jpg" alt="T-Beam 1W dimensions" width="100%" />
+
 ## Schematic
 
 * [T-Beam 1W V1.0 Schematic PDF](/products/t-beam-series/t-beam-1w/index/hardware/T-Beam_1W_V1.0.pdf)

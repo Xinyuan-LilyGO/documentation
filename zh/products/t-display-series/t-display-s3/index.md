@@ -180,6 +180,8 @@ T-Display-S3 是一款主控芯片为 ESP32-S3 的开发板。它配备了一块
 
 <!-- 待核对：请说明共享总线、电源使能和预留引脚。 -->
 ## 尺寸图
+
+<!-- 共享产品图片目录中未找到可发布的 PNG/JPG 尺寸预览图。 -->
 *   [DWG 文件下载](https://github.com/Xinyuan-LilyGO/T-Display-S3/blob/main/dimensions/PCB.dwg)
 
 ## 包装清单

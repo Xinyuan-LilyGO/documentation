@@ -143,6 +143,8 @@ LILYGO T-Display-AMOLED-Lite 是一款基于 **ESP32-S3R8**（双核 LX7，240 M
 
 ## 尺寸图
 
+<!-- 共享产品图片目录中未找到可发布的 PNG/JPG 尺寸预览图。 -->
+
 <!-- PCB 和外壳尺寸图。 -->
 
 * [T-Display-AMOLED-Lite PCB 尺寸图（DWG）](https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series/blob/master/dimensions/T-Display-AMOLED-Lite.DWG)

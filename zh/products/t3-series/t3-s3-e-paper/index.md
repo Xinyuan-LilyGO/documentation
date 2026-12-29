@@ -140,6 +140,8 @@ T3-S3 E-Paper 是一款基于 ESP32-S3FH4R2 的低功耗物联网开发板，集
 
 <!-- 待核对：请补充权威产品信息。 -->
 
+<img src="/products/t3-series/t3-s3-e-paper/index/image/t3-s3-e-paper-dimensions.jpg" alt="T3-S3 E-Paper 尺寸图" width="100%" />
+
 ## 包装清单
 
 
