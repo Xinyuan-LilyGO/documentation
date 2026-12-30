@@ -178,8 +178,6 @@ E-IO09 与 C6-Boot 按键共用。
 
 <!-- 待核对：请补充权威产品信息。 -->
 
-<img src="/products/other/t-pico-2350/index/image/t-pico-2350-dimensions.jpg" alt="T-PICO-2350 尺寸图" width="100%" />
-
 ## 包装清单
 
   - 1 × T-Pico2350

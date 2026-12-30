@@ -123,7 +123,7 @@ T-Display C5 是一款基于 **ESP32-C5**（RISC-V 32位 @ 240 MHz）的紧凑�
 | ESP32-C5 | GPIO0 | GPIO28 |
 ## 尺寸图
 
-<img src="/products/t-display-series/t-display-c5/index/image/t-display-c5-dimensions.jpg" alt="T-Display C5 尺寸图" width="100%" />
+<!-- PCB 和外壳尺寸图。 -->
 
 ## 包装清单
 

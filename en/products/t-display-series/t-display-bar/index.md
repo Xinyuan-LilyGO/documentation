@@ -177,8 +177,6 @@ The pin diagram shows GPIO2 for SDA and GPIO3 for SCL on the BHI260AP. The V1.1 
 
 ![Packaging contents image 1](/products/t-display-series/t-display-bar/index/image/package-contents-1.jpg)
 
-<img src="/products/t-display-series/t-display-bar/index/image/t-display-bar-dimensions.jpg" alt="T-Display Bar dimensions" width="100%" />
-
 ## Schematic
 
 * [T-Display-Bar V1.1 Schematic](/products/t-display-series/t-display-bar/index/hardware/H764-T-Display-Bar_V1.1.pdf)

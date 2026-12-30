@@ -143,8 +143,6 @@ The touch controller, AXP2101, and ambient light sensor share the I2C bus on GPI
 
 ## Dimensions
 
-<!-- No publishable PNG/JPG dimension preview was found in the shared product-image directory. -->
-
 <!-- PCB and enclosure dimension diagrams. -->
 
 * [T-Display-AMOLED-Lite PCB Drawing (DWG)](https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series/blob/master/dimensions/T-Display-AMOLED-Lite.DWG)

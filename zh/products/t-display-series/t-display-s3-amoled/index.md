@@ -137,7 +137,7 @@ LILYGO T-Display-S3-AMOLED 是 T-Display-S3 的升级版本，搭载 **1.91 英�
 
 ## 尺寸图
 
-<img src="/products/t-display-series/t-display-s3-amoled/index/image/t-display-s3-amoled-dimensions.jpg" alt="T-Display S3 AMOLED 尺寸图" width="100%" />
+<!-- PCB 和外壳尺寸图。 -->
 
 ## 包装清单
 

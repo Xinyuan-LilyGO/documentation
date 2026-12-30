@@ -173,8 +173,6 @@ The second QWIIC connector exposes GPIO10 and GPIO21. Both connectors provide 3V
 
 > **Pending verification:** No package list is recorded in this repository snapshot.
 
-<img src="/products/t3-series/t3-s3-lr1121/index/image/t3-s3-lr1121-dimensions.jpg" alt="T3-S3 LR1121 dimensions" width="100%" />
-
 ## Schematic
 
 * [T3-S3-LR1121 V1.3 Schematic](/products/t3-series/t3-s3-v1.3/index/hardware/T3_S3_V1.3.pdf)

@@ -142,7 +142,7 @@ P0 和 P1 输出高电平时分别开启音频功放和 LoRa 供电。
 
 ## 尺寸图
 
-<img src="/products/other/t-glass-v3/index/image/t-glass-v3-dimensions.jpg" alt="T-Glass V3 尺寸图" width="100%" />
+<!-- 官方仓库暂未发布 PCB 或外壳尺寸图。 -->
 
 ## 原理图
 

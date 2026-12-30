@@ -165,8 +165,6 @@ V1.0 原理图中，P4 接口与触摸控制器、SY6970 共用 SDA（GPIO7）�
 
 <!-- 待核对：请补充权威产品信息。 -->
 
-<img src="/products/t-display-series/t-display-s3-amoled-1.64/index/image/t-display-s3-amoled-1.64-dimensions.jpg" alt="T-Display S3 AMOLED 1.64 尺寸图" width="100%" />
-
 ## 包装清单
 
 

@@ -142,7 +142,7 @@ P0 and P1 are enabled by driving the corresponding output HIGH.
 
 ## Dimension Diagram
 
-<img src="/products/other/t-glass-v3/index/image/t-glass-v3-dimensions.jpg" alt="T-Glass V3 dimensions" width="100%" />
+<!-- The official repository does not currently publish a PCB or enclosure dimension drawing. -->
 
 ## Schematic
 

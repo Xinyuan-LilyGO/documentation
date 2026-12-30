@@ -165,8 +165,6 @@ The pin diagram and V1.0 schematic leave the PCF8563 signals (SDA, SCL, INT) and
 
 > **Pending verification:** No package list is recorded in this repository snapshot.
 
-<img src="/products/t-display-series/t-display-s3-amoled-1.64/index/image/t-display-s3-amoled-1.64-dimensions.jpg" alt="T-Display S3 AMOLED 1.64 dimensions" width="100%" />
-
 ## Schematic
 
 * [T-Display-S3-AMOLED-1.64 V1.0 Schematic](/products/t-display-series/t-display-s3-amoled-1.64/index/hardware/T-Display-AMOLED-1.64_V1.0.pdf)

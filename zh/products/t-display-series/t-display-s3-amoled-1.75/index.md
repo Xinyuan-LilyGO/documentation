@@ -161,8 +161,6 @@ V1.0 原理图和 `pin_config.h` 均将 SD_CS 接到 GPIO38。项目 README 的 
 
 <!-- 待核对：请补充权威产品信息。 -->
 
-<img src="/products/t-display-series/t-display-s3-amoled-1.75/index/image/t-display-s3-amoled-1.75-dimensions.jpg" alt="T-Display S3 AMOLED 1.75 尺寸图" width="100%" />
-
 ## 包装清单
 
 

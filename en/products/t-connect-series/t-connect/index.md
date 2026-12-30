@@ -135,8 +135,6 @@ The TX and RX suffixes identify module positions 1 through 4, from left to right
 
 ![T-Connect Package Contents](/products/t-connect-series/t-connect/index/image/package-contents-1.jpg)
 
-<img src="/products/t-connect-series/t-connect/index/image/t-connect-dimensions.jpg" alt="T-Connect dimensions" width="100%" />
-
 ## Schematic
 
 * [T-Connect_V1.0 Schematic](/products/t-connect-series/t-connect/index/hardware/T-Connect_V1.0.pdf)

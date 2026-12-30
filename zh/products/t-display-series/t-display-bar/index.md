@@ -176,8 +176,6 @@ LILYGO T-Display Bar 是一款基于 ESP32-S3R8 的高集成嵌入式智能显�
 
 <!-- 待核对：请补充权威产品信息。 -->
 
-<img src="/products/t-display-series/t-display-bar/index/image/t-display-bar-dimensions.jpg" alt="T-Display Bar 尺寸图" width="100%" />
-
 ## 包装清单
 
 - 1 × T-Display Bar

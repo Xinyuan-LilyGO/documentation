@@ -190,8 +190,6 @@ GPIO23 at the lower right of the diagram is RP2350 BTN1. The V1.2 schematic conn
 
 ![Packaging contents image 4](/products/other/t-pico-2350/index/image/package-contents-4.jpg)
 
-<img src="/products/other/t-pico-2350/index/image/t-pico-2350-dimensions.jpg" alt="T-PICO-2350 dimensions" width="100%" />
-
 ## Schematic
 
 * [T-PICO-2350 V1.2 Schematic](/products/other/t-pico-2350/index/hardware/T_Pico2350_V1.2.pdf)

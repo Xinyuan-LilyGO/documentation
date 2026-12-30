@@ -132,8 +132,6 @@ TX 和 RX 的下标对应图中从左到右的模块位置 1 至 4。
 
 <!-- 待核对：请补充权威产品信息。 -->
 
-<img src="/products/t-connect-series/t-connect/index/image/t-connect-dimensions.jpg" alt="T-Connect 尺寸图" width="100%" />
-
 ## 包装清单
 
 ![T-Connect 包装清单](/products/t-connect-series/t-connect/index/image/package-contents-1.jpg)

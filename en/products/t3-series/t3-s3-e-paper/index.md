@@ -145,8 +145,6 @@ The QWIIC connector also carries GND and 3V3. The diagram does not label separat
 
 > **Pending verification:** No package list is recorded in this repository snapshot.
 
-<img src="/products/t3-series/t3-s3-e-paper/index/image/t3-s3-e-paper-dimensions.jpg" alt="T3-S3 E-Paper dimensions" width="100%" />
-
 ## Schematic
 
 * [T3-S3-E-paper V1.0 Schematic](/products/t3-series/t3-s3-e-paper/index/hardware/T3S3_E-paper-V1.0-23-12-16.pdf)

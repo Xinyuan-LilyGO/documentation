@@ -157,8 +157,6 @@ The V1.0 schematic, pin diagram, and `pin_config.h` put SD_CS on GPIO38. The pro
 
 > **Pending verification:** No package list is recorded in this repository snapshot.
 
-<img src="/products/t-display-series/t-display-s3-amoled-1.43/index/image/t-display-s3-amoled-1.43-dimensions.jpg" alt="T-Display S3 AMOLED 1.43 dimensions" width="100%" />
-
 ## Schematic
 
 * [T-Display-S3-AMOLED-1.43-1.75 V1.0 Schematic](/products/t-display-series/t-display-s3-amoled-1.43/index/hardware/T-Display-S3-AMOLED-1.43-1.75_V1.0.pdf)

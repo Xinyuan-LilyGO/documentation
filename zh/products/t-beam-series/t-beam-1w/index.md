@@ -193,8 +193,6 @@ V1.0 和 V1.1 原理图将 GPIO4 接到电池采样电路，示例也将其用�
 
 <!-- 待核对：请补充权威产品信息。 -->
 
-<img src="/products/t-beam-series/t-beam-1w/index/image/t-beam-1w-dimensions.jpg" alt="T-Beam 1W 尺寸图" width="100%" />
-
 ## 包装清单
 
 - 1 × T-Beam 1W
