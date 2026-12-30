@@ -274,6 +274,7 @@ XL9555 的 I2C 地址为 0x20，与键盘、音频编解码器及传感器共用
 * [出厂固件使用指南](factory.md)
 * [VibeKeyboard 使用指南](vibe-keyboard.md)
 * [使用 T-Lora Pager 运行 Claude Desktop Buddy](claude-desktop-buddy.md)
+* [LoRa APRS 位置追踪、地图与短消息固件](https://github.com/radiohound/lora-aprs-pager)（社区项目，适用于 433 MHz SX1262 版本，需持有业余无线电台执照）—— [浏览器在线安装](https://radiohound.github.io/lora-aprs-pager/install/)（英文）
 
 ### 依赖库
 

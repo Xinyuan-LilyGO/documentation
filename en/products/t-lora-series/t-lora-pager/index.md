@@ -305,6 +305,7 @@ With the screen facing up, the top row reads SCL, SDA, MISO, SCK, TXD, GND from 
 * [Factory Firmware User Guide](factory.md)
 * [VibeKeyboard User Guide](vibe-keyboard.md)
 * [Claude Desktop Buddy with T-Lora pager](claude-desktop-buddy.md)
+* [LoRa APRS tracker, map and messenger firmware](https://github.com/radiohound/lora-aprs-pager) (community project, 433 MHz SX1262 version, amateur radio licence required) - [install from your browser](https://radiohound.github.io/lora-aprs-pager/install/)
 
 ## FAQ
 
