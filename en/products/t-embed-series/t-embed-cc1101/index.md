@@ -21,6 +21,7 @@ LILYGO T-Embed CC1101 is a highly integrated IoT development board based on **ES
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-embed-cc1101" />
 
 ### Example Applications
 

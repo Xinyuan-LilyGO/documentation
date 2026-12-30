@@ -23,6 +23,7 @@ T-ETH Lite S3 is an Ethernet-enabled IoT development board based on **ESP32-S3**
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher />
 
 ### Example Applications
 

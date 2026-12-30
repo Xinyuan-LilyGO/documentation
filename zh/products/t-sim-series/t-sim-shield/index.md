@@ -35,6 +35,7 @@ T-Sim Shield 是专为 **LilyGo T-Sim 系列** 开发的多功能扩展板，集
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher />
 
 ### 示例应用
 

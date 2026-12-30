@@ -25,6 +25,7 @@ T-Spe 是一款专为工业多网络通信设计的紧凑型控制器板。它�
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher />
 
 ### 示例应用
 

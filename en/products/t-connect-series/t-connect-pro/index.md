@@ -34,6 +34,7 @@ The no-display H788 series is a separate hardware configuration. See [T-Connect 
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-connect-pro" />
 
 ### Example Applications
 

@@ -22,6 +22,7 @@ The LILYGO T7-C6 is a compact development board based on the **ESP32-C6-MINI-1**
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t7-c6" />
 
 ### Example Applications
 

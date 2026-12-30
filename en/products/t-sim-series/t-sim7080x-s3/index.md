@@ -23,6 +23,7 @@ LILYGO T-SIM7080X-S3 is a compact IoT development board combining the **ESP32-S3
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher />
 
 ### Example Applications
 

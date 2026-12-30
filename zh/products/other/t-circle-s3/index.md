@@ -25,6 +25,7 @@ LILYGO T-Circle S3 是基于 ESP32-S3-R8 的圆形显示屏开发板，搭载 0.
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="t-circle-s3" />
 
 ### 示例应用
 

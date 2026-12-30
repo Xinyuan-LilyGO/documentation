@@ -23,6 +23,7 @@ T-Display S3 AMOLED 1.64 is a high-performance IoT development board based on **
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-display-s3-amoled-1-64" />
 
 ### Example Applications
 

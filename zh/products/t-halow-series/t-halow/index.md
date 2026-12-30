@@ -32,6 +32,7 @@ T-Halow 有两个不同版本，主要在配对方式上有所区别：
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher />
 
 ### 示例应用
 

@@ -24,6 +24,7 @@ T-A7670X R2 is a 4G LTE Cat1 IoT development board based on **ESP32-WROVER-E** (
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher />
 
 ### Example Applications
 

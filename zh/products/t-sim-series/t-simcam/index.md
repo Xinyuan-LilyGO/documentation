@@ -22,6 +22,7 @@ LILYGO T-SIMCam 是一款集摄像头与蜂窝通信于一体的 ESP32-S3 IoT �
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="t-simcam" />
 
 ### 示例应用
 

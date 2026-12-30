@@ -21,6 +21,7 @@ tags: Radar, 60GHz, A121, HighPrecision, IoT, Sensing
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="t-radar" />
 
 ### 安装步骤
 

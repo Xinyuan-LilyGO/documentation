@@ -22,6 +22,7 @@ T-Display P4 is a multi-functional development board based on **ESP32-P4** (16 M
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-display-p4" />
 
 ### Example Applications
 

@@ -20,6 +20,7 @@ LILYGO T-Radar V1.0 is a high-precision proximity detection expansion board base
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-radar" />
 
 ### Example Applications
 

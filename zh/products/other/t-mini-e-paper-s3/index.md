@@ -31,6 +31,7 @@ LILYGO T-MINI E-Paper S3 Kit 是一款紧凑型（102×24.5×53mm）多功能开
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="t-mini-epaper-s3" />
 
 ### 示例应用
 

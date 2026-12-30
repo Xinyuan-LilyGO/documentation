@@ -23,6 +23,7 @@ The development board is feature-rich, integrating QWERT keyboard, AI-enabled IM
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-lora-pager" />
 
 ### Example Applications
 

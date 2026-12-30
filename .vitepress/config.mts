@@ -8,6 +8,15 @@ import { en } from './config/en'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
+const devHttpsCert = process.env.LILYGO_DEV_HTTPS_CERT
+const devHttpsKey = process.env.LILYGO_DEV_HTTPS_KEY
+const devHttps = devHttpsCert && devHttpsKey && existsSync(devHttpsCert) && existsSync(devHttpsKey)
+  ? {
+      cert: readFileSync(devHttpsCert),
+      key: readFileSync(devHttpsKey),
+    }
+  : undefined
+
 export default defineConfig({
   srcDir: '.',
   srcExclude: ['README.md', 'README.zh.md', "CONTRIBUTING.md", "CONTRIBUTING.zh.md"],
@@ -22,7 +31,66 @@ export default defineConfig({
 
   vite: {
     publicDir: resolve(__dirname, '../public'),
+    server: {
+      host: true,
+      ...(devHttps ? { https: devHttps } : {}),
+    },
     plugins: [
+      {
+        name: 'proxy-spark-firmware-for-dev-flasher',
+        configureServer(server) {
+          server.middlewares.use(async (req, res, next) => {
+            const requestUrl = new URL(req.url || '/', 'http://localhost')
+            if (requestUrl.pathname !== '/__lilygo_firmware_proxy') {
+              next()
+              return
+            }
+            if (req.method !== 'GET') {
+              res.statusCode = 405
+              res.setHeader('Allow', 'GET')
+              res.end('Method Not Allowed')
+              return
+            }
+            const target = requestUrl.searchParams.get('url')
+            let remote: URL
+            try {
+              remote = new URL(target || '')
+            } catch {
+              res.statusCode = 400
+              res.end('Invalid firmware URL')
+              return
+            }
+            const allowedHosts = new Set([
+              'raw.githubusercontent.com',
+              'github.com',
+              'lilygo.oss-accelerate.aliyuncs.com',
+              'downloads.circuitpython.org',
+            ])
+            if (remote.protocol !== 'https:' || !allowedHosts.has(remote.hostname)) {
+              res.statusCode = 403
+              res.end('Firmware host is not allowed')
+              return
+            }
+            try {
+              const response = await fetch(remote)
+              if (!response.ok) {
+                res.statusCode = response.status
+                res.end(`Firmware source returned HTTP ${response.status}`)
+                return
+              }
+              res.statusCode = 200
+              res.setHeader('Content-Type', response.headers.get('content-type') || 'application/octet-stream')
+              const length = response.headers.get('content-length')
+              if (length) res.setHeader('Content-Length', length)
+              res.setHeader('Cache-Control', 'no-store')
+              res.end(Buffer.from(await response.arrayBuffer()))
+            } catch (error) {
+              res.statusCode = 502
+              res.end(`Firmware proxy failed: ${error instanceof Error ? error.message : String(error)}`)
+            }
+          })
+        },
+      },
       {
         name: 'serve-srcdir-binary-assets',
         configureServer(server) {

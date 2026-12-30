@@ -23,6 +23,7 @@ T-Display SF32 is a development board based on SiFli's **SF32LB52X** ultra-low-p
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="T-Display SF32" />
 
 ### SDK Setup
 

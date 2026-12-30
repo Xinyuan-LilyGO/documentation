@@ -22,6 +22,7 @@ T-Halow RJ45 是一款集成 **HaLow（IEEE 802.11ah）** 无线模块与 **RJ45
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher />
 
 ### 硬件连接
 

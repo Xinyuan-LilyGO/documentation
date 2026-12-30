@@ -21,6 +21,7 @@ LILYGO T-Embed SI4732 is an enhanced T-Embed featuring an integrated **SI4732-A1
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-embed-si4732" />
 
 ### Example Applications
 

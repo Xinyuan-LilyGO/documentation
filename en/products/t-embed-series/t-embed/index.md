@@ -22,6 +22,7 @@ LILYGO T-Embed is a multi-functional ESP32-S3 development platform featuring a *
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-embed" />
 
 ### Example Applications
 

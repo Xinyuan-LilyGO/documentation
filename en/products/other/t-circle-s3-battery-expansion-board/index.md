@@ -25,6 +25,9 @@ This expansion board is designed to be used with T-Circle S3. It cannot replace 
 4. Apply power only after assembly. On first use, verify that T-Circle S3 starts normally and that the battery and connector do not heat abnormally.
 
 Do not power this expansion board by itself. Do not connect or disconnect the expansion board or the battery while powered. Confirm the battery type, capacity, and charging limits from the product version and official documentation before use.
+
+<ProductFirmwareFlasher />
+
 ### Example Applications
 
 <!-- Pending verification: add authoritative examples or mark this platform not applicable. -->

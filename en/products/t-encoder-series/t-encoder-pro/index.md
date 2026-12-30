@@ -20,6 +20,7 @@ T-Encoder Pro is a smart control knob development board based on **ESP32-S3-R8**
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-encoder-pro" />
 
 ### Example Applications
 

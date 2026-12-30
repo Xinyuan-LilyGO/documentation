@@ -22,6 +22,7 @@ T-BHI260AP 是一款集成自学习 AI 算法与 6 轴 IMU（加速度计 + 陀�
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="t-bhi260ap" />
 
 ### 示例应用
 

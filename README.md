@@ -25,6 +25,16 @@ Once started, visit `http://localhost:5173` (or the address shown in the termina
 
 Changes to `.md` files or configs/components under `.vitepress/` hot-reload automatically.
 
+### LAN Web Serial/WebUSB testing
+
+Browser serial and USB APIs require a secure context. Use the HTTPS development command when testing from another device on the LAN:
+
+```bash
+npm run dev:lan
+```
+
+Open the printed `https://<LAN-IP>:5173` address in desktop Chrome or Edge and accept the self-signed certificate warning once. If the server has more than one network interface, set the address explicitly with `LILYGO_DEV_HOST=192.168.1.20 npm run dev:lan`. Then connect the board with a data-capable USB cable and use the product-page flasher. The LAN development server provides a same-origin proxy for Spark firmware downloads so GitHub Raw and OSS CORS restrictions do not block flashing. `npm run dev` remains available for ordinary HTTP development and localhost testing.
+
 ## Production Build
 
 ```bash

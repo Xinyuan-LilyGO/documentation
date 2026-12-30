@@ -21,6 +21,7 @@ LILYGO T7-C5 is a development board based on the **ESP32-C5-MINI-1** module — 
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t7-c5" />
 
 ### Example Applications
 

@@ -24,6 +24,7 @@ LILYGO T5-4.7-S3 系列是基于 ESP32-S3-WROOM-1-N16R8（16 MB Flash，8 MB PSR
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher />
 
 ### 示例应用
 

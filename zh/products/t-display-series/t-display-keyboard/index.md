@@ -21,6 +21,7 @@ LILYGO T-Display-Keyboard 是一款手持式 ESP32 开发套件，将 **T-Displa
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="t-display-keyboard" />
 
 ### 示例应用
 

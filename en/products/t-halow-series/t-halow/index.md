@@ -24,6 +24,7 @@ T-Halow is a long-range IoT development board based on **ESP32-S3** (16 MB Flash
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher />
 
 ### Example Applications
 

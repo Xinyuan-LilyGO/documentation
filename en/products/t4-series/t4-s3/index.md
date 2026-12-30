@@ -21,6 +21,7 @@ LILYGO T4-S3 is a compact development board based on the **ESP32-S3R8** dual-cor
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t4-s3" />
 
 ### Example Applications
 

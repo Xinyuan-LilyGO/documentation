@@ -63,6 +63,7 @@ T-Echo is compatible with multiple open-source firmware projects, including Soft
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher />
 
 ### Example Applications
 

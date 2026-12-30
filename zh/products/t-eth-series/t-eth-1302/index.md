@@ -24,6 +24,7 @@ LILYGO T-SX1302 是搭配 T-ETH-ELITE 主板使用的 LoRa 网关扩展板，采
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher />
 
 ### 示例应用
 

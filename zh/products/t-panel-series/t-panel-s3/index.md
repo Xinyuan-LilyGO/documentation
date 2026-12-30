@@ -20,6 +20,7 @@ T-Panel S3 是一款面向智能家居和工业 HMI 场景的紧凑型控制面�
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="t-panel-s3" />
 
 ### 硬件组装
 

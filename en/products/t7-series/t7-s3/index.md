@@ -21,6 +21,7 @@ LILYGO T7-S3 is a compact general-purpose development board based on the **ESP32
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t7-s3" />
 
 ### Example Applications
 

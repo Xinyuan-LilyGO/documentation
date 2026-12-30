@@ -22,6 +22,7 @@ T-QT C6 is a compact smart wearable development kit based on **ESP32-C6-MINI-1U*
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-qt-c6" />
 
 ### Example Applications
 

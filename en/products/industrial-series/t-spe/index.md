@@ -25,6 +25,7 @@ T-Spe is a compact controller board designed for industrial multi-network commun
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher />
 
 ### Example Applications
 

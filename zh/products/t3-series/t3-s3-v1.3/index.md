@@ -22,6 +22,7 @@ LILYGO T3-S3 V1.3 是 T3-S3 的更新版本，基于 **ESP32-S3FH4R2** 双核 LX
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="t3-s3-v1-3" />
 
 ### 示例应用
 

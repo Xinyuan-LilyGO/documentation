@@ -21,6 +21,7 @@ LILYGO T-Dongle-S3 is an ESP32-S3 USB dongle development board in a USB Type-A p
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-dongle-s3" />
 
 ### Example Applications
 

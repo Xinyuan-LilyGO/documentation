@@ -22,6 +22,7 @@ T-SX1302 is a LoRa gateway expansion board designed to work with the **T-ETH-Eli
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher />
 
 ### Example Applications
 

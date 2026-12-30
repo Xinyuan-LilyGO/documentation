@@ -32,6 +32,7 @@ T-Watch S3 is a multifunctional smart wearable device integrating high-performan
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-watch-s3" />
 
 ### Example Applications
 

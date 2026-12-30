@@ -25,6 +25,16 @@ npm run dev
 
 修改 `.md` 文件或 `.vitepress/` 下的配置/组件后，页面会自动热更新。
 
+### 局域网 Web Serial/WebUSB 测试
+
+浏览器的串口和 USB API 需要安全上下文。需要从局域网其他设备测试烧录时，请启动 HTTPS 开发服务器：
+
+```bash
+npm run dev:lan
+```
+
+在桌面版 Chrome 或 Edge 中打开终端输出的 `https://<局域网IP>:5173`，首次访问接受自签名证书警告。如果服务器有多个网卡，可显式指定地址：`LILYGO_DEV_HOST=192.168.1.20 npm run dev:lan`。然后使用支持数据传输的 USB 线连接开发板，即可测试产品页烧录工具。LAN 开发服务器会为 Spark 固件下载提供同源代理，避免 GitHub Raw 和 OSS 的跨域限制。普通 HTTP 开发和 localhost 测试仍可使用 `npm run dev`。
+
 ## 构建生产版本
 
 ```bash

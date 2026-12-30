@@ -27,6 +27,8 @@ T-Connect Pro Lite 是 T-Connect Pro 的无屏独立硬件版本，采用 ESP32-
 
 ## 快速开始
 
+<ProductFirmwareFlasher />
+
 ### 示例应用
 
 - [T-Connect-Pro 示例](https://github.com/Xinyuan-LilyGO/T-Connect-Pro/tree/main/examples/Original_Test)

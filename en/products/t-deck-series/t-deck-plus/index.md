@@ -26,6 +26,7 @@ LILYGO T-Deck Plus is a highly integrated multi-functional embedded development 
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-deck-plus-1" />
 
 ### Example Applications
 

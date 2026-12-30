@@ -20,6 +20,7 @@ T-Connect is an industrial-grade multi-protocol communication board based on **E
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-connect" />
 
 ### Example Applications
 

@@ -20,6 +20,7 @@ LILYGO T5 V2.4 is a compact ultra-low-power development board combining the **ES
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher />
 
 ### Example Applications
 

@@ -17,6 +17,8 @@ T3-S3 E-Paper 2.4G is the independent SX1280 hardware version in the T3-S3 E-Pap
 
 ## Quick Start
 
+<ProductFirmwareFlasher />
+
 ### Example Applications
 
 - [Lilygo-LoRa-Epaper-series](https://github.com/Xinyuan-LilyGO/Lilygo-LoRa-Epaper-series)

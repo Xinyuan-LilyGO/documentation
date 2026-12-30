@@ -30,6 +30,7 @@ T-Echo Card is a compact, low-power IoT development board built around the **nRF
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher />
 
 ### Hardware Assembly
 

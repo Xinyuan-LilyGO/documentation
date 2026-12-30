@@ -21,6 +21,7 @@ LILYGO T-Dongle 是一款基于 **ESP32** 的紧凑型 USB 无线开发板。搭
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="t-dongle-esp32-s2-1-14-inch-lcd-board" />
 
 ### 示例应用
 

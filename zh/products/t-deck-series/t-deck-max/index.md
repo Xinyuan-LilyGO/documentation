@@ -28,6 +28,7 @@ LILYGO T-Deck MAX 是基于 **ESP32-S3** 的高度集成多功能开发平台，
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="t-deck-max" />
 
 ### 固件烧录
 

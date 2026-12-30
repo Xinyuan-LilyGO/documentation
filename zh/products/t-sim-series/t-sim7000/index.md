@@ -20,6 +20,7 @@ LILYGO T-SIM7000G 将 **ESP32** 微控制器与 **SIMCom SIM7000G** 多频段 LT
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="t-sim7000g" />
 
 ### 示例应用
 

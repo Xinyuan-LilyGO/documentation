@@ -20,6 +20,7 @@ T-Glass is a smart wearable development board based on **ESP32-S3 FN4R2** (4 MB 
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-glass" />
 
 ### Example Applications
 

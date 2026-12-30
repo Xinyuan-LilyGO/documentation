@@ -28,6 +28,7 @@ Suitable for IoT terminals, outdoor devices, smart communication equipment, and 
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-deck-max" />
 
 ### Firmware Flash
 

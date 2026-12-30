@@ -19,6 +19,7 @@ LILYGO T5 E-Paper 2.7 inch 是一款基于 ESP32 的电子纸开发板，搭载 
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher />
 
 ### 示例应用
 

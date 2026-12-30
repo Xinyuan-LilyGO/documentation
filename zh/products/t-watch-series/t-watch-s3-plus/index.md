@@ -26,6 +26,7 @@ T-Watch S3 Plus 是基于 T-Watch S3 的增强版本，增加了 GNSS 功能，�
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="t-watch-s3-plus" />
 
 ### 示例应用
 

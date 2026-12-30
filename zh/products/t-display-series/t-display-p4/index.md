@@ -28,6 +28,7 @@ T-Display-P4 是一款基于 **ESP32-P4** 高性能核心的多功能开发板�
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="t-display-p4" />
 
 ### 示例应用
 

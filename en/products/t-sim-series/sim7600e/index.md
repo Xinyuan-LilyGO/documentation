@@ -22,6 +22,7 @@ T-PCIE SIM7600E is a **mini PCIe form-factor LTE modem module** based on the **S
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher />
 
 ### Example Applications
 

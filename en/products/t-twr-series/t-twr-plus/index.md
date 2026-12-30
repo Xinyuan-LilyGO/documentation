@@ -25,6 +25,7 @@ LILYGO T-TWR-Plus is a programmable walkie-talkie development board based on **E
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-twr-plus" />
 
 ### Example Applications
 

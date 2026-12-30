@@ -23,6 +23,7 @@ tags: ESP32-S3, AMOLED, USB OTG, IPS, Capacitive Touch
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="t-display-s3-pro" />
 
 ### 示例应用
 

@@ -32,6 +32,7 @@ T-Watch S3 是一款多功能智能可穿戴设备，集成了高性能硬件与
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="t-watch-s3" />
 
 ### 示例应用
 

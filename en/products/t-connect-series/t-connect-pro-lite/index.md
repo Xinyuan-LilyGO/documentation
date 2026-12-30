@@ -27,6 +27,8 @@ T-Connect Pro Lite is the independent no-display hardware version of T-Connect P
 
 ## Quick Start
 
+<ProductFirmwareFlasher />
+
 ### Example Applications
 
 - [T-Connect-Pro examples](https://github.com/Xinyuan-LilyGO/T-Connect-Pro/tree/main/examples/Original_Test)

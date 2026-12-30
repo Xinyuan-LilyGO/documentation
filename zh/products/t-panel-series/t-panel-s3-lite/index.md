@@ -20,6 +20,7 @@ T-Panel S3 Lite 是 T-Panel S3 的精简版本，搭载单颗 ESP32-S3，配备 
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher />
 
 ### 硬件组装
 

@@ -27,6 +27,8 @@ Suitable for IoT, outdoor devices, smart terminals, environmental monitoring, an
 
 > **Note for MeshCore users on V1.1:** Since version 1.1 has several hardware configuration and touch chip updates, please join the [MeshCore Discord](https://meshcore.gg/) and enter the **#ripple-gui** channel — the MeshCore team can directly assist you there.
 
+<ProductFirmwareFlasher product-id="t-deck-pro" />
+
 ### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |

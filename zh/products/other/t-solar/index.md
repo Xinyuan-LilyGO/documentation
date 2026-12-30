@@ -21,6 +21,7 @@ tags: Solar, Lowpower
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher />
 
 ### 安装步骤
 

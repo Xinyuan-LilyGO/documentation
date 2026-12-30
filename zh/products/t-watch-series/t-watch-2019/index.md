@@ -19,6 +19,7 @@ T-Watch 2019 是一个基于 ESP32 的功能强大、功能丰富的智能手表
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher />
 
 ### 硬件组装
 

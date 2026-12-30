@@ -25,6 +25,7 @@ T-TWR REV2.1 is a portable walkie-talkie and GNSS development board based on **E
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-twr" />
 
 ### Example Applications
 

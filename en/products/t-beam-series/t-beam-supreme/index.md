@@ -22,6 +22,7 @@ Suitable for smart hardware, environmental monitoring, LoRa long-range communica
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-beam-supreme" />
 
 ### Example Applications
 

@@ -24,6 +24,8 @@ T-Dongle-S3-Plus is the enhanced version in the T-Dongle-S3 series. It uses an E
 | :-----: | :----------------: | :-----: | :---------: |
 | [T-Dongle-S3](https://github.com/Xinyuan-LilyGO/T-Dongle-S3) | ✓ | | Plus, display, TF card, LED, PDM, IR, QWIIC examples |
 
+<ProductFirmwareFlasher />
+
 ### Example Applications
 
 <!-- Pending verification: add authoritative examples or mark this platform not applicable. -->

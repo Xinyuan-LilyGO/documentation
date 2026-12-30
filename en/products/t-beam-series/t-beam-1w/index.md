@@ -30,6 +30,7 @@ T-Beam-1W is a high-performance IoT development board integrating **ESP32-S3** d
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-beam-1w" />
 
 ### Example Applications
 

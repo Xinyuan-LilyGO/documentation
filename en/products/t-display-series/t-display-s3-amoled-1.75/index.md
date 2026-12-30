@@ -22,6 +22,7 @@ T-Display S3 AMOLED 1.75 is a highly integrated development board based on **ESP
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="T-Display S3 AMOLED 1.75" />
 
 ### Example Applications
 

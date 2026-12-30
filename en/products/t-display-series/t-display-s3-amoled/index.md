@@ -21,6 +21,7 @@ LILYGO T-Display-S3-AMOLED is an upgraded version of the T-Display-S3, featuring
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-display-s3-amoled" />
 
 ### Example Applications
 

@@ -23,6 +23,7 @@ T-ETH Lite is an Ethernet-enabled development board based on **ESP32** (16 MB Fl
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-eth-lite" />
 
 ### Example Applications
 

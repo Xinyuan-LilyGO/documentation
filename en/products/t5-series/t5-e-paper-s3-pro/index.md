@@ -32,6 +32,7 @@ The GPS sales options share this document because they differ only by LoRa frequ
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t5-e-paper-s3-pro" />
 
 ### Example Applications
 

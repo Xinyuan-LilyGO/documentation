@@ -23,6 +23,7 @@ LILYGO T-Halow-P4 是 T-Halow 系列的高性能升级版本，基于 ESP32-P4 �
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher />
 
 ### 开发环境搭建
 

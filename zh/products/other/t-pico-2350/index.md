@@ -21,6 +21,7 @@ T-PICO-2350 是 T-Pico 系列的独立硬件版本，基于树莓派 RP2350 芯�
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher />
 
 ### 示例应用
 

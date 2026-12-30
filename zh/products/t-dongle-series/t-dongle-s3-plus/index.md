@@ -24,6 +24,8 @@ T-Dongle-S3-Plus 是 T-Dongle-S3 系列中的增强版本，采用 ESP32-S3 MCU�
 | :-----: | :----------------: | :-----: | :---------: |
 | [T-Dongle-S3](https://github.com/Xinyuan-LilyGO/T-Dongle-S3) | ✓ | | Plus、显示屏、TF 卡、LED、PDM、IR、QWIIC 示例 |
 
+<ProductFirmwareFlasher />
+
 ### 示例应用
 
 <!-- 待核对：请补充该产品的权威示例链接，或标记为不适用。 -->

@@ -27,6 +27,9 @@ LILYGO T8-C3 是基于 ESP32-C3 的低功耗开发板。它使用单核 RISC-V M
 - USB、TF 卡和电池接口的引脚请先对照下方引脚表，避免套用 T8-S3 的配置。
 
 详细操作步骤见[快速开始](./quick-start)。
+
+<ProductFirmwareFlasher product-id="t8-c3" />
+
 ### 示例应用
 
 <!-- 待核对：请补充该产品的权威示例链接，或标记为不适用。 -->

@@ -21,6 +21,7 @@ T-ETH Gateway Shield is a LoRa gateway expansion board designed for the **T-ETH-
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher />
 
 ### Example Applications
 

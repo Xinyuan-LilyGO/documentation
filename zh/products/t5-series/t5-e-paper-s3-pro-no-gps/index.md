@@ -27,6 +27,8 @@ T5 E-Paper S3 Pro 无 GPS 版本是 T5-4.7-S3 E-Paper Pro 的独立硬件配置�
 
 ## 快速开始
 
+<ProductFirmwareFlasher />
+
 ### 示例应用
 
 - [T5S3-4.7-e-paper-PRO 示例](https://github.com/Xinyuan-LilyGO/T5S3-4.7-e-paper-PRO)

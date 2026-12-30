@@ -23,6 +23,7 @@ LILYGO T3_V1.6.1（LoRa32 V2.1.6）多协议物联网开发板是一款集成 ES
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher />
 
 ### 示例应用
 

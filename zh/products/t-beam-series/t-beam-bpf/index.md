@@ -29,6 +29,7 @@ LILYGO T-Beam-BPF 是 T-Beam 系列的特殊变体，集成了**带通滤波器�
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="t-beam-bpf" />
 
 ### 示例应用
 

@@ -30,6 +30,7 @@ The PCB, enclosure, and MCU are shared across the sales options. Only the LoRa f
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-mini-epaper-s3" />
 
 ### Example Applications
 

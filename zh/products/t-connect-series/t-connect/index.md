@@ -21,6 +21,7 @@ T-Connect 是一款基于 ESP32-S3 芯片的多功能工业通信开发板，搭
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="t-connect" />
 
 ### 示例应用
 

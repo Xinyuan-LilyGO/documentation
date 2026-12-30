@@ -24,6 +24,7 @@ For the companion battery accessory, see the separate [T-Circle S3 Battery Expan
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-circle-s3" />
 
 ### Example Applications
 

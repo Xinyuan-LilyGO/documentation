@@ -23,6 +23,7 @@ LILYGO T-ETH LoRa Shield 是一款专为 T-ETH-Elite 主板设计的扩展模块
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher />
 
 ### 示例应用
 

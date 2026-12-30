@@ -21,6 +21,7 @@ LILYGO T3 STM32 是一款基于 STM32WL55CCU6 低功耗微控制器的多功能�
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="t3-stm32" />
 
 ### 示例应用
 

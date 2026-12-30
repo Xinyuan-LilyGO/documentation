@@ -23,6 +23,8 @@ LILYGO T-Embed CC1101 是一款基于 ESP32-S3 双核 LX7 处理器的高集成�
 
 > 固件下载、出厂固件文件名、Flash Download Tools 参数以及 LILYGO Spark 烧录方法，请参阅[固件下载与烧录](./quick-start#固件下载与烧录)。
 
+<ProductFirmwareFlasher product-id="t-embed-cc1101" />
+
 ### 使用指南
 
 在YouTube上有相关视频教程，请点击下面的链接观看：

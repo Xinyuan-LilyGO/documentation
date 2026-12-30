@@ -21,6 +21,8 @@ T-Bao is an open-source AIoT terminal based on the ESP32-D0WDQ6-V3 and K210 RISC
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-bao" />
+
 ### Example Applications
 
 | Application | K210 Firmware | ESP32 Firmware | Model File |

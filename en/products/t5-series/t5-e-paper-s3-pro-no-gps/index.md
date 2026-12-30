@@ -27,6 +27,8 @@ T5 E-Paper S3 Pro Without GPS is an independent hardware configuration of T5-4.7
 
 ## Quick Start
 
+<ProductFirmwareFlasher />
+
 ### Example Applications
 
 - [T5S3-4.7-e-paper-PRO examples](https://github.com/Xinyuan-LilyGO/T5S3-4.7-e-paper-PRO)

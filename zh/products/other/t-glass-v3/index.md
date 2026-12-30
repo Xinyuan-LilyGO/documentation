@@ -17,6 +17,8 @@ T-Glass V3 是一款基于 ESP32-S3 FN4R2 的可穿戴设备开发板，集成 J
 
 ## 快速开始
 
+<ProductFirmwareFlasher product-id="T-Glass-V3" />
+
 ### PlatformIO
 
 官方推荐使用 PlatformIO 开发。

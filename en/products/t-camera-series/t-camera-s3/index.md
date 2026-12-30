@@ -24,6 +24,7 @@ LILYGO T-Camera-S3 is a compact camera development board based on the **ESP32-S3
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-camera-s3" />
 
 ### Example Applications
 

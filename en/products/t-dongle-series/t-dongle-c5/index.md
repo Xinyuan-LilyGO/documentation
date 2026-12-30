@@ -21,6 +21,7 @@ LILYGO T-Dongle-C5 is a compact ESP32-C5-based USB dongle development board in a
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-dongle-c5" />
 
 ### Example Applications
 

@@ -20,6 +20,7 @@ T-Display S3 Pro LR1121 is a highly integrated development board based on **ESP3
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-display-s3-pro-lr1121" />
 
 ### Example Applications
 

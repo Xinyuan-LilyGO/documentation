@@ -22,6 +22,7 @@ T-Display C5 是一款基于 **ESP32-C5**（RISC-V 32位 @ 240 MHz）的紧凑�
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher />
 
 ### 硬件组装
 

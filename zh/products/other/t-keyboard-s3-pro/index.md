@@ -27,6 +27,8 @@ T-Keyboard S3 Pro 是一款基于**双 MCU 架构**（ESP32-S3-WROOM-1 + STM32G0
 
 > **推荐：** 使用 [T-Keyboard-S3-Pro-Library](library) 统一驱动显示屏、按键、RGB 灯和编码器，无需手动配置引脚。详见 [Library 使用指南](library)，包含安装说明、快速入门和完整 API 参考。
 
+<ProductFirmwareFlasher product-id="t-keyboard-s3-pro" />
+
 ### 示例应用
 
 | 示例 | PlatformIO/Arduino | ESP-IDF | 描述 |

@@ -19,6 +19,8 @@ T-CAN485-C5 是一款基于 ESP32-C5 的工业与嵌入式通信开发板，集�
 
 ## 快速开始
 
+<ProductFirmwareFlasher />
+
 ### ESP-IDF
 
 安装 [ESP-IDF 5.x](https://docs.espressif.com/projects/esp-idf/en/latest/esp32c5/get-started/index.html)，然后连同驱动子模块克隆仓库：

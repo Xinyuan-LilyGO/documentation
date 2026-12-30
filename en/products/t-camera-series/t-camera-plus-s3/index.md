@@ -20,6 +20,7 @@ T-Camera Plus S3 is a versatile smart hardware development board based on **ESP3
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-camera-plus-s3" />
 
 ### Example Applications
 

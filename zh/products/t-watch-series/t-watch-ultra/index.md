@@ -29,6 +29,7 @@ LILYGO T-Watch Ultra 是一款基于 ESP32-S3 的高性能智能手表开发模�
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="t-watch-ultra" />
 
 ### 示例应用
 

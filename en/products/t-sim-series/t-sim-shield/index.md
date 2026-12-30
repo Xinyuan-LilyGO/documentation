@@ -26,6 +26,7 @@ This expansion board is not a standalone host board and must be stacked with a c
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher />
 
 ### Example Applications
 

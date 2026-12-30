@@ -22,6 +22,7 @@ LILYGO T-LoRa C6 is a compact IoT development board based on the **ESP32-C6-MINI
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-lora-c6" />
 
 ### Example Applications
 

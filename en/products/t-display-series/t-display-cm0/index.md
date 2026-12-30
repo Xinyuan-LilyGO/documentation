@@ -30,6 +30,8 @@ The detachable keyboard module is documented separately in [T-Display Keyboard E
 
 ## Quick Start
 
+<ProductFirmwareFlasher />
+
 ### Antenna Installation
 
 Hold the device with the screen facing you, as shown below.

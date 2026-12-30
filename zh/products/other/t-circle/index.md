@@ -32,6 +32,9 @@ T-Circle与 [T-Circle S3](../t-circle-s3/) 是两个独立产品。T-Circle S3 �
 4. 在外部主控工程中使用 GC9D01N 显示驱动和 CST816D 触摸驱动。可参考 [T-Circle GitHub 仓库](https://github.com/Xinyuan-LilyGO/T-Circle)中的测试工程。
 
 T-Circle 本身没有可选的 Arduino 开发板型号或 USB 烧录流程。使用 ESP32 时，请在外部 ESP32 开发板的文档中完成编译、供电和烧录设置。
+
+<ProductFirmwareFlasher />
+
 ### 示例应用
 
 <!-- 待核对：请补充该产品的权威示例链接，或标记为不适用。 -->

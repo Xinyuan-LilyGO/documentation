@@ -22,6 +22,7 @@ LILYGO T-Encoder is a compact ESP32-S3 development board combining a **1.28-inch
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-encoder-esp32" />
 
 ### Example Applications
 

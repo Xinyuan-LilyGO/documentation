@@ -21,6 +21,7 @@ T3-S3 E-Paper is a low-power IoT development board based on the **ESP32-S3FH4R2*
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="ts-s3-epaper" />
 
 ### Example Applications
 

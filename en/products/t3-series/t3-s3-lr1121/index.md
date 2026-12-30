@@ -20,6 +20,7 @@ LILYGO T3-S3 LR1121 is a highly integrated IoT development board based on **ESP3
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t3-s3-lr1121" />
 
 ### Example Applications
 

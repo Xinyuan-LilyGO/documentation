@@ -21,6 +21,7 @@ LILYGO T-PCIE is an ESP32-based cellular development board featuring a **Mini PC
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="a-t-pcie" />
 
 ### Example Applications
 

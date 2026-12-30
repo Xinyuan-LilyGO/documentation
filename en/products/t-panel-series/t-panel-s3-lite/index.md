@@ -20,6 +20,7 @@ T-Panel S3 Lite is a streamlined variant of the T-Panel S3, powered by a single 
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher />
 
 ### Hardware Assembly
 

@@ -20,6 +20,7 @@ The T3-S3 MVSR Board is an expansion baseboard for the **T3-S3 V1.2** main board
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t3-s3-mvsr" />
 
 ### Example Applications
 

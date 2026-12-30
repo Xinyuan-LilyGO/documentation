@@ -40,6 +40,7 @@ T-Connect-Pro 是一款基于 ESP32-S3 的多功能工业级控制与通信模�
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="t-connect-pro" />
 
 ### 示例应用
 

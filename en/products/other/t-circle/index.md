@@ -32,6 +32,9 @@ T-Circle and [T-Circle S3](../t-circle-s3/) are separate products. T-Circle S3 i
 4. Use a GC9D01N display driver and CST816D touch driver in the host project. The [T-Circle GitHub repository](https://github.com/Xinyuan-LILYGO/T-Circle) contains a test project that can be adapted to the selected host.
 
 T-Circle has no Arduino board profile or USB upload path of its own. When using an ESP32, complete the build, power, and upload setup for the external ESP32 board.
+
+<ProductFirmwareFlasher />
+
 ### Example Applications
 
 <!-- Pending verification: add authoritative examples or mark this platform not applicable. -->

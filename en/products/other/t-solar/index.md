@@ -20,6 +20,7 @@ The **T-Solar Kit** is a solar charging expansion solution designed for outdoor 
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher />
 
 ### Example Applications
 

@@ -22,6 +22,7 @@ LILYGO T-Relay is an ESP32-based development board with integrated relay outputs
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-relay" />
 
 ### Example Applications
 

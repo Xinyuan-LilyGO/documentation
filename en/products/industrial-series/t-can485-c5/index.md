@@ -19,6 +19,8 @@ T-CAN485-C5 is an ESP32-C5 development board for industrial and embedded communi
 
 ## Quick Start
 
+<ProductFirmwareFlasher />
+
 ### ESP-IDF
 
 Install [ESP-IDF 5.x](https://docs.espressif.com/projects/esp-idf/en/latest/esp32c5/get-started/index.html), then clone the repository with its driver submodule:

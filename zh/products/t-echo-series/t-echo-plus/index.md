@@ -55,6 +55,7 @@ LILYGO T-Echo-Plus 是 T-Echo 的升级版本，专为 Meshtastic 网状网络�
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="t-echo-plus" />
 
 ### 示例应用
 

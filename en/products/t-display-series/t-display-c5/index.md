@@ -22,6 +22,7 @@ T-Display C5 is a compact development board based on the **ESP32-C5** (RISC-V 32
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher />
 
 ### Hardware Assembly
 

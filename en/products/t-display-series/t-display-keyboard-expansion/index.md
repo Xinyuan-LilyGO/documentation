@@ -23,6 +23,8 @@ The LILYGO shop page exposes the module as the **Keyboard Only** version of T-Di
 
 ## Quick Start
 
+<ProductFirmwareFlasher />
+
 ### Install the Expansion Module
 
 1. Power off the host board and disconnect USB power.

@@ -17,6 +17,8 @@ T-Pico C3 是 T-Pico 系列的独立硬件版本，采用 RP2040 与 ESP32-C3 �
 
 ## 快速开始
 
+<ProductFirmwareFlasher />
+
 ### 示例应用
 
 - [T-PicoC3 示例](https://github.com/Xinyuan-LilyGO/T-PicoC3)

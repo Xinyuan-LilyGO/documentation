@@ -21,6 +21,7 @@ T3-S3 MVSR 版本是基于 T3-S3 主板设计了带有震动马达、麦克风�
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="t3-s3-mvsr" />
 
 ### 示例应用
 

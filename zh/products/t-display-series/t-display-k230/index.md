@@ -26,6 +26,7 @@ T-Display K230 是基于嘉楠 K230 AI 芯片设计的高性能 AIoT 开发板�
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="t-display-k230" />
 
 ### T-Display K230 SDK 编译
 

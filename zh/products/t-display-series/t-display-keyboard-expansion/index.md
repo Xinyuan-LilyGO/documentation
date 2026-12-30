@@ -23,6 +23,8 @@ LILYGO 商店页面将该模块作为 T-Display CM0 的 **Keyboard Only** 版本
 
 ## 快速开始
 
+<ProductFirmwareFlasher />
+
 ### 安装拓展模块
 
 1. 关闭宿主主板并断开 USB 电源。

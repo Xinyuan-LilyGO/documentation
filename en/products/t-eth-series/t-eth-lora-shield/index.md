@@ -21,6 +21,7 @@ T-ETH Elite LoRa Shield is a LoRa end-node expansion board designed for the **T-
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher />
 
 ### Example Applications
 

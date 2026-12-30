@@ -20,6 +20,7 @@ T-Echo Lite Kit is the T-Echo Lite mainboard combined with the **KeyShield** acc
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher />
 
 ### Firmware Flash
 

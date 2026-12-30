@@ -17,6 +17,8 @@ T-Panel S3 CANFD is the independent CAN FD hardware version in the T-Panel S3 fa
 
 ## Quick Start
 
+<ProductFirmwareFlasher />
+
 ### Hardware Assembly
 
 <!-- Pending verification. Add the CAN FD module assembly steps. -->

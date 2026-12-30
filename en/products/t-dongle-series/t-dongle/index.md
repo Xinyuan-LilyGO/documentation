@@ -21,6 +21,7 @@ LILYGO T-Dongle is a compact ESP32-based USB dongle development board. Built aro
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-dongle-esp32-s2-1-14-inch-lcd-board" />
 
 ### Example Applications
 

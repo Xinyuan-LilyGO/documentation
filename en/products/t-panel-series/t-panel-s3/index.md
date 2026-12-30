@@ -20,6 +20,7 @@ T-Panel S3 is a compact smart-home control panel built around a dual-MCU archite
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-panel-s3" />
 
 ### Hardware Assembly
 

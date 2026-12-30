@@ -22,6 +22,7 @@ LILYGO T-Relay-S3 is an upgraded relay control board powered by the **ESP32-S3-W
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-relay-s3" />
 
 ### Example Applications
 

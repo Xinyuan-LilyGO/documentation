@@ -27,6 +27,9 @@ The current LILYGO store page uses the T8 product page for related models. Use t
 - Check the pin table below before using USB, the TF card, or the battery. T8-S3 settings do not apply to this board.
 
 See the [Quick Start](./quick-start) page for detailed steps.
+
+<ProductFirmwareFlasher product-id="t8-c3" />
+
 ### Example Applications
 
 <!-- Pending verification: add authoritative examples or mark this platform not applicable. -->

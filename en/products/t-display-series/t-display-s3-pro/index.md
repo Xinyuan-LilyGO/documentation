@@ -20,6 +20,7 @@ T-Display S3 Pro is a high-performance development board based on **ESP32-S3R8**
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-display-s3-pro" />
 
 ### Example Applications
 

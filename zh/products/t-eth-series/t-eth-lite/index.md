@@ -23,6 +23,7 @@ T-ETH-Lite 是一款多功能嵌入式开发板，搭载 ESP32 主控芯片，�
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="t-eth-lite" />
 
 ### 示例应用
 

@@ -25,6 +25,7 @@ T-2Can-FD is an ESP32-S3-based development board with dual CAN FD bus interfaces
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher />
 
 ### Example Applications
 

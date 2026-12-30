@@ -21,6 +21,7 @@ The LILYGO T5-4.7-S3 is a **4.7-inch E-Ink (E-Paper) development board** based o
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t5-4-7-inch-e-paper-v2-3" />
 
 ### Example Applications
 

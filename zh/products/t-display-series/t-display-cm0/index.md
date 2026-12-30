@@ -31,6 +31,8 @@ T-Display-CM0 是一款基于 **Raspberry Pi Compute Module 0 (CM0)** 的手持 
 
 ## 快速开始
 
+<ProductFirmwareFlasher />
+
 ### 天线安装
 
 请手持设备并使屏幕朝向自己，按照下图连接天线：

@@ -25,6 +25,7 @@ T-Display K230 is based on Canaan Technology's **K230** chip — dual-core RISC-
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-display-k230" />
 
 ### Example Applications
 

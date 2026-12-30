@@ -25,6 +25,7 @@ LILYGO T-TWR-Plus 是一款可编程对讲机开发板，基于 **ESP32-S3-WROOM
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="t-twr-plus" />
 
 ### 示例应用
 

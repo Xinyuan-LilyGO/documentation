@@ -17,6 +17,8 @@ T-Panel S3 CANFD 是 T-Panel S3 系列中带 CAN FD 现场总线模块的独立�
 
 ## 快速开始
 
+<ProductFirmwareFlasher />
+
 ### 硬件组装
 
 <!-- 待核对：请补充 CAN FD 模块组装步骤。 -->

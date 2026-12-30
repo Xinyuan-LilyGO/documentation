@@ -20,6 +20,7 @@ LILYGO T3-TCXO is a wireless communication development board based on the **ESP3
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher />
 
 ### Example Applications
 

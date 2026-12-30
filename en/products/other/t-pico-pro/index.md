@@ -17,6 +17,8 @@ T-Pico Pro is an independent hardware variant in the T-Pico family. It combines 
 
 ## Quick Start
 
+<ProductFirmwareFlasher />
+
 ### Example Applications
 
 - [LilyGo-T-PicoPro examples](https://github.com/Xinyuan-LilyGO/LilyGo-T-PicoPro)

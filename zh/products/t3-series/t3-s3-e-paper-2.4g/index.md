@@ -17,6 +17,8 @@ T3-S3 E-Paper 2.4G 是 T3-S3 E-Paper 系列中使用 SX1280 射频器件的独�
 
 ## 快速开始
 
+<ProductFirmwareFlasher />
+
 ### 示例应用
 
 - [Lilygo-LoRa-Epaper-series](https://github.com/Xinyuan-LilyGO/Lilygo-LoRa-Epaper-series)

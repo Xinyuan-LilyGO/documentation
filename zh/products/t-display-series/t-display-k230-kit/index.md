@@ -24,6 +24,8 @@ T-Display K230 Kit 是基于 K230 AI 芯片的 AIoT 终端套件，集成 4.1 �
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher />
+
 ### 示例应用
 
 <!-- 待核对：请补充该产品的权威示例链接，或标记为不适用。 -->

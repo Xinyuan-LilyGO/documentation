@@ -35,6 +35,7 @@ The LILYGO T5-4.7-S3 series offers two models based on **ESP32-S3-WROOM-1-N16R8*
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher />
 
 ### Example Applications
 

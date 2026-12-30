@@ -22,6 +22,7 @@ LILYGO T3-S3 V1.3 is an updated revision of the T3-S3, based on the **ESP32-S3FH
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t3-s3-v1-3" />
 
 ### Example Applications
 

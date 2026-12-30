@@ -25,6 +25,7 @@ T-Watch S3 Plus is an enhanced version of T-Watch S3, adding GPS functionality t
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-watch-s3-plus" />
 
 ### Example Applications
 

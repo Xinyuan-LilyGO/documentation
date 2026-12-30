@@ -27,6 +27,9 @@ T8-S3 and T8-C3 are different hardware designs. The T8-S3 pinout, TF card SPI co
 - Use the T8-S3 pin table on this page for the TF card and on-board LED.
 
 See the [Quick Start](./quick-start) page for detailed steps.
+
+<ProductFirmwareFlasher />
+
 ### Example Applications
 
 <!-- Pending verification: add authoritative examples or mark this platform not applicable. -->

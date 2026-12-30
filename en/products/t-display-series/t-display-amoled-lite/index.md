@@ -24,6 +24,7 @@ LILYGO T-Display-AMOLED-Lite is a compact development board based on **ESP32-S3R
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-display-amoled-lite" />
 
 ### Example Applications
 

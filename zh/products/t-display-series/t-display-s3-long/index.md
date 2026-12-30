@@ -21,6 +21,7 @@ T-Display-S3-Long 是一款基于 ESP32-S3R8 的长条形显示屏开发板，�
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="t-display-s3-long" />
 
 ### 示例应用
 

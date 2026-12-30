@@ -24,6 +24,8 @@ T-Dongle-S3-Dual is the dual ESP32-S3 version in the T-Dongle-S3 series, using a
 | :-----: | :----------------: | :-----: | :---------: |
 | [T-Dongle-S3](https://github.com/Xinyuan-LilyGO/T-Dongle-S3) | ✓ | | Dual, display, TF card, LED, QWIIC examples |
 
+<ProductFirmwareFlasher />
+
 ### Example Applications
 
 <!-- Pending verification: add authoritative examples or mark this platform not applicable. -->

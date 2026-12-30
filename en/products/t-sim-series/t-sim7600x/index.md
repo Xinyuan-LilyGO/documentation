@@ -22,6 +22,7 @@ T-SIM7600X is a 4G LTE Cat-4 IoT development board based on **ESP32-WROVER-B** (
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher />
 
 ### Example Applications
 

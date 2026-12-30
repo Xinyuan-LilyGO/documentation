@@ -17,6 +17,8 @@ T-Glass V3 is a wearable development board based on the ESP32-S3 FN4R2. It combi
 
 ## Quick Start
 
+<ProductFirmwareFlasher product-id="T-Glass-V3" />
+
 ### PlatformIO
 
 PlatformIO is the recommended development workflow.

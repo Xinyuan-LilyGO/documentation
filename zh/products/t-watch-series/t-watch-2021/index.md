@@ -21,6 +21,7 @@ LILYGO T-Watch 2021 是一款基于 ESP32 的开源智能手表开发平台。�
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="t-watch-2021" />
 
 ### 示例应用
 

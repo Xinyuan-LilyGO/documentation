@@ -22,6 +22,7 @@ LILYGO T-SIMCam is an all-in-one ESP32-S3 camera and cellular IoT board combinin
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-simcam" />
 
 ### Example Applications
 

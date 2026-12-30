@@ -4,6 +4,7 @@
   "scripts": {
     "prepare": "git config core.hooksPath .githooks",
     "dev": "vitepress dev --host",
+    "dev:lan": "node scripts/dev-lan-https.mjs",
     "build": "vitepress build",
     "preview": "vitepress preview",
     "check:links": "npm run check:links:internal && npm run check:links:external",
@@ -11,6 +12,7 @@
     "check:links:internal": "node scripts/check-internal-links.mjs",
     "check:links:external": "node scripts/check-external-links.mjs",
     "check:pinout": "python3 scripts/check-pinout-docs.py --strict",
+    "update:spark-firmware": "python3 scripts/update-spark-firmware-manifest.py",
     "test:links": "node --test scripts/check-*-links.test.mjs"
   },
   "dependencies": {

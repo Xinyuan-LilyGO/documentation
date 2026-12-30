@@ -21,6 +21,7 @@ T-Impulse Plus 是一款基于 **nRF52840** 芯片的低功耗腕带设备，采
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher />
 
 ### 示例应用
 

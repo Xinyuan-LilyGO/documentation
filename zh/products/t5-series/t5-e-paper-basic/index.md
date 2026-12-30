@@ -23,6 +23,9 @@ LILYGO T5 e-Paper Basic 是一款基于 ESP32-S3 的大尺寸并口电子纸开�
 | 示例仓库 | PlatformIO | Arduino IDE | 说明 |
 | :---: | :---: | :---: | :--- |
 | [T5-E-Paper-Basic](https://github.com/Xinyuan-LilyGO/T5-E-Paper-Basic) | 支持 | 手动配置 | 包含屏幕、SD 卡、Wi-Fi、AXP2602、出厂测试和电子工牌示例 |
+
+<ProductFirmwareFlasher />
+
 ### 示例应用
 
 <!-- 待核对：请补充该产品的权威示例链接，或标记为不适用。 -->

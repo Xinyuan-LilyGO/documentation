@@ -21,6 +21,7 @@ LILYGO T-PCIE 是一款基于 ESP32 的蜂窝开发板，配备 **Mini PCIe（mP
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="a-t-pcie" />
 
 ### 示例应用
 

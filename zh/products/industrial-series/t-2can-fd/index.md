@@ -26,6 +26,7 @@ T-2Can-Fd 是一款基于 ESP32-S3 的双 CAN 总线开发板。提供两路独�
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher />
 
 ### 示例应用
 

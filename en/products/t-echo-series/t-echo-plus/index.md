@@ -55,6 +55,7 @@ LILYGO T-Echo-Plus is an upgraded version of the T-Echo, designed with Meshtasti
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-echo-plus" />
 
 ### Example Applications
 

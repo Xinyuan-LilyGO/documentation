@@ -21,6 +21,7 @@ LILYGO T7-C5 基于 **ESP32-C5-MINI-1** 模组，这是乐鑫首款支持 **双�
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="t7-c5" />
 
 ### 示例应用
 

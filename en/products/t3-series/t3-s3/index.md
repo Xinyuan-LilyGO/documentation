@@ -20,6 +20,7 @@ T3-S3 (LILYGO T3-S3 V1.2) is a compact development board integrating the **ESP32
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t3s3-v1-0" />
 
 ### Example Applications
 

@@ -23,6 +23,7 @@ LILYGO T-LoRa C6 是一款基于 ESP32-C6-MINI-1 模组的紧凑型物联网开�
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="t-lora-c6" />
 
 ### 示例应用
 

@@ -20,6 +20,7 @@ T-Display S3 AMOLED Plus is a highly integrated development board based on **ESP
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-display-s3-amoled-plus" />
 
 ### Example Applications
 

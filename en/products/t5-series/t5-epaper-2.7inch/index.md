@@ -19,6 +19,7 @@ LILYGO T5 E-Paper 2.7 inch is an ESP32-based e-paper development board featuring
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher />
 
 ### Example Applications
 

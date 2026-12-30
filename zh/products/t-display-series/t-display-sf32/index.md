@@ -23,6 +23,7 @@ T-Display SF32 是一款基于 SiFli **SF32LB52X** 超低功耗 AIoT MCU 的开�
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="T-Display SF32" />
 
 ### SDK 安装
 

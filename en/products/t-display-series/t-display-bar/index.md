@@ -21,6 +21,7 @@ LILYGO T-Display Bar is a highly integrated embedded smart display module based 
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-display-bar" />
 
 ### Example Applications
 

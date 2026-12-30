@@ -23,6 +23,9 @@ LILYGO T5 e-Paper Basic is an ESP32-S3 development board for a large-format para
 | Example repository | PlatformIO | Arduino IDE | Description |
 | :---: | :---: | :---: | :--- |
 | [T5-E-Paper-Basic](https://github.com/Xinyuan-LilyGO/T5-E-Paper-Basic) | Yes | Manual setup | Display, SD card, Wi-Fi, AXP2602, factory-test, and employee-badge examples |
+
+<ProductFirmwareFlasher />
+
 ### Example Applications
 
 <!-- Pending verification: add authoritative examples or mark this platform not applicable. -->

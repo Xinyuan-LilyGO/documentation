@@ -20,6 +20,7 @@ T-PICO-2350 is an independent hardware variant in the T-Pico family. It combines
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher />
 
 ### Example Applications
 

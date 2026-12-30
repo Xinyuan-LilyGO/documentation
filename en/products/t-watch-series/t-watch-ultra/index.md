@@ -22,6 +22,7 @@ T-Watch Ultra is a high-performance smart watch development module based on **ES
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-watch-ultra" />
 
 ### Example Applications
 

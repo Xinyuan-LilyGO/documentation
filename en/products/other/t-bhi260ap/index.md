@@ -21,6 +21,8 @@ T-BHI260AP is a multifunctional motion-monitoring sensor module that integrates 
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-bhi260ap" />
+
 ### Example Applications
 
 <!-- Pending verification. Add authoritative example links or mark this section as not applicable. -->

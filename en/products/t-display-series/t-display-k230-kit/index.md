@@ -23,6 +23,8 @@ T-Display K230 Kit is an AIoT terminal kit based on the K230 AI chip. It integra
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher />
+
 ### Example Applications
 
 <!-- Pending verification: add authoritative examples or mark this product not applicable. -->

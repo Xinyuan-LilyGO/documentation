@@ -19,6 +19,7 @@ LILYGO T-Display is a compact ESP32 development board with a built-in **1.14-inc
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-display" />
 
 ### Example Applications
 

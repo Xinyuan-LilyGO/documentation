@@ -20,6 +20,7 @@ T-Display S3 Long is a long-strip display development board based on **ESP32-S3R
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-display-s3-long" />
 
 ### Example Applications
 

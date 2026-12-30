@@ -21,6 +21,7 @@ T-Display S3 AMOLED Plus 是一款基于 ESP32-S3 微控制器的高集成度开
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="t-display-s3-amoled-plus" />
 
 ### 示例应用
 

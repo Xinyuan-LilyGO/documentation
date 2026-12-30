@@ -31,6 +31,7 @@ LILYGO T-Beam 是一款功能丰富的 ESP32 开发板，将 LoRa 远距离无�
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="t-beam" />
 
 ### 示例应用
 

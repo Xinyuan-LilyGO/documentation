@@ -29,6 +29,7 @@ LILYGO T-Beam-BPF is a variant of the T-Beam series featuring an integrated **Ba
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-beam-bpf" />
 
 ### Example Applications
 

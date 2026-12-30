@@ -31,6 +31,7 @@ LILYGO T-Beam is a feature-rich ESP32-based development board combining LoRa lon
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-beam" />
 
 ### Example Applications
 

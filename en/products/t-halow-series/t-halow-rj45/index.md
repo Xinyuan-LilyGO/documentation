@@ -22,6 +22,7 @@ T-Halow RJ45 is a long-range, low-power wireless Ethernet bridge module integrat
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher />
 
 ### Hardware Connection
 

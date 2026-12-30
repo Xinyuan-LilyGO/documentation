@@ -21,6 +21,7 @@ LILYGO T7-S3 是基于 **ESP32-S3-WROOM-1** 的紧凑型通用开发板，具备
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="t7-s3" />
 
 ### 示例应用
 

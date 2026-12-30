@@ -21,6 +21,7 @@ LILYGO T-Watch 2021 is an open-source ESP32-based smart watch development platfo
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-watch-2021" />
 
 ### Example Applications
 

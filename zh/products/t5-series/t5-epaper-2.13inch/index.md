@@ -20,6 +20,7 @@ LILYGO T5 V2.4 是一款小巧的超低功耗开发板，搭载 **ESP32** 双核
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher />
 
 ### 示例应用
 

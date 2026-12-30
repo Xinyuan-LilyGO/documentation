@@ -22,6 +22,8 @@ LILYGO T-Knob is a rotary controller built around the ESP32-C6-MINI-1U wireless 
 
 > See the [Quick Start Guide](quick-start.md) for step-by-step instructions.
 
+<ProductFirmwareFlasher product-id="t-knob" />
+
 ### Example Applications
 
 For more examples, see the [T-Knob GitHub repository](https://github.com/Xinyuan-LilyGO/T-Knob).

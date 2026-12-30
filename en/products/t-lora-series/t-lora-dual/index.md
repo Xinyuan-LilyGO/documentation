@@ -21,6 +21,7 @@ The two LR1121 modules share the SPI bus (SCK/MOSI/MISO) with independent CS sig
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-lora-dual" />
 
 ### Example Applications
 

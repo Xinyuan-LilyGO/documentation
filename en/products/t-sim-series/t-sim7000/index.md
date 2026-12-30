@@ -20,6 +20,7 @@ LILYGO T-SIM7000G integrates the **ESP32** microcontroller with the **SIMCom SIM
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-sim7000g" />
 
 ### Example Applications
 

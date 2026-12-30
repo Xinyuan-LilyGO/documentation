@@ -22,6 +22,7 @@ T-Halow P4 is a high-performance IoT development board based on **ESP32-P4** (16
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher />
 
 ### Example Applications
 

@@ -23,6 +23,7 @@ LILYGO T-SIM7080X-S3 是一款紧凑型物联网开发板，将 **ESP32-S3** 双
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher />
 
 ### 示例应用
 

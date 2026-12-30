@@ -21,6 +21,7 @@ T-Display-S3 is a development board whose main control chip is ESP32-S3. It is e
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-display-s3" />
 
 ### Example Applications
 

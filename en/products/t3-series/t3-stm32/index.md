@@ -20,6 +20,7 @@ LILYGO T3-STM32 is a versatile IoT development board based on the **STM32WL55CCU
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t3-stm32" />
 
 ### Example Applications
 

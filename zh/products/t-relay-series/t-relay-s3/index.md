@@ -22,6 +22,7 @@ LILYGO T-Relay-S3 是继电器控制开发板的升级版，采用 **ESP32-S3-WR
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="t-relay-s3" />
 
 ### 示例应用
 

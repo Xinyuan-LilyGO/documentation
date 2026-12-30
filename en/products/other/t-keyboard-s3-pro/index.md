@@ -26,6 +26,8 @@ The T-Keyboard S3 Pro is a **dual-MCU** programmable keyboard for custom shortcu
 
 > **Recommended:** Use the [T-Keyboard-S3-Pro-Library](library) for a unified driver covering displays, keys, RGB LEDs, and encoder — no manual pin configuration required. See the [Library Guide](library) for installation, quick start, and full API reference.
 
+<ProductFirmwareFlasher product-id="t-keyboard-s3-pro" />
+
 ### Example Applications
 
 | Example | PlatformIO/Arduino | ESP-IDF | Description |

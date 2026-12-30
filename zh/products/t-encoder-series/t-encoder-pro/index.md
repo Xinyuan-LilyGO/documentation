@@ -21,6 +21,7 @@ LILYGO T-Encoder-Pro 是一款配备 AMOLED 触摸屏的智能控制旋钮开发
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="t-encoder-pro" />
 
 ### 示例应用
 

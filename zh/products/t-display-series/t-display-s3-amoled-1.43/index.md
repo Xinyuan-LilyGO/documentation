@@ -23,6 +23,7 @@ T-Display-S3-AMOLED-1.43 是一款集成 ESP32-S3 高性能 Wi-Fi/蓝牙双模�
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="T-Display S3 AMOLED 1.43" />
 
 ### 示例应用
 

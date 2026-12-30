@@ -23,6 +23,7 @@ T-Lora-Dual 是一款基于 **ESP32-PICO-D4** 微控制器的双频无线通信�
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="t-lora-dual" />
 
 ### ExpressLRS 编译（PlatformIO）
 1. 用 VS Code 打开 `ExpressLRS/src` 目录。

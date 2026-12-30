@@ -35,6 +35,7 @@ T5-4.7-S3 E-Paper Pro 是带 MIA-M10Q GPS 模块的独立硬件版本，基于 E
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="t5-e-paper-s3-pro" />
 
 ### 示例应用
 

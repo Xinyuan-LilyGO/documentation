@@ -23,6 +23,7 @@ The board supports SX1276/SX1278 dual-band LoRa, providing Wi-Fi + Bluetooth 4.2
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher />
 
 ### Example Applications
 

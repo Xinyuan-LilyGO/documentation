@@ -23,6 +23,7 @@ LILYGO T-ETH ELITE Gateway Shield（网关扩展板）是一款多功能物联�
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher />
 
 ### 示例应用
 

@@ -21,6 +21,7 @@ LILYGO T3-S3 LR1121 是一款基于 ESP32-S3 的高集成物联网开发板，�
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="t3-s3-lr1121" />
 
 ### 示例应用
 

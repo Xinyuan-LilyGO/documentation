@@ -21,6 +21,7 @@ T-Impulse Plus is a low-power wristband based on the **nRF52840** chip, featurin
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher />
 
 ### Example Applications
 

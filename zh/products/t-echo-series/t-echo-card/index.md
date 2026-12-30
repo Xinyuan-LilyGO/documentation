@@ -30,6 +30,7 @@ T-Echo Card 是一款基于 **nRF52840** 的紧凑型低功耗 IoT 开发板，�
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher />
 
 ### 硬件组装
 

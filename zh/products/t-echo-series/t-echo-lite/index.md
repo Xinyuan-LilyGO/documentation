@@ -21,6 +21,7 @@ T-Echo Lite 是 T-Echo 的轻便版本，基于 nRF52840 设计，具有更小�
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="t-echo-lite" />
 
 ### 示例应用
 

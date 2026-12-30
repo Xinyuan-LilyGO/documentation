@@ -22,6 +22,7 @@ T-Echo-Lite is a lightweight version of T-Echo featuring a smaller form factor a
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher product-id="t-echo-lite" />
 
 ### Example Applications
 

@@ -20,6 +20,7 @@ T-Echo Lite Kit 是 T-Echo Lite 主板与 **KeyShield** 键盘配件底板的组
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher />
 
 ### 固件烧录
 

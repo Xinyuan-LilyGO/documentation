@@ -17,6 +17,8 @@ T-Pico C3 is an independent hardware variant in the T-Pico family. It combines a
 
 ## Quick Start
 
+<ProductFirmwareFlasher />
+
 ### Example Applications
 
 - [T-PicoC3 examples](https://github.com/Xinyuan-LilyGO/T-PicoC3)

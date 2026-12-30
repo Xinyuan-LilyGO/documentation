@@ -21,6 +21,7 @@ LILYGO T7 (Mini32) is a compact general-purpose ESP32-WROVER development board. 
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher />
 
 ### Example Applications
 

@@ -19,6 +19,7 @@ T-Watch 2019 is a powerful, feature-rich smartwatch platform based on ESP32. It 
 
 > See the same-directory [Quick Start Guide](quick-start.md) for detailed steps.
 
+<ProductFirmwareFlasher />
 
 ### Hardware Assembly
 

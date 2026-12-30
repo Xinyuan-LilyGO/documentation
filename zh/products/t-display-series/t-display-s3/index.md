@@ -15,7 +15,6 @@ tags: ESP32-S3R8, WIFI, BLE, LCD
   { src: '/products/t-display-series/t-display-s3/index/image/t-display-s3-pin.jpg', alt: 'T-Display-S3 pin diagram' },
 ]" />
 
-
 ## 概述
 T-Display-S3 是一款主控芯片为 ESP32-S3 的开发板。它配备了一块 1.9 英寸的 LCD 彩色屏幕和两个可编程按钮。通信采用 I8080 接口，保留了与 T-Display 相同的布局设计。你可以直接使用 ESP32S3 进行 USB 通信或编程。
 
@@ -24,6 +23,7 @@ T-Display-S3 是一款主控芯片为 ESP32-S3 的开发板。它配备了一块
 
 > 详细步骤请参阅同目录的[快速开始指南](quick-start.md)。
 
+<ProductFirmwareFlasher product-id="t-display-s3" />
 
 ### 示例应用
 
