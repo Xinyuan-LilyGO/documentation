@@ -92,7 +92,7 @@ T-Bao 是一款基于 ESP32-D0WDQ6-V3 和 K210 RISC-V AI 芯片的开源 AIoT �
 | USB | 1 × Type-C |
 | 按键 | RST + BOOT + 旋钮 + 4 × 屏幕按键 |
 | 扩展接口 | 2 × QWIIC + 4 × 磁吸接口 |
-| 尺寸 | 164 × 46 × 42mm |
+| 尺寸 | 53 × 64 × (43 + 35) mm |
 
 ## 引脚图
 
@@ -176,7 +176,7 @@ K210 的 GPIO26、GPIO27 和 GPIO28 与 TF 卡共用。GPIO8 连接 ESP32 的 EN
 
 ## 尺寸图
 
-<!-- 待核对：请补充权威产品信息。 -->
+<img src="/products/other/t-bao/index/image/t-bao-dimensions.jpg" alt="T-Bao 尺寸图" width=100%>
 
 ## 包装清单
 

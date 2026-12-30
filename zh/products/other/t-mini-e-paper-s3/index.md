@@ -166,7 +166,7 @@ GPIO42 控制屏幕供电。屏幕没有 MISO 连接，示例将其设为 `-1`�
 
 ## 尺寸图
 
-<!-- 待核对：请补充权威产品信息。 -->
+<img src="/products/other/t-mini-e-paper-s3/index/image/t-mini-e-paper-s3-dimensions.jpg" alt="T-Mini E-Paper S3 尺寸图" width=100%>
 
 ## 包装清单
 

@@ -76,6 +76,7 @@ The repository provides `BatteryVoltage`, `AstraPort`, `CameraWebServer`, `DeepS
 | USB-C input | 4.8–5.5 V |
 | Charge current | 200 mA |
 | Battery | 3.7 V, 500 mAh reference capacity |
+| Package dimensions | 276 × 180 × 60 mm |
 | Battery connector | MX 1.2 mm |
 | Charge temperature | 0–60 °C |
 
@@ -140,9 +141,9 @@ P0 and P1 are enabled by driving the corresponding output HIGH.
 | SGM38121 | 0x28 | Camera PMIC |
 | PCA9570 | 0x24 | GPIO expander |
 
-## Dimension Diagram
+## Dimensions
 
-<!-- The official repository does not currently publish a PCB or enclosure dimension drawing. -->
+<img src="/products/other/t-glass-v3/index/image/t-glass-v3-dimensions.png" alt="T-Glass V3 package dimensions" width=100%>
 
 ## Schematic
 

@@ -160,7 +160,7 @@ The diagram labels two pins BHI_MOSI. The driver header `LilyGo_Wristband.h` ass
 
 ## Dimensions
 
-<!-- Pending verification. Add authoritative product information here. -->
+<img src="/products/other/t-glass/index/image/t-glass-dimensions.jpg" alt="T-Glass dimensions" width=100%>
 
 ## Package Contents
 

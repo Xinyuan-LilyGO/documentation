@@ -57,6 +57,7 @@ T-BHI260AP 是一款集成自学习 AI 算法与 6 轴 IMU（加速度计 + 陀�
 | 传感器 | BHI260AP（6轴 IMU + AI） |
 | 功能 | 运动监测、行人定位、健身数据分析 |
 | 主机接口 | I2C（SDA/SCL）和 INT，需外部主控 |
+| 尺寸 | 11 × 6 × 2 mm |
 
 ## 引脚图
 
@@ -78,7 +79,7 @@ T-BHI260AP 是一款集成自学习 AI 算法与 6 轴 IMU（加速度计 + 陀�
 
 ## 尺寸图
 
-<!-- 待核对：请补充权威产品信息。 -->
+<img src="/products/other/t-bhi260ap/index/image/t-bhi260ap-dimensions.jpg" alt="T-BHI260AP 尺寸图" width=100%>
 
 ## 包装清单
 

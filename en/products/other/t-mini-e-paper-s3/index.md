@@ -162,7 +162,7 @@ The names follow `Button_RIGHT` and `Button_LEFT` in the official README. In the
 
 ## Dimensions
 
-<!-- Pending verification. Add authoritative product information here. -->
+<img src="/products/other/t-mini-e-paper-s3/index/image/t-mini-e-paper-s3-dimensions.jpg" alt="T-Mini E-Paper S3 dimensions" width=100%>
 
 ## Package Contents
 

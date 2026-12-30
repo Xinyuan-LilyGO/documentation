@@ -131,7 +131,7 @@ LILYGO T-2CAN 是一款高性能、紧凑型嵌入式通信模块，基于 ESP32
 
 ## 尺寸图
 
-<!-- 待核对：请补充权威产品信息。 -->
+<img src="/products/industrial-series/t-2can/index/image/t-2can-dimensions.jpg" alt="T-2Can 尺寸图" width=100%>
 
 ## 包装清单
 - 1 × T-2CAN

@@ -146,7 +146,7 @@ For the companion battery accessory, see the separate [T-Circle S3 Battery Expan
 
 ## Dimensions
 
-<!-- Pending verification. Add authoritative product information here. -->
+<img src="/products/other/t-circle-s3/index/image/t-circle-s3-dimensions.jpg" alt="T-Circle S3 dimensions" width=100%>
 
 ## Package Contents
 

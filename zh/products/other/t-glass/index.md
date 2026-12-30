@@ -164,7 +164,7 @@ LILYGO T-Glass 是一款基于 ESP32-S3 FN4R2 的智能可穿戴开发板，集�
 
 ## 尺寸图
 
-<!-- 待核对：请补充权威产品信息。 -->
+<img src="/products/other/t-glass/index/image/t-glass-dimensions.jpg" alt="T-Glass 尺寸图" width=100%>
 
 ## 包装清单
 

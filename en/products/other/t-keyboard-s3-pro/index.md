@@ -169,7 +169,7 @@ On the host keyboard, the encoder push button (KEY5) doubles as the ESP32-S3 BOO
 
 ## Dimensions
 
-<!-- Pending verification. Add authoritative product information here. -->
+<img src="/products/other/t-keyboard-s3-pro/index/image/t-keyboard-s3-pro-dimensions.jpg" alt="T-Keyboard S3 Pro dimensions" width=100%>
 
 ## Package Contents
 

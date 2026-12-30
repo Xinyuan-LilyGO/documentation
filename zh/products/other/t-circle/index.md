@@ -74,7 +74,7 @@ T-Circle 本身没有可选的 Arduino 开发板型号或 USB 烧录流程。使
 | 连接器 | 12 针 |
 | 逻辑电压 | 3V3 |
 | 安装孔 | 2 × M1.6 |
-| 尺寸 | 约 32 × 17 mm |
+| 尺寸 | 27.5 × 10 mm |
 
 ## 引脚图
 <img src="/products/other/t-circle/index/image/t-circle-zh.jpg" alt="T-Circle 引脚图" width=100%>
@@ -105,7 +105,7 @@ T-Circle 本身没有可选的 Arduino 开发板型号或 USB 烧录流程。使
 
 ## 尺寸图
 
-<!-- 待核对：请补充权威产品信息。 -->
+<img src="/products/other/t-circle/index/image/t-circle-dimensions.jpg" alt="T-Circle 尺寸图" width=100%>
 
 ## 包装清单
 

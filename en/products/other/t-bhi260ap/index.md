@@ -54,6 +54,7 @@ T-BHI260AP is a multifunctional motion-monitoring sensor module that integrates 
 | Sensor | BHI260AP (6-axis IMU + AI) |
 | Functions | Motion monitoring, pedestrian positioning, and fitness data analysis |
 | Host interface | I2C (SDA/SCL) and INT, external host required |
+| Dimensions | 11 × 6 × 2 mm |
 
 ## Pinout
 
@@ -75,7 +76,7 @@ From top to bottom as shown in the image, the 5 edge pads on the module carry th
 
 ## Dimensions
 
-<!-- Pending verification. Add authoritative product information here. -->
+<img src="/products/other/t-bhi260ap/index/image/t-bhi260ap-dimensions.jpg" alt="T-BHI260AP dimensions" width=100%>
 
 ## Package Contents
 

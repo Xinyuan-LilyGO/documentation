@@ -76,6 +76,7 @@ Arduino IDE 建议设置如下：
 | USB-C 输入 | 4.8–5.5V |
 | 充电电流 | 200mA |
 | 电池 | 3.7V，参考容量 500mAh |
+| 包装尺寸 | 276 × 180 × 60 mm |
 | 电池连接器 | MX 1.2mm |
 | 充电温度 | 0–60°C |
 
@@ -142,7 +143,7 @@ P0 和 P1 输出高电平时分别开启音频功放和 LoRa 供电。
 
 ## 尺寸图
 
-<!-- 官方仓库暂未发布 PCB 或外壳尺寸图。 -->
+<img src="/products/other/t-glass-v3/index/image/t-glass-v3-dimensions.png" alt="T-Glass V3 包装尺寸图" width=100%>
 
 ## 原理图
 

@@ -170,7 +170,7 @@ T-Keyboard S3 Pro 是一款基于**双 MCU 架构**（ESP32-S3-WROOM-1 + STM32G0
 
 ## 尺寸图
 
-<!-- 待核对：请补充权威产品信息。 -->
+<img src="/products/other/t-keyboard-s3-pro/index/image/t-keyboard-s3-pro-dimensions.jpg" alt="T-Keyboard S3 Pro 尺寸图" width=100%>
 
 ## 包装清单
 

@@ -131,7 +131,7 @@ T-2CAN is a compact dual-channel CAN communication module based on **ESP32-S3-WR
 
 ## Dimensions
 
-<!-- Pending verification. Add authoritative product information here. -->
+<img src="/products/industrial-series/t-2can/index/image/t-2can-dimensions.jpg" alt="T-2Can dimensions" width=100%>
 
 ## Package Contents
 

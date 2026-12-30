@@ -90,7 +90,7 @@ Use [Maixhub](https://maixhub.com/) to train your own models. Prepare a training
 | USB | 1 × Type-C |
 | Buttons | RST, BOOT, rotary knob, and 4 screen buttons |
 | Expansion Interfaces | 2 × QWIIC and 4 × magnetic interfaces |
-| Dimensions | 164 × 46 × 42 mm |
+| Dimensions | 53 × 64 × (43 + 35) mm |
 
 ## Pinout
 
@@ -174,7 +174,7 @@ The touch controller, AXP202, MPU6050 and PCF8563 share the I2C bus.
 
 ## Dimensions
 
-<!-- Pending verification. Add authoritative product information here. -->
+<img src="/products/other/t-bao/index/image/t-bao-dimensions.jpg" alt="T-Bao dimensions" width=100%>
 
 ## Package Contents
 

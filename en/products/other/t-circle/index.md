@@ -74,7 +74,7 @@ T-Circle has no Arduino board profile or USB upload path of its own. When using 
 | Connector | 12-pin |
 | Logic voltage | 3V3 |
 | Mounting holes | 2 × M1.6 |
-| Dimensions | Approximately 32 × 17 mm |
+| Dimensions | 27.5 × 10 mm |
 
 ## Pinout
 <img src="/products/other/t-circle/index/image/t-circle-en.jpg" alt="T-Circle pin diagram" width=100%>
@@ -101,7 +101,7 @@ T-Circle has no Arduino board profile or USB upload path of its own. When using 
 
 ## Dimensions
 
-<!-- Pending verification. Add authoritative product information here. -->
+<img src="/products/other/t-circle/index/image/t-circle-dimensions.jpg" alt="T-Circle dimensions" width=100%>
 
 ## Package Contents
 
