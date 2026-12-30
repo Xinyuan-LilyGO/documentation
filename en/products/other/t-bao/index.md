@@ -90,7 +90,7 @@ Use [Maixhub](https://maixhub.com/) to train your own models. Prepare a training
 | USB | 1 × Type-C |
 | Buttons | RST, BOOT, rotary knob, and 4 screen buttons |
 | Expansion Interfaces | 2 × QWIIC and 4 × magnetic interfaces |
-| Dimensions | 53 × 64 × (43 + 35) mm |
+| Dimensions | Base 53 × 64 × 35 mm, body 22 × 43 mm, camera 5.5 × 25 mm |
 
 ## Pinout
 
